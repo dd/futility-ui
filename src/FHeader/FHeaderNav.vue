@@ -23,7 +23,7 @@
 				<template v-if="hasOverflow" #after>
 					<FDropdown
 						v-model:open="overflowOpen"
-						:trigger="dropdownTrigger"
+						:open-on="dropdownTrigger"
 						:placement="dropdownPlacement"
 						:offset="dropdownOffset"
 						:teleport-to="teleportTo"

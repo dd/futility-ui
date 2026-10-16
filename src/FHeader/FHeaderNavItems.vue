@@ -9,7 +9,7 @@
 			<FDropdown
 				v-if="hasChildContent(item)"
 				:open="openIndex === index"
-				:trigger="dropdownTrigger"
+				:open-on="dropdownTrigger"
 				:placement="dropdownPlacement"
 				:offset="dropdownOffset"
 				:teleport-to="teleportTo"

@@ -218,7 +218,7 @@
 
 /* Drop Down ************************************/
 .fui-iauto-dropdown {
-	max-height: var(--fui-iauto-dd-maxheight);
+	max-height: min(var(--fui-iauto-dd-maxheight), var(--fui-dropdown-available-height, 100vh));
 	min-height: var(--fui-iauto-dd-minheight);
 	overflow-y: auto;
 	gap: calc(var(--fui-spacing) * 2);
