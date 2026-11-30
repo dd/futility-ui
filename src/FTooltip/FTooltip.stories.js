@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
+import SchemeOverlayPreview from '../../.storybook/internals/SchemeOverlayPreview.vue';
 import { makeUpdateArg } from '@/sb.stuff.js';
 import FIcon from '@/FIcon';
 import FButton from '@/FButton';
@@ -123,6 +124,26 @@ export default {
 
 
 export const Default = {};
+
+
+export const Scheme = {
+	name: 'Scheme (Light/Dark)',
+	parameters: {
+		layout: 'fullscreen',
+		docs: { description: { story: 'Hover or focus each button to compare the same tooltip in light and dark.' } },
+	},
+	render: (args) => ({
+		components: { SchemeOverlayPreview, FTooltip, FButton },
+		setup: () => ({ args }),
+		template: `
+			<SchemeOverlayPreview v-slot="{ teleportTo }">
+				<FTooltip v-bind="args" :teleport-to="teleportTo">
+					<FButton>Show tooltip</FButton>
+				</FTooltip>
+			</SchemeOverlayPreview>
+		`,
+	}),
+};
 
 
 const THEME_DESCRIPTION = `Built-in themes. The \`theme\` prop accepts any string and becomes a

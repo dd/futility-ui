@@ -43,11 +43,17 @@ h1 {
 	min-height: 150px;
 	box-sizing: border-box;
 }
-/* In Docs the toolbar sets the scheme on each canvas. Select panels teleport to body. */
-:where(:root:has(.docs-story.sbpst-dark)) .sbfui-select-panel {
+/* In Docs the toolbar sets the scheme on each canvas. Floating panels teleport to body. */
+:where(:root:has(.docs-story.sbpst-dark)) :is(
+	.sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
+) {
 	color-scheme: only dark;
 }
-:where(:root:has(.docs-story.sbpst-light)) .sbfui-select-panel {
+:where(:root:has(.docs-story.sbpst-light)) :is(
+	.sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
+) {
 	color-scheme: only light;
 }
 

@@ -2,6 +2,7 @@
 	--color-dd-i-h-bg: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-600));
 	--color-dd-i-h-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-dd-i-d: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-600));
+	--color-dd-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-dd-so-c: light-dark(var(--fui-color-gray-500), var(--fui-color-gray-400));
 	--color-dd-so-c-c: light-dark(var(--fui-color-primary-700), var(--fui-color-primary-500));
 	/*--color-iauto-dd-empty: var(--fui-color-gray-400);*/
@@ -20,6 +21,7 @@
 	   Custom max-height should stay within the viewport:
 	   `max-height: min(320px, var(--fui-dropdown-available-height, 100vh));` */
 	max-height: var(--fui-dropdown-available-height, none);
+	@apply fui:text-dd-c;
 
 	&.is-match-trigger-width {
 		width: var(--fui-dropdown-trigger-width, max-content);
