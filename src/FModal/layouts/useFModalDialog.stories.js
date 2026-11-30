@@ -10,6 +10,7 @@ export default {
 	title: 'FModal/Layouts/FMLayoutDialog/useFModalDialog',
 	parameters: {
 		layout: 'centered',
+		docs: { story: { inline: false, iframeHeight: 360 } },
 	},
 	argTypes: {
 		message: {
