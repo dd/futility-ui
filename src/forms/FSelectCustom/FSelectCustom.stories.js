@@ -1,9 +1,9 @@
-import { markRaw, ref } from 'vue';
+import { computed, markRaw, ref } from 'vue';
 
 import { makeRenderer } from '@/sb.stuff.js';
 import Readme from './README.md?raw';
 import FSelectCustom from './index.vue';
-import { SIZE_CHOICES } from '../select-kit/constants.js';
+import { SIZE_CHOICES } from './constants.js';
 
 
 const OPTIONS = [
@@ -14,6 +14,13 @@ const OPTIONS = [
 	{ value: 'marketing', label: 'Marketing' },
 	{ value: 'management', label: 'Management' },
 ];
+
+const SIZE_HEIGHTS = { s: '37px', m: '42px', xl: '52px' };
+
+const comparisonArgs = (args) => computed(() => {
+	const { modelValue, open, style, ...props } = args;
+	return props;
+});
 
 const GROUPED_OPTIONS = [
 	{
@@ -141,12 +148,150 @@ export default {
 		error: false,
 		density: 'default',
 		name: 'department',
+		dropdownClass: 'sbfui-select-panel',
 		style: 'width: 320px;',
 	},
 };
 
 
 export const Default = {};
+
+export const States = {
+	parameters: {
+		layout: 'padded',
+		controls: { exclude: [ 'modelValue', 'open', 'style', 'disabled', 'error' ] },
+		docs: { description: { story: 'Обычное поле и поле с ошибкой, с выбранным значением и без него. Нижние две строки показывают те же варианты для недоступного поля.' } },
+	},
+	args: { nativeOnMobile: false },
+	render: (args) => ({
+		components: { FSelectCustom },
+		setup() {
+			const columns = [
+				{ label: 'Default', error: false },
+				{ label: 'Error', error: true },
+			];
+			const selectedValue = OPTIONS[0].value;
+			const rows = ref([
+				{ label: 'Default', disabled: false, values: [ null, null ] },
+				{ label: 'With value', disabled: false, values: [ selectedValue, selectedValue ] },
+				{ label: 'Disabled', disabled: true, values: [ null, null ] },
+				{ label: 'Disabled + value', disabled: true, values: [ selectedValue, selectedValue ] },
+			]);
+			return { columns, rows, selectArgs: comparisonArgs(args) };
+		},
+		template: `
+			<table class="sbfui-preview-table" style="width: 100%; table-layout: fixed">
+				<colgroup><col style="width: 5rem"><col><col></colgroup>
+				<thead>
+					<tr>
+						<td></td>
+						<th v-for="column in columns" :key="column.label" scope="col" class="sbfui-pt-min_label">{{ column.label }}</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr v-for="row in rows" :key="row.label">
+						<th scope="row" class="sbfui-pt-min_label" style="padding: 8px; text-align: left">{{ row.label }}</th>
+						<td v-for="(column, index) in columns" :key="column.label">
+							<FSelectCustom
+								v-bind="selectArgs"
+								v-model="row.values[index]"
+								:aria-label="row.label + ', ' + column.label"
+								:disabled="row.disabled"
+								:error="column.error"
+							/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		`,
+	}),
+};
+
+export const Sizes = {
+	parameters: {
+		layout: 'padded',
+		controls: { exclude: [ 'modelValue', 'open', 'style', 'size' ] },
+		docs: { description: { story: 'Сравнение размеров s, m и xl. Слева указана высота поля в пикселях.' } },
+	},
+	args: { nativeOnMobile: false },
+	render: (args) => ({
+		components: { FSelectCustom },
+		setup() {
+			const rows = ref(SIZE_CHOICES.map(size => ({ size, value: null })));
+			return { rows, heights: SIZE_HEIGHTS, selectArgs: comparisonArgs(args) };
+		},
+		template: `
+			<table class="sbfui-preview-table" style="width: 100%; max-width: 700px; margin-inline: auto">
+				<colgroup><col style="width: 3rem"><col style="width: 2rem"><col></colgroup>
+				<tbody>
+					<tr v-for="row in rows" :key="row.size">
+						<td class="sbfui-pt-label">{{ heights[row.size] }}</td>
+						<th scope="row" class="sbfui-pt-min_label">{{ row.size }}</th>
+						<td>
+							<FSelectCustom
+								v-bind="selectArgs"
+								v-model="row.value"
+								:aria-label="'Size ' + row.size"
+								:size="row.size"
+							/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		`,
+	}),
+};
+
+export const Scheme = {
+	name: 'Scheme (Light/Dark)',
+	parameters: {
+		layout: 'fullscreen',
+		controls: { exclude: [ 'modelValue', 'open', 'style', 'disabled' ] },
+		docs: { description: { story: 'Светлая тема слева, тёмная справа. В каждой теме можно открыть активный селект и сравнить оформление поля и списка. Нижнее поле недоступно.' } },
+	},
+	args: { nativeOnMobile: false },
+	render: (args) => ({
+		components: { FSelectCustom },
+		setup() {
+			const schemes = ref([
+				{ name: 'light', value: null },
+				{ name: 'dark', value: null },
+			]);
+			return { schemes, selectArgs: comparisonArgs(args) };
+		},
+		template: `
+			<div class="sbpst-scheme_preview sbpst-row">
+				<div
+					v-for="scheme in schemes"
+					:key="scheme.name"
+					:class="'sbpst-' + scheme.name"
+				>
+					<table class="sbfui-preview-table" style="width: 100%">
+						<tbody>
+							<tr><td>
+								<FSelectCustom
+									v-bind="selectArgs"
+									v-model="scheme.value"
+									:aria-label="scheme.name + ' scheme'"
+									:disabled="false"
+									:dropdown-class="[selectArgs.dropdownClass, 'sbfui-select-panel-' + scheme.name]"
+								/>
+							</td></tr>
+							<tr><td>
+								<FSelectCustom
+									v-bind="selectArgs"
+									:aria-label="scheme.name + ' scheme, disabled'"
+									:dropdown-class="[selectArgs.dropdownClass, 'sbfui-select-panel-' + scheme.name]"
+									disabled
+								/>
+							</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		`,
+	}),
+};
 
 export const Placeholder = {
 	args: {
@@ -164,18 +309,6 @@ export const Grouped = {
 export const TypeAhead = {
 	args: {
 		modelValue: null,
-	},
-};
-
-export const Error = {
-	args: {
-		error: true,
-	},
-};
-
-export const Disabled = {
-	args: {
-		disabled: true,
 	},
 };
 

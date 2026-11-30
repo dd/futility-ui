@@ -83,6 +83,7 @@ const components = {
 	FInputAutocomplete,
 	FRadioButton,
 	FSelect,
+	FSelectCustom,
 	FStack,
 	FControlLabel,
 	FTextarea,

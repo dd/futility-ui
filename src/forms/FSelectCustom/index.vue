@@ -7,7 +7,11 @@
 			v-bind="isNative ? controlAttrs : {}"
 			:id="isNative ? id : undefined"
 			ref="nativeSelectRef"
-			:class="isNative ? 'fui-select-select' : 'fui-select-custom-native'"
+			:class="{
+				'fui-select-select': isNative,
+				'is-placeholder': isNative && !labelOptions.length,
+				'fui-select-custom-native': !isNative,
+			}"
 			:name="name"
 			:form="form"
 			:tabindex="isNative ? attrs.tabindex : -1"
@@ -128,7 +132,7 @@ import {
 } from '@/forms/select-kit/optionList.js';
 import { useSelectionModel } from '@/forms/select-kit/useSelectionModel.js';
 import { useListboxNavigation } from '@/forms/select-kit/useListboxNavigation.js';
-import { SIZE_CHOICES } from '../select-kit/constants.js';
+import { SIZE_CHOICES } from './constants.js';
 
 
 defineOptions({

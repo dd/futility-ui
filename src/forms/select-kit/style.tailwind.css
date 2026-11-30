@@ -9,16 +9,19 @@
 
 	/* disabled */
 	--color-sk-cd: light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
+	--color-sk-placeholder-disabled: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-600));
 	--color-sk-bd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
 	--color-sk-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
 
 	/* error */
 	--color-sk-ce: light-dark(var(--fui-color-red-700), var(--fui-color-red-500));
+	--color-sk-placeholder-error: light-dark(var(--fui-color-red-400), var(--fui-color-red-700));
 	--color-sk-be: var(--fui-color-red-500);
 	--color-sk-bge: light-dark(var(--fui-color-red-50), var(--fui-color-gray-800));
 
 	/* error + disabled */
 	--color-sk-ced: light-dark(var(--fui-color-red-400), var(--fui-color-red-900));
+	--color-sk-placeholder-error-disabled: light-dark(var(--fui-color-red-200), var(--fui-color-red-950));
 	--color-sk-bed: light-dark(var(--fui-color-red-200), var(--fui-color-red-950));
 	--color-sk-bged: light-dark(var(--fui-color-red-50), var(--fui-color-gray-900));
 
@@ -36,8 +39,11 @@
 /* Control **************************************/
 
 .fui-select {
+	--fui-select-value-color: var(--fui-color-sk-c);
+	--fui-select-placeholder-color: var(--fui-color-sk-placeholder);
+
 	position: relative;
-	@apply fui:text-sk-c;
+	color: var(--fui-select-value-color);
 
 	.fui-select-select {
 		appearance: none;
@@ -64,6 +70,15 @@
 		transition-property: outline-color, border-color;
 		transition-duration: var(--fui-transition-duration-default);
 		will-change: outline-color, border-color;
+
+		&.is-placeholder {
+			color: var(--fui-select-placeholder-color);
+
+			option:not([hidden]),
+			optgroup {
+				color: var(--fui-select-value-color);
+			}
+		}
 	}
 
 	button.fui-select-select {
@@ -77,7 +92,8 @@
 
 	/* Disabled */
 	&:has(.fui-select-select:disabled) {
-		@apply fui:text-sk-cd;
+		--fui-select-value-color: var(--fui-color-sk-cd);
+		--fui-select-placeholder-color: var(--fui-color-sk-placeholder-disabled);
 	}
 
 	.fui-select-select:disabled {
@@ -87,7 +103,8 @@
 
 	/* Error */
 	&.has-error {
-		@apply fui:text-sk-ce;
+		--fui-select-value-color: var(--fui-color-sk-ce);
+		--fui-select-placeholder-color: var(--fui-color-sk-placeholder-error);
 
 		.fui-select-select {
 			@apply fui:border-sk-be;
@@ -96,7 +113,8 @@
 
 		/* Error + Disabled */
 		&:has(.fui-select-select:disabled) {
-			@apply fui:text-sk-ced;
+			--fui-select-value-color: var(--fui-color-sk-ced);
+			--fui-select-placeholder-color: var(--fui-color-sk-placeholder-error-disabled);
 		}
 
 		.fui-select-select:disabled {
@@ -145,10 +163,10 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	@apply fui:text-sk-c;
+	color: var(--fui-select-value-color, var(--fui-color-sk-c));
 
 	&.is-placeholder {
-		@apply fui:text-sk-placeholder;
+		color: var(--fui-select-placeholder-color, var(--fui-color-sk-placeholder));
 	}
 }
 

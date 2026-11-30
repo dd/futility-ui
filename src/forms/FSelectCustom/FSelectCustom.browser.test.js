@@ -220,6 +220,24 @@ for (const native of [ false, true ]) {
 	});
 }
 
+// Native placeholder styling applies only while the field has no selected value.
+test('native select distinguishes the placeholder from the explicit empty option', async (t) => {
+	const page = await fixture(t, { nativeOnMobile: true }, true);
+	const select = page.locator('select');
+	const isPlaceholder = () => select.evaluate(element => element.classList.contains('is-placeholder'));
+
+	assert.equal(await isPlaceholder(), true);
+	await select.selectOption('a');
+	assert.equal(await isPlaceholder(), false);
+
+	await page.evaluate(async () => {
+		await window.setProps({ allowEmpty: true });
+		await window.setValue(null);
+	});
+	assert.equal(await select.locator('option:checked').textContent(), '---');
+	assert.equal(await isPlaceholder(), false);
+});
+
 // Removing the null option should preserve the DOM row whose option value is zero.
 test('the empty option and the numeric zero option have distinct row keys', async (t) => {
 	const one = { value: 1, label: 'One' };
