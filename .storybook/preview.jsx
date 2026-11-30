@@ -70,6 +70,9 @@ const preview = {
 					'Forms',
 					[
 						'*',
+						'FSelect',
+						'FSelectCustom',
+						'FMultiSelect',
 						'FControlLabel',
 						'FFormRow',
 						'FGenericForm',
