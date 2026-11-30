@@ -17,14 +17,15 @@ test('public Storybook excludes select-kit stories and documentation', async () 
 });
 
 // Local Storybook keeps recursive discovery so the internal kit remains available.
+// Folders and files placed directly in `_`-prefixed folders (drafts) are skipped.
 test('local Storybook includes internal stories and MDX through recursive patterns', async () => {
 	const previous = process.env.STORYBOOK_PUBLIC;
 	delete process.env.STORYBOOK_PUBLIC;
 	try {
 		const { default: config } = await import('./main.js?test=local');
 		assert.deepEqual(config.stories, [
-			'../src/**/*.mdx',
-			'../src/**/*.stories.@(js|jsx|mjs|ts|tsx)',
+			'../src/**/!(_*)/*.mdx',
+			'../src/**/!(_*)/*.stories.@(js|jsx|mjs|ts|tsx)',
 		]);
 	} finally {
 		if (previous === undefined) delete process.env.STORYBOOK_PUBLIC;
