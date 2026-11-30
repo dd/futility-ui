@@ -1,0 +1,23 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectArrow.stories';
+
+<Meta of={Stories} />
+
+
+# FSelectArrow
+
+Декоративный индикатор открытия. Поворот стрелки задаётся классом `.is-open`. Компонент не хранит состояние и не обрабатывает клики; `aria-hidden="true"` исключает его из озвучивания.
+
+Размещается внутри `.fui-select` рядом с кнопкой. Общие стили задают положение и размер стрелки. При наличии компонента прежняя CSS-стрелка рамки скрывается; для нативной ветки без компонента она сохраняется.
+
+
+## Props
+
+<Controls of={Stories.Default} />
+
+
+## Open state
+
+Изначально стрелка показывает закрытое состояние. Переключите `open` в Controls этой story, чтобы увидеть поворот индикатора.
+
+<Canvas of={Stories.Default} />

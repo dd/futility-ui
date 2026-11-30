@@ -8,6 +8,7 @@ import FCheckbox from './forms/FCheckbox';
 import FInput from './forms/FInput';
 import FInputAutocomplete from './forms/FInputAutocomplete';
 import FSelect from './forms/FSelect';
+import FSelectCustom from './forms/FSelectCustom';
 import FRadioButton from './forms/FRadioButton';
 import FControlLabel from './forms/FControlLabel';
 import FDropdown from './FDropdown';
@@ -43,6 +44,7 @@ export {
 	FInputAutocomplete,
 	FRadioButton,
 	FSelect,
+	FSelectCustom,
 	FStack,
 	FControlLabel,
 	FTextarea,

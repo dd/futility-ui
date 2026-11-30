@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Internal/Select kit/Parts/Helpers" parameters={{ docs: { toc: true } }} />
+
+
+# Helpers
+
+Утилиты для работы с опциями и группами находятся в `optionList.js`.
+
+
+## normalizeOptionList
+
+`normalizeOptionList(optionList, getGroupKey = defaultGetGroupKey)` возвращает плоский массив `options` для выбора и навигации и структуру `items` для отображения строк и групп. Оба содержат ссылки на исходные опции.
+
+```js
+normalizeOptionList([
+	{ value: 'a', label: 'A' },
+	{ key: 'g', label: 'Group', options: [ { value: 'b', label: 'B' } ] },
+	{ key: 'empty', label: 'Empty', options: [] },
+]);
+// → {
+//     options: [ A, B ],                         плоский список для навигации
+//     items: [                                   порядок для отрисовки
+//       { type: 'option', option: A, index: 0, group: null, groupIndex: -1 },
+//       { type: 'group', group, groupIndex: 1, key: 'g',
+//         options: [ { option: B, index: 1, group, groupIndex: 1 } ] },
+//     ],                                         пустая группа выпала
+//   }
+```
+
+
+## flattenOptionList
+
+`flattenOptionList(optionList)` возвращает плоский массив исходных опций в порядке их появления. Результат совпадает с `normalizeOptionList(optionList).options`.
+
+
+## isOptionGroup
+
+`isOptionGroup(item)` возвращает `true`, если поле `item.options` содержит массив, в том числе пустой.
+
+
+## defaultGetGroupKey
+
+`defaultGetGroupKey(group, index)` вычисляет ключ группы по правилу `group.key ?? group.label ?? index`. Здесь `index` - позиция группы в исходном списке.
+
+
+## getOptionText
+
+`getOptionText(option)` возвращает подпись опции. Если `label` отсутствует или пуст, функция отображает `value` через `toDisplayString` из Vue. Её используют строка списка, подпись выбранного значения и переход по буквам.

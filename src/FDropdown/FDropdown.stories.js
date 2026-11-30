@@ -208,6 +208,7 @@ const ITEMS_DESC = `Item states for both dropdown types.
 **\`fui-dropdown-select_option\`** - option row for select-style dropdowns. Has the following
 modifiers:
 
+* \`.multiline\` - Full-width row with wrapping text and space between an indicator and its label
 * \`.is-current\` - Currently selected value
 * \`disabled\` (\`.is-disabled\`) - Disabled option
 

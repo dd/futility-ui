@@ -25,10 +25,17 @@
     "access": "public"
   },
   "type": "module",
+  "types": "./types/index.d.ts",
   "exports": {
     ".": {
-      "require": "./dist/index.cjs",
-      "import": "./dist/index.es.js"
+      "require": {
+        "types": "./types/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "import": {
+        "types": "./types/index.d.ts",
+        "default": "./dist/index.es.js"
+      }
     },
     "./FLoader": {
       "require": "./dist/FLoader/index.cjs",
@@ -182,6 +189,10 @@
       "require": "./dist/forms/FSelect/index.cjs",
       "import": "./dist/forms/FSelect/index.es.js"
     },
+    "./forms/FSelectCustom": {
+      "require": "./dist/forms/FSelectCustom/index.cjs",
+      "import": "./dist/forms/FSelectCustom/index.es.js"
+    },
     "./forms/FSelect/constants": {
       "require": "./dist/forms/FSelect/constants.cjs",
       "import": "./dist/forms/FSelect/constants.es.js"
@@ -244,6 +255,7 @@
   "sideEffects": false,
   "files": [
     "dist/**/*",
+    "types/**/*",
     "README.md"
   ],
   "scripts": {
@@ -252,7 +264,7 @@
     "release": "pnpm build && auto shipit",
     "storybook": "storybook dev -p ${APP_PORT:-6008}",
     "prebuild-storybook": "if [ -f ./dist/assets/sprite.svg ]; then :; else pnpm run build; fi",
-    "build-storybook": "storybook build"
+    "build-storybook": "STORYBOOK_PUBLIC=true storybook build"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.1.2",
@@ -267,6 +279,7 @@
     "auto": "^11.3.6",
     "autoprefixer": "^10.5.0",
     "playwright": "^1.59.1",
+    "remark-gfm": "^4.0.1",
     "sass": "^1.99.0",
     "storybook": "^10.3.6",
     "storybook-preview-scheme-toggler": "2.0.0",

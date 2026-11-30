@@ -1,0 +1,198 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Internal/Select kit/03 - Multiselect" parameters={{ docs: { toc: true } }} />
+
+# Specification 3 - `FMultiSelect` and widget release gate
+
+**Зависит от [ТЗ №1](?path=/docs/internal-select-kit-01-primitives--docs):** `FSelectTags`, layout `flow` у обоих пресетов (§6.2–6.3), `withIndicator` (§7.2). **От [ТЗ №2](?path=/docs/internal-select-kit-02-select--docs):** `useSelectionModel` с `multiple: true`, `useSelectWidget` и таблица переходов (§5.2), локальная фильтрация (§6).
+
+Это точка дешёвой ошибки всей серии: если на этом шаге виджет не получается простым, слои разложены неправильно ([Architecture, раздел 11](?path=/docs/internal-select-kit-architecture--docs#11-specification-series)).
+
+
+## 1. Scope
+
+**Входит:** политика мульти, виджет `FMultiSelect` с `optionList` и `searchable`, сводка и чипы, отправка в форме, тип `multiselect` для FGenericForm, **гейт** и публикация обоих готовых виджетов. Внутренний `select-kit` не публикуется.
+
+**Не входит:** `source` ([ТЗ №4](?path=/docs/internal-select-kit-04-source--docs)–5). `Backspace`, удаляющий последний чип, - поведение редактора коллекции, оно относится к `FTagInput` ([ТЗ №7](?path=/docs/internal-select-kit-07-tag-input--docs)). "Выбрать всё" и "снять всё" внутри списка делаются слотами `before-options` / `after-options`, отдельного API у них нет.
+
+
+## 2. Deliverables
+
+```text
+src/forms/select-kit/
+├── FMultiSelect.vue
+└── FMultiSelect.stories.js
+```
+
+После гейта готовые виджеты переезжают в публичные папки (§7); внутренний кит остаётся на месте.
+
+
+## 3. Multiple selection policy
+
+| Поле | Без поиска | С поиском |
+| --- | --- | --- |
+| `multiple` | `true` | `true` |
+| `searchable` | `false` | `true` |
+| `closeOnSelect` | `false` | `false` |
+| `clearQueryOnClose` | - | `true` |
+| `openOnFocus` | `false` | `true` |
+
+### 3.1 Differences from the state transitions in specification 2
+
+Все применимые строки [ТЗ №2 §5.2](?path=/docs/internal-select-kit-02-select--docs#52-state-transitions) действуют, кроме перечисленных; disabled блокирует пользовательские select, clear и remove до применения таблицы:
+
+| # | Событие | Условие | Результат для мульти |
+| --- | --- | --- | --- |
+| 3 | `ArrowDown` / `ArrowUp` | З | О; kb = true; h = первая / последняя доступная. "Выбранной опции" как точки старта нет |
+| 7, 10, 16 | `Enter`, `Space`, клик по опции | О, h есть / клик | `toggle(o)`; список **остаётся открытым**; h не меняется; `query` не очищается |
+| 11 | `onSelect(o)` | - | всегда `toggle(o)` |
+| 21 | `clear` | `clearable` | `clear()` снимает все значения |
+| 28 | `remove(o)` от чипа | - | `deselect(o)`; фокус на триггер; открытость не меняется |
+
+Новая строка 28 - единственная, которой нет в одиночном селекте.
+
+Порядок значений в `model` - порядок выбора: новое значение добавляется в конец. Чипы и сводка показываются в этом же порядке.
+
+
+## 4. `FMultiSelect`
+
+### 4.1 Props
+
+Все пропсы `FSelectCustom` ([ТЗ №2 §7.1](?path=/docs/internal-select-kit-02-select--docs#71-props)), со следующими отличиями:
+
+| Проп | Тип | По умолчанию | Смысл |
+| --- | --- | --- | --- |
+| `modelValue` | Array | `[]` | `v-model` |
+| `layout` | `'overlay' \| 'flow'` | `'overlay'` | сводка в строку или чипы |
+| `maxTags` | Number \| null | `null` | сколько чипов показывать в `flow`; остальные - "+N" (`FSelectTags.max`) |
+| `valueFormatter` | Function | `(options) => options.map((o) => o.label).join(', ')` | текст сводки в `overlay` |
+
+`clearable = !required && hasValue && !disabled` - так же, как в одиночном.
+
+`required` для мульти означает "нужно хотя бы одно значение" и влияет на `aria-required`,
+валидацию и видимость кнопки массовой очистки. Отдельные опции при этом продолжают работать как
+checkbox: последний чип можно удалить, а последний выбранный пункт - снять повторным нажатием.
+Модель становится пустой и невалидной, после чего форма показывает ошибку. При `disabled`
+никакое пользовательское снятие невозможно.
+
+### 4.2 Events, slots, and exposed methods
+
+Те же, что у `FSelectCustom`. `select(option)` и `deselect(option)` кидаются на каждое переключение; `clear()` кидает `update:modelValue([])` и по одному `deselect` на каждое снятое значение.
+
+Дополнительные слоты, пробрасываются в `FSelectTags`: `tag({ option, index, remove })`, `overflow({ count, options })`.
+
+### 4.3 Presentation
+
+| layout | Пресет без поиска | Пресет с поиском |
+| --- | --- | --- |
+| `overlay` | `FSelectTrigger`, сводка `valueFormatter` | `FSelectCombobox`, сводка поверх пустого поля |
+| `flow` | `FSelectTrigger` с чипами | `FSelectCombobox` с чипами перед полем |
+
+Опции рисуются с `withIndicator` - индикатор-чекбокс.
+
+### 4.4 Form submission
+
+С `name` рисуется **по одному** скрытому полю на значение, с одинаковым именем:
+
+```html
+<input type="hidden" name="permissions" value="read">
+<input type="hidden" name="permissions" value="write">
+```
+
+Пустой выбор - ни одного поля. Значения сериализуются через `serializeValue`.
+
+
+## 5. FGenericForm
+
+Тип `multiselect` → `widgets/FMultiSelectWidget.vue`, создаётся на шаге публикации (§7).
+
+| Ключ `meta` | Проп |
+| --- | --- |
+| `choices` | `optionList` |
+| `placeholder`, `searchable`, `searchPlaceholder`, `layout`, `maxTags`, `texts` | одноимённые |
+| поле: `id`, `name`, `disabled`, `required`, `attrs` | через `useWidgetField` |
+
+`normalize: (value) => Array.isArray(value) ? value : []`.
+
+
+## 6. Release gate
+
+Проверяется до публикации. Каждый пункт измерим.
+
+1. `FMultiSelect.vue` собирается из общих частей без копии алгоритмов выбора, клавиатуры
+   и фокуса. Число строк - диагностическая метрика, не лимит: перенос кода ради числа
+   или сжатие шаблона не считаются упрощением.
+2. Ни в `FMultiSelect.vue`, ни в `FSelectCustom.vue` нет обращений к `event.key`: вся раскладка
+   клавиш в `useSelectWidget`.
+3. Разница между `FMultiSelect.vue` и `FSelectCustom.vue` сводится к политике, пропсам `layout` /
+   `maxTags` и числу скрытых полей.
+4. Отличия машины состояний выражены таблицей §3.1 и правилами `required` ниже. Условная
+   отрисовка по `multiple` допустима; отдельная копия алгоритма навигации - нет.
+5. Все критерии [ТЗ №1](?path=/docs/internal-select-kit-01-primitives--docs), №2 и этого ТЗ выполнены. Есть внутренняя сторис с отложенными опциями,
+   ошибкой / Retry и чипами, проверяющая контракт будущего API до его фиксации.
+6. Пройдены браузерные и ручные проверки доступности из [ТЗ №1 §3.7](?path=/docs/internal-select-kit-01-primitives--docs#37-accessible-name-value-and-relationships). Особенно проверить
+   мультивыбор с поиском, объявление выбранных значений и удаление чипов.
+
+**Если хоть один пункт не выполняется - виджеты не публикуются.** Останавливаемся и пересматриваем [Architecture, раздел 2](?path=/docs/internal-select-kit-architecture--docs#2-layers): где-то слой владеет не своей ответственностью.
+
+
+## 7. Widget publication
+
+Одним релизом, по шагам [Architecture §9.3](?path=/docs/internal-select-kit-architecture--docs#93-widget-publication-steps-release-gate-in-specification-3).
+
+1. `FSelectCustom.vue` → `src/forms/FSelectCustom/index.vue`, `FMultiSelect.vue` →
+   `src/forms/FMultiSelect/index.vue`, сторис рядом. Импорты виджетов на детали кита меняются на
+   `@/forms/select-kit/…`.
+2. `package.json`, `exports`: `./forms/FSelectCustom` и `./forms/FMultiSelect`; отдельных
+   экспортов для `select-kit` нет.
+3. `src/index.js`: `FSelectCustom` и `FMultiSelect` в экспортах и в `install()`.
+4. `src/styles/components.tailwind.css` продолжает импортировать
+   `../forms/select-kit/style.tailwind.css`.
+5. FGenericForm: виджеты `FSelectCustomWidget.vue` и `FMultiSelectWidget.vue`, типы
+   `select_custom` и `multiselect` в `DEFAULT_WIDGETS`, сторис к ним.
+6. Публичные README и сторис виджетов показывают настройку через props, события и слоты без
+   импортов из `select-kit`. Внутренние MDX-страницы остаются в локальном Storybook.
+7. CHANGELOG: новые виджеты; изменение поведения Escape в `FDropdown`; новые пропсы
+    `FDropdown` (`matchTriggerWidth`, `closeOnOutside`, `closeOnEscape`).
+
+
+## 8. Storybook
+
+Песочница со всеми пропсами, плюс: сводка и чипы, `maxTags`, поиск в обоих layout, группы, недоступные опции (выбранная недоступная снимается чипом), `required`, `error`, `disabled`, три размера, `before-options` с "выбрать всё", внутри `FModal`, внутри `<form>` с `name` (показать `FormData`), длинные подписи в сводке и в чипах.
+
+
+## 9. Acceptance criteria
+
+1. Клик, `Enter` и `Space` по подсвеченной опции переключают её; список остаётся открытым, h не
+   меняется.
+2. Значения добавляются в `model` в порядке выбора; чипы и сводка идут в том же порядке.
+3. `ArrowDown` из закрытого состояния подсвечивает первую доступную опцию, `ArrowUp` - последнюю.
+4. При поиске выбор опции не очищает `query`; закрытие очищает.
+5. Удаление чипа снимает значение, не открывает и не закрывает список и оставляет фокус на
+   триггере.
+6. `clear` даёт `[]` и по одному `deselect` на каждое снятое значение.
+7. Выбранную недоступную опцию можно снять чипом и в списке нельзя переключить.
+8. В `overlay` сводка - одна строка с многоточием; высота контрола не меняется при любом числе
+   значений.
+9. В `flow` контрол растёт в высоту; `maxTags` сворачивает лишние чипы в "+N".
+10. Листбокс несёт `aria-multiselectable="true"`; каждая опция - индикатор-чекбокс.
+11. С `name` в `FormData` столько полей с этим именем, сколько значений; при пустом выборе - ни
+    одного.
+12. Значения-объекты работают с `getValueKey` и сериализуются через `serializeValue`.
+13. Все применимые строки таблицы [ТЗ №2 §5.2](?path=/docs/internal-select-kit-02-select--docs#52-state-transitions), не переопределённые §3.1, проходят для мульти.
+14. Все пункты гейта §6 выполнены.
+15. После публикации `import { FMultiSelect, FSelectCustom } from 'futility-ui'` работает из
+    собранного `dist`.
+16. Импорт компонентов и композаблов `select-kit` из пакета невозможен.
+17. Публичный Storybook показывает оба виджета и скрывает внутренний кит; локальный показывает
+    также его сторис и документацию.
+18. Примеры настройки обоих виджетов работают с клавиатуры без импорта внутренних компонентов.
+
+
+## 10. Definition of done
+
+- Гейт §6 пройден; в описании изменений зафиксированы проверенные сценарии и публичный API виджетов.
+- Все шаги публикации §7 выполнены, `pnpm build` и `pnpm build-storybook` проходят.
+- Все 18 критериев выполнены; `pnpm test` зелёный.
+- Релиз готов к выпуску. Разработку [ТЗ №4](?path=/docs/internal-select-kit-04-source--docs) можно продолжать после гейта,
+  не дожидаясь публикации в npm.

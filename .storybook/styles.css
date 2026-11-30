@@ -373,6 +373,21 @@ h1 {
 }
 
 /* Keep the teleported menu aligned with the narrow mobile story canvas. */
+html:has(.sbfui-fheader-mobile-preview) {
+	height: 100%;
+	background-color: rgb(34, 35, 37);
+
+	body,
+	#storybook-root {
+		height: 100%;
+	}
+
+	.sbfui-fheader-mobile-preview {
+		height: 100%;
+		background-color: light-dark(var(--pst-light-bg), var(--pst-dark-bg));
+	}
+}
+
 body:has(.sbfui-fheader-mobile-preview) > .fui-header-menu-layer {
 	right: auto;
 	left: 50%;

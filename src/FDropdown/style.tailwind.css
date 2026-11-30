@@ -59,11 +59,11 @@
 
 	border: none;
 	background-color: transparent;
-	@apply fui:rounded-sm;
+	@apply fui:rounded-md;
 
 	@apply fui:text-sm;
+	line-height: 16px;
 	font-weight: normal;
-	line-height: 100%;
 	letter-spacing: 0.015em;
 	text-align: left;
 	text-overflow: ellipsis;
@@ -71,7 +71,11 @@
 	overflow: hidden;
 	@apply fui:text-dd-so-c;
 
-	@apply fui:outline-focus-prepear;
+	/*@apply fui:outline-focus-prepear;*/
+	outline-style: solid;
+	outline-width: 2px;
+	outline-offset: -2px;
+	outline-color: transparent;
 	cursor: pointer;
 
 	/* Focus */
@@ -98,7 +102,18 @@
 	&:disabled,
 	&.is-disabled {
 		@apply fui:text-dd-i-d;
-		cursor: default;
+		cursor: not-allowed;
+	}
+
+	&.multiline {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--fui-spacing) * 2);
+		width: 100%;
+		min-width: 0;
+		flex-shrink: 0;
+		overflow: visible;
+		white-space: normal;
 	}
 
 	&.compact {

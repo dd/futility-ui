@@ -31,6 +31,7 @@
 				@mouseenter="onFloatingMouseEnter"
 				@mouseleave="onFloatingMouseLeave"
 				@focusout="onFocusOut"
+				@keydown="handleKeydown"
 			>
 				<slot :close="close" :open="open" />
 			</div>
@@ -332,7 +333,9 @@ const cleanupTriggers = (el) => {
 watch(
 	triggerEl,
 	(newEl, oldEl) => {
+		oldEl?.removeEventListener('keydown', handleKeydown);
 		cleanupTriggers(oldEl);
+		newEl?.addEventListener('keydown', handleKeydown);
 		if (openOn.value !== 'manual') {
 			setupTriggers(newEl);
 		}
@@ -361,21 +364,35 @@ onMounted(() => {
 	);
 });
 
-// Close on Escape
-const handleKeydown = (event) => {
-	if (event.key === 'Escape' && isOpen.value) {
-		close();
-		focusTrigger();
+function handleKeydown(event) {
+	if (event.key !== 'Escape') return;
+
+	// Stop at the panel or trigger before Escape can also close an enclosing dialog.
+	// A consumer may have already closed the dropdown by the time the event bubbles here.
+	if (event.defaultPrevented) {
+		event.stopPropagation();
+		return;
 	}
+	if (!isOpen.value) return;
+
+	event.stopPropagation();
+	event.preventDefault();
+	close();
+	focusTrigger();
+}
+
+const onDocumentKeydown = (event) => {
+	if (!event.defaultPrevented) handleKeydown(event);
 };
 
 onMounted(() => {
-	document.addEventListener('keydown', handleKeydown);
+	document.addEventListener('keydown', onDocumentKeydown);
 });
 
 onUnmounted(() => {
 	clearTimeout(hideTimer);
+	triggerEl.value?.removeEventListener('keydown', handleKeydown);
 	cleanupTriggers(triggerEl.value);
-	document.removeEventListener('keydown', handleKeydown);
+	document.removeEventListener('keydown', onDocumentKeydown);
 });
 </script>

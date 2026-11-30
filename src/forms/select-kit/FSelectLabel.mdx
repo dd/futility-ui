@@ -1,0 +1,72 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectLabel.stories';
+
+<Meta of={Stories} />
+
+
+# FSelectLabel
+
+Отображает выбранные опции внутри триггера. При одной опции показывает её `label`, при двух или трёх соединяет подписи через запятую в переданном порядке, при четырёх и более показывает количество выбранных опций, при пустом массиве показывает placeholder.
+
+Если у опции отсутствует текстовая подпись или она равна пустой строке, лейбл показывает её значение через стандартное текстовое представление Vue. Например, для `{ value: 0 }` в поле видно `0`. Для объекта `{ id: 42 }` отображается его содержимое. Placeholder отображается при пустом массиве `options`. Пока список загружается, виджет может передать `[{ value: 42 }]`, а после загрузки - ту же опцию с подписью.
+
+
+## API
+
+<Controls of={Stories.Placeholder} />
+
+
+## Placeholder
+
+При пустом выборе видна подсказка "Выберите отдел".
+
+<Canvas of={Stories.Placeholder} />
+
+
+## Single selection
+
+Выбрана одна опция. В триггере видна её подпись Design.
+
+<Canvas of={Stories.Single} />
+
+
+## Missing label
+
+У первой опции отсутствует `label`, у второй подпись пустая. В поле видны их значения `0, false`.
+
+<Canvas of={Stories.MissingLabel} />
+
+
+## Multiple selection
+
+Подписи Design и Support отображаются через запятую в порядке выбора.
+
+<Canvas of={Stories.Multiple} />
+
+
+## Many selected
+
+В поле шириной 200 px выбраны десять отделов. Подпись показывает "Selected: 10". Переход на счётчик зависит от количества опций при любой ширине поля.
+
+<Canvas of={Stories.ManySelected} />
+
+
+## Localized count
+
+Проп `formatCount(count)` возвращает всю строку счётчика. Например, `:format-count="n => t('select.selectedCount', n)"` позволяет приложению выбрать перевод и форму слова для своего языка. В этом примере функция возвращает "10 selected".
+
+<Canvas of={Stories.LocalizedCount} />
+
+
+## Long label
+
+Ширина примера ограничена, поэтому длинная подпись обрезается с многоточием.
+
+<Canvas of={Stories.LongLabel} />
+
+
+## Object without label
+
+Выбрана опция со значением `{ id: 42 }`, подпись ещё отсутствует. В поле отображается содержимое объекта.
+
+<Canvas of={Stories.ObjectWithoutLabel} />
