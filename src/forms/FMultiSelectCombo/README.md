@@ -38,6 +38,13 @@ requestCurrentHandler(values, { signal })
 `requestCurrentHandler` receives all unresolved selected values in one request. Do not issue one request per selected value by default.
 
 
+## Data sources and adapters
+
+Both Combo widgets consume the same search handler contract. A handler can read a local array, use a cache, or fetch data through an application service. The widget uses the returned options and pagination state. The handler owns URLs, authentication, request parameters, and response mapping.
+
+A planned Django REST Framework adapter will provide ready-to-use handlers. The application supplies a configured HTTP client, such as an Axios instance, the endpoint, and a record-to-option mapper. The adapter forwards the abort signal, reads `results` and `next` from paginated responses, and maps them to `{ options, hasNext }`. If the API provides a lookup for selected values, the adapter can expose a batched `requestCurrentHandler`. Other integrations can provide handlers with the same signatures.
+
+
 ## Behavior
 
 - Closed presentation matches `FMultiSelect`.
