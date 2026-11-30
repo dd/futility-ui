@@ -26,9 +26,11 @@ before(async () => {
 				import 'vue-final-modal/style.css';
 				import FModal from '/src/FModal/index.vue';
 				import FSelectCustom from '/src/forms/FSelectCustom/index.vue';
+				import FMultiSelect from '/src/forms/FMultiSelect/index.vue';
 				import FSelectDropdown from '/src/forms/select-kit/FSelectDropdown.vue';
 				import { useListboxNavigation } from '/src/forms/select-kit/useListboxNavigation.js';
 				import '/src/forms/FSelectCustom/style.tailwind.css';
+				import '/src/forms/FMultiSelect/style.tailwind.css';
 				let app;
 				window.mountDropdown = async () => {
 					app?.unmount();
@@ -56,9 +58,9 @@ before(async () => {
 					app.mount('#app');
 					await nextTick();
 				};
-				window.mountSelect = async (props = {}, modal = false) => {
+				window.mountSelect = async (props = {}, modal = false, multiple = false) => {
 					app?.unmount();
-					const value = ref(props.modelValue ?? null);
+					const value = ref(props.modelValue ?? (multiple ? [] : null));
 					const config = ref(props);
 					const widget = ref();
 					let submitCount = 0;
@@ -79,7 +81,7 @@ before(async () => {
 						submitCount += 1;
 					};
 					const renderForm = () => h('form', { id: 'test-form', onSubmit }, [
-						renderControl.value && h(FSelectCustom, { optionList: [ { value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' } ],
+						renderControl.value && h(multiple ? FMultiSelect : FSelectCustom, { optionList: [ { value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' } ],
 							name: 'choice', nativeOnMobile: false, ...config.value, ref: widget,
 							modelValue: value.value, 'onUpdate:modelValue': next => value.value = next }),
 						h('button', { type: 'submit' }, 'Submit'),
@@ -117,13 +119,13 @@ after(async () => {
 	await server?.close();
 });
 
-async function fixture(t, props = {}, touch = false, modal = false) {
+async function fixture(t, props = {}, touch = false, modal = false, multiple = false) {
 	const context = await browser.newContext({ hasTouch: touch, isMobile: touch });
 	t.after(() => context.close());
 	const page = await context.newPage();
 	await page.goto(origin);
 	await page.waitForFunction(() => window.mountSelect, null, { timeout: 5000 });
-	await page.evaluate(({ props, modal }) => window.mountSelect(props, modal), { props, modal });
+	await page.evaluate(({ props, modal, multiple }) => window.mountSelect(props, modal, multiple), { props, modal, multiple });
 	return page;
 }
 
@@ -582,4 +584,51 @@ test('Escape on the trigger closes the list before the modal', async (t) => {
 
 	await trigger.press('Escape');
 	await dialog.waitFor({ state: 'hidden' });
+});
+
+// Toggling a grouped option must leave the current list and keyboard highlight in place.
+test('multiple selection pins the opening selection until the next open', async t => {
+	const page = await fixture(t, {
+		selectedFirst: true, modelValue: ['b'],
+		optionList: [{ label: 'Group', options: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }] }],
+	}, false, false, true);
+	const trigger = page.locator('.fui-multi-select-trigger');
+	await trigger.press('ArrowDown');
+	const list = page.getByRole('listbox');
+	assert.equal(await list.getAttribute('aria-multiselectable'), 'true');
+	const options = list.getByRole('option');
+	assert.deepEqual(await options.allTextContents().then(texts => texts.map(s => s.replace('✓', '').trim())), ['Beta', 'Alpha']);
+	await list.press('Space');
+	await list.press('ArrowDown');
+	await list.press('Enter');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), ['a']);
+	assert.equal(await options.nth(1).getAttribute('aria-selected'), 'true');
+	await list.press('Escape');
+	await trigger.click();
+	assert.match(await options.first().textContent(), /Alpha/);
+});
+
+// FormData keeps all external values, including unavailable ones, and reset restores them.
+test('multiple selection validates, serializes and resets the array', async t => {
+	const page = await fixture(t, { modelValue: ['missing', 'a'] }, false, false, true);
+	const entries = () => page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice'));
+	assert.deepEqual(await entries(), ['missing', 'a']);
+	await page.getByRole('button', { name: 'Clear selection' }).click();
+	assert.deepEqual(await entries(), []);
+	await page.evaluate(() => window.setProps({ required: true }));
+	await page.getByText('Submit', { exact: true }).click();
+	await page.getByRole('alert').waitFor();
+	await page.getByText('Reset', { exact: true }).click();
+	await page.waitForFunction(() => window.getValue().length === 2);
+	assert.deepEqual(await entries(), ['missing', 'a']);
+});
+
+// A native selection change must retain externally selected disabled or unloaded values.
+test('native multiple picker updates the model and submits repeated entries', async t => {
+	const page = await fixture(t, { nativeOnMobile: true, modelValue: ['missing', 'a'],
+		optionList: [{ value: 'a', label: 'Alpha', disabled: true }, { value: 'b', label: 'Beta' }],
+	}, true, false, true);
+	await page.locator('.fui-multi-select-picker').selectOption({ label: 'Beta' });
+	assert.deepEqual(await page.evaluate(() => window.getValue()), ['missing', 'a', 'b']);
+	assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice')), ['missing', 'a', 'b']);
 });

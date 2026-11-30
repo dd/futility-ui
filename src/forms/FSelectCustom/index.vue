@@ -114,8 +114,8 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref, useAttrs, useId, watch, watchPostEffect } from 'vue';
-import { useMediaQuery, useTimeoutFn } from '@vueuse/core';
+import { computed, nextTick, ref, useAttrs, useId, watch, watchPostEffect } from 'vue';
+import { useMediaQuery } from '@vueuse/core';
 
 import FSelectDropdown from '@/forms/select-kit/FSelectDropdown.vue';
 import FSelectLabel from '@/forms/select-kit/FSelectLabel.vue';
@@ -124,14 +124,15 @@ import FSelectClear from '@/forms/select-kit/FSelectClear.vue';
 import {
 	defaultGetGroupKey,
 	defaultGetOptionKey,
+	isSelectValueEqual,
 	defaultIsOptionDisabled,
 	getOptionText,
 	isOptionGroup,
-	isSelectValueEqual,
 	normalizeOptionList,
 } from '@/forms/select-kit/optionList.js';
 import { useSelectionModel } from '@/forms/select-kit/useSelectionModel.js';
-import { useListboxNavigation } from '@/forms/select-kit/useListboxNavigation.js';
+import { useSelectPopup } from '@/forms/select-kit/useSelectPopup.js';
+import { useSelectForm } from '@/forms/select-kit/useSelectForm.js';
 import { SIZE_CHOICES } from './constants.js';
 
 
@@ -253,17 +254,11 @@ const props = defineProps({
 });
 
 const attrs = useAttrs();
-const dropdownRef = ref(null);
-const triggerRef = ref(null);
 const nativeSelectRef = ref(null);
 const generatedTriggerId = `fui-select-trigger-${useId()}`;
 const triggerId = computed(() => props.id ?? generatedTriggerId);
-const validationMessage = ref('');
-const validationId = `fui-select-validation-${useId()}`;
 const isEmptyValue = (value) => props.isValueEqual(value, props.emptyOptionValue);
 const canClear = computed(() => !props.required && !props.disabled && model.value != null && !isEmptyValue(model.value));
-const keyboardActive = ref(false);
-let shouldFocusListbox = false;
 
 // `(pointer: coarse)` - the primary input is a finger (phones, tablets)
 const isCoarsePointer = useMediaQuery('(pointer: coarse)');
@@ -320,42 +315,6 @@ const labelOptions = computed(() => missingOption.value
 const selectedIndex = computed(() => flatOptions.value.indexOf(selectedOption.value));
 const selectedValues = computed(() => selectedOption.value ? [ model.value ] : []);
 
-const {
-	highlightedIndex,
-	highlightValue,
-	handleKeydown,
-	first,
-	last,
-	reset,
-	typeahead,
-} = useListboxNavigation(flatOptions, {
-	getOptionKey: (option, index) => props.getOptionKey(option, index),
-});
-
-
-const focusListbox = (scrollToIndex) => {
-	nextTick(() => dropdownRef.value?.focusListbox(scrollToIndex));
-};
-
-const open = ({ keyboard = false } = {}) => {
-	if (props.disabled || isNative.value) return;
-	keyboardActive.value = keyboard;
-	// Keyboard opening starts from the current value, like a native select
-	if (keyboard) highlightValue(model.value, props.isValueEqual);
-	else reset();
-	// Focus moves when the list is actually rendered: with a controlled `v-model:open`
-	// the parent may apply the new state later than the next tick
-	shouldFocusListbox = true;
-	isOpen.value = true;
-};
-
-const close = ({ restoreFocus = false } = {}) => {
-	isOpen.value = false;
-	keyboardActive.value = false;
-	reset();
-	if (restoreFocus) nextTick(() => triggerRef.value?.focus());
-};
-
 const selectOption = (option) => {
 	if (props.disabled || defaultIsOptionDisabled(option)) return;
 	select(option);
@@ -373,76 +332,16 @@ const onNativeChange = (event) => {
 };
 
 
-const onTriggerClick = () => {
-	if (isOpen.value) close();
-	else open();
-};
-
-const onOptionPointerInteraction = () => {
-	keyboardActive.value = false;
-	reset();
-};
-
-const onTriggerKeydown = (event) => {
-	if (isOpen.value) return;
-
-	if (event.key === 'Enter' || event.key === ' ') {
-		// Prevents the native click: the button would otherwise open the list a second time
-		event.preventDefault();
-		open({ keyboard: true });
-	} else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-		event.preventDefault();
-		open({ keyboard: true });
-		if (highlightedIndex.value < 0) {
-			if (event.key === 'ArrowDown') first();
-			else last();
-		}
-	} else if (
-		event.key.length === 1
-		&& !event.ctrlKey
-		&& !event.metaKey
-		&& !event.altKey
-	) {
-		open({ keyboard: true });
-		typeahead(event.key);
-	}
-};
-
-const onListboxKeydown = (event) => {
-	keyboardActive.value = true;
-
-	if (event.key === 'Tab') {
-		// Focus goes back to the trigger first, so Tab continues from it in document order
-		close();
-		triggerRef.value?.focus();
-		return;
-	}
-
-	// Mouse-opened list has no highlight yet: arrows start from the current value
-	if (
-		highlightedIndex.value < 0
-		&& (event.key === 'ArrowDown' || event.key === 'ArrowUp')
-		&& highlightValue(model.value, props.isValueEqual) >= 0
-	) {
-		event.preventDefault();
-		return;
-	}
-
-	const action = handleKeydown(event, {
-		onSelect: selectOption,
-		onEscape: () => close({ restoreFocus: true }),
-	});
-	if (action === 'noop') close({ restoreFocus: true });
-};
-
-watch(isOpen, (value) => {
-	if (value) {
-		if (shouldFocusListbox) focusListbox(keyboardActive.value ? -1 : selectedIndex.value);
-	} else {
-		keyboardActive.value = false;
-		reset();
-	}
-	shouldFocusListbox = false;
+const {
+	triggerRef, dropdownRef, highlightedIndex, keyboardActive, open, close,
+	onTriggerClick, onTriggerKeydown, onListboxKeydown, onOptionPointerInteraction,
+} = useSelectPopup({
+	props, isOpen, isNative, flatOptions, selectedIndex,
+	currentIndex: () => flatOptions.value.findIndex(option =>
+		!defaultIsOptionDisabled(option) && props.isValueEqual(option.value, model.value)
+	),
+	onSelect: selectOption,
+	closeOnEmptyConfirm: true,
 });
 
 watch(isNative, (native) => {
@@ -474,52 +373,16 @@ watchPostEffect(() => {
 	syncNativeSelect();
 });
 
-const { start: focusAfterValidation } = useTimeoutFn(() => {
-	const element = nativeSelectRef.value;
-	if (isNative.value || !element?.willValidate || element.validity.valid) return;
-
-	const firstInvalid = Array.from(element.form?.elements ?? []).find(control =>
-		control.willValidate && !control.validity.valid
-	);
-	if (!element.form || firstInvalid === element) {
-		close();
-		focus();
-	}
-}, 0, { immediate: false });
-
-const onInvalid = (event) => {
-	if (isNative.value) return;
-	event.preventDefault();
-	validationMessage.value = event.target.validationMessage;
-	// The browser can focus another invalid field after all invalid events have fired.
-	focusAfterValidation();
-};
-
-onMounted(() => {
-	const initialValue = model.value;
-	watchPostEffect((onCleanup) => {
-		// Reading form also rebinds the listener when the form prop changes.
-		void props.form;
-		const owner = nativeSelectRef.value?.form;
-		if (!owner) return;
-		let resetTimer;
-		const onReset = (event) => {
-			clearTimeout(resetTimer);
-			// Native reset runs after the event, including its microtask checkpoint.
-			resetTimer = setTimeout(() => {
-				if (event.defaultPrevented) return;
-				model.value = initialValue;
-				validationMessage.value = '';
-				close();
-				nextTick(syncNativeSelect);
-			}, 0);
-		};
-		owner.addEventListener('reset', onReset);
-		onCleanup(() => {
-			owner.removeEventListener('reset', onReset);
-			clearTimeout(resetTimer);
-		});
-	});
+const { validationMessage, validationId, onInvalid } = useSelectForm({
+	formSelect: nativeSelectRef,
+	formId: () => props.form,
+	focus, close,
+	useNativeValidation: () => isNative.value,
+	snapshot: () => model.value,
+	restore(initialValue) {
+		model.value = initialValue;
+		nextTick(syncNativeSelect);
+	},
 });
 
 defineExpose({
