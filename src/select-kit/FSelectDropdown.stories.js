@@ -1,8 +1,8 @@
 import { computed, nextTick, ref, watch } from 'vue';
 
-import FSelectDropdown from '@/forms/select-kit/FSelectDropdown.vue';
-import { defaultIsOptionDisabled } from '@/forms/select-kit/optionList.js';
-import { useListboxNavigation } from '@/forms/select-kit/useListboxNavigation.js';
+import FSelectDropdown from '@/select-kit/FSelectDropdown.vue';
+import { defaultIsOptionDisabled } from '@/select-kit/optionList.js';
+import { useListboxNavigation } from '@/select-kit/useListboxNavigation.js';
 
 
 const OPTIONS = [

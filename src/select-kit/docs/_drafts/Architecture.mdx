@@ -404,7 +404,7 @@ error(err)
 
 ### 9.1 Internal select kit
 
-Компоненты интерфейса, логика селекта, внутренние сторис и эта документация живут в **`src/forms/select-kit/`**. Папка `forms/select-kit` явно исключена из публичного Storybook в `.storybook/main.js` и не имеет публичных `exports`. При локальном запуске Storybook её сторис и MDX-страницы доступны в разделе `Internal / Select kit`.
+Компоненты интерфейса, логика селекта, внутренние сторис и эта документация живут в **`src/select-kit/`**. Папка `select-kit` явно исключена из публичного Storybook в `.storybook/main.js` и не имеет публичных `exports`. При локальном запуске Storybook её сторис и MDX-страницы доступны в разделе `Internal / Select kit`.
 
 Имя папки само по себе не исключает код из npm-сборки: `findBundleEntries` обходит также папки на `_`, а CSS включается общим импортом. Поэтому отсутствие публичных JS-экспортов проверяется отдельно. Внутренний код может попасть в бандл готового виджета как его зависимость, но не должен становиться доступным через отдельный package export.
 
@@ -431,7 +431,7 @@ error(err)
 `select-kit`, без публичных экспортов. После прохождения гейта [ТЗ №3](?path=/docs/internal-select-kit-03-multiselect--docs)
 публикуются готовые виджеты; для этого выполняются следующие шаги:
 
-1. Виджеты переезжают в `src/forms/FSelectCustom/index.vue` и `src/forms/FMultiSelect/index.vue`; внутренние зависимости продолжают импортироваться из `@/forms/select-kit/`.
+1. Виджеты переезжают в `src/forms/FSelectCustom/index.vue` и `src/forms/FMultiSelect/index.vue`; внутренние зависимости продолжают импортироваться из `@/select-kit/`.
 2. `package.json` получает exports только для `./forms/FSelectCustom` и `./forms/FMultiSelect`; `src/index.js` экспортирует и регистрирует оба виджета.
 3. Реестр FGenericForm получает типы `select_custom` и `multiselect`.
 4. Публичный Storybook показывает готовые виджеты и их API. Внутренние сторис и документы `select-kit` остаются только в локальном Storybook.

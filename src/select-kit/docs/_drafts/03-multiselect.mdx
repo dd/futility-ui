@@ -19,7 +19,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 ## 2. Deliverables
 
 ```text
-src/forms/select-kit/
+src/select-kit/
 ├── FMultiSelect.vue
 └── FMultiSelect.stories.js
 ```
@@ -142,12 +142,12 @@ checkbox: последний чип можно удалить, а последн
 
 1. `FSelectCustom.vue` → `src/forms/FSelectCustom/index.vue`, `FMultiSelect.vue` →
    `src/forms/FMultiSelect/index.vue`, сторис рядом. Импорты виджетов на детали кита меняются на
-   `@/forms/select-kit/…`.
+   `@/select-kit/…`.
 2. `package.json`, `exports`: `./forms/FSelectCustom` и `./forms/FMultiSelect`; отдельных
    экспортов для `select-kit` нет.
 3. `src/index.js`: `FSelectCustom` и `FMultiSelect` в экспортах и в `install()`.
 4. `src/styles/components.tailwind.css` продолжает импортировать
-   `../forms/select-kit/style.tailwind.css`.
+   `../select-kit/style.tailwind.css`.
 5. FGenericForm: виджеты `FSelectCustomWidget.vue` и `FMultiSelectWidget.vue`, типы
    `select_custom` и `multiselect` в `DEFAULT_WIDGETS`, сторис к ним.
 6. Публичные README и сторис виджетов показывают настройку через props, события и слоты без

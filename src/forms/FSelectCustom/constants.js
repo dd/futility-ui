@@ -1,1 +1,1 @@
-export { SIZE_CHOICES } from '../select-kit/constants.js';
+export { SIZE_CHOICES } from '../../select-kit/constants.js';

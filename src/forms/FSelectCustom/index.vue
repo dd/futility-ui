@@ -117,10 +117,10 @@
 import { computed, nextTick, ref, useAttrs, useId, watch, watchPostEffect } from 'vue';
 import { useMediaQuery } from '@vueuse/core';
 
-import FSelectDropdown from '@/forms/select-kit/FSelectDropdown.vue';
-import FSelectLabel from '@/forms/select-kit/FSelectLabel.vue';
-import FSelectArrow from '@/forms/select-kit/FSelectArrow.vue';
-import FSelectClear from '@/forms/select-kit/FSelectClear.vue';
+import FSelectDropdown from '@/select-kit/FSelectDropdown.vue';
+import FSelectLabel from '@/select-kit/FSelectLabel.vue';
+import FSelectArrow from '@/select-kit/FSelectArrow.vue';
+import FSelectClear from '@/select-kit/FSelectClear.vue';
 import {
 	defaultGetGroupKey,
 	defaultGetOptionKey,
@@ -129,10 +129,10 @@ import {
 	getOptionText,
 	isOptionGroup,
 	normalizeOptionList,
-} from '@/forms/select-kit/optionList.js';
-import { useSelectionModel } from '@/forms/select-kit/useSelectionModel.js';
-import { useSelectPopup } from '@/forms/select-kit/useSelectPopup.js';
-import { useSelectForm } from '@/forms/select-kit/useSelectForm.js';
+} from '@/select-kit/optionList.js';
+import { useSelectionModel } from '@/select-kit/useSelectionModel.js';
+import { useSelectPopup } from '@/select-kit/useSelectPopup.js';
+import { useSelectForm } from '@/select-kit/useSelectForm.js';
 import { SIZE_CHOICES } from './constants.js';
 
 

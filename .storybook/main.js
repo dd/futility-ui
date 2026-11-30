@@ -17,7 +17,7 @@ const collectPublicStories = (directory, storybookPath = '../src') =>
 		.flatMap((entry) => {
 			if (entry.isDirectory()) {
 				if (entry.name.startsWith('_')) return [];
-				if (storybookPath === '../src/forms' && entry.name === 'select-kit') return [];
+				if (storybookPath === '../src' && entry.name === 'select-kit') return [];
 
 				return collectPublicStories(
 					resolve(directory, entry.name),

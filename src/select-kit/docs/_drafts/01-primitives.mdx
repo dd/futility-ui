@@ -27,7 +27,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 ## 2. Deliverables
 
 ```text
-src/forms/select-kit/         внутренние детали кита
+src/select-kit/         внутренние детали кита
 ├── index.js                   внутренний барель
 ├── docs/                      архитектура и ТЗ для локального Storybook
 ├── constants.js               SIZE_CHOICES, DENSITY_CHOICES, LAYOUT_CHOICES, DEFAULT_TEXTS
@@ -61,7 +61,7 @@ entry points. Готовые виджеты публикуются отдель�
 
 - Публичная сборка Storybook исключает папки на `_`; локальный Storybook показывает все
   сторис кита. Скрипт `build-storybook` включает режим `STORYBOOK_PUBLIC=true`.
-- `src/styles/components.tailwind.css` подключает `../forms/select-kit/style.tailwind.css`.
+- `src/styles/components.tailwind.css` подключает `../select-kit/style.tailwind.css`.
   Стили кита используют собственные классы из §3.3 и не зависят от стилей виджетов.
 - `FDropdown` поддерживает ширину по триггеру (`matchTriggerWidth`), закрытие по клику
   снаружи в ручном режиме (`closeOnOutside`) и контракт фокуса / Escape из §9.3.
@@ -730,11 +730,11 @@ Capture на `document` отрабатывает раньше target-фазы и
 ## 13. Definition of done
 
 - Все файлы из раздела 2 существуют; требования к интеграции из §2.1 выполнены.
-- `src/forms/select-kit/index.js` собирает компоненты, `useListboxNavigation` и хелперы списка
+- `src/select-kit/index.js` собирает компоненты, `useListboxNavigation` и хелперы списка
   опций для внутренних импортов. Записей в `exports` и публичных `lib.entry` для кита нет.
 - `pnpm build` проходит без ошибок.
 - Все 34 критерия приёмки продемонстрированы в Storybook.
 - Аддон a11y подключён в `.storybook/main.js` (сейчас установлен, но не включён) и не
   показывает нарушений. Выполнены ручные проверки из §3.7; автоматического аудита недостаточно.
-- Ни один компонент в `src/forms/select-kit/` не импортирует готовый виджет, источник или состояние выбора.
+- Ни один компонент в `src/select-kit/` не импортирует готовый виджет, источник или состояние выбора.
 - Изменение `FDropdown` ограничено §9.3; `FModal` не тронут.

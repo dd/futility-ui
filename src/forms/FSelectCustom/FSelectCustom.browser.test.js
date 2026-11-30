@@ -27,8 +27,8 @@ before(async () => {
 				import FModal from '/src/FModal/index.vue';
 				import FSelectCustom from '/src/forms/FSelectCustom/index.vue';
 				import FMultiSelect from '/src/forms/FMultiSelect/index.vue';
-				import FSelectDropdown from '/src/forms/select-kit/FSelectDropdown.vue';
-				import { useListboxNavigation } from '/src/forms/select-kit/useListboxNavigation.js';
+				import FSelectDropdown from '/src/select-kit/FSelectDropdown.vue';
+				import { useListboxNavigation } from '/src/select-kit/useListboxNavigation.js';
 				import '/src/forms/FSelectCustom/style.tailwind.css';
 				import '/src/forms/FMultiSelect/style.tailwind.css';
 				let app;
