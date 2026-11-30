@@ -4,6 +4,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Specification 2 - `FSelectCustom`: selection model and state machine
 
+> **Устарело (2026-11-30): проп `searchable`.** Поиск не добавляется в `FSelectCustom`. Селект с поиском будет отдельным виджетом `FSelectCombo`: у него другая схема фокуса (в `<input>`) и нет нативного режима на телефоне. Решение и порядок работ: [TODO](../../TODO.md). Разделы про `searchable`, `FSelectCombobox`, локальную фильтрацию и строки 13–14 таблицы переходов относятся к `FSelectCombo`.
+
 **Зависит от [ТЗ №1](?path=/docs/internal-select-kit-01-primitives--docs):** контракт триггера (§6.1), `FSelectDropdown` (§10), `useListboxNavigation` (§8), правило фокуса (§3.5), стек Escape (§9). Если что-то из этого при реализации [ТЗ №1](?path=/docs/internal-select-kit-01-primitives--docs) изменилось - сначала правится этот документ.
 
 

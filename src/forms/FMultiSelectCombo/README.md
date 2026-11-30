@@ -1,0 +1,92 @@
+# FMultiSelectCombo - implementation brief
+
+Status: planned, not exported. Formerly named `FMultiAutocomplete`; renamed because values come only from the option source, while `FInputAutocomplete` becomes a free-text field. The single-value twin is `FSelectCombo`.
+
+The options may come from a local array (filtered on the client) or from request handlers; the widget must not depend on an API.
+
+
+## Purpose
+
+Multiple selection from a large or remote collection. The closed state should look like `FMultiSelect`; when opened/focused it additionally exposes a query field and asynchronously loaded options.
+
+It is not a tag editor: values must come from the option source.
+
+
+## Proposed API
+
+```vue
+<FMultiSelectCombo
+	v-model="values"
+	v-model:query="query"
+	:request-handler="requestOptions"
+	:request-current-handler="requestSelectedOptions"
+	placeholder-label="Select users"
+	placeholder-filter="Search users"
+/>
+```
+
+Request contracts:
+
+```js
+requestHandler(query, page, { signal })
+	=> Promise<{ options, hasNext }>
+
+requestCurrentHandler(values, { signal })
+	=> Promise<option[]>
+```
+
+`requestCurrentHandler` receives all unresolved selected values in one request. Do not issue one request per selected value by default.
+
+
+## Behavior
+
+- Closed presentation matches `FMultiSelect`.
+- Focusing/opening exposes the query without removing the selected summary.
+- Typing resets pagination and aborts the previous request.
+- Selecting toggles an option and keeps the popup/query active.
+- Selected values remain selected when they are absent from the current result page.
+- A selected option may be deselected from either search results or an optional selected-items
+  area.
+- Loading the next page must not clear the current options or highlighted item.
+- Closing clears the transient query by default; selection remains unchanged.
+
+
+## State model
+
+Keep these states independent:
+
+```text
+modelValue          persistent selected values
+selectedOptions     resolved labels for selected values
+query               transient search string
+optionList          current result pages
+highlightedIndex    visual keyboard focus
+loadingPage         request state
+nextPage            pagination cursor/page
+open                popup state
+```
+
+
+## Composition and migration
+
+Build with the same `select-kit/FSelectDropdown.vue` and navigation composable as `FMultiSelect`.
+
+Before implementation, extract the following from `FInputAutocomplete`:
+
+- abortable request lifecycle;
+- first-page reset and next-page append;
+- scroll-to-load behavior;
+- option-label resolution;
+- query text constants.
+
+The extracted request state must support both scalar and array selection without importing either public component.
+
+
+## Acceptance criteria
+
+- All `FMultiSelect` keyboard and visual-state criteria apply.
+- Stale requests cannot replace newer results.
+- Errors and aborted requests are distinct states.
+- Pagination does not produce duplicate options.
+- Selected labels survive query changes and popup reopening.
+- Storybook includes slow request, cancellation, empty result, pagination and initial values.

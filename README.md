@@ -88,11 +88,11 @@ For more details about stylesheet selection and integration options, see the [Us
 * [x] Widgets group (A component that visually merges widgets without spacing, such as an input
 field immediately followed by a button.)
 * [x] Radio button
-* [x] Input Autocomplete (with loading options)
-	- [ ] Ability to group options when needed
 * [x] Select
-	- [ ] Custom dropdown for desktop screen and native for mobile [???]
-	- [ ] Multiple select ability [???]
+	- [ ] Replace FSelect with FSelectCustom
+* [x] MultiSelect
+* [ ] Select with search (FSelectCombo, FMultiSelectCombo): options from a list or loaded on demand
+* [ ] Input Autocomplete: rework into a text input with suggestions (today it behaves like a select)
 * [x] Tooltip
 * [x] Form row (A component that renders a form row with a label, widget, help text, and error text.)
 * [x] Control label (A component that adds a label for widgets such as checkbox, radio button, etc.)
@@ -103,9 +103,8 @@ field immediately followed by a button.)
 * [x] Modal
 * [x] Tabs
 * [x] Number picker
-* [x] Header pannel **`<- you are here`**
-* [ ] MultiSelect
-* [ ] Tag Select
+* [x] Header panel **`<- you are here`**
+* [ ] Tag input
 * [ ] Tree Editor
 * [ ] FileSelect
 * [ ] FileSelectArea

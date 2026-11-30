@@ -4,6 +4,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Specification 3 - `FMultiSelect` and widget release gate
 
+> **Устарело (2026-11-30): проп `searchable` и пресет `FSelectCombobox`.** Поиск не добавляется в `FMultiSelect`. Множественный выбор с поиском будет отдельным виджетом `FMultiSelectCombo`. Решение и порядок работ: [TODO](../../TODO.md).
+
 **Зависит от [ТЗ №1](?path=/docs/internal-select-kit-01-primitives--docs):** `FSelectTags`, layout `flow` у обоих пресетов (§6.2–6.3), `withIndicator` (§7.2). **От [ТЗ №2](?path=/docs/internal-select-kit-02-select--docs):** `useSelectionModel` с `multiple: true`, `useSelectWidget` и таблица переходов (§5.2), локальная фильтрация (§6).
 
 Это точка дешёвой ошибки всей серии: если на этом шаге виджет не получается простым, слои разложены неправильно ([Architecture, раздел 11](?path=/docs/internal-select-kit-architecture--docs#11-specification-series)).
