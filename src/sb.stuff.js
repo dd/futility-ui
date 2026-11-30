@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed, reactive, watch } from 'vue';
 import { action } from 'storybook/actions';
 import { useArgs } from 'storybook/preview-api';
 import throttle from 'lodash/throttle';
@@ -48,18 +48,31 @@ export const makeUpdateArg = (argOption, updateArgs) => {
  * @returns {Function} A render function for the Storybook story.
  */
 export const makeRenderer = (updatableArgs) => {
-	return (args, { argTypes, component }) => {
+	return (args, { argTypes, component, viewMode }) => {
 		const [ , updateArgs ] = useArgs();
 		return {
 			components: { [component.name]: component },
 			props: Object.keys(argTypes),
 			setup() {
+				// Inline Docs canvases may not receive updated args from Storybook.
+				// Keep their models interactive, while still accepting Controls changes.
+				const docsModels = reactive({});
 				const tmpUpdatableArgs = updatableArgs.map(item => {
-					return makeUpdateArg(item, updateArgs);
+					const modelName = Array.isArray(item) ? item[0] : item;
+					const [ listener, event, update ] = makeUpdateArg(item, updateArgs);
+					if (viewMode === 'docs') {
+						watch(() => args[modelName], (value) => {
+							docsModels[modelName] = value;
+						}, { immediate: true });
+					}
+					return [ listener, event, (value) => {
+						if (viewMode === 'docs') docsModels[modelName] = value;
+						update(value);
+					} ];
 				});
 
 				const newArgs = computed(() => {
-					const result = { ...args };
+					const result = { ...args, ...docsModels };
 
 					tmpUpdatableArgs.forEach(([ argKey, eventKey, value ]) => {
 						delete result[eventKey];

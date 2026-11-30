@@ -216,13 +216,24 @@ export default defineConfig({
 				...findBundleEntries(resolve('src')),
 				'forms/FInput/ClearButton': resolve(__dirname, 'src/forms/FInput/ClearButton.vue'),
 				'forms/FInput/ShowPasswordButton': resolve(__dirname, 'src/forms/FInput/ShowPasswordButton.vue'),
+				'forms/FInputAutocomplete/requestHandlers': resolve(
+					__dirname,
+					'src/forms/FInputAutocomplete/requestHandlers.js',
+				),
 				'forms/FGenericForm/useWidget': resolve(__dirname, 'src/forms/FGenericForm/useWidget.js'),
 				'FModal/useFModal': resolve(__dirname, 'src/FModal/useFModal.js'),
+				'FHeader/FHeaderNav': resolve(__dirname, 'src/FHeader/FHeaderNav.vue'),
+				'FHeader/FHeaderBurger': resolve(__dirname, 'src/FHeader/FHeaderBurger.vue'),
+				'FHeader/useTranslatedNavigation': resolve(__dirname, 'src/FHeader/useTranslatedNavigation.js'),
 				'forms/FGenericForm/widgets/FInputWidget': resolve(__dirname, 'src/forms/FGenericForm/widgets/FInputWidget.vue'),
 				'styles/base.css': resolve(__dirname, 'src/styles/base.tailwind.css'),
 				'styles/components.css': resolve(__dirname, 'src/styles/components.tailwind.css'),
 			},
-			fileName: (format, entryName) =>`${entryName}.${format}.js`,
+			// Under `type: module`, CommonJS entries need a real `.cjs` extension
+			// to be loaded correctly by Node.
+			fileName: (format, entryName) => format === 'cjs'
+				? `${entryName}.cjs`
+				: `${entryName}.${format}.js`,
 			formats: [ 'es', 'cjs' ],
 		},
 		rollupOptions: {

@@ -1,0 +1,52 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './useListboxNavigation.stories';
+
+<Meta of={Stories} />
+
+
+# useListboxNavigation
+
+Хранит подсвеченную опцию и вычисляет её позицию в списке. Подсветка указывает, какую опцию `Enter` или `Space` передадут обработчику выбора виджета. DOM-фокус при этом остаётся на списке.
+
+```js
+const {
+	highlightedIndex,    // computed: номер в плоском списке, -1 - нет
+	highlightedOption,   // computed: сама опция или null
+	move,                // move(1) / move(-1) - следующая / предыдущая доступная, по кругу
+	first, last,         // первая / последняя доступная
+	highlight,           // highlight(index) - подсветить номер (недоступный → -1)
+	highlightValue,      // highlightValue(value, isValueEqual) - подсветить по значению
+	reset,               // снять подсветку
+	typeahead,           // typeahead('d') - переход по буквам
+	handleKeydown,       // разбор клавиш списка, см. ниже
+} = useListboxNavigation(flatOptions, {
+	isOptionDisabled: (option) => Boolean(option?.disabled),   // по умолчанию
+	getOptionText: (option) => String(option?.label ?? ''),    // для type-ahead
+	getOptionKey: (option) => option.value,                   // по умолчанию
+});
+```
+
+- `flatOptions` - массив, `ref` или `computed` с **плоским** списком опций (`normalizeOptionList(...).options`).
+- Недоступные опции пропускаются.
+- При перестановке подсветка следует за той же опцией. При замене объектов навигация ищет опцию по уникальному ключу. Для пересоздаваемых объектных значений можно задать `getOptionKey` по стабильному ID. Удаление опции, неоднозначный ключ или переход в недоступное состояние снимают подсветку.
+- `reset()` снимает подсветку и очищает накопленные буквы. Виджет вызывает его при закрытии списка, чтобы следующее открытие начинало поиск заново.
+- **Type-ahead** - переход к опции по началу её `label`, как в нативном `<select>`: "mar" подсвечивает "Marketing". Это часть навигации, а не фильтрация: состав списка не меняется. Буквы копятся до паузы в 500 мс между нажатиями. Первая буква ищет со следующей опции, вторая и дальше - с текущей ("d" → Design, "de" остаётся на Design). Повтор одной буквы перебирает опции на неё.
+
+`handleKeydown(event, handlers)` разбирает клавиши, общие для всех списков, и возвращает, что сделал:
+
+| Клавиша | Действие | Возвращает |
+| --- | --- | --- |
+| `↓` / `↑` | `handlers.onOpen?.()`, затем `move(±1)` | `'next'` / `'previous'` |
+| `Home` / `End` | `first()` / `last()` | `'first'` / `'last'` |
+| `Enter` / `Space` | `handlers.onSelect?.(option, index)`, если есть подсветка; иначе ничего, но `preventDefault` всё равно - чтобы не отправить форму и не прокрутить страницу | `'select'` / `'noop'` |
+| `Escape` | `handlers.onEscape()`, если передан; иначе `null` | `'escape'` |
+| печатный символ | `typeahead(key)` | `'typeahead'` |
+
+`handleKeydown` не переносит DOM-фокус. Для необработанной клавиши возвращает `null`; `Tab` обрабатывает сам виджет.
+
+
+## Keyboard navigation
+
+Перейдите в список клавишей Tab и дважды нажмите ↓. Подсветка перейдёт с Design на Support, пропустив недоступную Development. Под списком виден текущий индекс.
+
+<Canvas of={Stories.Keyboard} />

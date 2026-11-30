@@ -119,6 +119,7 @@ const SIZE_TEMP = `<div style="display:flex;gap:8px;flex-wrap:wrap;">
 export const Sizes = {
 	parameters: {
 		docs: {
+			story: { inline: false, iframeHeight: 360 },
 			description: {
 				story: 'The `size` prop controls the panel size. Use one of the built-in presets, provide a custom size key for your own CSS, or pass an empty value to render without a size class. When omitted, it defaults to `md`.',
 			},

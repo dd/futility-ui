@@ -6,6 +6,15 @@ on:
       - master
       - next
 
+permissions:
+  # OIDC-токен для trusted publishing в npm (и provenance)
+  id-token: write
+  # auto пушит коммит с версией, теги и создаёт GitHub Release
+  contents: write
+  # auto комментирует/помечает PR и issues, вошедшие в релиз
+  pull-requests: write
+  issues: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -22,10 +31,12 @@ jobs:
         with:
           run_install: false
 
+      # Trusted publishing требует npm >= 11.5.1 — он идёт в комплекте с Node 24.
+      # registry-url не задаём: иначе setup-node пропишет в .npmrc NODE_AUTH_TOKEN.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -34,5 +45,4 @@ jobs:
       - name: Create Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: pnpm run release

@@ -132,6 +132,7 @@ const ICONS_TEMP = `<div class="sbfui-layoutdialog-icons-preview" >
 export const Icons = {
 	parameters: {
 		docs: {
+			story: { inline: false, iframeHeight: 360 },
 			description: { story: 'All four icon types in filled and outline variants with `color`.' },
 		},
 	},

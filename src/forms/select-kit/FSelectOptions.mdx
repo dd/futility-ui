@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectOptions.stories';
+
+<Meta of={Stories} />
+
+
+# FSelectOptions
+
+Список опций селекта. Отвечает за структуру списка - пустой список, группировка опций, состояния строк, ARIA-атрибуты и прокрутку подсветки. Не хранит выбор и не разбирает клавиши навигации.
+
+
+## API
+
+<Controls of={Stories.Default} />
+
+Для доступного имени списка передайте `aria-label` или `aria-labelledby`. Без них имя списка - "Options". Сообщения о загрузке и пустом списке выводятся в отдельном регионе `role="status"` рядом со списком.
+
+
+## Default
+
+Три доступные опции без выбора и подсветки.
+
+<Canvas of={Stories.Default} />
+
+
+## Selection and focus
+
+Design выбрана (`selectedValues`), Frontend подсвечена (`highlightedIndex`), Backend недоступна (`disabled`). Выбранная строка и подсвеченная могут совпадать.
+
+Виджет может перевести фокус на список вызовом `focus()`. При смене `highlightedIndex` список обновляет `aria-activedescendant` и по возможности прокручивает подсвеченную строку к центру.
+
+<Canvas of={Stories.SelectionAndFocus} />
+
+
+## Grouped options
+
+Design стоит отдельно, а Frontend и Backend входят в группу Engineering.
+
+<Canvas of={Stories.Grouped} />
+
+
+## Compact density
+
+Те же три опции, что в Default, с уменьшенными отступами строк (`density="compact"`).
+
+<Canvas of={Stories.Compact} />
+
+
+## Multiple selection
+
+Индикаторы отмечают две выбранные строки, Design и Frontend.
+
+<Canvas of={Stories.Multiple} />
+
+
+## Empty list
+
+При пустом списке отображается текст "Нет вариантов".
+
+<Canvas of={Stories.Empty} />
+
+
+## Loading
+
+Под уже загруженными опциями отображается статус "Загрузка…".
+
+<Canvas of={Stories.Loading} />

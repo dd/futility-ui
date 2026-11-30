@@ -8,9 +8,14 @@ import FCheckbox from './forms/FCheckbox';
 import FInput from './forms/FInput';
 import FInputAutocomplete from './forms/FInputAutocomplete';
 import FSelect from './forms/FSelect';
+import FSelectCustom from './forms/FSelectCustom';
 import FRadioButton from './forms/FRadioButton';
 import FControlLabel from './forms/FControlLabel';
 import FDropdown from './FDropdown';
+import FHeader from './FHeader';
+import FHeaderNav from './FHeader/FHeaderNav.vue';
+import FHeaderBurger from './FHeader/FHeaderBurger.vue';
+import { useTranslatedNavigation } from './FHeader/useTranslatedNavigation';
 import FModal from './FModal';
 import { useFModal } from './FModal/useFModal';
 import { useFModalDialog } from './FModal/useFModalDialog';
@@ -25,6 +30,7 @@ import FTabsContainer from './FTabs/FTabsContainer';
 import FTab from './FTabs/FTab';
 import FNumberPicker from './forms/FNumberPicker';
 import FFormRow from './forms/FFormRow';
+import FBooleanFlag from './FBooleanFlag';
 
 
 export {
@@ -38,10 +44,15 @@ export {
 	FInputAutocomplete,
 	FRadioButton,
 	FSelect,
+	FSelectCustom,
 	FStack,
 	FControlLabel,
 	FTextarea,
 	FDropdown,
+	FHeader,
+	FHeaderNav,
+	FHeaderBurger,
+	useTranslatedNavigation,
 	FModal,
 	useFModal,
 	useFModalDialog,
@@ -55,6 +66,7 @@ export {
 	FTabsContainer,
 	FTab,
 	FFormRow,
+	FBooleanFlag,
 };
 
 export const version = __VERSION__;
@@ -71,10 +83,14 @@ const components = {
 	FInputAutocomplete,
 	FRadioButton,
 	FSelect,
+	FSelectCustom,
 	FStack,
 	FControlLabel,
 	FTextarea,
 	FDropdown,
+	FHeader,
+	FHeaderNav,
+	FHeaderBurger,
 	FModal,
 	FMLayoutDefault,
 	FMLayoutForm,
@@ -85,6 +101,7 @@ const components = {
 	FTabsContainer,
 	FTab,
 	FFormRow,
+	FBooleanFlag,
 };
 
 export const install = (app) => {

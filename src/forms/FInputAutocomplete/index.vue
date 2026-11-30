@@ -51,10 +51,10 @@
 		<FDropdown
 			v-model:open="showOptions"
 			:id="`listbox-${filterInputID}`"
-			trigger="manual"
+			open-on="manual"
 			appearance="select"
 			:disabled="disabled"
-			:style="dropdownStyle"
+			match-trigger-width
 			:class="[
 				'fui-iauto-dropdown',
 				{ 'fui-iauto-options_loading': loadingPage == 1 },
@@ -74,13 +74,17 @@
 				ref="optionListRefs"
 				type="button"
 				role="option"
-				:aria-selected="index === highlightedIndex"
 				tabindex="-1"
 				:class="[
 					'fui-dropdown-select_option',
-					{ 'is-current': option.value === model },
+					{
+						'is-current': option.value === model,
+						'is-active': index === highlightedIndex,
+					},
 				]"
 				:disabled="option.disabled || false"
+				:aria-disabled="option.disabled ? 'true' : undefined"
+				:aria-selected="option.value === model"
 				@click="selectOption(option)"
 			>
 				<slot
@@ -113,7 +117,6 @@
 
 <script setup >
 import { computed, ref, useAttrs, useId, watch, nextTick } from 'vue';
-import { useElementSize } from '@vueuse/core';
 import FLoader from '@/FLoader';
 import FIcon from '@/FIcon';
 import FDropdown from '@/FDropdown';
@@ -373,11 +376,6 @@ const handleScroll = (event) => {
 const fInputWidget = ref();
 const filterInputRef = ref();
 const showOptions = ref(false);
-
-const { width: rootWidth } = useElementSize(fInputWidget);
-const dropdownStyle = computed(() => ({
-	width: `${rootWidth.value}px`,
-}));
 
 const openDropDown = () => {
 	showOptions.value = true;

@@ -11,6 +11,7 @@ export default {
 	component: FModal,
 	parameters: {
 		layout: 'centered',
+		docs: { story: { inline: false, iframeHeight: 360 } },
 	},
 	argTypes: {
 		modelValue: {

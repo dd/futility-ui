@@ -8,9 +8,11 @@
 @import "../FButtonText/style.tailwind.css" layer(components);
 @import "../FButtonText/theme.tailwind.css" layer(components);
 @import "../FIcon/style.tailwind.css" layer(components);
+@import "../FBooleanFlag/style.tailwind.css" layer(components);
 @import "../FLoader/style.tailwind.css" layer(components);
 @import "../FStack/style.tailwind.css" layer(components);
 @import "../FDropdown/style.tailwind.css" layer(components);
+@import "../FHeader/style.tailwind.css" layer(components);
 @import "../FModal/style.tailwind.css" layer(components);
 @import "../FModal/layouts/style.tailwind.css" layer(components);
 @import "../FTooltip/style.tailwind.css" layer(components);
@@ -22,7 +24,9 @@
 @import "../forms/FInput/style.tailwind.css" layer(components);
 @import "../forms/FInputAutocomplete/style.tailwind.css" layer(components);
 @import "../forms/FRadioButton/style.tailwind.css" layer(components);
-@import "../forms/FSelect/style.tailwind.css" layer(components);
+@import "../forms/select-kit/style.tailwind.css" layer(components);
+@import "../forms/FSelectCustom/style.tailwind.css" layer(components);
+@import "../forms/select-kit/style.tailwind.css" layer(components);
 @import "../forms/FSwitch/style.tailwind.css" layer(components);
 @import "../forms/FNumberPicker/style.tailwind.css" layer(components);
 @import "../forms/FTextarea/style.tailwind.css" layer(components);
