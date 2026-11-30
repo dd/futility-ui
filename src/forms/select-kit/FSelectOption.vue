@@ -64,32 +64,32 @@ import { getOptionText } from './optionList.js';
 defineOptions({ name: 'FSelectOption' });
 
 defineProps({
-	/** ID строки для связи со списком через aria-activedescendant. */
+	/** Row ID referenced by the listbox through aria-activedescendant. */
 	id: String,
-	/** Данные опции с value и необязательным label. */
+	/** Option data with a value and an optional label. */
 	option: {
 		type: Object,
 		required: true,
 	},
-	/** Индекс опции в плоском списке, передаваемый в событии select. */
+	/** Index in the flat option list, passed to the select event. */
 	index: {
 		type: Number,
 		required: true,
 	},
-	/** Группа, к которой относится опция. */
+	/** Group containing the option. */
 	group: {
 		type: Object,
 		default: null,
 	},
-	/** Отмечает выбранную опцию через aria-selected и .is-current. */
+	/** Marks the row as selected through aria-selected and .is-current. */
 	selected: Boolean,
-	/** Подсвечивает строку для выбора с клавиатуры. */
+	/** Highlights the row for keyboard selection. */
 	active: Boolean,
-	/** Запрещает выбор опции. */
+	/** Prevents selection of the option. */
 	disabled: Boolean,
-	/** Показывает стандартный индикатор множественного выбора. */
+	/** Shows the default multiple-selection indicator. */
 	multiple: Boolean,
-	/** Компонент содержимого строки, если не передан слот option. */
+	/** Renders the row content when no option slot is supplied. */
 	optionComponent: {
 		type: [ Object, Function, String ],
 		default: null,

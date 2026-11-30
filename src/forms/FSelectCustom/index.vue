@@ -18,7 +18,8 @@
 			@invalid="onInvalid"
 			@change="onNativeChange"
 		>
-			<option :disabled="required" :value="required ? '' : serializeValue(emptyOptionValue)" hidden>{{ nativePlaceholder }}</option>
+			<option :disabled="required" :value="required ? '' : serializeValue(emptyOptionValue)" hidden>{{ placeholder }}</option>
+			<option v-if="fallbackOption" :value="serializeValue(model)" hidden>{{ getOptionText(fallbackOption) }}</option>
 			<template v-for="item in normalizedItems" :key="item.type === 'group' ? `group-${item.key}` : `option-${item.index}`">
 				<optgroup v-if="item.type === 'group'" :label="item.group.label">
 					<option
@@ -110,16 +111,23 @@
 
 <script setup>
 import { computed, nextTick, onMounted, ref, useAttrs, useId, watch, watchPostEffect } from 'vue';
-import { useMediaQuery } from '@vueuse/core';
+import { useMediaQuery, useTimeoutFn } from '@vueuse/core';
 
 import FSelectDropdown from '@/forms/select-kit/FSelectDropdown.vue';
 import FSelectLabel from '@/forms/select-kit/FSelectLabel.vue';
 import FSelectArrow from '@/forms/select-kit/FSelectArrow.vue';
 import FSelectClear from '@/forms/select-kit/FSelectClear.vue';
-import { defaultIsOptionDisabled, getOptionText, isOptionGroup, normalizeOptionList } from '@/forms/select-kit/optionList.js';
+import {
+	defaultGetGroupKey,
+	defaultGetOptionKey,
+	defaultIsOptionDisabled,
+	getOptionText,
+	isOptionGroup,
+	isSelectValueEqual,
+	normalizeOptionList,
+} from '@/forms/select-kit/optionList.js';
 import { useSelectionModel } from '@/forms/select-kit/useSelectionModel.js';
 import { useListboxNavigation } from '@/forms/select-kit/useListboxNavigation.js';
-import { isSelectValueEqual } from './isSelectValueEqual.js';
 import { SIZE_CHOICES } from '../select-kit/constants.js';
 
 
@@ -202,11 +210,11 @@ const props = defineProps({
 	},
 	getOptionKey: {
 		type: Function,
-		default: (option, index) => option?.value ?? index,
+		default: defaultGetOptionKey,
 	},
 	getGroupKey: {
 		type: Function,
-		default: (group, index) => group?.key ?? group?.label ?? index,
+		default: defaultGetGroupKey,
 	},
 	optionComponent: {
 		type: [ Object, Function, String ],
@@ -295,17 +303,15 @@ const { selectedOptions, select } = useSelectionModel(model, {
 	isValueEqual: (a, b) => props.isValueEqual(a, b),
 });
 const selectedOption = computed(() => selectedOptions.value[0] ?? null);
-const needsDisabledPlaceholder = computed(() => props.required && defaultIsOptionDisabled(selectedOption.value));
-// A model value may arrive before its option. Use it only for display.
-const hasPendingValue = computed(() => !selectedOption.value && model.value != null && !isEmptyValue(model.value));
-const pendingText = computed(() => hasPendingValue.value
-	? getOptionText({ value: model.value })
-	: '');
-const nativePlaceholder = computed(() => needsDisabledPlaceholder.value
-	? getOptionText(selectedOption.value)
-	: pendingText.value || props.placeholder);
-const labelOptions = computed(() => hasPendingValue.value
-	? [ { value: model.value } ]
+const missingOption = computed(() => !selectedOption.value && model.value != null && !isEmptyValue(model.value)
+	? { value: model.value }
+	: null);
+// The hidden option preserves submission when the current value has no selectable row.
+const fallbackOption = computed(() => defaultIsOptionDisabled(selectedOption.value)
+	? selectedOption.value
+	: missingOption.value);
+const labelOptions = computed(() => missingOption.value
+	? [ missingOption.value ]
 	: selectedOptions.value);
 const selectedIndex = computed(() => flatOptions.value.indexOf(selectedOption.value));
 const selectedValues = computed(() => selectedOption.value ? [ model.value ] : []);
@@ -319,12 +325,12 @@ const {
 	reset,
 	typeahead,
 } = useListboxNavigation(flatOptions, {
-	getOptionKey: (option, index) => option.value == null ? option.value : props.getOptionKey(option, index),
+	getOptionKey: (option, index) => props.getOptionKey(option, index),
 });
 
 
-const focusListbox = () => {
-	nextTick(() => dropdownRef.value?.focusListbox());
+const focusListbox = (scrollToIndex) => {
+	nextTick(() => dropdownRef.value?.focusListbox(scrollToIndex));
 };
 
 const open = ({ keyboard = false } = {}) => {
@@ -353,9 +359,12 @@ const selectOption = (option) => {
 };
 
 const onNativeChange = (event) => {
-	const option = flatOptions.value[event.target.selectedIndex - 1];
+	const { selectedIndex: index, options } = event.target;
+	// Native indices include the placeholder and the hidden fallback, when present.
+	const optionOffset = options[1]?.hidden ? 2 : 1;
+	const option = flatOptions.value[index - optionOffset];
 	if (option && !defaultIsOptionDisabled(option)) select(option);
-	else if (!props.required) model.value = props.emptyOptionValue;
+	else if (index <= 0 && !props.required) model.value = props.emptyOptionValue;
 	nextTick(syncNativeSelect);
 };
 
@@ -415,15 +424,16 @@ const onListboxKeydown = (event) => {
 		return;
 	}
 
-	handleKeydown(event, {
+	const action = handleKeydown(event, {
 		onSelect: selectOption,
 		onEscape: () => close({ restoreFocus: true }),
 	});
+	if (action === 'noop') close({ restoreFocus: true });
 };
 
 watch(isOpen, (value) => {
 	if (value) {
-		if (shouldFocusListbox) focusListbox();
+		if (shouldFocusListbox) focusListbox(keyboardActive.value ? -1 : selectedIndex.value);
 	} else {
 		keyboardActive.value = false;
 		reset();
@@ -447,10 +457,8 @@ const clearValue = () => {
 const syncNativeSelect = () => {
 	const element = nativeSelectRef.value;
 	if (!element) return;
-	// A selected disabled option is omitted from FormData but can pass native required validation.
-	// Select the placeholder to get valueMissing while preserving the model and label.
 	// Index preserves option identity even when serialized values are identical.
-	element.selectedIndex = needsDisabledPlaceholder.value ? 0 : selectedIndex.value + 1;
+	element.selectedIndex = fallbackOption.value ? 1 : selectedIndex.value + 1;
 	if (validationMessage.value) validationMessage.value = element.validationMessage;
 };
 watchPostEffect(() => {
@@ -462,16 +470,25 @@ watchPostEffect(() => {
 	syncNativeSelect();
 });
 
+const { start: focusAfterValidation } = useTimeoutFn(() => {
+	const element = nativeSelectRef.value;
+	if (isNative.value || !element?.willValidate || element.validity.valid) return;
+
+	const firstInvalid = Array.from(element.form?.elements ?? []).find(control =>
+		control.willValidate && !control.validity.valid
+	);
+	if (!element.form || firstInvalid === element) {
+		close();
+		focus();
+	}
+}, 0, { immediate: false });
+
 const onInvalid = (event) => {
 	if (isNative.value) return;
 	event.preventDefault();
 	validationMessage.value = event.target.validationMessage;
-	// A form validates every field; only its first invalid control receives focus.
-	const firstInvalid = Array.from(event.target.form?.elements ?? []).find((element) => element.willValidate && !element.validity.valid);
-	if (!event.target.form || firstInvalid === event.target) {
-		close();
-		focus();
-	}
+	// The browser can focus another invalid field after all invalid events have fired.
+	focusAfterValidation();
 };
 
 onMounted(() => {

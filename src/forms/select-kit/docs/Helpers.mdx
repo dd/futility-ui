@@ -44,6 +44,16 @@ normalizeOptionList([
 `defaultGetGroupKey(group, index)` вычисляет ключ группы по правилу `group.key ?? group.label ?? index`. Здесь `index` - позиция группы в исходном списке.
 
 
+## defaultGetOptionKey
+
+`defaultGetOptionKey(option)` возвращает `option.value`, включая `null` для явной пустой опции. Этот ключ по умолчанию используют список и навигация.
+
+
 ## getOptionText
 
 `getOptionText(option)` возвращает подпись опции. Если `label` отсутствует или пуст, функция отображает `value` через `toDisplayString` из Vue. Её используют строка списка, подпись выбранного значения и переход по буквам.
+
+
+## isSelectValueEqual
+
+`isSelectValueEqual(a, b)` сравнивает значения по правилам нативного Vue select. Например, `1` и `'1'` считаются равными, а обычные объекты сравниваются по содержимому. `FSelectCustom` использует эту функцию по умолчанию.

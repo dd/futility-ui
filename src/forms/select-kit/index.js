@@ -7,8 +7,10 @@ export { default as FSelectOption } from './FSelectOption.vue';
 export { useListboxNavigation } from './useListboxNavigation.js';
 export {
 	defaultGetGroupKey,
+	defaultGetOptionKey,
 	flattenOptionList,
 	isOptionGroup,
+	isSelectValueEqual,
 	normalizeOptionList,
 } from './optionList.js';
 export { useSelectionModel } from './useSelectionModel.js';

@@ -64,6 +64,11 @@ export default {
 			control: false,
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
+		scrollToOption: {
+			description: 'Прокручивает к опции по её индексу в плоском списке.',
+			control: false,
+			table: { category: 'expose', type: { summary: '(index: number) => void' } },
+		},
 	},
 	args: {
 		density: 'default',

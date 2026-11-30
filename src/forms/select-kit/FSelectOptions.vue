@@ -112,75 +112,81 @@
 import { computed, nextTick, ref, useId, watch } from 'vue';
 
 import FSelectOption from './FSelectOption.vue';
-import { createListKeyResolver, defaultIsOptionDisabled, normalizeOptionList } from './optionList.js';
+import {
+	createListKeyResolver,
+	defaultGetGroupKey,
+	defaultGetOptionKey,
+	defaultIsOptionDisabled,
+	normalizeOptionList,
+} from './optionList.js';
 
 
 defineOptions({ name: 'FSelectOptions', inheritAttrs: false });
 
 const props = defineProps({
-	/** Уникальный id списка и основа id его строк и групп. */
+	/** Listbox ID used as the prefix for row and group IDs. */
 	id: String,
-	/** Опции и группы в порядке отображения. */
+	/** Options and groups in display order. */
 	optionList: {
 		type: Array,
 		default: () => [],
 	},
-	/** Плотность строк и заголовков групп: default или compact. */
+	/** Density of option rows and group headings, default or compact. */
 	density: {
 		type: String,
 		default: 'default',
 		validator: (density) => [ 'default', 'compact' ].includes(density),
 	},
-	/** Массив выбранных значений для отметки строк. */
+	/** Values used to mark selected rows. */
 	selectedValues: {
 		type: Array,
 		default: () => [],
 	},
-	/** Включает множественный выбор и индикаторы строк. */
+	/** Enables multiple-selection semantics and row indicators. */
 	multiple: Boolean,
-	/** Индекс подсвеченной опции в плоском списке; -1 снимает подсветку. */
+	/** Highlighted index in the flat list. Use -1 to clear the highlight. */
 	highlightedIndex: {
 		type: Number,
 		default: -1,
 	},
-	/** Определяет, какие опции недоступны для выбора. */
+	/** Determines whether an option is disabled. */
 	isOptionDisabled: {
 		type: Function,
 		default: defaultIsOptionDisabled,
 	},
-	/** Показывает статус загрузки и устанавливает aria-busy. */
+	/** Shows the loading status and sets aria-busy. */
 	loading: Boolean,
-	/** Текст при отсутствии опций. */
+	/** Text for an empty option list. */
 	emptyText: {
 		type: String,
 		default: 'No options',
 	},
-	/** Текст статуса загрузки. */
+	/** Text for the loading status. */
 	loadingText: {
 		type: String,
 		default: 'Loading…',
 	},
-	/** Функция сравнения значения опции с выбранным значением. */
+	/** Compares an option value with a selected value. */
 	isValueEqual: {
 		type: Function,
 		default: Object.is,
 	},
-	/** Возвращает ключ строки по опции и её индексу. */
+	/** Returns a row key from the option and its flat index. */
 	getOptionKey: {
 		type: Function,
-		default: (option, index) => option?.value ?? index,
+		default: defaultGetOptionKey,
 	},
-	/** Возвращает ключ группы по её данным и индексу. */
+	/** Returns a group key from the group and its index. */
 	getGroupKey: {
 		type: Function,
-		default: (group, index) => group?.key ?? group?.label ?? index,
+		default: defaultGetGroupKey,
 	},
-	/** Возвращает id строки; по умолчанию используется id списка и индекс. */
+	/** Returns a row ID. Defaults to the listbox ID and the flat index. */
 	getOptionId: {
 		type: Function,
 		default: null,
 	},
-	/** Компонент содержимого строки, если не передан слот option. */
+	/** Renders the row content when no option slot is supplied. */
 	optionComponent: {
 		type: [ Object, Function, String ],
 		default: null,
@@ -240,21 +246,20 @@ const selectOption = (option, index) => {
 	emit('select', option, index);
 };
 
-watch(
-	activeIndex,
-	(index) => {
-		if (index < 0) return;
-		nextTick(() => {
-			const option = normalizedOptions.value[index];
-			if (!option || typeof document === 'undefined') return;
-			document.getElementById(resolveOptionId(option, index))?.scrollIntoView({
-				block: 'center',
-				inline: 'nearest',
-				behavior: 'instant',
-			});
-		});
-	},
-);
+const scrollToOption = (index) => {
+	const option = normalizedOptions.value[index];
+	if (!option || !listboxRef.value) return;
+
+	listboxRef.value.ownerDocument.getElementById(resolveOptionId(option, index))?.scrollIntoView({
+		block: 'center',
+		inline: 'nearest',
+		behavior: 'instant',
+	});
+};
+
+watch(activeIndex, (index) => {
+	if (index >= 0) nextTick(() => scrollToOption(index));
+});
 
 watch(
 	() => normalizedOptions.value.length,
@@ -265,5 +270,6 @@ watch(
 
 defineExpose({
 	focus: () => listboxRef.value?.focus(),
+	scrollToOption,
 });
 </script>

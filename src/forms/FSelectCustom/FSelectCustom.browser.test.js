@@ -132,7 +132,7 @@ test('required validates the custom control and selection clears the error', asy
 	const page = await fixture(t, { required: true });
 	assert.equal(await page.locator('select').evaluate(el => el.checkValidity()), false);
 	await page.getByText('Submit', { exact: true }).click();
-	assert.equal(await page.locator('.fui-select-custom-trigger').evaluate(el => el === document.activeElement), true);
+	await page.waitForFunction(() => document.activeElement?.classList.contains('fui-select-custom-trigger'));
 	assert.ok(await page.getByRole('alert').textContent());
 	await page.locator('.fui-select-custom-trigger').press('ArrowDown');
 	await page.getByRole('listbox').press('Enter');
@@ -142,9 +142,31 @@ test('required validates the custom control and selection clears the error', asy
 	assert.equal(await page.getByRole('button', { name: 'Clear selection' }).count(), 0);
 });
 
-// Disabling the selected option invalidates the field and re-enabling it restores submission.
+// Form validation leaves focus on the first invalid control in either field order.
+for (const selectFirst of [ true, false ]) {
+	test(`submission focuses the first invalid field (selectFirst=${selectFirst})`, async (t) => {
+		const page = await fixture(t, { required: true, id: 'required-select' });
+		await page.locator('form').evaluate((form, selectFirst) => {
+			const input = document.createElement('input');
+			input.id = 'required-input';
+			input.required = true;
+			if (selectFirst) form.querySelector('button[type="submit"]').before(input);
+			else form.prepend(input);
+		}, selectFirst);
+
+		await page.getByRole('button', { name: 'Submit' }).click();
+		const expectedId = selectFirst ? 'required-select' : 'required-input';
+		await page.waitForFunction(id => document.activeElement?.id === id, expectedId, { timeout: 1500 });
+		await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 0)));
+		assert.equal(await page.evaluate(() => document.activeElement?.id), expectedId);
+		assert.equal(await page.getByRole('alert').count(), 1);
+		assert.equal(await page.evaluate(() => window.getSubmitCount()), 0);
+	});
+}
+
+// A disabled option keeps its current value, while the user can select an available replacement.
 for (const native of [ false, true ]) {
-	test(`required blocks submission when the selected option becomes disabled (native=${native})`, async (t) => {
+	test(`submits the current value after its option becomes disabled (native=${native})`, async (t) => {
 		const page = await fixture(t, {
 			modelValue: 'a',
 			optionList: [ { value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' } ],
@@ -156,19 +178,31 @@ for (const native of [ false, true ]) {
 		const submit = page.getByRole('button', { name: 'Submit' });
 
 		await page.evaluate(() => window.setOptionDisabled(0, true));
-		assert.equal(await select.evaluate(el => el.validity.valueMissing), true);
-		assert.equal(await page.evaluate(() => window.getValue()), 'a');
-		assert.equal(await select.evaluate(el => el.selectedOptions[0].textContent), 'Alpha');
-		assert.equal(await select.evaluate(el => new FormData(el.form).has('choice')), false);
-		await submit.click();
-		assert.equal(await page.evaluate(() => window.getSubmitCount()), 0);
-
-		await page.evaluate(() => window.setOptionDisabled(0, false));
 		assert.equal(await select.evaluate(el => el.validity.valid), true);
-		assert.equal(await select.evaluate(el => new FormData(el.form).get('choice')), 'a');
-		if (!native) assert.equal(await page.getByRole('alert').count(), 0);
+		assert.equal(await page.evaluate(() => window.getValue()), 'a');
+		assert.equal(await select.locator('option:checked').textContent(), 'Alpha');
+		assert.equal(await select.locator('option:checked').evaluate(option => option.hidden), true);
+		assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll('choice')), [ 'a' ]);
 		await submit.click();
 		assert.equal(await page.evaluate(() => window.getSubmitCount()), 1);
+
+		await page.evaluate(() => window.setOptionDisabled(0, false));
+		assert.equal(await select.locator('option:checked').getAttribute('hidden'), null);
+
+		await page.evaluate(() => window.setOptionDisabled(0, true));
+		if (native) {
+			assert.equal(await select.locator('option:not([hidden])').filter({ hasText: 'Alpha' }).isDisabled(), true);
+			await select.selectOption('b');
+		} else {
+			await page.getByRole('button', { name: 'Alpha', exact: true }).click();
+			const listbox = page.getByRole('listbox');
+			const current = listbox.getByRole('option', { name: 'Alpha', exact: true });
+			assert.equal(await current.isDisabled(), true);
+			assert.equal(await current.getAttribute('aria-selected'), 'true');
+			await listbox.getByRole('option', { name: 'Beta', exact: true }).click();
+		}
+		assert.equal(await page.evaluate(() => window.getValue()), 'b');
+		assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll('choice')), [ 'b' ]);
 	});
 }
 
@@ -185,6 +219,23 @@ for (const native of [ false, true ]) {
 		assert.equal(await page.evaluate(() => document.activeElement.tagName), native ? 'SELECT' : 'BUTTON');
 	});
 }
+
+// Removing the null option should preserve the DOM row whose option value is zero.
+test('the empty option and the numeric zero option have distinct row keys', async (t) => {
+	const one = { value: 1, label: 'One' };
+	const zero = { value: 0, label: 'Zero' };
+	const two = { value: 2, label: 'Two' };
+	const page = await fixture(t, { modelValue: 1, allowEmpty: true, optionList: [ one, zero, two ] });
+	await page.getByRole('button', { name: 'One', exact: true }).click();
+	const list = page.getByRole('listbox');
+	const zeroRow = list.getByRole('option', { name: 'Zero', exact: true });
+	await zeroRow.evaluate(row => { row.dataset.original = 'zero'; });
+
+	await page.evaluate(optionList => window.setProps({ allowEmpty: false, optionList }), [ zero, two, one ]);
+
+	assert.equal(await zeroRow.getAttribute('data-original'), 'zero');
+	assert.equal(await list.getByRole('option').count(), 3);
+});
 
 // Clearing writes the configured value; reset restores the model supplied by the form at mount.
 test('clear, serialization and reset stay synchronized', async (t) => {
@@ -214,7 +265,10 @@ test('object equality and duplicate serialization preserve option identity', asy
 	assert.equal(await page.locator('select').evaluate(el => el.selectedIndex), 2);
 	await page.evaluate(() => window.setProps({ isValueEqual: Object.is }));
 	await page.evaluate(() => window.setValue({ id: 1 }));
-	assert.equal(await page.locator('select').evaluate(el => el.selectedIndex), 0);
+	const select = page.locator('select');
+	assert.equal(await select.locator('option:checked').evaluate(option => option.hidden), true);
+	assert.deepEqual(JSON.parse(await select.locator('option:checked').textContent()), { id: 1 });
+	assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll('choice')), [ 'same' ]);
 });
 
 // External form ownership and canceled resets behave like native form controls.
@@ -271,21 +325,26 @@ test('invalid external form focuses its associated trigger', async (t) => {
 		form.id = 'external'; document.body.append(form);
 		form.reportValidity();
 	});
-	assert.equal(await page.locator('.fui-select-custom-trigger').evaluate(el => el === document.activeElement), true);
+	await page.waitForFunction(() => document.activeElement?.classList.contains('fui-select-custom-trigger'));
 });
 
-// A model may arrive before its row. Resolving the row updates the visible text in both modes.
+// A model can be submitted before its option arrives and after that option is removed.
 for (const native of [ false, true ]) {
-	test(`shows the pending value until its option loads (native=${native})`, async (t) => {
+	test(`shows and submits the value while its option is missing (native=${native})`, async (t) => {
 		const page = await fixture(t, { modelValue: 42, optionList: [], required: true, nativeOnMobile: native }, native);
 		const label = page.locator(native ? 'select option:checked' : '.fui-select-label');
+		const select = page.locator('select');
 		assert.equal(await label.textContent(), '42');
-		assert.equal(await page.locator('select').evaluate(el => el.validity.valueMissing), true);
+		assert.equal(await select.evaluate(el => el.validity.valid), true);
+		assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll('choice')), [ '42' ]);
 		await page.evaluate(() => window.setProps({ optionList: [ { value: 42 } ] }));
 		assert.equal(await label.textContent(), '42');
-		assert.equal(await page.locator('select').evaluate(el => el.validity.valid), true);
 		await page.evaluate(() => window.setProps({ optionList: [ { value: 42, label: 'Design' } ] }));
 		assert.equal(await label.textContent(), 'Design');
+
+		await page.evaluate(() => window.setProps({ optionList: [] }));
+		assert.equal(await label.textContent(), '42');
+		assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll('choice')), [ '42' ]);
 		assert.equal(await page.evaluate(() => window.getValue()), 42);
 	});
 }
@@ -296,12 +355,23 @@ for (const native of [ false, true ]) {
 		const page = await fixture(t, { modelValue: { id: 42 }, optionList: [], nativeOnMobile: native }, native);
 		const label = page.locator(native ? 'select option:checked' : '.fui-select-label');
 		assert.deepEqual(JSON.parse(await label.textContent()), { id: 42 });
+		assert.deepEqual(await page.locator('select').evaluate(el => new FormData(el.form).getAll('choice')), [ '{"id":42}' ]);
 		if (!native) assert.equal(await label.evaluate(el => el.classList.contains('is-placeholder')), false);
 		await page.evaluate(() => window.setProps({ optionList: [ { value: { id: 42 }, label: 'Design' } ] }));
 		assert.equal(await label.textContent(), 'Design');
 		assert.deepEqual(await page.evaluate(() => window.getValue()), { id: 42 });
 	});
 }
+
+// A serializer can return an empty string for a value present in the model.
+test('a missing option remains valid when its model value serializes to an empty string', async (t) => {
+	const page = await fixture(t, { modelValue: 42, optionList: [], required: true });
+	await page.evaluate(() => window.setProps({ serializeValue: () => '' }));
+	const select = page.locator('select');
+
+	assert.equal(await select.evaluate(el => el.validity.valid), true);
+	assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll('choice')), [ '' ]);
+});
 
 // Keyboard activation clears through the reusable icon button without submitting the form.
 test('clear icon supports keyboard activation and restores focus', async (t) => {
@@ -342,6 +412,62 @@ test('keyboard navigation centers highlighted options', async (t) => {
 	});
 	assert.equal(await list.locator('.is-active').textContent(), 'Option 8');
 	assert.equal(await page.evaluate(() => window.getValue()), null);
+});
+
+// Clicking the trigger reveals the selection without creating a keyboard highlight.
+test('opening by mouse scrolls to the selected option without highlighting it', async (t) => {
+	const page = await fixture(t, {
+		modelValue: 40,
+		optionList: Array.from({ length: 50 }, (_, index) => ({ value: index + 1, label: `Option ${index + 1}` })),
+	});
+	await page.addStyleTag({ content: `
+		.fui-select-dropdown { max-height: 160px; overflow: auto; }
+		.fui-select-option { display: block; height: 40px; width: 100%; }
+	` });
+	await page.getByRole('button', { name: 'Option 40', exact: true }).click();
+	const list = page.getByRole('listbox');
+	await page.waitForFunction(() => {
+		const panel = document.querySelector('.fui-select-dropdown');
+		const selected = panel?.querySelector('[role="option"][aria-selected="true"]');
+		if (!selected || panel.scrollTop <= 0) return false;
+		const row = selected.getBoundingClientRect();
+		const bounds = panel.getBoundingClientRect();
+		return row.top >= bounds.top && row.bottom <= bounds.bottom;
+	}, null, { timeout: 1500 });
+	assert.equal(await list.getAttribute('aria-activedescendant'), null);
+	assert.equal(await list.locator('.is-active').count(), 0);
+	assert.equal(await page.evaluate(() => window.getValue()), 40);
+});
+
+// Activation without a highlight dismisses the list and keeps the current value.
+for (const key of [ 'Enter', 'Space' ]) {
+	test(`${key} closes the list and restores focus when no option is highlighted`, async (t) => {
+		const page = await fixture(t, { modelValue: 'a' });
+		const trigger = page.getByRole('button', { name: 'Alpha', exact: true });
+		const listbox = page.getByRole('listbox');
+		await trigger.click();
+		assert.equal(await listbox.getAttribute('aria-activedescendant'), null);
+
+		await listbox.press(key);
+
+		await listbox.waitFor({ state: 'hidden', timeout: 1500 });
+		assert.equal(await trigger.evaluate(element => element === document.activeElement), true);
+		assert.equal(await page.evaluate(() => window.getValue()), 'a');
+		assert.equal(await page.evaluate(() => window.getSubmitCount()), 0);
+	});
+}
+
+// Space confirms a highlighted row and returns focus to the trigger with the new label.
+test('Space selects the highlighted option before closing the list', async (t) => {
+	const page = await fixture(t);
+	const trigger = page.locator('.fui-select-custom-trigger');
+	const listbox = page.getByRole('listbox');
+	await trigger.press('ArrowUp');
+	await listbox.press('Space');
+
+	await listbox.waitFor({ state: 'hidden' });
+	assert.equal(await trigger.evaluate(element => element === document.activeElement), true);
+	assert.equal(await page.evaluate(() => window.getValue()), 'b');
 });
 
 // Enter selects the same option after asynchronous data changes its position.

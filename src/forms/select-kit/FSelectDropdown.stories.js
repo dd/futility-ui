@@ -300,9 +300,9 @@ export default {
 			table: { category: 'expose', type: { summary: '(option, index) => string' } },
 		},
 		focusListbox: {
-			description: 'После обновления DOM переводит фокус на список, если панель открыта.',
+			description: 'После обновления DOM фокусирует список. По индексу прокручивает к опции.',
 			control: false,
-			table: { category: 'expose', type: { summary: '() => Promise<void>' } },
+			table: { category: 'expose', type: { summary: '(scrollToIndex?: number) => Promise<void>' } },
 		},
 	},
 	parameters: {

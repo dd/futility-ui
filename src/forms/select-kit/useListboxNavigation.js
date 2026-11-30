@@ -1,4 +1,4 @@
-import { defaultIsOptionDisabled, getOptionText as defaultGetOptionText } from './optionList.js';
+import { defaultGetOptionKey, defaultIsOptionDisabled, getOptionText as defaultGetOptionText } from './optionList.js';
 import { computed, onScopeDispose, shallowRef, toValue, watch } from 'vue';
 
 
@@ -22,7 +22,7 @@ export function useListboxNavigation(optionList, config = {}) {
 	const options = computed(() => toValue(optionList) ?? []);
 	const isOptionDisabled = config.isOptionDisabled ?? defaultIsOptionDisabled;
 	const getOptionText = config.getOptionText ?? defaultGetOptionText;
-	const getOptionKey = config.getOptionKey ?? ((option) => option.value);
+	const getOptionKey = config.getOptionKey ?? defaultGetOptionKey;
 
 	const highlightedIndex = computed(() => {
 		const target = highlightTarget.value;
