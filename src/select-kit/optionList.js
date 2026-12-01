@@ -11,6 +11,29 @@ export function getOptionText(option) {
 export const isOptionGroup = (item) => Array.isArray(item?.options);
 
 
+/** Move matching rows to the front, using the fallback if none are present. */
+export function promoteOptions(optionList, matches, fallback) {
+	const promoted = [];
+	const rest = [];
+	for (const item of optionList) {
+		if (isOptionGroup(item)) {
+			const remaining = [];
+			for (const option of item.options) {
+				if (matches(option)) promoted.push(option);
+				else remaining.push(option);
+			}
+			if (remaining.length) rest.push({ ...item, options: remaining });
+		} else if (matches(item)) {
+			promoted.push(item);
+		} else {
+			rest.push(item);
+		}
+	}
+	if (!promoted.length && fallback) promoted.push(fallback);
+	return [...promoted, ...rest];
+}
+
+
 /** Uses the value as the row key, including null for an explicit empty option. */
 export const defaultGetOptionKey = (option) => option.value;
 

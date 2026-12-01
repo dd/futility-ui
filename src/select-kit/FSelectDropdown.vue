@@ -34,6 +34,7 @@
 				:highlighted-index="highlightedIndex"
 				:is-option-disabled="isOptionDisabled"
 				:loading="loading"
+				:hide-empty="hideEmpty"
 				:empty-text="emptyText"
 				:loading-text="loadingText"
 				:is-value-equal="isValueEqual"
@@ -127,6 +128,8 @@ const props = defineProps({
 	isOptionDisabled: Function,
 	/** Shows the loading status and sets aria-busy. */
 	loading: Boolean,
+	/** Hides the empty state when the caller provides its own status. */
+	hideEmpty: Boolean,
 	/** Text for an empty option list. */
 	emptyText: {
 		type: String,

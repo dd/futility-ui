@@ -1,19 +1,18 @@
 import React from 'react';
 import { Title, Primary, Controls, Stories, Markdown, Subtitle, Description } from '@storybook/addon-docs/blocks';
-import { computed, onUnmounted } from 'vue';
-import { useArgs } from 'storybook/preview-api';
+import { computed } from 'vue';
 import { fn } from 'storybook/test';
 
-import FInputAutocomplete from '.';
-import { createRestHandlers } from './requestHandlers';
+import FSelectCombo from '../FSelectCombo/index.vue';
+import { createRestHandlers } from './index.js';
 
 
-const DEFAULT_DESCRIPTION = `Generates the two handler functions required by \`FInputAutocomplete\`
+const DEFAULT_DESCRIPTION = `Creates search and label lookup handlers for \`FSelectCombo\`
 (\`requestHandler\` and \`requestCurrentHandler\`) from a REST endpoint URL and a field-mapping
 function - so you don't have to write fetch boilerplate by hand.
 
 \`\`\`js
-import { createRestHandlers } from '@/forms/FInputAutocomplete/requestHandlers';
+import { createRestHandlers } from 'futility-ui/forms/requestHandlers';
 
 const { requestHandler, requestCurrentHandler } = createRestHandlers({
 	listUrl: '/api/cities/',
@@ -42,17 +41,14 @@ const PAGE_SIZE = 5;
 
 
 /**
- * Installs a fake `window.fetch` for the duration of a story component's life.
- * Restores the original on unmount.
+ * Simulates the DRF endpoints used by this preview.
  *
  * Handles:
  *   GET /api/cities/?search=X&page=N  →  DRF paginated response
  *   GET /api/cities/:id/              →  single item
  */
-function useMockFetch(delay = 200) {
-	const original = window.fetch;
-
-	window.fetch = (url, options = {}) => {
+function createMockFetch(formatPage, delay = 200) {
+	return (url, options = {}) => {
 		return new Promise((resolve, reject) => {
 			const timer = setTimeout(() => {
 				if (options.signal?.aborted) {
@@ -75,7 +71,7 @@ function useMockFetch(delay = 200) {
 				const page = Number(parsed.searchParams.get('page') ?? 1);
 
 				let filtered = CITIES;
-				if (search) filtered = filtered.filter((c) => c.name.toLowerCase().includes(search));
+				if (search) filtered = filtered.filter((c) => c.name.toLowerCase().includes(search) || String(c.id) === search);
 
 				const start = (page - 1) * PAGE_SIZE;
 				const slice = filtered.slice(start, start + PAGE_SIZE);
@@ -83,14 +79,16 @@ function useMockFetch(delay = 200) {
 					? `/api/cities/?page=${page + 1}`
 					: null;
 
-				resolve(new Response(JSON.stringify({ count: filtered.length, next, results: slice })));
+				resolve(new Response(JSON.stringify(formatPage({ count: filtered.length, next, results: slice }, filtered, page))));
 			}, delay);
 
-			options.signal?.addEventListener('abort', () => clearTimeout(timer));
+			options.signal?.addEventListener('abort', () => {
+				clearTimeout(timer);
+				reject(new DOMException('Aborted', 'AbortError'));
+			}, { once: true });
 		});
 	};
 
-	onUnmounted(() => { window.fetch = original; });
 }
 
 
@@ -101,13 +99,12 @@ function useMockFetch(delay = 200) {
  * Function options (mapList, mapDetail, getResults, getHasNext) are fixed
  * per story and passed via the config closure.
  */
-function makeRender({ mapList, mapDetail, getResults, getHasNext } = {}) {
+function makeRender({ mapList, mapDetail, getResults, getHasNext, formatPage = data => data } = {}) {
 	return (args) => {
-		const [ , updateArgs ] = useArgs();
 		return {
-			components: { FInputAutocomplete },
+			components: { FSelectCombo },
 			setup() {
-				useMockFetch(200);
+				const fetcher = createMockFetch(formatPage);
 
 				const handlers = computed(() => {
 					const { requestHandler, requestCurrentHandler } = createRestHandlers({
@@ -120,6 +117,7 @@ function makeRender({ mapList, mapDetail, getResults, getHasNext } = {}) {
 						...(getResults != null && { getResults }),
 						...(getHasNext != null && { getHasNext }),
 						fetchOptions: args.fetchOptions ?? {},
+						fetcher,
 					});
 					return {
 						requestHandler: fn(requestHandler).mockName('requestHandler'),
@@ -131,8 +129,11 @@ function makeRender({ mapList, mapDetail, getResults, getHasNext } = {}) {
 					handlers,
 				};
 			},
-			template: `<FInputAutocomplete
+			template: `<FSelectCombo
+	style="width: 300px"
+	dropdown-class="sbfui-select-panel"
 	v-bind="handlers"
+	:model-value="7"
 	placeholder-label="Select a city"
 	placeholder-filter="Type to filter…"
 />`,
@@ -142,7 +143,7 @@ function makeRender({ mapList, mapDetail, getResults, getHasNext } = {}) {
 
 
 export default {
-	title: 'Forms/FInputAutocomplete/createRestHandlers',
+	title: 'Forms/Select/Request Handlers/REST',
 	parameters: {
 		layout: 'centered',
 		docs: {
@@ -295,20 +296,17 @@ export const PlainArray = {
 [{ "id": 1, "name": "Amsterdam" }, { "id": 2, "name": "Berlin" }]
 \`\`\`
 
-Override \`getResults\` and \`getHasNext\` accordingly. Without \`detailUrl\`, resolving an existing value falls back to searching the list and finding the matching item by value.`,
+Plain arrays work with the defaults. Without \`detailUrl\`, resolving an existing value falls back to searching the list and finding the matching item by value.`,
 			},
 		},
 	},
 	args: {
 		detailUrl: '',
 		mapList: (item) => ({ value: item.id, label: item.name }),
-		getResults: (data) => (Array.isArray(data) ? data : (data.results ?? [])),
-		getHasNext: () => false,
 	},
 	render: makeRender({
 		mapList: (item) => ({ value: item.id, label: item.name }),
-		getResults: (data) => (Array.isArray(data) ? data : (data.results ?? [])),
-		getHasNext: () => false,
+		formatPage: (_data, filtered) => filtered,
 	}),
 };
 
@@ -339,12 +337,13 @@ createRestHandlers({
 	},
 	args: {
 		mapList: (item) => ({ value: item.id, label: item.name }),
-		getResults: (data) => data.results ?? [],
-		getHasNext: (data) => Boolean(data.next),
+		getResults: (data) => data.items,
+		getHasNext: (data) => data.page < data.totalPages,
 	},
 	render: makeRender({
+		formatPage: (data, _filtered, page) => ({ items: data.results, page, totalPages: Math.ceil(data.count / PAGE_SIZE) }),
 		mapList: (item) => ({ value: item.id, label: item.name }),
-		getResults: (data) => data.results ?? [],
-		getHasNext: (data) => Boolean(data.next),
+		getResults: (data) => data.items,
+		getHasNext: (data) => data.page < data.totalPages,
 	}),
 };

@@ -131,7 +131,7 @@ import {
 	isSelectValueEqual,
 	defaultIsOptionDisabled,
 	getOptionText,
-	isOptionGroup,
+	promoteOptions,
 	normalizeOptionList,
 } from '@/select-kit/optionList.js';
 import { useSelectionModel } from '@/select-kit/useSelectionModel.js';
@@ -315,24 +315,7 @@ watch(isOpen, open => { if (open) captureOrder(); }, { immediate: true, flush: '
 const orderedList = computed(() => {
 	if (!props.selectedFirst || !openingValues.value.length) return props.optionList;
 	const pinned = option => openingValues.value.some(value => props.isValueEqual(value, option.value));
-	// Promote selected rows once per opening. Remaining rows keep their group headings.
-	const promoted = [];
-	const rest = [];
-	for (const item of props.optionList) {
-		if (isOptionGroup(item)) {
-			const remaining = [];
-			for (const option of item.options) {
-				if (pinned(option)) promoted.push(option);
-				else remaining.push(option);
-			}
-			if (remaining.length) rest.push({ ...item, options: remaining });
-		} else if (pinned(item)) {
-			promoted.push(item);
-		} else {
-			rest.push(item);
-		}
-	}
-	return [...promoted, ...rest];
+	return promoteOptions(props.optionList, pinned);
 });
 const normalized = computed(() => normalizeOptionList(orderedList.value, props.getGroupKey));
 const flatOptions = computed(() => normalized.value.options);

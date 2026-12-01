@@ -50,7 +50,7 @@ const options = [
 
 ## Appearance and customization
 
-Размеры `s`, `m`, `xl`, состояния `error` и `disabled` используют стили select-kit для обеих цветовых схем. `density="compact"` уменьшает высоту строк. `loading` включает статус загрузки, `emptyText` и `loadingText` задают тексты статусов. Положение и оформление панели настраивают `placement`, `offset`, `teleportTo` и `dropdownClass`.
+Доступны размеры `s`, `m` и `xl`, а также состояния `error` и `disabled` в обеих цветовых схемах. `density="compact"` уменьшает высоту строк. `loading` включает статус загрузки, `emptyText` и `loadingText` задают тексты статусов. Положение и оформление панели настраивают `placement`, `offset`, `teleportTo` и `dropdownClass`.
 
 | Слот | Что получает |
 | --- | --- |

@@ -87,7 +87,7 @@ const UserOption = markRaw({
 
 
 export default {
-	title: 'Forms/FSelectCustom',
+	title: 'Forms/Select/FSelectCustom',
 	component: FSelectCustom,
 	tags: [ 'autodocs' ],
 	parameters: {

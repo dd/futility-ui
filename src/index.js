@@ -9,6 +9,7 @@ import FInput from './forms/FInput';
 import FInputAutocomplete from './forms/FInputAutocomplete';
 import FMultiSelect from './forms/FMultiSelect';
 import FSelect from './forms/FSelect';
+import FSelectCombo from './forms/FSelectCombo';
 import FSelectCustom from './forms/FSelectCustom';
 import FRadioButton from './forms/FRadioButton';
 import FControlLabel from './forms/FControlLabel';
@@ -46,6 +47,7 @@ export {
 	FMultiSelect,
 	FRadioButton,
 	FSelect,
+	FSelectCombo,
 	FSelectCustom,
 	FStack,
 	FControlLabel,
@@ -86,6 +88,7 @@ const components = {
 	FMultiSelect,
 	FRadioButton,
 	FSelect,
+	FSelectCombo,
 	FSelectCustom,
 	FStack,
 	FControlLabel,

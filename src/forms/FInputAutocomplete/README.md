@@ -63,7 +63,7 @@ async function fetchCityById(value) {
 Use `createLocalHandlers` when the options already exist on the client:
 
 ```js
-import { createLocalHandlers } from 'futility-ui/forms/FInputAutocomplete/requestHandlers';
+import { createLocalHandlers } from 'futility-ui/forms/requestHandlers';
 
 const cities = [
 	{ value: 1, label: 'Amsterdam' },

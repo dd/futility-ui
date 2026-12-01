@@ -32,7 +32,7 @@ const optionList = [
 
 Для выбора и навигации нужна последовательность отдельных опций в том же порядке, в каком они показаны в списке. Её можно получить из исходного массива функцией кита `normalizeOptionList(optionList)`. Поле `options` в её результате содержит все исходные объекты опций подряд. В примере это Design, Frontend и Backend. Именно этот массив принимают композаблы `useSelectionModel` и `useListboxNavigation`. Подготовка групп и строк для отображения описана в [FSelectOptions](?path=/docs/internal-select-kit-parts-fselectoptions--docs), а оба результата функции - в [normalizeOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#normalizeoptionlist).
 
-> **Примечание для TypeScript.** Опцию, группу и список описывают публичные типы `SelectOption<TValue>`, `SelectOptionGroup<TValue>` и `SelectOptionList<TValue>`. Их можно импортировать через `import type` из `futility-ui`. [Пример использования](?path=/docs/forms-fselectcustom--docs).
+> **Примечание для TypeScript.** Опцию, группу и список описывают публичные типы `SelectOption<TValue>`, `SelectOptionGroup<TValue>` и `SelectOptionList<TValue>`. Их можно импортировать через `import type` из `futility-ui`. [Пример использования](?path=/docs/forms-select-fselectcustom--docs).
 
 
 ## Selected values and options

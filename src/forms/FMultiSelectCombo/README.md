@@ -2,7 +2,7 @@
 
 Status: planned, not exported. Formerly named `FMultiAutocomplete`; renamed because values come only from the option source, while `FInputAutocomplete` becomes a free-text field. The single-value twin is `FSelectCombo`.
 
-The options may come from a local array (filtered on the client) or from request handlers; the widget must not depend on an API.
+The widget gets its options from a handler, which can filter a local array or request data from an API.
 
 
 ## Purpose
@@ -40,7 +40,7 @@ requestCurrentHandler(values, { signal })
 
 ## Data sources and adapters
 
-Both Combo widgets consume the same search handler contract. A handler can read a local array, use a cache, or fetch data through an application service. The widget uses the returned options and pagination state. The handler owns URLs, authentication, request parameters, and response mapping.
+Both Combo widgets consume the same search handler contract. A handler can read a local array, use a cache, or fetch data through an application service. The widget uses the returned options and pagination state. The handler owns URLs, authentication, request parameters, and response mapping. See [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) for reusable search handlers for local lists and REST APIs.
 
 A planned Django REST Framework adapter will provide ready-to-use handlers. The application supplies a configured HTTP client, such as an Axios instance, the endpoint, and a record-to-option mapper. The adapter forwards the abort signal, reads `results` and `next` from paginated responses, and maps them to `{ options, hasNext }`. If the API provides a lookup for selected values, the adapter can expose a batched `requestCurrentHandler`. Other integrations can provide handlers with the same signatures.
 
@@ -75,8 +75,6 @@ open                popup state
 
 
 ## Composition and migration
-
-Build with the same `select-kit/FSelectDropdown.vue` and navigation composable as `FMultiSelect`.
 
 Before implementation, extract the following from `FInputAutocomplete`:
 

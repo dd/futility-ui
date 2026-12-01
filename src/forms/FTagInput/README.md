@@ -18,7 +18,6 @@ Do not implement this component merely to display selected autocomplete values a
 - `Backspace` on an empty input focuses/removes the last tag in two steps.
 - Duplicate tags are rejected using the configured equality/normalization rule.
 - Optional validation can reject empty, too long or malformed tags.
-- Suggestions reuse `select-kit/FSelectDropdown.vue`.
 
 
 ## Proposed API

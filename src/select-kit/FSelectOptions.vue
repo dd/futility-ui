@@ -101,7 +101,7 @@
 			<div v-if="loading" class="fui-select-options_loading">
 				<slot name="loading">{{ loadingText }}</slot>
 			</div>
-			<div v-else-if="!normalizedOptions.length" class="fui-select-options_empty">
+			<div v-else-if="!hideEmpty && !normalizedOptions.length" class="fui-select-options_empty">
 				<slot name="empty">{{ emptyText }}</slot>
 			</div>
 		</div>
@@ -156,6 +156,8 @@ const props = defineProps({
 	},
 	/** Shows the loading status and sets aria-busy. */
 	loading: Boolean,
+	/** Hides the empty state when the caller provides its own status. */
+	hideEmpty: Boolean,
 	/** Text for an empty option list. */
 	emptyText: {
 		type: String,

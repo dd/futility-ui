@@ -5,7 +5,7 @@
 
 ## Target behavior
 
-- Desktop: custom trigger and `select-kit/FSelectDropdown.vue` for consistent visual styling.
+- Desktop: custom trigger and option list.
 - Touch/mobile: native `<select>` picker by default.
 - Consumers keep the existing scalar `v-model`, `optionList`, `name`, `disabled`, `error` and
   `size` API.
@@ -32,7 +32,7 @@ presentation: 'auto' | 'native' | 'custom'
 ## Rollout
 
 1. Extract `.fui-select-control` shared visual styles.
-2. Migrate custom option rendering to `select-kit/FSelectDropdown.vue`.
+2. Render options in the custom dropdown.
 3. Implement `presentation="custom"` behind an explicit prop.
 4. Validate keyboard, screen-reader and form behavior.
 5. Add `presentation="auto"` only after the detection strategy is covered by browser tests.

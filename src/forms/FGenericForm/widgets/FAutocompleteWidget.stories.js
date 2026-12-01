@@ -14,8 +14,8 @@ you provide on the meta entry:
 - **\`meta.requestCurrentHandler(value)\`** - called to resolve the display label for an
   externally set value. Must return a Promise resolving to \`{ value, label }\`.
 
-For REST APIs, you can use the [createRestHandlers](?path=/docs/forms-finputautocomplete-createresthandlers--docs)
-utility from \`@/forms/FInputAutocomplete/requestHandlers\` to generate both handlers from a URL and
+For REST APIs, you can use the [createRestHandlers](?path=/docs/forms-select-request-handlers-rest--docs)
+utility from \`futility-ui/forms/requestHandlers\` to generate both handlers from a URL and
 a mapping function - no boilerplate required.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded

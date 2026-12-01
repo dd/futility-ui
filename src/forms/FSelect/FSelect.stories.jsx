@@ -91,7 +91,7 @@ const OPTIONS_EXAMPLE = [
 
 
 export default {
-	title: 'Forms/FSelect',
+	title: 'Forms/Select/FSelect',
 	component: FSelect,
 	tags: [ 'autodocs' ],
 	parameters: {

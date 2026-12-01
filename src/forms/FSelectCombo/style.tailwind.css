@@ -1,0 +1,69 @@
+/* Shared control and option styles are defined in ../../select-kit/style.tailwind.css. */
+.fui-select-combo {
+	--fui-select-combo-height: 42px;
+	min-width: 0;
+
+	&.fui-select-size-s {
+		--fui-select-combo-height: 37px;
+	}
+
+	&.fui-select-size-xl {
+		--fui-select-combo-height: 52px;
+	}
+
+	.fui-select-select {
+		display: block;
+		min-height: var(--fui-select-combo-height);
+
+		&::placeholder {
+			color: var(--fui-select-placeholder-color);
+		}
+	}
+}
+
+.fui-select-combo-label {
+	position: absolute;
+	inset-inline: 1rem 2.25rem;
+	top: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.fui-select-combo-form {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+}
+
+.fui-select-combo-error {
+	margin-top: 4px;
+	font-size: 12px;
+	@apply fui:text-sk-ce;
+}
+
+.fui-select-combo-status {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px;
+	@apply fui:text-sm;
+	line-height: 150%;
+
+	button {
+		flex-shrink: 0;
+		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	button:disabled {
+		cursor: default;
+		text-decoration: none;
+	}
+}
+
+.fui-select-combo-request-error {
+	color: light-dark(var(--fui-color-red-700), var(--fui-color-red-300));
+}

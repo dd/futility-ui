@@ -1,0 +1,12 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Forms/Select/Request Handlers/Overview" />
+
+# Request handlers
+
+Обе фабрики импортируются из `futility-ui/forms/requestHandlers`. Хендлер поиска возвращает `{ options, hasNext }`, а хендлер текущего значения восстанавливает его подпись.
+
+- [Local](?path=/docs/forms-select-request-handlers-local--docs) показывает поиск по массиву, стандартный фильтр и замену правила фильтрации.
+- [REST](?path=/docs/forms-select-request-handlers-rest--docs) показывает запросы к REST API с имитацией ответа Django REST Framework. Можно подставить свой fetch-совместимый клиент через `fetcher`.
+
+`requestHandler` подходит для одиночного и множественного поиска. Готовые `requestCurrentHandler` работают с одним значением. Для множественного выбора передайте обработчик, который восстанавливает подписи сразу для массива значений.

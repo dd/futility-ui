@@ -26,6 +26,7 @@
 @import "../forms/FMultiSelect/style.tailwind.css" layer(components);
 @import "../forms/FRadioButton/style.tailwind.css" layer(components);
 @import "../select-kit/style.tailwind.css" layer(components);
+@import "../forms/FSelectCombo/style.tailwind.css" layer(components);
 @import "../forms/FSelectCustom/style.tailwind.css" layer(components);
 @import "../forms/FSwitch/style.tailwind.css" layer(components);
 @import "../forms/FNumberPicker/style.tailwind.css" layer(components);

@@ -94,7 +94,7 @@ const RichOption = markRaw({
 
 
 export default {
-	title: 'Forms/FMultiSelect',
+	title: 'Forms/Select/FMultiSelect',
 	component: FMultiSelect,
 	tags: [ 'autodocs' ],
 	parameters: {
