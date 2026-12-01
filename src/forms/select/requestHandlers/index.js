@@ -12,7 +12,7 @@ import { flattenOptionList, getOptionText, isOptionGroup } from '../../../select
  * @example
  * // In FGenericForm meta:
  * {
- *   type: 'autocomplete',
+ *   type: 'select_combo',
  *   label: 'City',
  *   fields: [{ fieldName: 'city_id', default: null }],
  *   ...createRestHandlers({

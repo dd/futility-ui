@@ -13,6 +13,7 @@
 
 ## Completed
 
+- [x] Подключить в `FGenericForm` статический множественный выбор, оба Combo и текстовое автодополнение. [Метаданные формы](../forms/FGenericForm/README.md#selects-and-autocomplete)
 - [x] Заменить нативную реализацию `FSelect` новой и перевести на неё виджет `select` в `FGenericForm`.
 - [x] Реализовать одиночный и множественный поиск с выбором из списка. Оба Combo используют `FSelectComboControl` и общие пропсы из `comboProps.js`. Для загрузки списка они принимают `requestHandler`, для восстановления подписей выбранных значений - `requestCurrentHandler`.
 - [x] Переделать [FInputAutocomplete](../forms/FInputAutocomplete/README.md) в текстовое поле с подсказками. Переиспользовать с Combo постраничную загрузку с отменой запросов, клавиатурную навигацию с `aria-activedescendant` и статусы загрузки и ошибки.
@@ -23,7 +24,6 @@
 
 ## Pending
 
-- [ ] Перевести встроенный виджет `autocomplete` в `FGenericForm` на `FSelectCombo`. Проверить сохранение ID в модели, восстановление начальной подписи, связь с меткой поля и передачу настроек из meta. [План миграции](../forms/FInputAutocomplete/SELECT_DROPDOWN_MIGRATION.md)
 - [ ] Добавить сторисы `FMultiSelect` для действий в слотах `before-options` и `after-options`, а также для `valueFormatter`, `formatCount` и слота `indicator`.
 - [ ] Сделать прокрутку списка опций отдельной от панели, чтобы действия в `before-options` и `after-options` оставались видимыми.
 - [ ] Проверить, нужен ли отдельный способ включать стандартный индикатор опции в одиночном селекте.

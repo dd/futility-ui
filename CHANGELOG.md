@@ -1,6 +1,7 @@
 # Unreleased
 
 - `FInputAutocomplete` now stores the editable text in `v-model`. Use `FSelectCombo` for fields that store the value of a selected option.
+- In `FGenericForm` metadata, replace the `autocomplete` type with `select_combo` to store a selected option value, or use `input_autocomplete` to store text.
 - `FSelect` now uses the custom dropdown on desktop and the system picker by default on touch devices. Use `placeholder` for the empty field and `allowEmpty` to show a selectable empty option. Existing `FSelectCustom` imports resolve to `FSelect`.
 
 # v0.7.1 (Sat May 09 2026)

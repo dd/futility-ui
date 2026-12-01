@@ -3,6 +3,7 @@ import { useArgs } from 'storybook/preview-api';
 
 import { makeRenderer, makeUpdateArg } from '@/sb.stuff.js';
 
+import { createLocalHandlers } from '../select/requestHandlers/index.js';
 import Readme from './README.md?raw';
 import { META_BASIC } from './sb.stuff.js';
 import FGenericForm from '.';
@@ -293,4 +294,51 @@ export const Scheme = {
 			template: SCHEME_TEMPLATE,
 		};
 	},
+};
+
+
+const REGION_OPTIONS = [
+	{ value: 'eu', label: 'Europe' },
+	{ value: 'as', label: 'Asia' },
+];
+const CITY_OPTIONS = [
+	{ value: 0, label: 'Berlin' },
+	{ value: 1, label: 'Lisbon' },
+	{ value: 2, label: 'Paris' },
+];
+const cityHandlers = createLocalHandlers({ options: CITY_OPTIONS });
+const citiesHandlers = createLocalHandlers({ options: CITY_OPTIONS, multiple: true });
+
+const SELECT_META = [
+	{ type: 'select', label: 'Region', choices: REGION_OPTIONS, fields: [{ fieldName: 'region' }] },
+	{ type: 'multiselect', label: 'Regions', choices: REGION_OPTIONS, fields: [{ fieldName: 'regions' }] },
+	{ type: 'select_combo', label: 'City ID', ...cityHandlers, fields: [{ fieldName: 'city_id', default: 1 }] },
+	{ type: 'multiselect_combo', label: 'City IDs', ...citiesHandlers, fields: [{ fieldName: 'city_ids', default: [0, 1] }] },
+	{
+		type: 'input_autocomplete',
+		label: 'City name',
+		placeholder: 'Type a city name',
+		requestHandler: cityHandlers.requestHandler,
+		fields: [{ fieldName: 'city_name' }],
+	},
+];
+
+
+export const SelectWidgets = {
+	parameters: {
+		docs: { description: { story: 'Compare the form values for static and searchable selects. In City name, type a place outside the list or choose a suggestion to insert its label.' } },
+	},
+	args: {
+		meta: SELECT_META,
+		modelValue: getFormDefaults(SELECT_META, DEFAULT_WIDGETS),
+	},
+	render: (args, context) => ({
+		...makeRenderer(['modelValue'])(args, context),
+		template: `
+			<div>
+				<FGenericForm v-bind="args" />
+				<pre class="sbfui-pre">{{ JSON.stringify(args.modelValue, null, 2) }}</pre>
+			</div>
+		`,
+	}),
 };

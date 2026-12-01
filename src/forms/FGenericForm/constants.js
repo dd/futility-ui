@@ -1,11 +1,13 @@
 import { defineAsyncComponent } from 'vue';
+import { isSelectValueEqual } from '../../select-kit/optionList.js';
 
 const FInputWidget = defineAsyncComponent(() => import('./widgets/FInputWidget.vue'));
 const FCheckboxWidget = defineAsyncComponent(() => import('./widgets/FCheckboxWidget.vue'));
 const FRadioButtonWidget = defineAsyncComponent(() => import('./widgets/FRadioButtonWidget.vue'));
 const FSwitchWidget = defineAsyncComponent(() => import('./widgets/FSwitchWidget.vue'));
 const FSelectWidget = defineAsyncComponent(() => import('./widgets/FSelectWidget.vue'));
-const FAutocompleteWidget = defineAsyncComponent(() => import('./widgets/FAutocompleteWidget.vue'));
+const FSelectComboWidget = defineAsyncComponent(() => import('./widgets/FSelectComboWidget.vue'));
+const FInputAutocompleteWidget = defineAsyncComponent(() => import('./widgets/FInputAutocompleteWidget.vue'));
 const FTextareaWidget = defineAsyncComponent(() => import('./widgets/FTextareaWidget.vue'));
 const FNumberPickerWidget = defineAsyncComponent(() => import('./widgets/FNumberPickerWidget.vue'));
 
@@ -75,17 +77,35 @@ const SWITCH_WIDGETS = {
 	},
 };
 
+const normalizeSelection = (value) => Array.isArray(value) ? value : [];
+
+const isSameSelection = (current, original, field) => {
+	const isEqual = field?.attrs?.isValueEqual ?? isSelectValueEqual;
+	return current.length === original.length && current.every((value, index) => isEqual(value, original[index]));
+};
+
 const SELECT_WIDGETS = {
 	select: {
 		component: FSelectWidget,
-		normalize: (value, field) => field?.allowNull ? (value ?? null) : (value ?? null),
-	},
-};
-
-const AUTOCOMPLETE_WIDGETS = {
-	autocomplete: {
-		component: FAutocompleteWidget,
 		normalize: (value) => value ?? null,
+	},
+	multiselect: {
+		component: FSelectWidget,
+		normalize: normalizeSelection,
+		isEqual: isSameSelection,
+	},
+	select_combo: {
+		component: FSelectComboWidget,
+		normalize: (value) => value ?? null,
+	},
+	multiselect_combo: {
+		component: FSelectComboWidget,
+		normalize: normalizeSelection,
+		isEqual: isSameSelection,
+	},
+	input_autocomplete: {
+		component: FInputAutocompleteWidget,
+		normalize: (value, field) => field?.allowNull ? (value ?? null) : (value ?? ''),
 	},
 };
 
@@ -105,7 +125,7 @@ const NUMBER_PICKER_WIDGETS = {
 
 /**
  * Built-in widget registry.
- * type → { component, normalize? }
+ * type → { component, normalize?, isEqual? }
  *
  * All text/date/number inputs share FInputWidget.
  * The widget reads meta.type to set the correct HTML input type.
@@ -116,7 +136,6 @@ export const DEFAULT_WIDGETS = {
 	...RADIO_WIDGETS,
 	...SWITCH_WIDGETS,
 	...SELECT_WIDGETS,
-	...AUTOCOMPLETE_WIDGETS,
 	...TEXTAREA_WIDGETS,
 	...NUMBER_PICKER_WIDGETS,
 };

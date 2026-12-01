@@ -9,20 +9,17 @@
 		:required="required"
 	>
 		<template #label>{{ meta.label }}</template>
-		<FSelect
+		<component
+			:is="control"
 			v-model="value"
 			:id="id"
 			:name="name"
 			:option-list="meta.choices"
-			:placeholder="meta.emptyOptionLabel"
-			:allow-empty="allowEmpty"
-			:empty-option-label="meta.emptyOptionLabel"
-			:empty-option-value="meta.emptyOptionValue ?? null"
 			:error="error"
 			:size="size"
 			:disabled="disabled"
 			:required="required"
-			v-bind="attrs"
+			v-bind="{ ...selectProps, ...attrs }"
 		/>
 		<template v-if="meta.helpText" #help>{{ meta.helpText }}</template>
 	</FFormRow>
@@ -32,6 +29,7 @@
 import { computed } from 'vue';
 
 import FSelect from '@/forms/select/FSelect';
+import FMultiSelect from '@/forms/select/FMultiSelect';
 import FFormRow from '@/forms/FFormRow';
 import { useWidget, useWidgetField, WIDGET_PROPS, WIDGET_EMITS } from '../useWidget';
 
@@ -45,9 +43,19 @@ const { id, name, value, attrs, disabled, required, errorText } = useWidgetField
 	model, props, computed(() => fields.value[0])
 );
 
-// Preserve native required validation for an empty legacy placeholder.
-const allowEmpty = computed(() => {
-	const { emptyOptionLabel, emptyOptionValue } = props.meta;
-	return Boolean(emptyOptionLabel) && (!required.value || (emptyOptionValue != null && emptyOptionValue !== ''));
+const multiple = computed(() => props.meta.type === 'multiselect');
+const control = computed(() => multiple.value ? FMultiSelect : FSelect);
+const selectProps = computed(() => {
+	const { placeholder, emptyOptionLabel, emptyOptionValue, selectedFirst, formatCount } = props.meta;
+	if (multiple.value) return { placeholder, selectedFirst, formatCount };
+
+	// Preserve native required validation for an empty legacy placeholder.
+	const allowEmpty = Boolean(emptyOptionLabel) && (!required.value || (emptyOptionValue != null && emptyOptionValue !== ''));
+	return {
+		placeholder: placeholder ?? emptyOptionLabel,
+		allowEmpty: props.meta.allowEmpty ?? allowEmpty,
+		emptyOptionLabel,
+		emptyOptionValue: emptyOptionValue ?? null,
+	};
 });
 </script>

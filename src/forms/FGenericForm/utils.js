@@ -40,7 +40,7 @@ export function getFormDefaults(meta, widgets) {
 }
 
 /**
- * Get diff between current data and original data, respecting field-type normalization.
+ * Get diff between current data and original data, respecting widget normalization and equality.
  * Only returns fields whose normalized values differ.
  * @param {Array} meta - Form field metadata array
  * @param {Object} currentData - Current form data
@@ -52,10 +52,11 @@ export function getDiff(meta, currentData, originalData, widgets) {
 	const diff = {};
 	for (const entry of meta) {
 		const normalize = getNormalize(widgets, entry.type);
+		const isEqual = widgets?.[entry.type]?.isEqual;
 		for (const field of entry.fields) {
 			const current = normalize(currentData?.[field.fieldName], field);
 			const original = normalize(originalData?.[field.fieldName], field);
-			if (current !== original) {
+			if (isEqual ? !isEqual(current, original, field) : current !== original) {
 				diff[field.fieldName] = currentData?.[field.fieldName];
 			}
 		}

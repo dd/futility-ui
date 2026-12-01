@@ -69,8 +69,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * Widget mapping: type -> `{ component, normalize? }`
-	 * Merged on top of built-in defaults.
+	 * Maps widget types to `{ component, normalize?, isEqual? }`.
+	 * Entries override built-in defaults. `getDiff` uses `isEqual(current, original, field)` when provided.
 	 */
 	widgets: {
 		type: Object,

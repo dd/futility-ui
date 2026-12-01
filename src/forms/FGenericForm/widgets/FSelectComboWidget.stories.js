@@ -1,12 +1,12 @@
 import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer } from '../sb.stuff.js';
 import { DEFAULT_WIDGETS } from '../constants.js';
-import FAutocompleteWidgetComponent from './FAutocompleteWidget.vue';
+import FSelectComboWidgetComponent from './FSelectComboWidget.vue';
 import { getFormDefaults } from '../utils';
 
 
-const DEFAULT_DESCRIPTION = `\`FAutocompleteWidget\` is the built-in widget for \`type: 'autocomplete'\`.
+const DEFAULT_DESCRIPTION = `\`FSelectComboWidget\` is the built-in widget for \`type: 'select_combo'\`.
 
-It renders \`FInputAutocomplete\` inside \`FFormRow\`, driven by two handler functions that
+It renders \`FSelectCombo\` inside \`FFormRow\`, driven by two handler functions that
 you provide on the meta entry:
 
 - **\`meta.requestHandler(query, page, { signal })\`** - called on every query change and page load.
@@ -57,8 +57,8 @@ const mockRequestCurrentHandler = (value) => {
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FAutocompleteWidget',
-	component: FAutocompleteWidgetComponent,
+	title: 'Forms/FGenericForm/Widgets/Built-in/FSelectComboWidget',
+	component: FSelectComboWidgetComponent,
 	parameters: {
 		layout: 'centered',
 		docs: { description: { component: DEFAULT_DESCRIPTION }},
@@ -94,7 +94,7 @@ export default {
 	},
 	render: makeFGFWidgetRenderer(),
 	args: {
-		type: 'autocomplete',
+		type: 'select_combo',
 		label: 'City',
 		helpText: 'Start typing to search.',
 		placeholderLabel: 'Select a city',
@@ -118,7 +118,7 @@ no extra props needed on the widget.`;
 
 const STATES_META = [
 	{
-		type: 'autocomplete',
+		type: 'select_combo',
 		label: 'City',
 		helpText: 'Default state.',
 		placeholderLabel: 'Select a city',
@@ -128,7 +128,7 @@ const STATES_META = [
 		fields: [{ fieldName: 'city_id', default: null }],
 	},
 	{
-		type: 'autocomplete',
+		type: 'select_combo',
 		label: 'Country',
 		helpText: 'Disabled autocomplete.',
 		placeholderLabel: 'Select a country',
@@ -138,7 +138,7 @@ const STATES_META = [
 		fields: [{ fieldName: 'country_id', default: null, disabled: true }],
 	},
 	{
-		type: 'autocomplete',
+		type: 'select_combo',
 		label: 'Region',
 		helpText: 'Required - clear button is hidden.',
 		placeholderLabel: 'Select a region',

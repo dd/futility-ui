@@ -26,7 +26,9 @@ before(async () => {
 				import 'vue-final-modal/style.css';
 				import FModal from '/src/FModal/index.vue';
 				import FSelect from '/src/forms/select/FSelect/index.vue';
-				import FSelectWidget from '/src/forms/FGenericForm/widgets/FSelectWidget.vue';
+				import FGenericForm from '/src/forms/FGenericForm/index.vue';
+				import { DEFAULT_WIDGETS } from '/src/forms/FGenericForm/constants.js';
+				import { getFormDefaults } from '/src/forms/FGenericForm/utils.js';
 				import FSelectCombo from '/src/forms/select/FSelectCombo/index.vue';
 				import FMultiSelectCombo from '/src/forms/select/FMultiSelectCombo/index.vue';
 				import FInputAutocomplete from '/src/forms/FInputAutocomplete/index.vue';
@@ -37,26 +39,48 @@ before(async () => {
 				import '/src/forms/select/FSelect/style.tailwind.css';
 				import '/src/forms/select/FMultiSelect/style.tailwind.css';
 				let app;
-				window.mountSelectWidget = async (required, emptyOptionValue) => {
+				window.mountGenericForm = async (meta) => {
 					app?.unmount();
-					const selection = ref({ choice: null });
-					window.getValue = () => selection.value.choice;
-					const meta = {
-						label: 'Plan',
-						choices: [{ value: 'pro', label: 'Pro' }],
-						emptyOptionLabel: 'Choose a plan',
-						emptyOptionValue,
-						fields: [{ fieldName: 'choice', required, attrs: { nativeOnMobile: false } }],
-					};
+					const formData = ref(getFormDefaults(meta, DEFAULT_WIDGETS));
+					window.getValue = () => formData.value;
 					app = createApp({
-						render: () => h(FSelectWidget, {
-							meta,
-							modelValue: selection.value,
-							'onUpdate:modelValue': next => { selection.value = next; },
-						}),
+						render: () => h('form', [
+							h(FGenericForm, {
+								meta,
+								modelValue: formData.value,
+								'onUpdate:modelValue': next => { formData.value = next; },
+							}),
+						]),
 					});
 					app.mount('#app');
 					await nextTick();
+				};
+				window.mountSelectWidget = (required, emptyOptionValue) => window.mountGenericForm([{
+					type: 'select',
+					label: 'Plan',
+					choices: [{ value: 'pro', label: 'Pro' }],
+					emptyOptionLabel: 'Choose a plan',
+					emptyOptionValue,
+					fields: [{ fieldName: 'choice', required }],
+				}]);
+				window.mountSearchWidget = (type, initialValue) => {
+					const options = [{ value: 0, label: 'Berlin' }, { value: 1, label: 'Lisbon' }];
+					const handlers = createLocalHandlers({ options, multiple: type === 'multiselect_combo' });
+					window.getChosenOption = () => null;
+					return window.mountGenericForm([{
+						type,
+						label: 'City',
+						...handlers,
+						optionLabel: ({ option }) => h('span', option.label + ' city'),
+						fields: [{
+							fieldName: 'city',
+							default: initialValue,
+							attrs: {
+								'data-widget': type,
+								'onUpdate:option': option => { window.getChosenOption = () => option; },
+							},
+						}],
+					}]);
 				};
 				window.mountDropdown = async () => {
 					app?.unmount();
@@ -87,7 +111,7 @@ before(async () => {
 				window.mountSelect = async (props = {}, modal = false, multiple = false) => {
 					app?.unmount();
 					const multiCombo = multiple === 'multi-combo';
-					const autocomplete = multiple === 'autocomplete';
+					const autocomplete = multiple === 'input_autocomplete';
 					const value = ref(props.modelValue ?? (multiple === true || multiCombo ? [] : autocomplete ? '' : null));
 					const { localOptions, ...widgetProps } = props;
 					const config = ref(widgetProps);
@@ -175,11 +199,11 @@ test('generic form select supports an explicit empty option', async t => {
 
 	await trigger.click();
 	await page.getByRole('option', { name: 'Pro', exact: true }).click();
-	assert.equal(await page.evaluate(() => window.getValue()), 'pro');
+	assert.equal(await page.evaluate(() => window.getValue().choice), 'pro');
 
 	await trigger.click();
 	await page.getByRole('option', { name: 'Choose a plan', exact: true }).click();
-	assert.equal(await page.evaluate(() => window.getValue()), 'none');
+	assert.equal(await page.evaluate(() => window.getValue().choice), 'none');
 });
 
 
@@ -188,6 +212,7 @@ test('generic form select keeps its required placeholder invalid', async t => {
 	const page = await fixture(t);
 	await page.evaluate(() => window.mountSelectWidget(true, null));
 	const trigger = page.getByLabel('Plan');
+	await trigger.waitFor();
 	assert.equal(await page.locator('select').evaluate(select => select.checkValidity()), false);
 	await trigger.click();
 	assert.deepEqual(await page.getByRole('option').allTextContents(), ['Pro']);
@@ -1051,7 +1076,7 @@ test('multi-combo selectedFirst only reorders changed selections on reopening', 
 
 // A nonempty text value submits without selecting a suggestion and resets to the initial string.
 test('text autocomplete submits arbitrary text through the visible input', async t => {
-	const page = await fixture(t, { required: true }, false, false, 'autocomplete');
+	const page = await fixture(t, { required: true }, false, false, 'input_autocomplete');
 	const input = page.getByRole('combobox');
 	await page.getByRole('button', { name: 'Submit' }).click();
 	assert.equal(await page.evaluate(() => window.getSubmitCount()), 0);
@@ -1070,7 +1095,7 @@ test('text autocomplete submits arbitrary text through the visible input', async
 test('text autocomplete inserts a string instead of the suggestion ID', async t => {
 	const page = await fixture(t, {
 		localOptions: [{ value: 0, label: 'Berlin' }, { value: 1, label: 'Bern', disabled: true }],
-	}, false, false, 'autocomplete');
+	}, false, false, 'input_autocomplete');
 	const input = page.getByRole('combobox');
 	await input.fill('ber');
 	await page.getByRole('option', { name: 'Berlin' }).waitFor();
@@ -1088,7 +1113,7 @@ test('text autocomplete inserts a string instead of the suggestion ID', async t 
 
 // Editing while a request is pending invalidates that response even if the handler ignores abort.
 test('text autocomplete drops stale suggestions and allows keyboard pagination', async t => {
-	const page = await fixture(t, {}, false, false, 'autocomplete');
+	const page = await fixture(t, {}, false, false, 'input_autocomplete');
 	await page.evaluate(() => {
 		window.requests = [];
 		return window.setProps({
@@ -1113,4 +1138,75 @@ test('text autocomplete drops stale suggestions and allows keyboard pagination',
 	}));
 	await page.getByRole('option', { name: 'Also recent' }).waitFor();
 	assert.deepEqual(await page.getByRole('option').allTextContents(), ['Recent', 'Also recent']);
+});
+
+
+// Static multiselect writes an array to the form and submits repeated entries.
+test('generic form multiselect saves multiple choices', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'multiselect',
+		label: 'Regions',
+		choices: [{ value: 'eu', label: 'Europe' }, { value: 'as', label: 'Asia' }],
+		fields: [{ fieldName: 'regions', required: true }],
+	}]));
+	await page.getByLabel('Regions').click();
+	await page.getByRole('option', { name: 'Europe', exact: true }).click();
+	await page.getByRole('option', { name: 'Asia', exact: true }).click();
+
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { regions: ['eu', 'as'] });
+	assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('regions')), ['eu', 'as']);
+});
+
+
+// A searchable select resolves an initial label and saves a numeric ID.
+test('generic form select combo stores the selected ID', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSearchWidget('select_combo', 1));
+	await page.getByText('Lisbon', { exact: true }).waitFor();
+	const input = page.getByLabel('City');
+	assert.equal(await input.getAttribute('data-widget'), 'select_combo');
+	await input.fill('Ber');
+	await page.getByRole('option', { name: 'Berlin city', exact: true }).click();
+
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: 0 });
+	assert.deepEqual(await page.evaluate(() => window.getChosenOption()), { value: 0, label: 'Berlin' });
+	assert.equal(await page.evaluate(() => new FormData(document.querySelector('form')).get('city')), '0');
+});
+
+
+// Batch resolution keeps the initial label visible before another value is selected.
+test('generic form multiselect combo resolves preselected IDs and appends the next ID', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSearchWidget('multiselect_combo', [1]));
+	await page.getByText('Lisbon', { exact: true }).waitFor();
+	await page.getByLabel('City').fill('Ber');
+	await page.getByRole('option', { name: 'Berlin city', exact: false }).click();
+
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: [1, 0] });
+	assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('city')), ['1', '0']);
+});
+
+
+// Text autocomplete writes typed text and the configured suggestion text to the form.
+test('generic form input autocomplete stores text without selecting an ID', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'input_autocomplete',
+		label: 'City',
+		requestHandler: text => ({
+			options: 'Berlin'.toLowerCase().includes(text.toLowerCase()) ? [{ value: 0, label: 'Berlin' }] : [],
+			hasNext: false,
+		}),
+		getSuggestionText: option => option.label.toUpperCase(),
+		fields: [{ fieldName: 'city', required: true }],
+	}]));
+	const input = page.getByLabel('City');
+	await input.fill('Custom city');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: 'Custom city' });
+	assert.equal(await page.evaluate(() => new FormData(document.querySelector('form')).get('city')), 'Custom city');
+
+	await input.fill('Ber');
+	await page.getByRole('option', { name: 'Berlin', exact: true }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: 'BERLIN' });
 });
