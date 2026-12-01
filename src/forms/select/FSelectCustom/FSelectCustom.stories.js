@@ -1,8 +1,9 @@
 import { computed, markRaw, ref } from 'vue';
 
 import { makeRenderer } from '@/sb.stuff.js';
-import Readme from './README.md?raw';
 import FSelectCustom from './index.vue';
+import ComponentSource from './index.vue?raw';
+import { readPropDescriptions } from '../storyPropDescriptions.js';
 import { SIZE_CHOICES } from './constants.js';
 
 
@@ -86,53 +87,109 @@ const UserOption = markRaw({
 });
 
 
+const modelDescriptions = readPropDescriptions(ComponentSource);
+
 export default {
 	title: 'Forms/Select/FSelectCustom',
 	component: FSelectCustom,
-	tags: [ 'autodocs' ],
-	parameters: {
-		layout: 'centered',
-		docs: {
-			description: { component: Readme.replace(/^# .+\n?/m, '') },
-		},
-	},
+	parameters: { layout: 'centered' },
 	argTypes: {
 		modelValue: {
-			control: 'text',
-			description: 'Выбранное значение.',
+			...modelDescriptions.modelValue,
+			table: { category: 'props', type: { summary: 'unknown' }, defaultValue: { summary: 'null' } },
 		},
 		open: {
+			...modelDescriptions.open,
 			control: 'boolean',
-			description: 'Состояние списка.',
+			table: { category: 'props', type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
 		},
 		optionList: {
-			description: 'Опции или группы `{ key?, label, options }`.',
+			table: { type: { summary: 'SelectOptionList' } },
 		},
-		nativeOnMobile: { control: 'boolean' },
+		emptyOptionValue: {
+			table: { type: { summary: 'unknown' } },
+		},
 		density: {
 			options: [ 'default', 'compact' ],
 			control: 'select',
+			table: { type: { summary: "'default' | 'compact'" } },
+		},
+		isValueEqual: {
+			table: { type: { summary: '(a, b) => boolean' } },
+		},
+		getOptionKey: {
+			table: { type: { summary: '(option, index) => unknown' } },
+		},
+		getGroupKey: {
+			table: { type: { summary: '(group, index) => PropertyKey' } },
 		},
 		optionComponent: {
 			control: false,
 			table: { type: { summary: 'Component' } },
 		},
+		serializeValue: {
+			table: { type: { summary: '(value) => string' } },
+		},
 		size: {
 			options: SIZE_CHOICES,
 			control: 'select',
+			table: { type: { summary: "'s' | 'm' | 'xl'" } },
 		},
-		disabled: { control: 'boolean' },
-		required: { control: 'boolean' },
-		error: { control: 'boolean' },
+		class: { description: 'CSS-классы внешнего контейнера.', table: { category: 'attributes' } },
+		style: { description: 'Стили внешнего контейнера.', table: { category: 'attributes' } },
 		'update:modelValue': {
+			description: 'Передаёт новое значение при выборе, очистке или сбросе формы.',
 			action: 'update:modelValue',
 			control: false,
-			table: { category: 'events' },
+			table: { category: 'events', type: { summary: '(value: unknown)' } },
 		},
 		'update:open': {
+			description: 'Передаёт новое состояние открытия панели.',
 			action: 'update:open',
 			control: false,
-			table: { category: 'events' },
+			table: { category: 'events', type: { summary: '(open: boolean)' } },
+		},
+		value: {
+			name: '#value',
+			description: 'Заменяет подпись в кнопке. Пока опция неизвестна, `option` равна `null`.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ value, option }' } },
+		},
+		option: {
+			name: '#option',
+			description: 'Заменяет содержимое строки опции.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group }' } },
+		},
+		'group-label': {
+			name: '#group-label',
+			description: 'Заменяет заголовок группы.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ group, index }' } },
+		},
+		empty: {
+			name: '#empty',
+			description: 'Заменяет сообщение пустого списка. Слот без параметров.',
+			control: false,
+			table: { category: 'slots', type: { summary: 'vnode' } },
+		},
+		'expose:open': {
+			name: 'open()',
+			description: 'Открывает панель и переводит фокус в список. Доступен в кастомном режиме.',
+			control: false,
+			table: { category: 'expose', type: { summary: '() => void' } },
+		},
+		close: {
+			name: 'close()',
+			description: 'Закрывает панель. `restoreFocus: true` возвращает фокус на кнопку.',
+			control: false,
+			table: { category: 'expose', type: { summary: '(options?: { restoreFocus?: boolean }) => void' } },
+		},
+		focus: {
+			name: 'focus()',
+			description: 'Фокусирует кнопку или нативное поле.',
+			control: false,
+			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 	},
 	render: makeRenderer([ 'modelValue', 'open' ]),
@@ -305,15 +362,15 @@ export const Grouped = {
 	},
 };
 
-/** Опции с общими префиксами: наберите «d», «de», «del» при открытом списке. */
 export const TypeAhead = {
+	parameters: { docs: { description: { story: 'Наберите d, de или del при открытом списке и подтвердите подсвеченную опцию клавишей Enter.' } } },
 	args: {
 		modelValue: null,
 	},
 };
 
-/** Свой рендер опции. Нативный режим выключен: системный список не умеет рисовать аватарки. */
 export const CustomOption = {
+	parameters: { docs: { description: { story: 'В строках показаны аватар и должность. Для этого примера системный список отключён.' } } },
 	args: {
 		modelValue: 2,
 		optionList: USERS,

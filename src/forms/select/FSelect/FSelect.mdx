@@ -1,0 +1,49 @@
+import { Canvas, Controls, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelect.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FSelect
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Selection and forms
+
+Передайте плоский массив `{ value, label, disabled? }` в `optionList`. Выбранное `value` попадает в `v-model`. Если задан `emptyOptionLabel`, браузер показывает отдельный пункт со значением `emptyOptionValue`.
+
+В примере выберите **Option 1**, затем вернитесь на **Select...**. **Option 2** недоступна.
+
+<Canvas of={Stories.Default} />
+
+Компонент передаёт `id`, `name`, `form`, `required` и другие атрибуты нативному полю. Браузер проверяет обязательность и отправляет выбранное значение с формой.
+
+
+## Appearance
+
+### States
+
+Слева обычные поля, справа поля с ошибкой. В каждой колонке есть пустое, заполненное и недоступное поле.
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+Доступны `s`, `m` и `xl`. Слева указана высота поля в пикселях.
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+Обе темы показывают активное и отключённое поле. Оформление раскрытого меню зависит от браузера и операционной системы.
+
+<Canvas of={Stories.Scheme} />
+
+
+## API reference
+
+<Controls of={Stories.Default} />

@@ -1,0 +1,109 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectCombo.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FSelectCombo
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Search and selection
+
+### Local options
+
+Опции возвращает `requestHandler`. Для локального массива можно использовать `createLocalHandlers`, как в примере ниже. Фабрики для локального поиска и REST API описаны на странице [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs).
+
+<Description of={Stories.Local} />
+
+<Canvas of={Stories.Local} />
+
+Стрелки перемещают подсветку, пока фокус остаётся в поле ввода. Enter выбирает опцию и закрывает список. Escape закрывает список, а Tab переводит фокус на следующий элемент. При закрытии запрос сбрасывается.
+
+
+### Changing the search rule
+
+Если заменить хендлер при открытом списке, компонент заново запросит первую страницу для текущего текста. Ответ предыдущего запроса игнорируется.
+
+<Description of={Stories.ChangeRequestHandler} />
+
+<Canvas of={Stories.ChangeRequestHandler} />
+
+
+### Selected first
+
+`requestCurrentHandler` может отдельно получить подпись уже выбранного значения. До ответа в поле отображается само значение.
+
+При `selectedFirst` известная выбранная опция появляется сверху, пока строка поиска пуста. Если та же опция придёт в результатах, данные верхней строки обновятся. Опция, впервые найденная при догрузке, остаётся на своей странице до следующего открытия панели.
+
+<Description of={Stories.SelectedFirst} />
+
+<Canvas of={Stories.SelectedFirst} />
+
+
+## Loading and pagination
+
+### Loading and empty results
+
+При открытии панели и при изменении поиска хендлер получает первую страницу и `AbortSignal`. Возврат `null` скрывает список. Если хендлер вернул пустой список, панель показывает сообщение об отсутствии опций.
+
+<Description of={Stories.Loading} />
+
+<Canvas of={Stories.Loading} />
+
+
+### Loading more options
+
+При `hasNext: true` следующую страницу можно загрузить прокруткой, стрелкой вниз на последней доступной строке или кнопкой **Load more**. Новые опции добавляются к текущим результатам.
+
+<Description of={Stories.Paged} />
+
+<Canvas of={Stories.Paged} />
+
+
+### Retrying a failed request
+
+**Retry** повторяет запрос той же страницы. После ошибки первой страницы показано сообщение об ошибке. При ошибке следующей страницы ранее загруженные строки остаются доступны.
+
+<Description of={Stories.Retry} />
+
+<Canvas of={Stories.Retry} />
+
+<Description of={Stories.RetryNextPage} />
+
+<Canvas of={Stories.RetryNextPage} />
+
+
+## Appearance
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Forms
+
+Свяжите внешнюю подпись с полем через `id` и задайте `name` для отправки значения с формой. При `required` форма требует выбрать опцию. В необязательном поле крестик или повторный выбор текущей опции сбрасывает значение в `null`. Объекты по умолчанию отправляются как JSON. Для своего формата передайте `serializeValue(value)`.
+
+
+## API reference
+
+<Controls of={Stories.Local} />

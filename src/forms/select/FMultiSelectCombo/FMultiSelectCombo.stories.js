@@ -2,7 +2,8 @@ import { ref } from 'vue';
 
 import { makeRenderer } from '@/sb.stuff.js';
 import FMultiSelectCombo from './index.vue';
-import Readme from './README.md?raw';
+import ComponentSource from './index.vue?raw';
+import { readPropDescriptions } from '../storyPropDescriptions.js';
 import { comboArgTypes, makeComboAppearanceStories, storyDescription } from '../comboStorySupport.js';
 import { createLocalHandlers } from '../requestHandlers/index.js';
 
@@ -17,14 +18,12 @@ const cities = [
 ];
 const localHandlers = createLocalHandlers({ options: cities, multiple: true });
 
+const modelDescriptions = readPropDescriptions(ComponentSource);
+
 export default {
 	title: 'Forms/Select/FMultiSelectCombo',
 	component: FMultiSelectCombo,
-	tags: ['autodocs'],
-	parameters: {
-		layout: 'centered',
-		docs: { description: { component: Readme.replace(/^# .+\n/, '') } },
-	},
+	parameters: { layout: 'centered' },
 	render: makeRenderer(['modelValue', 'query', 'open']),
 	args: {
 		modelValue: [],
@@ -36,18 +35,15 @@ export default {
 	},
 	argTypes: {
 		...comboArgTypes,
-		modelValue: { control: 'object', description: 'Массив выбранных значений в порядке выбора.' },
+		query: { ...comboArgTypes.query, ...modelDescriptions.query },
+		open: { ...comboArgTypes.open, ...modelDescriptions.open },
+		modelValue: modelDescriptions.modelValue,
 		requestCurrentHandler: {
-			description: 'Восстанавливает подписи выбранных значений за один вызов. Получает массив значений и `{ signal }`, возвращает массив найденных опций.',
-			control: false,
-		},
-		selectedFirst: {
-			description: 'При пустом поиске показывает сверху опции, выбранные на момент открытия списка. Новые отметки изменят порядок при следующем открытии.',
-			control: 'boolean',
+			...comboArgTypes.requestCurrentHandler,
+			table: { category: 'props', type: { summary: '(values, { signal }) => SelectOption[] | Promise<SelectOption[]>' } },
 		},
 		formatCount: {
-			description: 'Форматирует сводку при четырёх и более выбранных опциях.',
-			control: false,
+			table: { type: { summary: '(count: number) => string' }, defaultValue: { summary: 'Selected: N' } },
 		},
 		'update:options': {
 			description: 'Передаёт опции в порядке модели при изменении выбора или загрузке подписей.',

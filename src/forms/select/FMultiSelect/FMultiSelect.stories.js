@@ -1,8 +1,9 @@
 import { computed, markRaw, ref } from 'vue';
 
 import { makeRenderer } from '@/sb.stuff.js';
-import Readme from './README.md?raw';
 import FMultiSelect from './index.vue';
+import ComponentSource from './index.vue?raw';
+import { readPropDescriptions } from '../storyPropDescriptions.js';
 import { SIZE_CHOICES } from './constants.js';
 
 
@@ -93,30 +94,27 @@ const RichOption = markRaw({
 });
 
 
+const modelDescriptions = readPropDescriptions(ComponentSource);
+
 export default {
 	title: 'Forms/Select/FMultiSelect',
 	component: FMultiSelect,
-	tags: [ 'autodocs' ],
 	parameters: {
 		layout: 'centered',
-		docs: {
-			description: { component: Readme.replace(/^# .+\n?/m, '') },
-		},
 	},
 	argTypes: {
 		modelValue: {
-			description: 'Selected option values.',
-			table: {
-				category: 'props',
-				type: { summary: 'array' },
-			},
+			...modelDescriptions.modelValue,
+			table: { category: 'props', type: { summary: 'array' } },
 		},
 		open: {
+			...modelDescriptions.open,
 			control: 'boolean',
-			description: 'Controlled popup state.',
+			table: { category: 'props', type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
 		},
-		optionList: {
-			description: 'Flat options or `{ key?, label, options }` groups.',
+		size: {
+			options: SIZE_CHOICES,
+			control: 'select',
 		},
 		density: {
 			options: [ 'default', 'compact' ],
@@ -126,23 +124,91 @@ export default {
 			control: false,
 			table: { type: { summary: 'Component' } },
 		},
-		size: {
-			options: SIZE_CHOICES,
-			control: 'select',
-		},
-		disabled: { control: 'boolean' },
-		required: { control: 'boolean' },
-		error: { control: 'boolean' },
-		loading: { control: 'boolean' },
+		class: { description: 'CSS-классы внешней рамки поля.', table: { category: 'attributes' } },
+		style: { description: 'Стили внешней рамки поля.', table: { category: 'attributes' } },
 		'update:modelValue': {
+			description: 'Передаёт обновлённый массив после выбора или очистки.',
 			action: 'update:modelValue',
 			control: false,
-			table: { category: 'events' },
+			table: { category: 'events', type: { summary: '(values: unknown[])' } },
 		},
 		'update:open': {
+			description: 'Передаёт новое состояние открытия панели.',
 			action: 'update:open',
 			control: false,
-			table: { category: 'events' },
+			table: { category: 'events', type: { summary: '(open: boolean)' } },
+		},
+		value: {
+			name: '#value',
+			description: 'Заменяет подпись выбранных опций или подсказку в поле.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ values, options, open, clear }' } },
+		},
+		option: {
+			name: '#option',
+			description: 'Заменяет содержимое строки. Вызов toggle(option) переключает её отметку.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group, toggle }' } },
+		},
+		indicator: {
+			name: '#indicator',
+			description: 'Заменяет отметку перед подписью опции.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group }' } },
+		},
+		'group-label': {
+			name: '#group-label',
+			description: 'Заменяет заголовок группы. index указывает позицию группы в отображаемом списке.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ group, index }' } },
+		},
+		empty: {
+			name: '#empty',
+			description: 'Заменяет сообщение пустого списка. Слот без параметров.',
+			control: false,
+			table: { category: 'slots', type: { summary: 'vnode' } },
+		},
+		'slot:loading': {
+			name: '#loading',
+			description: 'Заменяет статус загрузки. Слот без параметров.',
+			control: false,
+			table: { category: 'slots', type: { summary: 'vnode' } },
+		},
+		'before-options': {
+			name: '#before-options',
+			description: 'Добавляет содержимое перед списком опций, например действие «Выбрать все».',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ values, options, open, clear, close }' } },
+		},
+		'after-options': {
+			name: '#after-options',
+			description: 'Добавляет содержимое после списка опций, например кнопку сброса.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ values, options, open, clear, close }' } },
+		},
+		'expose:open': {
+			name: 'open()',
+			description: 'Открывает выпадающую панель и переводит фокус в список. Доступен в кастомном режиме.',
+			control: false,
+			table: { category: 'expose', type: { summary: '() => void' } },
+		},
+		close: {
+			name: 'close()',
+			description: 'Закрывает панель. restoreFocus: true возвращает фокус на кнопку.',
+			control: false,
+			table: { category: 'expose', type: { summary: '(options?: { restoreFocus?: boolean }) => void' } },
+		},
+		focus: {
+			name: 'focus()',
+			description: 'Переводит фокус на кнопку или на нативный select.',
+			control: false,
+			table: { category: 'expose', type: { summary: '() => void' } },
+		},
+		clear: {
+			name: 'clear()',
+			description: 'Очищает включённое необязательное поле, закрывает панель и возвращает фокус.',
+			control: false,
+			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 	},
 	render: makeRenderer([ 'modelValue', 'open' ]),
@@ -167,7 +233,7 @@ export default {
 
 
 export const Default = {
-	parameters: { docs: { description: { story: 'Отметьте несколько строк подряд. Повторное нажатие снимает отметку.' } } },
+	parameters: { docs: { description: { story: 'Список остаётся открытым, пока вы отмечаете строки. Повторное нажатие снимает отметку.' } } },
 };
 
 export const Loading = {

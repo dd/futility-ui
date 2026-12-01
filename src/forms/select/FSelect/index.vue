@@ -36,49 +36,32 @@ defineOptions({
 	inheritAttrs: false,
 });
 
+/** Значение выбранной опции. */
 const model = defineModel({
 	// type: [ String, Number, null ],
 	default: null,
 });
 
 defineProps({
-	/**
-	 * List of options
-	 *
-	 * option[]:
-	 * * value - string, integer or object value
-	 * * label - text label
-	 * * disabled - disable flag
-	 *
-	 * @todo: group options
-	 *
-	 * eg:
-	 *
-	 * `[ { value: <value>, label: '<label>' }, ... ]`
-	 *
-	 */
+	/** Плоский список опций с полями `value`, `label` и необязательным `disabled`. */
 	optionList: {
 		type: Array,
 		default: () => [],
 	},
 
-	/**
-	 * Empty option label.
-	 *
-	 * If you specify text, the empty option will be automatically added to the list of options.
-	 */
+	/** Подпись отдельной пустой опции. Пустая строка скрывает этот пункт. */
 	emptyOptionLabel: String,
 
-	/** Empty option value. */
+	/** Значение, которое записывается в модель при выборе пустой опции. */
 	emptyOptionValue: {
 		type: null,
 		default: null,
 	},
 
-	/** Error flag. */
+	/** Включает оформление поля с ошибкой. */
 	error: Boolean,
 
-	/** Widget size. */
+	/** Размер поля. */
 	size: {
 		type: String,
 		default: 'm',

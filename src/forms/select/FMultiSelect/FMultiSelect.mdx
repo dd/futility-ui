@@ -1,0 +1,127 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FMultiSelect.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FMultiSelect
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Selection and ordering
+
+### Basic selection
+
+<Description of={Stories.Default} />
+
+Стрелки перемещают подсветку, Home и End переходят к краям списка, ввод букв ищет опцию по подписи. Enter или пробел переключает подсвеченную опцию. Escape закрывает список и возвращает фокус на кнопку. Состоянием панели можно управлять через `v-model:open`.
+
+<Canvas of={Stories.Default} />
+
+На устройствах с основным указателем типа coarse по умолчанию открывается системный список множественного выбора. Передайте `:native-on-mobile="false"`, чтобы использовать выпадающую панель с кастомными строками, индикаторами и дополнительными действиями.
+
+
+### Groups
+
+В `optionList` можно передавать отдельные опции и группы вида `{ key?, label, options }`. Формат списка описывает публичный тип `SelectOptionList<T>`. `getOptionKey` и `getGroupKey` позволяют задать ключи строк и групп.
+
+<Description of={Stories.Grouped} />
+
+<Canvas of={Stories.Grouped} />
+
+По умолчанию сравнение значений соответствует одиночному селекту, включая сравнение объектов по содержимому. Передайте `isValueEqual(a, b)`, если значения нужно сравнивать иначе, например по ID.
+
+
+### Selection summary
+
+При пустом массиве `[]` поле показывает `placeholder`. До трёх выбранных опций отображаются подписи через запятую. Если подпись отсутствует, показывается само значение. Начиная с четырёх опций поле показывает счётчик. `formatCount(count)` меняет его текст, по умолчанию используется `Selected: N`.
+
+<Canvas of={Stories.SelectionSummary} />
+
+Для своей подписи используйте `valueFormatter(options, values)` или слот `value`. Слот получает `values`, `options`, `open` и `clear`. В примере он показывает первую подпись и число остальных выбранных опций.
+
+<Canvas of={Stories.CustomValue} />
+
+
+### Selected first
+
+По умолчанию порядок строк задаёт `optionList`. При `selectedFirst` виджет запоминает выбор при открытии и поднимает отмеченные строки в их исходном порядке. Остальные строки остаются под своими заголовками. Порядок значений в `v-model` сохраняется.
+
+Снимите отметку с верхней строки и откройте список снова, чтобы увидеть новый порядок.
+
+<Canvas of={Stories.SelectedFirst} />
+
+
+## Appearance
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+`size` задаёт высоту поля. Доступны `s` (37 px), `m` (42 px) и `xl` (52 px).
+
+<Canvas of={Stories.Sizes} />
+
+
+### Compact options
+
+`density="compact"` уменьшает высоту строк в панели. Откройте список в примере, чтобы увидеть компактные строки при обычном размере поля.
+
+<Canvas of={Stories.Compact} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Loading and empty results
+
+`loading` показывает статус загрузки. Если после загрузки опций нет, панель показывает пустое состояние. Тексты задают `loadingText` и `emptyText`, содержимое можно заменить слотами `loading` и `empty`.
+
+<Canvas of={Stories.Loading} />
+
+
+## Customization
+
+### Option content
+
+`optionComponent` задаёт компонент для содержимого каждой строки. В примере строка показывает инициалы и описание отдела.
+
+<Canvas of={Stories.CustomOptionComponent} />
+
+Слот `option` получает `option`, `selected`, `active`, `disabled`, `group` и `toggle`. Слот `group-label` получает `group` и `index`. В примере слоты меняют заголовки групп и добавляют подпись к каждой строке.
+
+<Canvas of={Stories.OptionSlotOverride} />
+
+Слот `indicator` заменяет отметку строки. Он получает `option`, `selected`, `active`, `disabled` и `group`. Слоты `before-options` и `after-options` размещают дополнительные действия рядом со списком и получают `values`, `options`, `open`, `clear` и `close`.
+
+
+### Panel placement
+
+`placement` и `offset` задают положение панели, `teleportTo` задаёт место монтирования, а `dropdownClass` добавляет CSS-классы панели.
+
+
+## Forms
+
+`id` связывает подпись с видимым полем, `name` задаёт имя при отправке, а `form` связывает поле с внешней формой. При `required` нужно выбрать хотя бы одно значение. В необязательном поле крестик записывает `[]`. Его доступное имя задаёт `clearLabel`.
+
+<Description of={Stories.FormValidation} />
+
+<Canvas of={Stories.FormValidation} />
+
+`FormData.getAll(name)` возвращает по одной строке на значение в порядке модели. Пустой массив и выключенное поле не добавляют записей. Объекты по умолчанию отправляются как JSON. Для своего формата передайте `serializeValue(value)`. Значения, переданные извне, сохраняются и отправляются, даже если опция отсутствует в списке или стала недоступной.
+
+
+## API reference
+
+<Controls of={Stories.Default} />

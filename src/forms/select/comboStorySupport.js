@@ -1,47 +1,48 @@
 import { computed, ref } from 'vue';
+import { comboProps } from '@/select-kit/comboProps.js';
+import ComboPropsSource from '@/select-kit/comboProps.js?raw';
+import { readPropDescriptions } from './storyPropDescriptions.js';
 import { SIZE_CHOICES } from '@/select-kit/constants.js';
 
 export const storyDescription = story => ({ docs: { description: { story } } });
 
+const sharedDescriptions = readPropDescriptions(ComboPropsSource);
+const controlTypes = new Map([[Boolean, 'boolean'], [Function, 'function']]);
+const sharedProps = Object.fromEntries(Object.entries(comboProps).map(([name, prop]) => {
+	const type = controlTypes.get(prop.type ?? prop);
+	return [name, { ...sharedDescriptions[name], ...(type && { type }) }];
+}));
+
 export const comboArgTypes = {
-	query: { control: 'text', description: 'Текст поиска. При закрытии списка сбрасывается.' },
-	open: { control: 'boolean', description: 'Управляет открытием списка через `v-model:open`.' },
+	...sharedProps,
+	query: {
+		type: 'string',
+		table: { category: 'props', type: { summary: 'string' }, defaultValue: { summary: "''" } },
+	},
+	open: {
+		control: 'boolean',
+		table: { category: 'props', type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+	},
 	requestHandler: {
-		description: 'Загружает страницу по `(query, page, { signal })`. Возвращает `{ options, hasNext }` или `null`, чтобы скрыть список. Нумерация страниц начинается с 1.',
-		control: false,
+		...sharedProps.requestHandler,
+		table: { category: 'props', type: { summary: 'Function' } },
 	},
-	id: { description: 'ID поля поиска. Позволяет связать его с внешним `<label for>`.' },
-	filterInputID: { description: 'Альтернативный ID поля поиска. Если задан `id`, используется он.' },
-	name: { description: 'Имя, под которым выбранное значение отправляется с HTML-формой.' },
-	form: { description: 'ID HTML-формы, с которой связано поле.' },
-	required: { control: 'boolean', description: 'Требует выбрать опцию для отправки формы и скрывает кнопку очистки.' },
-	disabled: { control: 'boolean', description: 'Отключает поле и исключает его значение из отправки формы.' },
-	error: { control: 'boolean', description: 'Включает оформление поля с ошибкой.' },
-	placeholderLabel: { description: 'Подсказка в закрытом поле, пока ничего не выбрано.' },
-	placeholderFilter: { description: 'Подсказка в пустом поле поиска при открытии списка.' },
-	size: { description: 'Размер поля.', options: SIZE_CHOICES, control: 'select' },
-	texts: {
-		description: 'Переопределяет тексты интерфейса. Поддерживаются `noOptions`, `loading`, `requestError`, `retry`, `loadMore`, `clearButtonAriaLabel` и `clearButtonTitle`.',
+	size: {
+		...sharedProps.size,
+		options: SIZE_CHOICES,
+		control: 'select',
+		table: { type: { summary: "'s' | 'm' | 'xl'" } },
 	},
-	dropdownClass: { description: 'Дополнительные CSS-классы выпадающей панели.' },
-	teleportTo: { description: 'CSS-селектор или DOM-элемент для монтирования панели. По умолчанию `body`.' },
-	isValueEqual: {
-		description: 'Функция сравнения значений. Используется при определении выбранной строки и объединении страниц.',
-		control: false,
-	},
-	serializeValue: {
-		description: 'Преобразует выбранное значение в строку для HTML-формы. Объекты по умолчанию отправляются как JSON.',
-		control: false,
-	},
+	class: { description: 'CSS-классы внешнего контейнера.', table: { category: 'attributes' } },
 	style: { description: 'Стили внешнего контейнера.', table: { category: 'attributes' } },
 	'update:modelValue': {
-		description: 'Передаёт новое значение при выборе или очистке.',
+		description: 'Передаёт новое значение при выборе, очистке или сбросе формы.',
 		action: 'update:modelValue',
 		control: false,
 		table: { category: 'events' },
 	},
 	'update:query': {
-		description: 'Передаёт новый текст поиска.',
+		description: 'Передаёт новый текст поиска, включая сброс при закрытии.',
 		action: 'update:query',
 		control: false,
 		table: { category: 'events' },
@@ -51,6 +52,30 @@ export const comboArgTypes = {
 		action: 'update:open',
 		control: false,
 		table: { category: 'events' },
+	},
+	'option-label': {
+		name: '#option-label',
+		description: 'Заменяет содержимое строки. Поле `value` содержит текущее значение `v-model`.',
+		control: false,
+		table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group, value }' } },
+	},
+	'expose:open': {
+		name: 'open()',
+		description: 'Открывает панель, если поле доступно.',
+		control: false,
+		table: { category: 'expose', type: { summary: '() => void' } },
+	},
+	close: {
+		name: 'close()',
+		description: 'Закрывает панель и сбрасывает текст поиска.',
+		control: false,
+		table: { category: 'expose', type: { summary: '() => void' } },
+	},
+	focus: {
+		name: 'focus()',
+		description: 'Переводит фокус в поле ввода без открытия панели.',
+		control: false,
+		table: { category: 'expose', type: { summary: '() => void' } },
 	},
 };
 

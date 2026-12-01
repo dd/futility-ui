@@ -2,7 +2,8 @@ import { computed, ref } from 'vue';
 
 import { comboArgTypes, makeComboAppearanceStories, storyDescription } from '../comboStorySupport.js';
 import FSelectCombo from './index.vue';
-import Readme from './README.md?raw';
+import ComponentSource from './index.vue?raw';
+import { readPropDescriptions } from '../storyPropDescriptions.js';
 import { makeRenderer } from '@/sb.stuff.js';
 import { createLocalHandlers } from '../requestHandlers/index.js';
 
@@ -13,25 +14,21 @@ const cities = [
 	{ value: 3, label: 'Rome', disabled: true },
 ];
 
+const modelDescriptions = readPropDescriptions(ComponentSource);
+
 export default {
 	title: 'Forms/Select/FSelectCombo',
 	component: FSelectCombo,
-	tags: ['autodocs'],
-	parameters: {
-		layout: 'centered',
-		docs: { description: { component: Readme.replace(/^# .+\n/, '') } },
-	},
+	parameters: { layout: 'centered' },
 	render: makeRenderer(['modelValue', 'query', 'open']),
 	args: { modelValue: null, query: '', open: false, ...createLocalHandlers({ options: cities }), style: 'width: 300px', dropdownClass: 'sbfui-select-panel' },
 	argTypes: {
 		...comboArgTypes,
-		modelValue: { description: 'Значение выбранной опции. `null` означает, что ничего не выбрано.' },
-		requestCurrentHandler: {
-			description: 'Восстанавливает опцию для заданного значения по `(value, { signal })`, если её ещё нет среди загруженных результатов.',
-			control: false,
-		},
-		selectedFirst: {
-			description: 'При пустом поиске показывает известную выбранную опцию первой. Если та же опция загружается позже, обновляет верхнюю строку. При вводе запроса сохраняется порядок хендлера.',
+		query: { ...comboArgTypes.query, ...modelDescriptions.query },
+		open: { ...comboArgTypes.open, ...modelDescriptions.open },
+		modelValue: {
+			...modelDescriptions.modelValue,
+			table: { category: 'props', type: { summary: 'unknown' }, defaultValue: { summary: 'null' } },
 		},
 		'update:option': {
 			description: 'Передаёт данные текущей опции при их изменении. При очистке передаёт `null`.',
@@ -69,7 +66,7 @@ const waitForResponse = async (delay, signal) => {
 };
 
 export const Paged = {
-	parameters: storyDescription('Прокрутите список до конца или нажмите Load more. Следующая страница добавляется к уже видимым опциям. Warsaw показана первой по данным requestCurrentHandler. После догрузки она остаётся единственной строкой.'),
+	parameters: storyDescription('Прокрутите список до конца или нажмите Load more. Warsaw уже показана первой. После догрузки она остаётся наверху и появляется в списке только один раз.'),
 	args: {
 		dropdownClass: ['sbfui-select-panel', 'sbfui-combo-paged'],
 		requestHandler: async (query, page, { signal }) => {

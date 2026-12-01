@@ -1,0 +1,89 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FMultiSelectCombo.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FMultiSelectCombo
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Search and selection
+
+### Local options
+
+Опции возвращает `requestHandler`. Для локального массива можно использовать `createLocalHandlers({ options, multiple: true })`. Готовые фабрики описаны на странице [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs).
+
+<Description of={Stories.Local} />
+
+<Canvas of={Stories.Local} />
+
+Клик по строке или Enter переключает отметку. Фокус остаётся в поле ввода, где пробел вводит символ поиска. Escape и Tab закрывают список и сбрасывают запрос.
+
+
+### Remote options and preselected values
+
+`requestHandler` получает текст поиска, номер страницы и `AbortSignal`. Результаты догружаются при прокрутке, по кнопке **Load more** или по стрелке вниз на последней доступной строке. Примеры загрузки и повторного запроса доступны на странице [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs#loading-and-pagination).
+
+Пока подписи выбранных значений неизвестны, поле показывает сами значения. `requestCurrentHandler` получает их одним массивом и возвращает найденные опции в любом порядке. Загруженные подписи сохраняются при поиске и закрытии списка.
+
+<Description of={Stories.Remote} />
+
+<Canvas of={Stories.Remote} />
+
+
+### Selected first
+
+При пустой строке поиска `selectedFirst` поднимает известные опции, выбранные на момент открытия панели. Отметки обновляются сразу, а порядок пересчитывается при следующем открытии. При вводе запроса строки следуют порядку выдачи хендлера.
+
+<Description of={Stories.SelectedFirst} />
+
+<Canvas of={Stories.SelectedFirst} />
+
+
+### Selection summary
+
+Поле показывает до трёх подписей. Для четырёх и более опций используется счётчик `Selected: N`. Его текст можно изменить через `formatCount(count)`.
+
+<Description of={Stories.SelectionSummary} />
+
+<Canvas of={Stories.SelectionSummary} />
+
+
+## Appearance
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Forms
+
+При `required` форма требует хотя бы одну выбранную опцию. Крестик в необязательном поле очищает весь выбор. `FormData.getAll(name)` возвращает значения в порядке модели. Формат каждой записи можно задать через `serializeValue(value)`.
+
+<Description of={Stories.FormValidation} />
+
+<Canvas of={Stories.FormValidation} />
+
+
+## API reference
+
+<Controls of={Stories.Local} />

@@ -1,47 +1,11 @@
-import React from 'react';
-import { Title, Primary, Controls, Stories, Markdown, Subtitle, Description } from '@storybook/addon-docs/blocks';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
 import { makeRenderer, makeUpdateArg } from '@/sb.stuff.js';
 import FSelect from '.';
+import ComponentSource from './index.vue?raw';
+import { readPropDescriptions } from '../storyPropDescriptions.js';
 import { SIZE_CHOICES } from './constants';
-
-
-const usage = `
-\`FSelect\` is a styled wrapper around the native \`<select>\` element.
-
-### Usage
-
-Import the component:
-
-\`\`\`js
-import { FSelect } from 'futility-ui'
-// or
-import FSelect from 'futility-ui/forms/select/FSelect'
-\`\`\`
-
-Use it in your template:
-
-\`\`\`html
-<FSelect
-	v-model="value"
-	name="fselect-1"
-	:optionList="[
-		{ value: 'opt1', label: 'Option 1' },
-		...
-	]"
-/>
-\`\`\`
-
-That's it!
-`;
-
-const ending = `
-### TODO
-
-* Consider a custom desktop dropdown while preserving the native picker on mobile
-`;
 
 
 const OPTIONS_EXAMPLE = [
@@ -90,64 +54,44 @@ const OPTIONS_EXAMPLE = [
 ];
 
 
+const modelDescriptions = readPropDescriptions(ComponentSource);
+
 export default {
 	title: 'Forms/Select/FSelect',
 	component: FSelect,
-	tags: [ 'autodocs' ],
-	parameters: {
-		layout: 'centered',
-		docs: {
-			description: {
-				component: usage,
-			},
-			page: () => (
-				<>
-					<Title />
-					<Subtitle />
-					<Description />
-					<Primary />
-					<Controls />
-					<Stories includePrimary={false} title={null} />
-					<Markdown children={ending} />
-				</>
-			),
-		},
-	},
+	parameters: { layout: 'centered' },
 	argTypes: {
 		modelValue: {
-			type: 'string',
-			description: 'Current selected value.',
-			table: {
-				category: 'props',
-				type: { summary: 'text | number | boolean' },
-			},
+			...modelDescriptions.modelValue,
+			table: { category: 'props', type: { summary: 'unknown' }, defaultValue: { summary: 'null' } },
 		},
-		disabled: {
-			control: 'boolean',
-			description: 'Whether the select is disabled.',
-			table: {
-				category: 'props',
-				type: { summary: 'boolean' },
-			},
+		emptyOptionValue: {
+			table: { type: { summary: 'unknown' } },
 		},
 		size: {
 			options: SIZE_CHOICES,
 			control: 'select',
-			table: {
-				category: 'props',
-				type: { summary: 'text' },
-			},
+			table: { type: { summary: "'s' | 'm' | 'xl'" } },
 		},
-		// EVENTS
+		id: { description: 'ID нативного поля для связи с `<label for>`.', table: { category: 'attributes', type: { summary: 'string' } } },
+		name: { description: 'Имя поля при отправке HTML-формы.', table: { category: 'attributes', type: { summary: 'string' } } },
+		form: { description: 'ID связанной HTML-формы.', table: { category: 'attributes', type: { summary: 'string' } } },
+		disabled: {
+			type: 'boolean',
+			description: 'Блокирует выбор и исключает поле из отправки формы.',
+			table: { category: 'attributes', type: { summary: 'boolean' } },
+		},
+		required: {
+			type: 'boolean',
+			description: 'Включает браузерную проверку обязательности.',
+			table: { category: 'attributes', type: { summary: 'boolean' } },
+		},
+		class: { description: 'CSS-классы внешнего контейнера.', table: { category: 'attributes' } },
 		'update:modelValue': {
 			action: 'update:modelValue',
-			description: 'Emitted when the selected value changes.',
+			description: 'Передаёт выбранное значение при изменении поля.',
 			control: false,
-			table: {
-				category: 'events',
-				type: { summary: null },
-				defaultValue: { summary: null },
-			},
+			table: { category: 'events', type: { summary: '(value: unknown)' } },
 		},
 	},
 	render: makeRenderer([ 'modelValue' ]),

@@ -145,89 +145,97 @@ defineOptions({
 	inheritAttrs: false,
 });
 
+/** Выбранные значения в порядке выбора. Пустой выбор представлен массивом []. */
 const model = defineModel({
 	type: Array,
 	default: () => [],
 });
 
+/** Управляет выпадающей панелью через v-model:open. */
 const isOpen = defineModel('open', {
 	type: Boolean,
 	default: false,
 });
 
 const props = defineProps({
-	/** Options in `{ value, label, disabled? }` format or `{ key?, label, options }` groups. */
+	/** Отдельные опции { value, label, disabled? } или группы { key?, label, options }. */
 	optionList: {
 		type: Array,
 		default: () => [],
 	},
 
-	/** Text displayed when nothing is selected. */
+	/** Подсказка, когда ничего не выбрано. */
 	placeholder: {
 		type: String,
 		default: 'Select…',
 	},
 
-	/**
-	 * Use the system picker (native `<select>`) on touch devices.
-	 * Turn off when options need custom rendering (`#option`, `optionComponent`):
-	 * the native picker shows plain labels only.
-	 */
+	/** Открывает системный список на устройствах с основным сенсорным вводом. */
 	nativeOnMobile: {
 		type: Boolean,
 		default: true,
 	},
 
-	/** Native form field name. */
+	/** Имя, под которым форма отправляет каждое выбранное значение. */
 	name: String,
+	/** ID HTML-формы, с которой связано поле. */
 	form: String,
 
+	/** Доступное имя и подсказка кнопки очистки. */
 	clearLabel: { type: String, default: 'Clear selection' },
 
-	/** ID applied to the interactive element (button or native select). */
+	/** ID видимого контрола для связи с внешней меткой. */
 	id: String,
 
-	/** Control size. */
+	/** Размер поля. */
 	size: {
 		type: String,
 		default: 'm',
 		validator: (size) => SIZE_CHOICES.includes(size),
 	},
 
+	/** Отключает поле и исключает его значения из отправки формы. */
 	disabled: Boolean,
+	/** Требует хотя бы один выбор для отправки формы и скрывает кнопку очистки. */
 	required: Boolean,
+	/** Включает оформление поля с ошибкой. */
 	error: Boolean,
 
-	/** Visual density of option rows and group labels. */
+	/** Плотность строк и заголовков групп в панели. */
 	density: {
 		type: String,
 		default: 'default',
 		validator: (density) => [ 'default', 'compact' ].includes(density),
 	},
 
+	/** Текст пустого списка при выключенной загрузке. */
 	emptyText: {
 		type: String,
 		default: 'No options',
 	},
 
+	/** Сравнивает значения, например по ID объекта. */
 	isValueEqual: {
 		type: Function,
 		default: isSelectValueEqual,
 	},
+	/** Возвращает ключ строки по опции и её индексу. */
 	getOptionKey: {
 		type: Function,
 		default: defaultGetOptionKey,
 	},
+	/** Возвращает ключ группы по группе и её индексу. */
 	getGroupKey: {
 		type: Function,
 		default: defaultGetGroupKey,
 	},
+	/** Компонент содержимого строки. Слот option имеет приоритет. */
 	optionComponent: {
 		type: [ Object, Function, String ],
 		default: null,
 	},
 
-	/** Converts the selected value to the string submitted by the native select. */
+	/** Преобразует одно выбранное значение в строку для HTML-формы. */
 	serializeValue: {
 		type: Function,
 		default: (value) => {
@@ -236,38 +244,41 @@ const props = defineProps({
 		},
 	},
 
+	/** Добавляет CSS-классы выпадающей панели. */
 	dropdownClass: {
 		type: [ String, Array, Object ],
 		default: null,
 	},
+	/** Предпочтительная позиция панели относительно поля. */
 	placement: {
 		type: String,
 		default: 'bottom-start',
 	},
+	/** Расстояние между полем и панелью в пикселях. */
 	offset: {
 		type: Number,
 		default: 8,
 	},
+	/** CSS-селектор или DOM-элемент для монтирования панели. */
 	teleportTo: {
 		type: [ String, Object ],
 		default: 'body',
 	},
 
-	/** Pin the values selected when the popup opens. */
+	/** При открытии поднимает выбранные опции наверх. Порядок сохраняется до следующего открытия. */
 	selectedFirst: Boolean,
-	/** Summary for four or more selections. */
+	/** Форматирует счётчик при выборе четырёх и более опций. */
 	formatCount: { type: Function, default: count => `Selected: ${count}` },
 
+	/** Показывает статус загрузки в панели. */
 	loading: Boolean,
+	/** Текст статуса загрузки. */
 	loadingText: {
 		type: String,
 		default: 'Loading…',
 	},
 
-	/**
-	 * Formats the closed-state value.
-	 * Receives `(selectedOptions, selectedValues)`.
-	 */
+	/** Форматирует подпись поля по выбранным опциям и значениям. */
 	valueFormatter: {
 		type: Function,
 		default: null,

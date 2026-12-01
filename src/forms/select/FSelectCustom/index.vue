@@ -141,92 +141,102 @@ defineOptions({
 	inheritAttrs: false,
 });
 
+/** Выбранное значение. */
 const model = defineModel({
 	default: null,
 });
 
+/** Состояние панели. Связывается через `v-model:open`. */
 const isOpen = defineModel('open', {
 	type: Boolean,
 	default: false,
 });
 
 const props = defineProps({
-	/** Options in `{ value, label, disabled? }` format or `{ key?, label, options }` groups. */
+	/** Опции и группы в порядке отображения. */
 	optionList: {
 		type: Array,
 		default: () => [],
 	},
 
-	/** Text displayed when nothing is selected. */
+	/** Подсказка в поле без выбранной опции. */
 	placeholder: {
 		type: String,
 		default: 'Select…',
 	},
 
-	/**
-	 * Use the system picker (native `<select>`) on touch devices.
-	 * Turn off when options need custom rendering (`#option`, `optionComponent`):
-	 * the native picker shows plain labels only.
-	 */
+	/** Включает системный список при основном указателе типа `coarse`. */
 	nativeOnMobile: {
 		type: Boolean,
 		default: true,
 	},
 
-	/** Native form field name. */
+	/** Имя поля при отправке HTML-формы. */
 	name: String,
+	/** ID связанной HTML-формы. */
 	form: String,
 
-	/** Adds an explicit, valid empty option to the list. */
+	/** Добавляет отдельную пустую опцию, допустимую и в обязательном поле. */
 	allowEmpty: Boolean,
+	/** Значение пустой опции. Оно же записывается при очистке. */
 	emptyOptionValue: { default: null },
+	/** Подпись отдельной пустой опции. */
 	emptyOptionLabel: { type: String, default: '---' },
+	/** Доступное имя кнопки очистки. */
 	clearLabel: { type: String, default: 'Clear selection' },
 
-	/** ID applied to the interactive element (button or native select). */
+	/** ID кнопки или нативного поля для связи с `<label for>`. */
 	id: String,
 
-	/** Control size. */
+	/** Размер поля. */
 	size: {
 		type: String,
 		default: 'm',
 		validator: (size) => SIZE_CHOICES.includes(size),
 	},
 
+	/** Блокирует выбор и исключает поле из отправки формы. */
 	disabled: Boolean,
+	/** Требует выбора для отправки формы и скрывает кнопку очистки. */
 	required: Boolean,
+	/** Включает оформление поля с ошибкой. */
 	error: Boolean,
 
-	/** Visual density of option rows and group labels. */
+	/** Плотность строк и заголовков групп в панели. */
 	density: {
 		type: String,
 		default: 'default',
 		validator: (density) => [ 'default', 'compact' ].includes(density),
 	},
 
+	/** Сообщение при отсутствии опций. */
 	emptyText: {
 		type: String,
 		default: 'No options',
 	},
 
+	/** Функция сравнения значения модели со значениями опций. */
 	isValueEqual: {
 		type: Function,
 		default: isSelectValueEqual,
 	},
+	/** Возвращает стабильный ключ строки опции. */
 	getOptionKey: {
 		type: Function,
 		default: defaultGetOptionKey,
 	},
+	/** Возвращает стабильный ключ группы. */
 	getGroupKey: {
 		type: Function,
 		default: defaultGetGroupKey,
 	},
+	/** Компонент для содержимого строки в выпадающей панели. */
 	optionComponent: {
 		type: [ Object, Function, String ],
 		default: null,
 	},
 
-	/** Converts the selected value to the string submitted by the native select. */
+	/** Преобразует значение в строку для HTML-формы. */
 	serializeValue: {
 		type: Function,
 		default: (value) => {
@@ -235,18 +245,22 @@ const props = defineProps({
 		},
 	},
 
+	/** Дополнительные CSS-классы выпадающей панели. */
 	dropdownClass: {
 		type: [ String, Array, Object ],
 		default: null,
 	},
+	/** Предпочтительное положение панели относительно кнопки. */
 	placement: {
 		type: String,
 		default: 'bottom-start',
 	},
+	/** Расстояние между кнопкой и панелью в пикселях. */
 	offset: {
 		type: Number,
 		default: 8,
 	},
+	/** Селектор или DOM-элемент для монтирования панели. */
 	teleportTo: {
 		type: [ String, Object ],
 		default: 'body',
