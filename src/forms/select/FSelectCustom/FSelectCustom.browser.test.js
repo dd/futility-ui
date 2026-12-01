@@ -28,6 +28,7 @@ before(async () => {
 				import FSelectCustom from '/src/forms/select/FSelectCustom/index.vue';
 				import FSelectCombo from '/src/forms/select/FSelectCombo/index.vue';
 				import FMultiSelectCombo from '/src/forms/select/FMultiSelectCombo/index.vue';
+				import FInputAutocomplete from '/src/forms/FInputAutocomplete/index.vue';
 				import { createLocalHandlers } from '/src/forms/select/requestHandlers/index.js';
 				import FMultiSelect from '/src/forms/select/FMultiSelect/index.vue';
 				import FSelectDropdown from '/src/select-kit/FSelectDropdown.vue';
@@ -64,14 +65,16 @@ before(async () => {
 				window.mountSelect = async (props = {}, modal = false, multiple = false) => {
 					app?.unmount();
 					const multiCombo = multiple === 'multi-combo';
-					const value = ref(props.modelValue ?? (multiple === true || multiCombo ? [] : null));
+					const autocomplete = multiple === 'autocomplete';
+					const value = ref(props.modelValue ?? (multiple === true || multiCombo ? [] : autocomplete ? '' : null));
 					const { localOptions, ...widgetProps } = props;
 					const config = ref(widgetProps);
-					const sourceProps = multiple === 'combo' || multiCombo
+					const sourceProps = multiple === 'combo' || multiCombo || autocomplete
 						? (localOptions ? createLocalHandlers({ options: localOptions, multiple: multiCombo }) : { requestHandler: () => ({ options: [], hasNext: false }) })
 						: { optionList: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }] };
 					const widget = ref();
 					let submitCount = 0;
+					let selectedSuggestion;
 					window.setProps = async (patch) => { Object.assign(config.value, patch); await nextTick(); };
 					window.setOptionDisabled = async (index, disabled) => {
 						config.value.optionList[index].disabled = disabled;
@@ -79,6 +82,7 @@ before(async () => {
 					};
 					window.setValue = async (next) => { value.value = next; await nextTick(); };
 					window.getValue = () => value.value;
+					window.getSelectedSuggestion = () => selectedSuggestion;
 					window.getSubmitCount = () => submitCount;
 					window.focusSelect = () => widget.value.focus();
 					const modalOpen = ref(true);
@@ -88,11 +92,12 @@ before(async () => {
 						event.preventDefault();
 						submitCount += 1;
 					};
-					const Component = multiCombo ? FMultiSelectCombo : multiple === 'combo' ? FSelectCombo : multiple ? FMultiSelect : FSelectCustom;
+					const Component = autocomplete ? FInputAutocomplete : multiCombo ? FMultiSelectCombo : multiple === 'combo' ? FSelectCombo : multiple ? FMultiSelect : FSelectCustom;
 					const renderForm = () => h('form', { id: 'test-form', onSubmit }, [
 						renderControl.value && h(Component, {
 							...sourceProps,
-							name: 'choice', nativeOnMobile: false, ...config.value, ref: widget,
+							name: 'choice', ...(!autocomplete && { nativeOnMobile: false }), ...config.value, ref: widget,
+							...(autocomplete && { onSelect: option => { selectedSuggestion = option; } }),
 							modelValue: value.value, 'onUpdate:modelValue': next => value.value = next }),
 						h('button', { type: 'submit' }, 'Submit'),
 						h('button', { type: 'reset' }, 'Reset'),
@@ -989,4 +994,71 @@ test('multi-combo selectedFirst only reorders changed selections on reopening', 
 	await input.click();
 	await page.getByRole('option', { name: 'Berlin', exact: true }).waitFor();
 	assert.deepEqual(await rows.allTextContents(), ['✓Bern', '✓Berlin']);
+});
+
+
+// A nonempty text value submits without selecting a suggestion and resets to the initial string.
+test('text autocomplete submits arbitrary text through the visible input', async t => {
+	const page = await fixture(t, { required: true }, false, false, 'autocomplete');
+	const input = page.getByRole('combobox');
+	await page.getByRole('button', { name: 'Submit' }).click();
+	assert.equal(await page.evaluate(() => window.getSubmitCount()), 0);
+	assert.equal(await page.locator('select, input[type="hidden"]').count(), 0);
+	await input.fill('A city outside the catalog');
+	assert.equal(await page.evaluate(() => window.getValue()), 'A city outside the catalog');
+	await input.press('Enter');
+	assert.equal(await page.evaluate(() => window.getSubmitCount()), 1);
+	assert.equal(await page.evaluate(() => new FormData(document.querySelector('form')).get('choice')), 'A city outside the catalog');
+	await page.getByRole('button', { name: 'Reset' }).click();
+	await page.waitForFunction(() => window.getValue() === '');
+	assert.equal(await input.inputValue(), '');
+});
+
+// Selecting a suggestion inserts its label, emits the option and retains DOM focus.
+test('text autocomplete inserts a string instead of the suggestion ID', async t => {
+	const page = await fixture(t, {
+		localOptions: [{ value: 0, label: 'Berlin' }, { value: 1, label: 'Bern', disabled: true }],
+	}, false, false, 'autocomplete');
+	const input = page.getByRole('combobox');
+	await input.fill('ber');
+	await page.getByRole('option', { name: 'Berlin' }).waitFor();
+	await input.press('ArrowDown');
+	await input.press('Enter');
+	assert.equal(await input.inputValue(), 'Berlin');
+	assert.equal(await page.evaluate(() => window.getValue()), 'Berlin');
+	assert.deepEqual(await page.evaluate(() => window.getSelectedSuggestion()), { value: 0, label: 'Berlin' });
+	assert.ok(await input.evaluate(el => el === document.activeElement));
+	await input.fill('Free text');
+	await input.press('Escape');
+	assert.equal(await input.inputValue(), 'Free text');
+	await page.getByRole('listbox').waitFor({ state: 'hidden' });
+});
+
+// Editing while a request is pending invalidates that response even if the handler ignores abort.
+test('text autocomplete drops stale suggestions and allows keyboard pagination', async t => {
+	const page = await fixture(t, {}, false, false, 'autocomplete');
+	await page.evaluate(() => {
+		window.requests = [];
+		return window.setProps({
+			requestHandler: (text, page, { signal }) => new Promise(resolve => window.requests.push({ text, page, signal, resolve })),
+		});
+	});
+	const input = page.getByRole('combobox');
+	await input.fill('old');
+	await input.fill('recent');
+	await page.evaluate(() => {
+		const old = window.requests.find(request => request.text === 'old');
+		if (!old.signal.aborted) throw new Error('Expected old query to be cancelled');
+		window.requests.find(request => request.text === 'recent').resolve({ options: [{ value: 1, label: 'Recent' }], hasNext: true });
+		old.resolve({ options: [{ value: 2, label: 'Stale' }], hasNext: false });
+	});
+	await page.getByRole('option', { name: 'Recent' }).waitFor();
+	await input.press('ArrowDown');
+	await input.press('ArrowDown');
+	await page.waitForFunction(() => window.requests.some(request => request.page === 2));
+	await page.evaluate(() => window.requests.find(request => request.page === 2).resolve({
+		options: [{ value: 3, label: 'Also recent' }], hasNext: false,
+	}));
+	await page.getByRole('option', { name: 'Also recent' }).waitFor();
+	assert.deepEqual(await page.getByRole('option').allTextContents(), ['Recent', 'Also recent']);
 });

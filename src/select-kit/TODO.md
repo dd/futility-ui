@@ -12,10 +12,10 @@
 | `FInputAutocomplete` | текстовое поле с подсказками; значение — свободная строка |
 | `FTagInput` | теги, можно создавать новые значения |
 
-- [ ] Вынести из `FInputAutocomplete` запросы (отмена, страницы, `hasNext`, подпись текущего значения) в общую композицию без смены поведения. Это фаза 3 из [заметки о миграции](../forms/FInputAutocomplete/SELECT_DROPDOWN_MIGRATION.md), она идёт первой.
+- [x] Переиспользовать в Combo и `FInputAutocomplete` загрузку страниц с отменой запросов, клавиатурную навигацию и статусы списка.
 - [x] Реализовать поиск, выбор и работу с формой в [FSelectCombo](../forms/select/FSelectCombo/README.md). Компонент использует `useOptionSource` для постраничного поиска и `useResolvedOptions` для подписи выбранного значения.
-- [ ] Собрать `FSelectCombo` на ките с теми же пропсами, что у нынешнего `FInputAutocomplete` (`requestHandler`, `requestCurrentHandler`, `placeholder-label`, `placeholder-filter`, `createLocalHandlers`): миграция должна сводиться к переименованию. Заодно уходят проблемы старого виджета: `key` и `id` строк по `option.value`, `has-value` для `0` и `false`, `role="searchbox"` вместо `combobox`, `required` на `<input type="hidden">` (браузер его не проверяет), только примитивные значения.
-- [ ] Только после этого превратить `FInputAutocomplete` в текстовое поле с подсказками: значение — строка, без `requestCurrentHandler` и скрытого поля. Это ломающее изменение (версия 0.x): записать в changelog, что прежнее поведение теперь у `FSelectCombo`.
+- [x] Реализовать `FInputAutocomplete` как текстовое поле с подсказками.
+- [ ] Перевести встроенный виджет `autocomplete` в `FGenericForm` на `FSelectCombo`. Проверить сохранение ID в модели, разрешение начальной подписи, связь с меткой поля и прохождение настроек из meta. [План миграции](../forms/FInputAutocomplete/SELECT_DROPDOWN_MIGRATION.md)
 - [x] Реализовать `FMultiSelectCombo` на общей композиции запросов с пакетным восстановлением подписей. Документация: [FMultiSelectCombo/README.md](../forms/select/FMultiSelectCombo/README.md) (бывший `FMultiAutocomplete`).
 - [x] Подключить источник данных к обоим Combo через `requestHandler` и, при необходимости, `requestCurrentHandler`. Хендлеры получают параметры поиска или значения для восстановления подписей.
 - [ ] Подготовить отдельную фабрику хендлеров для Django REST Framework на базе идей из [`createRestHandlers`](../forms/select/requestHandlers/index.js). Приложение передаёт настроенный HTTP-клиент (например, экземпляр Axios), endpoint и преобразование записи в опцию. Адаптер строит запросы, передаёт сигнал отмены и переводит ответ DRF в контракт Combo. Адаптеры для других API смогут реализовать тот же контракт.

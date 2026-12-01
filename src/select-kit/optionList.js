@@ -39,6 +39,30 @@ export function promoteOptions(optionList, matches) {
 }
 
 
+/** Append a page, deduplicating values and merging groups with the same key. */
+export function mergeOptionPages(previous, page, isEqual) {
+	const seen = flattenOptionList(previous);
+	const unique = option => {
+		if (seen.some(item => isEqual(item.value, option.value))) return false;
+		seen.push(option);
+		return true;
+	};
+	const items = [...previous];
+	for (const item of page) {
+		if (!isOptionGroup(item)) {
+			if (unique(item)) items.push(item);
+			continue;
+		}
+		const options = item.options.filter(unique);
+		if (!options.length) continue;
+		const index = item.key == null ? -1 : items.findIndex(group => isOptionGroup(group) && group.key === item.key);
+		if (index < 0) items.push({ ...item, options });
+		else items[index] = { ...items[index], options: [...items[index].options, ...options] };
+	}
+	return items;
+}
+
+
 /** Uses the value as the row key, including null for an explicit empty option. */
 export const defaultGetOptionKey = (option) => option.value;
 

@@ -1,3 +1,7 @@
+# Unreleased
+
+- `FInputAutocomplete` now stores the editable text in `v-model`. Use `FSelectCombo` for fields that store the value of a selected option.
+
 # v0.7.1 (Sat May 09 2026)
 
 #### 🐛 Bug Fix

@@ -55,18 +55,9 @@
 			<template v-if="$slots['option-label']" #option="slotProps">
 				<slot name="option-label" v-bind="slotProps" :value="model" />
 			</template>
-			<template v-if="requestError || hasNext" #after-options>
-				<div class="fui-select-combo-status">
-					<template v-if="requestError">
-						<span class="fui-select-combo-request-error" role="status">
-							{{ texts.requestError ?? (flatOptions.length ? 'Could not load more options' : 'Could not load options') }}
-						</span>
-						<button type="button" @click="retry">{{ texts.retry ?? 'Retry' }}</button>
-					</template>
-					<button v-else type="button" :disabled="loadingPage != null" @click="loadNext">
-						{{ loadingPage ? (texts.loading ?? 'Loading…') : (texts.loadMore ?? 'Load more') }}
-					</button>
-				</div>
+			<template #after-options>
+				<FOptionLoadStatus :error="!!requestError" :has-options="!!flatOptions.length" :has-next="hasNext"
+					:loading="loadingPage != null" :texts="texts" @retry="retry" @load-more="loadNext" />
 			</template>
 		</FSelectDropdown>
 	</div>
@@ -75,12 +66,13 @@
 
 <script setup>
 import { computed, nextTick, ref, shallowRef, useAttrs, useId, watch, watchPostEffect } from 'vue';
+import FOptionLoadStatus from './FOptionLoadStatus.vue';
 import FSelectDropdown from '@/select-kit/FSelectDropdown.vue';
 import FSelectLabel from '@/select-kit/FSelectLabel.vue';
 import FSelectArrow from '@/select-kit/FSelectArrow.vue';
 import FSelectClear from '@/select-kit/FSelectClear.vue';
-import { defaultIsOptionDisabled, flattenOptionList, isOptionGroup, partitionOptions } from '@/select-kit/optionList.js';
-import { useListboxNavigation } from '@/select-kit/useListboxNavigation.js';
+import { defaultIsOptionDisabled, flattenOptionList, mergeOptionPages, partitionOptions } from '@/select-kit/optionList.js';
+import { useSearchListbox } from '@/select-kit/useSearchListbox.js';
 import { useOptionSource } from '@/select-kit/useOptionSource.js';
 import { useResolvedOptions } from '@/select-kit/useResolvedOptions.js';
 import { useSelectionModel } from '@/select-kit/useSelectionModel.js';
@@ -113,33 +105,11 @@ const inputAttrs = computed(() => {
 	return rest;
 });
 
-const mergeOptions = (previous, page) => {
-	const seen = flattenOptionList(previous);
-	const unique = option => {
-		if (seen.some(item => props.isValueEqual(item.value, option.value))) return false;
-		seen.push(option);
-		return true;
-	};
-	const items = [...previous];
-	for (const item of page) {
-		if (!isOptionGroup(item)) {
-			if (unique(item)) items.push(item);
-			continue;
-		}
-		const options = item.options.filter(unique);
-		if (!options.length) continue;
-		const index = item.key == null ? -1 : items.findIndex(group => isOptionGroup(group) && group.key === item.key);
-		if (index < 0) items.push({ ...item, options });
-		else items[index] = { ...items[index], options: [...items[index].options, ...options] };
-	}
-	return items;
-};
-
 const { options, loadedPage, loadingPage, hasNext, suppressed, error: requestError, loadNext, retry } = useOptionSource({
 	query,
 	handler: () => props.requestHandler,
 	enabled: () => open.value && !props.disabled,
-	mergeOptions,
+	mergeOptions: (previous, page) => mergeOptionPages(previous, page, props.isValueEqual),
 });
 const panelOpen = computed(() => open.value && !props.disabled && !suppressed.value);
 const flatOptions = computed(() => flattenOptionList(options.value));
@@ -193,9 +163,7 @@ watch(selectedOptions, (options) => {
 	if (props.multiple) emit('update:options', options);
 	else emit('update:option', options[0] ?? null);
 });
-const { highlightedIndex, highlightedOption, move, reset } = useListboxNavigation(navigationOptions, {
-	getOptionKey: option => option.value,
-});
+
 
 const openList = () => {
 	if (!props.disabled) open.value = true;
@@ -210,15 +178,6 @@ const focus = () => {
 	suppressFocusOpen = false;
 };
 const close = () => { open.value = false; };
-watch(open, value => {
-	if (!value) {
-		query.value = '';
-		reset();
-	}
-}, { flush: 'sync' });
-watch(() => props.disabled, disabled => { if (disabled) close(); });
-watch(query, reset, { flush: 'sync' });
-
 const choose = option => {
 	if (props.disabled || defaultIsOptionDisabled(option)) return;
 	if (props.multiple) {
@@ -240,36 +199,19 @@ const clear = () => {
 	close();
 	focus();
 };
-const onKeydown = event => {
-	if (event.isComposing || event.keyCode === 229) return;
-	if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-		event.preventDefault();
-		openList();
-		if (event.key === 'ArrowDown' && (hasNext.value || requestError.value)) {
-			const lastEnabledIndex = navigationOptions.value.findLastIndex(option => !defaultIsOptionDisabled(option));
-			if (highlightedIndex.value === lastEnabledIndex) {
-				if (requestError.value) void retry();
-				else void loadNext();
-				return;
-			}
-		}
-		move(event.key === 'ArrowDown' ? 1 : -1);
-	} else if (event.key === 'Enter' && panelOpen.value) {
-		event.preventDefault();
-		if (highlightedOption.value) choose(highlightedOption.value);
-		else if (requestError.value) void retry();
-		else void loadNext();
-	} else if (event.key === 'Escape' && open.value) {
-		event.preventDefault();
-		event.stopPropagation();
-		close();
-	} else if (event.key === 'Tab') {
-		close();
+const { highlightedIndex, reset, onKeydown, onScroll } = useSearchListbox({
+	options: navigationOptions, open, panelOpen, show: openList, close, choose,
+	hasNext, error: requestError, loadNext, retry,
+});
+
+watch(open, value => {
+	if (!value) {
+		query.value = '';
+		reset();
 	}
-};
-const onScroll = ({ currentTarget: panel }) => {
-	if (panel.scrollHeight - panel.scrollTop - panel.clientHeight <= 24) void loadNext();
-};
+}, { flush: 'sync' });
+watch(() => props.disabled, disabled => { if (disabled) close(); });
+watch(query, reset, { flush: 'sync' });
 
 const syncFormSelect = () => {
 	const element = formSelect.value;
