@@ -96,7 +96,7 @@ field immediately followed by a button.)
 * [x] Form row (A component that renders a form row with a label, widget, help text, and error text.)
 * [x] Control label (A component that adds a label for widgets such as checkbox, radio button, etc.)
 * [x] Generic Form
-	- [x] Add searchable selects and text autocomplete. [Migration notes](src/forms/FInputAutocomplete/SELECT_DROPDOWN_MIGRATION.md)
+	- [x] Add searchable selects and text autocomplete. [Widget metadata](src/forms/FGenericForm/README.md#selects-and-autocomplete)
 	- [ ] utils for make meta from DRF metadata
 * [x] Dropdown
 * [x] Textarea
