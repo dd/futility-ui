@@ -3,18 +3,40 @@
 
 ## Widget family
 
-| Виджеты | Назначение |
+| Widgets | Purpose |
 | --- | --- |
-| `FSelect`, `FMultiSelect` | Выбор из готового списка. Кнопка открывает список, который получает фокус для клавиатурной навигации. |
-| `FSelectCombo`, `FMultiSelectCombo` | Выбор из результатов поиска. Фокус остаётся в поле ввода, а опции загружает переданный хендлер. |
-| `FInputAutocomplete` | Свободный ввод текста с подсказками. Модель хранит текст поля. |
-| `FTagInput` | Планируемое поле для редактирования тегов и создания новых значений. |
+| `FSelect`, `FMultiSelect` | Choosing from a ready list. A button opens the list, which receives focus for keyboard navigation. |
+| `FSelectCombo`, `FMultiSelectCombo` | Choosing from search results. Focus stays in the input, and the options are loaded by the passed handler. |
+| `FInputAutocomplete` | Free text input with suggestions. The model stores the field text. |
+| `FTagInput` | A planned field for editing tags and creating new values. |
+
+
+## Review (2026-12-01)
+
+Findings from the review of the Combo widgets and `FInputAutocomplete`. Items 1 and 2 were found by reading the code and were not reproduced in a browser.
+
+### Should fix
+
+- [ ] **A new function passed as `requestHandler` resets the open list.** `useOptionSource` watches the identity of the handler, so `:request-handler="(q, p) => load(q, p)"` in a template creates a new function on every re-render of the parent. In `FMultiSelectCombo` the list is cleared and requested again after each mark, and scroll position and highlight are lost. Take the current handler at request time and reload only when `query` and `enabled` change. Add a test for a parent re-render with an inline function.
+- [ ] **`createRestHandlers` does not support multiple selection.** In `FMultiSelectCombo`, `requestCurrentHandler` receives an array of values, and the factory puts it into `detailUrl` through `encodeURIComponent`. The request finds no record, the error is swallowed, and the user sees raw values instead of labels. Add `multiple: true` (for example, `Promise.all` over `detailUrl`) and an example in `requestHandlers.stories.jsx`.
+
+### Medium
+
+- [ ] **The kit depends on a widget.** [FSelectComboControl.vue](FSelectComboControl.vue) imports `DEFAULT_TEXTS` from `../forms/FInputAutocomplete/constants.js`. Move the texts to `select-kit/constants.js` and let `FInputAutocomplete` import them from there.
+- [ ] **No debounce for remote search.** Every character starts a request immediately; the previous one is cancelled through `signal`, but the server has already received it. Debounce can be done inside the handler, but the public docs do not mention it. Describe the approach in `requestHandlers/Overview.mdx` or add a `withDebounce(handler, ms)` helper.
+
+### Minor
+
+- [ ] In the root `README.md`, section Extended, the item "Custom MultiSelect with filters" is outdated: `FMultiSelectCombo` replaced it. Remove it.
+- [ ] Add JSDoc to the `FInputAutocomplete` props (`comboProps` has it) so that Storybook shows descriptions. Move the texts `'Loading…'` and `'No suggestions'` from the template to `DEFAULT_TEXTS`.
+- [ ] In `forms/select/requestHandlers/index.js`, replace the relative import `../../../select-kit/optionList.js` with `@/select-kit/optionList.js`.
+- [ ] `FSelect` and `FMultiSelect` are ~400 lines each with repeated parts (the hidden native select, validation, the `FSelectDropdown` wiring). Not urgent; extract the shared part into a composable if a third such widget appears.
 
 
 ## Pending
 
-- [ ] Показать в сторисах `FMultiSelect` действия над и под списком через `before-options` и `after-options`, свою подпись через `valueFormatter`, свой текст счётчика через `formatCount` и замену отметки через `indicator`.
-- [ ] Сделать прокрутку списка опций отдельной от панели, чтобы действия в `before-options` и `after-options` оставались видимыми.
-- [ ] Проверить, нужен ли отдельный способ включать стандартный индикатор опции в одиночном селекте.
-- [ ] Упростить сброс подсветки при работе указателем. Сейчас `FSelectOptions` отправляет и `pointerInteraction`, и `update:highlightedIndex(-1)`.
-- [ ] Реализовать [FTagInput](../forms/FTagInput/README.md). Определить формат значения при создании тега и переиспользовать загрузку и клавиатурную навигацию подсказок.
+- [ ] Show in the `FMultiSelect` stories actions above and below the list through `before-options` and `after-options`, a custom label through `valueFormatter`, a custom counter text through `formatCount` and a replacement mark through `indicator`.
+- [ ] Make scrolling of the option list separate from the panel so that the actions in `before-options` and `after-options` stay visible.
+- [ ] Check whether a separate way to turn on the standard option indicator in a single select is needed.
+- [ ] Simplify resetting the highlight on pointer interaction. Currently `FSelectOptions` emits both `pointerInteraction` and `update:highlightedIndex(-1)`.
+- [ ] Implement [FTagInput](../forms/FTagInput/README.md); the old spec is in `docs/_drafts/07-tag-input.mdx` and must be revised first. Define the value format when a tag is created and reuse the loading and keyboard navigation of suggestions.

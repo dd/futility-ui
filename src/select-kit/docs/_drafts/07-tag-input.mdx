@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Specification 7 - `FTagInput`
 
-**Зависит от [ТЗ №1](?path=/docs/internal-select-kit-01-primitives--docs):** `FSelectCombobox` в layout `flow`, `FSelectTags`. **От [ТЗ №3](?path=/docs/internal-select-kit-03-multiselect--docs):** политика мульти. **От [ТЗ №4](?path=/docs/internal-select-kit-04-source--docs)–5:** источник подсказок.
+**Зависит от:** `FSelectComboControl` и `FSelectOptions` из select-kit, `useSelectionModel`, `useOptionSource` и обработчики запросов (`createRestHandlers`, `createLocalHandlers`). Спецификация написана до появления этих частей и требует переработки перед реализацией: упоминания `FSelectCombobox`, `FSelectTags` и `source` устарели.
 
 Идёт последним: это единственный виджет, где значения могут не приходить из источника. Если бы он шёл раньше, это исключение влияло бы на контракты всех остальных.
 
