@@ -14,25 +14,25 @@ import Readme from './README.md?raw';
 
 ### Basic selection
 
-Откройте список и выберите отдел. Выбранное значение записывается в `v-model`, панель закрывается. Стрелки перемещают подсветку, Enter подтверждает выбор, Escape возвращает фокус на кнопку.
+Open the list and choose a department. The selected value is written to `v-model` and the panel closes. The arrow keys move the highlight, Enter confirms the choice, and Escape returns focus to the button.
 
 <Canvas of={Stories.Default} />
 
 
 ### Placeholder
 
-Пока поле пустое, оно показывает подсказку. Откройте список, чтобы увидеть доступные опции.
+While the field is empty it shows a hint. Open the list to see the available options.
 
 <Canvas of={Stories.Placeholder} />
 
 
 ### Groups
 
-В `optionList` можно смешивать отдельные опции `{ value, label, disabled? }` и группы `{ key?, label, options }`. В примере опции под заголовками остаются частью общего списка для клавиатурной навигации.
+`optionList` can mix individual options `{ value, label, disabled? }` and groups `{ key?, label, options }`. In the example, the options under the headings remain part of the common list for keyboard navigation.
 
 <Canvas of={Stories.Grouped} />
 
-Публичные типы `SelectOption<T>`, `SelectOptionGroup<T>` и `SelectOptionList<T>` доступны из `futility-ui`. Проверка через `satisfies` сохраняет типы дополнительных полей, которые можно использовать при отрисовке.
+The public types `SelectOption<T>`, `SelectOptionGroup<T>` and `SelectOptionList<T>` are available from `futility-ui`. Checking with `satisfies` preserves the types of extra fields that can be used when rendering.
 
 ```ts
 import type { SelectOptionList } from 'futility-ui';
@@ -53,7 +53,7 @@ const departments = [
 
 ### Value comparison
 
-Число `1` по умолчанию совпадает со строкой `'1'`, массивы и обычные объекты сравниваются по содержимому, даты по времени. Циклические объекты требуют своей функции сравнения. Передайте `isValueEqual(a, b)`, например чтобы сравнивать объекты по ID.
+By default the number `1` matches the string `'1'`, arrays and plain objects are compared by content, and dates by time. Circular objects need their own comparison function. Pass `isValueEqual(a, b)`, for example to compare objects by ID.
 
 <Description of={Stories.ObjectValues} />
 
@@ -62,7 +62,7 @@ const departments = [
 
 ### Values missing from the list
 
-Если в модели уже есть значение, компонент сохраняет его, даже когда опция недоступна или ещё не появилась в списке. Пока подпись неизвестна, поле показывает само значение.
+If the model already holds a value, the component keeps it even when the option is unavailable or has not appeared in the list yet. While the label is unknown, the field shows the value itself.
 
 <Description of={Stories.PendingOption} />
 
@@ -96,9 +96,9 @@ const departments = [
 
 ### Option content
 
-Передайте `optionComponent` или используйте слот `option`, чтобы оформить строки списка. Для собственной подписи выбранного значения используйте слот `value`.
+Pass `optionComponent` or use the `option` slot to style list rows. For a custom label of the selected value, use the `value` slot.
 
-На устройствах с основным указателем типа `coarse` по умолчанию открывается системный список с текстовыми подписями. Передайте `:native-on-mobile="false"`, если своё оформление должно работать и на таких устройствах.
+On devices whose primary pointer is `coarse`, the system list with text labels opens by default. Pass `:native-on-mobile="false"` if your custom styling should work on such devices too.
 
 <Description of={Stories.CustomOption} />
 
@@ -109,7 +109,7 @@ const departments = [
 
 ### Clearing a selection
 
-В необязательном поле крестик записывает `emptyOptionValue`. По умолчанию это `null`.
+In an optional field the cross writes `emptyOptionValue`. By default it is `null`.
 
 <Description of={Stories.ClearValue} />
 
@@ -118,7 +118,7 @@ const departments = [
 
 ### Explicit empty option
 
-С `allowEmpty` в списке появляется отдельный пункт со значением `emptyOptionValue`. Его выбор допустим и при `required`. Если модель уже содержит это значение, пункт сразу отображается как выбранный. Значения `null`, `undefined` и значения, равные `emptyOptionValue`, зарезервированы и исключаются из обычных опций.
+With `allowEmpty`, a separate item with the value `emptyOptionValue` appears in the list. Choosing it is valid even with `required`. If the model already holds this value, the item is shown as selected right away. The values `null`, `undefined` and values equal to `emptyOptionValue` are reserved and excluded from regular options.
 
 <Description of={Stories.EmptyOption} />
 
@@ -127,20 +127,20 @@ const departments = [
 
 ### Validation and submission
 
-При `required` нужно выбрать опцию, а кнопка очистки скрыта. Значение, уже заданное извне, проходит проверку обязательности и отправляется, даже если его опция стала недоступной или исчезла из списка.
+With `required`, an option must be selected and the clear button is hidden. A value already set from outside passes the required check and is submitted even if its option has become unavailable or disappeared from the list.
 
 <Description of={Stories.FormValidation} />
 
 <Canvas of={Stories.FormValidation} />
 
-Необязательное поле без выбора отправляет сериализованное `emptyOptionValue`. По умолчанию `null` и `undefined` становятся пустой строкой, объекты отправляются как JSON, остальные значения как строки. Для своего формата передайте `serializeValue(value)`.
+An optional field without a selection submits the serialized `emptyOptionValue`. By default `null` and `undefined` become an empty string, objects are submitted as JSON, and other values as strings. Pass `serializeValue(value)` for a custom format.
 
 
 ## Migration from the native select
 
-Чтобы настроить подсказку пустого поля, передайте `placeholder`. Если в списке нужен отдельный пустой пункт, включите `allowEmpty` и задайте `emptyOptionLabel`. Такой пункт допустим и в обязательном поле.
+To customize the hint of an empty field, pass `placeholder`. If the list needs a separate empty item, turn on `allowEmpty` and set `emptyOptionLabel`. Such an item is valid even in a required field.
 
-Используйте `v-model` или событие `update:modelValue` для обработки выбора в обоих режимах. На десктопе `id` относится к кнопке, а `name` и `form` относятся к полю, которое отправляет значение. Имя `FSelectCustom` остаётся алиасом `FSelect`.
+Use `v-model` or the `update:modelValue` event to handle the selection in both modes. On desktop `id` refers to the button, while `name` and `form` refer to the field that submits the value. The name `FSelectCustom` remains an alias of `FSelect`.
 
 
 ## API reference

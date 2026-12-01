@@ -22,16 +22,16 @@ import { comboProps } from '@/select-kit/comboProps.js';
 
 defineOptions({ name: 'FSelectCombo', inheritAttrs: false });
 
-/** Значение выбранной опции. `null` означает, что ничего не выбрано. */
+/** Value of the selected option. `null` means nothing is selected. */
 const model = defineModel({ default: null });
-/** Текст поиска. При закрытии списка сбрасывается. */
+/** Search text. Reset when the list closes. */
 const query = defineModel('query', { type: String, default: '' });
-/** Состояние поиска. Связывается через `v-model:open`. */
+/** Panel open state. Bound with `v-model:open`. */
 const open = defineModel('open', { type: Boolean, default: false });
 
 const props = defineProps({
 	...comboProps,
-	/** При пустом поиске показывает известную выбранную опцию первой. Если та же опция загружается позже, обновляет верхнюю строку. При вводе запроса сохраняется порядок хендлера. */
+	/** With an empty search, shows the known selected option first. If the same option loads later, the top row is updated. While a query is typed, the handler's order is kept. */
 	selectedFirst: Boolean,
 });
 

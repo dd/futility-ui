@@ -31,7 +31,7 @@ export default {
 			table: { category: 'props', type: { summary: 'unknown' }, defaultValue: { summary: 'null' } },
 		},
 		'update:option': {
-			description: 'Передаёт данные текущей опции при их изменении. При очистке передаёт `null`.',
+			description: 'Emits the data of the current option when it changes. Emits `null` when cleared.',
 			action: 'update:option',
 			control: false,
 			table: { category: 'events' },
@@ -40,11 +40,11 @@ export default {
 };
 
 export const Local = {
-	parameters: { docs: { description: { story: 'Введите часть названия города и выберите строку стрелками и Enter.' } } },
+	parameters: { docs: { description: { story: 'Type part of a city name and choose a row with the arrow keys and Enter.' } } },
 };
 
 export const SelectedFirst = {
-	parameters: storyDescription('При пустом поиске Paris отображается первым. Введите r, чтобы увидеть исходный порядок совпадений: Belgrade, Berlin, Paris, Rome.'),
+	parameters: storyDescription('With an empty search, Paris is shown first. Type r to see the original order of matches: Belgrade, Berlin, Paris, Rome.'),
 	args: { modelValue: 2, selectedFirst: true },
 };
 
@@ -66,7 +66,7 @@ const waitForResponse = async (delay, signal) => {
 };
 
 export const Paged = {
-	parameters: storyDescription('Прокрутите список до конца или нажмите Load more. Warsaw уже показана первой. После догрузки она остаётся наверху и появляется в списке только один раз.'),
+	parameters: storyDescription('Scroll the list to the end or click Load more. Warsaw is already shown first. After more rows load, it stays on top and appears in the list only once.'),
 	args: {
 		dropdownClass: ['sbfui-select-panel', 'sbfui-combo-paged'],
 		requestHandler: async (query, page, { signal }) => {
@@ -82,7 +82,7 @@ export const Paged = {
 };
 
 export const Loading = {
-	parameters: storyDescription('Откройте поле, чтобы увидеть загрузку первой страницы. Затем введите запрос, например Ber, или слово без совпадений. Ответ приходит через 1,5 секунды.'),
+	parameters: storyDescription('Open the field to see the first page load. Then type a query such as Ber, or a word with no matches. The response arrives after 1.5 seconds.'),
 	args: {
 		requestHandler: async (query, _page, { signal }) => {
 			await waitForResponse(1500, signal);
@@ -100,7 +100,7 @@ const filterBy = (query, match) => {
 };
 
 export const ChangeRequestHandler = {
-	parameters: storyDescription('Введите lin. Режим Contains находит Berlin, а Starts with показывает пустой результат. Нажмите Alt+1 или Alt+2 в самом поле, чтобы сменить правило при открытом списке.'),
+	parameters: storyDescription('Type lin. Contains mode finds Berlin, while Starts with shows an empty result. Press Alt+1 or Alt+2 in the field itself to change the rule while the list is open.'),
 	render: args => ({
 		components: { FSelectCombo },
 		setup() {
@@ -149,6 +149,6 @@ const retryStory = (failedPage, description) => ({
 	}),
 });
 
-export const Retry = retryStory(1, 'Первый запрос завершится ошибкой. Кнопка Retry повторяет запрос и показывает результат.');
+export const Retry = retryStory(1, 'The first request fails. The Retry button repeats the request and shows the result.');
 
-export const RetryNextPage = retryStory(2, 'Нажмите Load more или стрелку вниз на последней опции. После ошибки повторите действие стрелкой вниз или кнопкой Retry.');
+export const RetryNextPage = retryStory(2, 'Click Load more or press the down arrow on the last option. After the error, repeat the action with the down arrow or the Retry button.');

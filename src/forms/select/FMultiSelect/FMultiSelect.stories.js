@@ -124,89 +124,89 @@ export default {
 			control: false,
 			table: { type: { summary: 'Component' } },
 		},
-		class: { description: 'CSS-классы внешней рамки поля.', table: { category: 'attributes' } },
-		style: { description: 'Стили внешней рамки поля.', table: { category: 'attributes' } },
+		class: { description: 'CSS classes of the outer field frame.', table: { category: 'attributes' } },
+		style: { description: 'Styles of the outer field frame.', table: { category: 'attributes' } },
 		'update:modelValue': {
-			description: 'Передаёт обновлённый массив после выбора или очистки.',
+			description: 'Emits the updated array after selection or clearing.',
 			action: 'update:modelValue',
 			control: false,
 			table: { category: 'events', type: { summary: '(values: unknown[])' } },
 		},
 		'update:open': {
-			description: 'Передаёт новое состояние открытия панели.',
+			description: 'Emits the new panel open state.',
 			action: 'update:open',
 			control: false,
 			table: { category: 'events', type: { summary: '(open: boolean)' } },
 		},
 		value: {
 			name: '#value',
-			description: 'Заменяет подпись выбранных опций или подсказку в поле.',
+			description: 'Replaces the label of the selected options or the hint in the field.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ values, options, open, clear }' } },
 		},
 		option: {
 			name: '#option',
-			description: 'Заменяет содержимое строки. Вызов toggle(option) переключает её отметку.',
+			description: 'Replaces the row content. Calling toggle(option) switches its mark.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group, toggle }' } },
 		},
 		indicator: {
 			name: '#indicator',
-			description: 'Заменяет отметку перед подписью опции.',
+			description: 'Replaces the mark before the option label.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group }' } },
 		},
 		'group-label': {
 			name: '#group-label',
-			description: 'Заменяет заголовок группы. index указывает позицию группы в отображаемом списке.',
+			description: 'Replaces the group heading. index is the position of the group in the displayed list.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ group, index }' } },
 		},
 		empty: {
 			name: '#empty',
-			description: 'Заменяет сообщение пустого списка. Слот без параметров.',
+			description: 'Replaces the empty list message. The slot has no parameters.',
 			control: false,
 			table: { category: 'slots', type: { summary: 'vnode' } },
 		},
 		'slot:loading': {
 			name: '#loading',
-			description: 'Заменяет статус загрузки. Слот без параметров.',
+			description: 'Replaces the loading status. The slot has no parameters.',
 			control: false,
 			table: { category: 'slots', type: { summary: 'vnode' } },
 		},
 		'before-options': {
 			name: '#before-options',
-			description: 'Добавляет содержимое перед списком опций, например действие «Выбрать все».',
+			description: 'Adds content before the option list, for example a "Select all" action.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ values, options, open, clear, close }' } },
 		},
 		'after-options': {
 			name: '#after-options',
-			description: 'Добавляет содержимое после списка опций, например кнопку сброса.',
+			description: 'Adds content after the option list, for example a reset button.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ values, options, open, clear, close }' } },
 		},
 		'expose:open': {
 			name: 'open()',
-			description: 'Открывает выпадающую панель и переводит фокус в список. Доступен в кастомном режиме.',
+			description: 'Opens the dropdown panel and moves focus to the list. Available in custom mode.',
 			control: false,
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 		close: {
 			name: 'close()',
-			description: 'Закрывает панель. restoreFocus: true возвращает фокус на кнопку.',
+			description: 'Closes the panel. restoreFocus: true returns focus to the button.',
 			control: false,
 			table: { category: 'expose', type: { summary: '(options?: { restoreFocus?: boolean }) => void' } },
 		},
 		focus: {
 			name: 'focus()',
-			description: 'Переводит фокус на кнопку или на нативный select.',
+			description: 'Moves focus to the button or the native select.',
 			control: false,
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 		clear: {
 			name: 'clear()',
-			description: 'Очищает включённое необязательное поле, закрывает панель и возвращает фокус.',
+			description: 'Clears an enabled optional field, closes the panel and returns focus.',
 			control: false,
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
@@ -233,11 +233,11 @@ export default {
 
 
 export const Default = {
-	parameters: { docs: { description: { story: 'Список остаётся открытым, пока вы отмечаете строки. Повторное нажатие снимает отметку.' } } },
+	parameters: { docs: { description: { story: 'The list stays open while you mark rows. Clicking again removes the mark.' } } },
 };
 
 export const Loading = {
-	parameters: { docs: { description: { story: 'Пока список пуст, поле показывает placeholder. Откройте панель, чтобы увидеть статус загрузки.' } } },
+	parameters: { docs: { description: { story: 'While the list is empty, the field shows the placeholder. Open the panel to see the loading status.' } } },
 	args: {
 		optionList: [],
 		modelValue: [],
@@ -246,14 +246,14 @@ export const Loading = {
 };
 
 export const Compact = {
-	parameters: { docs: { description: { story: 'Компактные строки списка при обычном размере поля. Откройте панель, чтобы сравнить с обычной плотностью.' } } },
+	parameters: { docs: { description: { story: 'Compact list rows at the regular field size. Open the panel to compare with the regular density.' } } },
 	args: {
 		density: 'compact',
 	},
 };
 
 export const Grouped = {
-	parameters: { docs: { description: { story: 'Отметки в разных группах принадлежат одной модели. Support недоступна, стрелки её пропускают, пустая группа не показывается.' } } },
+	parameters: { docs: { description: { story: 'Marks in different groups belong to one model. Support is disabled, the arrow keys skip it, and the empty group is not shown.' } } },
 	args: {
 		optionList: GROUPED_OPTIONS,
 		modelValue: [ 'development', 'marketing' ],
@@ -261,7 +261,7 @@ export const Grouped = {
 };
 
 export const CustomOptionComponent = {
-	parameters: { docs: { description: { story: 'Компонент строки добавляет инициалы и описание отдела.' } } },
+	parameters: { docs: { description: { story: 'The row component adds initials and a department description.' } } },
 	args: {
 		optionList: GROUPED_OPTIONS,
 		modelValue: [ 'development' ],
@@ -272,7 +272,7 @@ export const CustomOptionComponent = {
 };
 
 export const OptionSlotOverride = {
-	parameters: { docs: { description: { story: 'Слоты меняют заголовки групп и подписи отмеченных строк.' } } },
+	parameters: { docs: { description: { story: 'Slots change the group headings and the labels of the marked rows.' } } },
 	render: (args) => {
 		return {
 			name: 'FMultiSelectOptionSlotStory',
@@ -305,7 +305,7 @@ export const OptionSlotOverride = {
 };
 
 export const CustomValue = {
-	parameters: { docs: { description: { story: 'Слот value заменяет стандартную подпись поля: здесь показана первая выбранная опция и число остальных.' } } },
+	parameters: { docs: { description: { story: 'The value slot replaces the default field label: here it shows the first selected option and the number of the others.' } } },
 	args: { modelValue: [ 'design', 'development', 'analytics' ], nativeOnMobile: false },
 	render: (args) => {
 		return {
@@ -333,7 +333,7 @@ export const States = {
 	parameters: {
 		layout: 'padded',
 		controls: { exclude: [ 'modelValue', 'open', 'style', 'disabled', 'error' ] },
-		docs: { description: { story: 'Обычное поле и поле с ошибкой, с выбранным значением и без него. Нижние две строки показывают те же варианты для недоступного поля.' } },
+		docs: { description: { story: 'Regular field and field with an error, with and without a selected value. The bottom two rows show the same variants for the disabled field.' } },
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
@@ -384,7 +384,7 @@ export const Sizes = {
 	parameters: {
 		layout: 'padded',
 		controls: { exclude: [ 'modelValue', 'open', 'style', 'size' ] },
-		docs: { description: { story: 'Сравнение размеров s, m и xl. Слева указана высота поля в пикселях.' } },
+		docs: { description: { story: 'Comparison of sizes s, m and xl. The field height in pixels is shown on the left.' } },
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
@@ -420,7 +420,7 @@ export const Scheme = {
 	parameters: {
 		layout: 'fullscreen',
 		controls: { exclude: [ 'modelValue', 'open', 'style', 'disabled' ] },
-		docs: { description: { story: 'Светлая тема слева, тёмная справа. В каждой теме можно открыть активный селект и сравнить оформление поля и списка. Нижнее поле недоступно.' } },
+		docs: { description: { story: 'Light theme on the left, dark on the right. In each theme you can open the active select and compare the field and list styling. The bottom field is disabled.' } },
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
@@ -468,17 +468,17 @@ export const Scheme = {
 
 
 export const SelectedFirst = {
-	parameters: { docs: { description: { story: 'Отмеченные строки, в том числе из разных групп, выводятся наверх без заголовка группы. Отметки в открытом списке порядок не меняют, он пересчитывается при следующем открытии.' } } },
+	parameters: { docs: { description: { story: 'Marked rows, including those from different groups, are moved to the top without a group heading. Marking rows in an open list does not change the order; it is recalculated the next time the list opens.' } } },
 	args: { selectedFirst: true, optionList: GROUPED_OPTIONS, modelValue: [ 'operations', 'analytics' ], nativeOnMobile: false },
 };
 
 export const SelectionSummary = {
-	parameters: { docs: { description: { story: 'Для четырёх и более значений отображается счётчик. Кнопка очистки сбрасывает весь выбор.' } } },
+	parameters: { docs: { description: { story: 'A counter is shown for four or more values. The clear button resets the whole selection.' } } },
 	args: { modelValue: ['design', 'development', 'analytics', 'operations'] },
 };
 
 export const FormValidation = {
-	parameters: { docs: { description: { story: 'Пустой массив блокирует отправку. После выбора Submit показывает значения поля из FormData, Reset восстанавливает исходный массив.' } } },
+	parameters: { docs: { description: { story: 'An empty array blocks submission. After a selection, Submit shows the field values from FormData, and Reset restores the initial array.' } } },
 	args: { modelValue: [], required: true },
 	render: args => ({
 		components: { FMultiSelect },

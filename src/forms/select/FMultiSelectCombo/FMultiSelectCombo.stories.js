@@ -46,7 +46,7 @@ export default {
 			table: { type: { summary: '(count: number) => string' }, defaultValue: { summary: 'Selected: N' } },
 		},
 		'update:options': {
-			description: 'Передаёт опции в порядке модели при изменении выбора или загрузке подписей.',
+			description: 'Emits the options in model order when the selection changes or labels load.',
 			action: 'update:options',
 			control: false,
 			table: { category: 'events' },
@@ -55,7 +55,7 @@ export default {
 };
 
 export const Local = {
-	parameters: storyDescription('Отметьте несколько городов. Список и текст поиска сохраняются при каждом выборе.'),
+	parameters: storyDescription('Mark several cities. The list and the search text are kept after each selection.'),
 };
 
 const appearance = makeComboAppearanceStories(FMultiSelectCombo, () => [], () => [0, 1]);
@@ -64,7 +64,7 @@ export const Sizes = appearance.Sizes;
 export const Scheme = appearance.Scheme;
 
 export const Remote = {
-	parameters: storyDescription('Warsaw и Lisbon выбраны заранее. Их подписи приходят отдельным запросом. Введите Ber, чтобы отметить ещё одну опцию, или откройте следующую страницу.'),
+	parameters: storyDescription('Warsaw and Lisbon are preselected. Their labels arrive through a separate request. Type Ber to mark one more option, or open the next page.'),
 	args: {
 		modelValue: [5, 6],
 		async requestHandler(query, page, { signal }) {
@@ -83,17 +83,17 @@ export const Remote = {
 };
 
 export const SelectionSummary = {
-	parameters: storyDescription('Четыре опции показываются счётчиком, который остаётся виден при открытом поиске.'),
+	parameters: storyDescription('Four options are shown as a counter that stays visible while the search is open.'),
 	args: { modelValue: [0, 1, 4, 5] },
 };
 
 export const SelectedFirst = {
-	parameters: storyDescription('Warsaw и Lisbon закреплены сверху до закрытия списка. Снимите отметку или загрузите следующую страницу: строки сохранят положение, а совпадения из выдачи не продублируются.'),
+	parameters: storyDescription('Warsaw and Lisbon are pinned to the top until the list closes. Remove a mark or load the next page: the rows keep their position, and matches from the results are not duplicated.'),
 	args: { ...Remote.args, selectedFirst: true },
 };
 
 export const FormValidation = {
-	parameters: storyDescription('Выберите несколько опций и нажмите Submit. Форма отправляет по одной записи на значение. Reset восстанавливает начальный массив.'),
+	parameters: storyDescription('Choose several options and click Submit. The form sends one entry per value. Reset restores the initial array.'),
 	render: args => ({
 		components: { FMultiSelectCombo },
 		setup: () => ({

@@ -28,18 +28,18 @@ export default {
 		dropdownClass: 'sbfui-select-panel',
 	},
 	argTypes: {
-		modelValue: { control: 'text', description: 'Текст в поле. Обновляется при вводе и выборе подсказки.' },
-		requestHandler: { control: false, description: 'Получает текст, номер страницы и сигнал отмены. Возвращает подсказки.' },
-		getSuggestionText: { control: false, description: 'Формирует строку для подстановки. По умолчанию используется подпись подсказки.' },
-		size: { options: SIZE_CHOICES, control: 'select', description: 'Размер поля.' },
-		readonly: { control: 'boolean', description: 'Показывает текст в режиме чтения.' },
-		clearable: { control: 'boolean', description: 'Показывает кнопку очистки заполненного поля.' },
-		name: { description: 'Имя текстового поля при отправке формы.' },
-		form: { description: 'ID HTML-формы, с которой связано поле.' },
+		modelValue: { control: 'text', description: 'Text in the field. Updated on input and when a suggestion is chosen.' },
+		requestHandler: { control: false, description: 'Receives the text, the page number and an abort signal. Returns suggestions.' },
+		getSuggestionText: { control: false, description: 'Builds the text to insert. By default the suggestion label is used.' },
+		size: { options: SIZE_CHOICES, control: 'select', description: 'Field size.' },
+		readonly: { control: 'boolean', description: 'Shows the text in read-only mode.' },
+		clearable: { control: 'boolean', description: 'Shows the clear button for a filled field.' },
+		name: { description: 'Name of the text field when the form is submitted.' },
+		form: { description: 'ID of the HTML form the field is associated with.' },
 		'update:modelValue': { action: 'update:modelValue', control: false, table: { category: 'events' } },
 		select: {
 			action: 'select',
-			description: 'Передаёт выбранную подсказку.',
+			description: 'Emits the chosen suggestion.',
 			control: false,
 			table: { category: 'events' },
 		},
@@ -47,11 +47,11 @@ export default {
 };
 
 export const Default = {
-	parameters: storyDescription('Введите любой город. Можно выбрать подсказку или оставить свой текст, например Tbilisi.'),
+	parameters: storyDescription('Type any city. You can choose a suggestion or keep your own text, for example Tbilisi.'),
 };
 
 export const RequestOptions = {
-	parameters: storyDescription('Подсказки приходят с задержкой. Введите новый запрос, чтобы отменить предыдущий, или нажмите Load more для следующей страницы.'),
+	parameters: storyDescription('Suggestions arrive with a delay. Type a new query to cancel the previous one, or click Load more for the next page.'),
 	args: {
 		async requestHandler(text, page, { signal }) {
 			await new Promise(resolve => setTimeout(resolve, 550));
@@ -64,7 +64,7 @@ export const RequestOptions = {
 };
 
 export const CustomOptions = {
-	parameters: storyDescription('Строка списка показывает город и его ID. После выбора поле получает только название города.'),
+	parameters: storyDescription('The list row shows the city and its ID. After a choice, the field gets only the city name.'),
 	render: args => ({
 		components: { FInputAutocomplete },
 		setup: () => ({ args, text: ref(args.modelValue) }),
@@ -77,7 +77,7 @@ export const CustomOptions = {
 };
 
 export const ChangeRequestHandler = {
-	parameters: storyDescription('Переключите фильтр и введите lin. Режим Contains находит Berlin, а Starts with ищет только по началу названия.'),
+	parameters: storyDescription('Switch the filter and type lin. Contains mode finds Berlin, while Starts with searches only by the beginning of the name.'),
 	render: args => ({
 		components: { FInputAutocomplete },
 		setup() {
@@ -103,7 +103,7 @@ export const Sizes = appearance.Sizes;
 export const Scheme = appearance.Scheme;
 
 export const FormSubmission = {
-	parameters: storyDescription('Введите собственный текст и отправьте форму. В FormData приходит строка из поля. Reset восстанавливает исходный текст.'),
+	parameters: storyDescription('Type your own text and submit the form. FormData receives the string from the field. Reset restores the initial text.'),
 	render: args => ({
 		components: { FInputAutocomplete },
 		setup: () => ({

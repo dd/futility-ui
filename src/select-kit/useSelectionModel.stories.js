@@ -29,7 +29,7 @@ const renderSelection = (multiple) => () => ({
 	},
 	template: `
 		<div>
-			<div role="group" aria-label="Отделы" style="display: flex; flex-wrap: wrap; gap: 8px">
+			<div role="group" aria-label="Departments" style="display: flex; flex-wrap: wrap; gap: 8px">
 				<FButton
 					v-for="option in options"
 					:key="option.value"
@@ -39,7 +39,7 @@ const renderSelection = (multiple) => () => ({
 					@click="choose(option)"
 				>{{ option.label }}</FButton>
 				<FButton size="s" design="transparent" :disabled="!selectedValues.length" @click="clear">
-					Очистить
+					Clear
 				</FButton>
 			</div>
 			<dl aria-live="polite" style="display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin-top: 16px">
@@ -47,8 +47,8 @@ const renderSelection = (multiple) => () => ({
 				<dd><code>{{ JSON.stringify(model) }}</code></dd>
 				<dt><code>selectedValues</code></dt>
 				<dd><code>{{ JSON.stringify(selectedValues) }}</code></dd>
-				<dt>Подписи из <code>selectedOptions</code></dt>
-				<dd>{{ selectedOptions.map(option => option.label).join(', ') || 'Пусто' }}</dd>
+				<dt>Labels from <code>selectedOptions</code></dt>
+				<dd>{{ selectedOptions.map(option => option.label).join(', ') || 'Empty' }}</dd>
 			</dl>
 		</div>
 	`,

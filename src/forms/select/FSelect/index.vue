@@ -141,102 +141,102 @@ defineOptions({
 	inheritAttrs: false,
 });
 
-/** Выбранное значение. */
+/** Selected value. */
 const model = defineModel({
 	default: null,
 });
 
-/** Состояние панели. Связывается через `v-model:open`. */
+/** Panel state. Bound with `v-model:open`. */
 const isOpen = defineModel('open', {
 	type: Boolean,
 	default: false,
 });
 
 const props = defineProps({
-	/** Опции и группы в порядке отображения. */
+	/** Options and groups in display order. */
 	optionList: {
 		type: Array,
 		default: () => [],
 	},
 
-	/** Подсказка в поле без выбранной опции. */
+	/** Hint shown in the field when no option is selected. */
 	placeholder: {
 		type: String,
 		default: 'Select…',
 	},
 
-	/** Включает системный список при основном указателе типа `coarse`. */
+	/** Uses the system picker when the primary pointer is `coarse`. */
 	nativeOnMobile: {
 		type: Boolean,
 		default: true,
 	},
 
-	/** Имя поля при отправке HTML-формы. */
+	/** Field name used when submitting the HTML form. */
 	name: String,
-	/** ID связанной HTML-формы. */
+	/** ID of the associated HTML form. */
 	form: String,
 
-	/** Добавляет отдельную пустую опцию, допустимую и в обязательном поле. */
+	/** Adds a separate empty option that is valid even in a required field. */
 	allowEmpty: Boolean,
-	/** Значение пустой опции. Оно же записывается при очистке. */
+	/** Value of the empty option. It is also written when the field is cleared. */
 	emptyOptionValue: { default: null },
-	/** Подпись отдельной пустой опции. */
+	/** Label of the separate empty option. */
 	emptyOptionLabel: { type: String, default: '---' },
-	/** Доступное имя кнопки очистки. */
+	/** Accessible name of the clear button. */
 	clearLabel: { type: String, default: 'Clear selection' },
 
-	/** ID кнопки или нативного поля для связи с `<label for>`. */
+	/** ID of the button or native field, used to link it with `<label for>`. */
 	id: String,
 
-	/** Размер поля. */
+	/** Field size. */
 	size: {
 		type: String,
 		default: 'm',
 		validator: (size) => SIZE_CHOICES.includes(size),
 	},
 
-	/** Блокирует выбор и исключает поле из отправки формы. */
+	/** Disables selection and excludes the field from form submission. */
 	disabled: Boolean,
-	/** Требует выбора для отправки формы и скрывает кнопку очистки. */
+	/** Requires a selection to submit the form and hides the clear button. */
 	required: Boolean,
-	/** Включает оформление поля с ошибкой. */
+	/** Applies the error styling to the field. */
 	error: Boolean,
 
-	/** Плотность строк и заголовков групп в панели. */
+	/** Density of rows and group headings in the panel. */
 	density: {
 		type: String,
 		default: 'default',
 		validator: (density) => [ 'default', 'compact' ].includes(density),
 	},
 
-	/** Сообщение при отсутствии опций. */
+	/** Message shown when there are no options. */
 	emptyText: {
 		type: String,
 		default: 'No options',
 	},
 
-	/** Функция сравнения значения модели со значениями опций. */
+	/** Function that compares the model value with option values. */
 	isValueEqual: {
 		type: Function,
 		default: isSelectValueEqual,
 	},
-	/** Возвращает стабильный ключ строки опции. */
+	/** Returns a stable key for an option row. */
 	getOptionKey: {
 		type: Function,
 		default: defaultGetOptionKey,
 	},
-	/** Возвращает стабильный ключ группы. */
+	/** Returns a stable key for a group. */
 	getGroupKey: {
 		type: Function,
 		default: defaultGetGroupKey,
 	},
-	/** Компонент для содержимого строки в выпадающей панели. */
+	/** Component for the row content in the dropdown panel. */
 	optionComponent: {
 		type: [ Object, Function, String ],
 		default: null,
 	},
 
-	/** Преобразует значение в строку для HTML-формы. */
+	/** Converts a value to a string for the HTML form. */
 	serializeValue: {
 		type: Function,
 		default: (value) => {
@@ -245,22 +245,22 @@ const props = defineProps({
 		},
 	},
 
-	/** Дополнительные CSS-классы выпадающей панели. */
+	/** Additional CSS classes for the dropdown panel. */
 	dropdownClass: {
 		type: [ String, Array, Object ],
 		default: null,
 	},
-	/** Предпочтительное положение панели относительно кнопки. */
+	/** Preferred panel position relative to the button. */
 	placement: {
 		type: String,
 		default: 'bottom-start',
 	},
-	/** Расстояние между кнопкой и панелью в пикселях. */
+	/** Distance between the button and the panel in pixels. */
 	offset: {
 		type: Number,
 		default: 8,
 	},
-	/** Селектор или DOM-элемент для монтирования панели. */
+	/** Selector or DOM element to mount the panel into. */
 	teleportTo: {
 		type: [ String, Object ],
 		default: 'body',

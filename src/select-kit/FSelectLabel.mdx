@@ -6,9 +6,9 @@ import * as Stories from './FSelectLabel.stories';
 
 # FSelectLabel
 
-Отображает выбранные опции внутри триггера. При одной опции показывает её `label`, при двух или трёх соединяет подписи через запятую в переданном порядке, при четырёх и более показывает количество выбранных опций, при пустом массиве показывает placeholder.
+Displays the selected options inside the trigger. With one option it shows its `label`; with two or three it joins the labels with commas in the given order; with four or more it shows the number of selected options; with an empty array it shows the placeholder.
 
-Если у опции отсутствует текстовая подпись или она равна пустой строке, лейбл показывает её значение через стандартное текстовое представление Vue. Например, для `{ value: 0 }` в поле видно `0`. Для объекта `{ id: 42 }` отображается его содержимое. Placeholder отображается при пустом массиве `options`. Пока список загружается, виджет может передать `[{ value: 42 }]`, а после загрузки - ту же опцию с подписью.
+If an option has no text label or the label is an empty string, the label shows its value using the standard Vue text representation. For example, for `{ value: 0 }` the field shows `0`. For the object `{ id: 42 }` its content is shown. The placeholder is shown when the `options` array is empty. While the list is loading, the widget can pass `[{ value: 42 }]` and, after loading, the same option with a label.
 
 
 ## API
@@ -18,55 +18,55 @@ import * as Stories from './FSelectLabel.stories';
 
 ## Placeholder
 
-При пустом выборе видна подсказка "Выберите отдел".
+With an empty selection the hint "Choose a department" is visible.
 
 <Canvas of={Stories.Placeholder} />
 
 
 ## Single selection
 
-Выбрана одна опция. В триггере видна её подпись Design.
+One option is selected. The trigger shows its label, Design.
 
 <Canvas of={Stories.Single} />
 
 
 ## Missing label
 
-У первой опции отсутствует `label`, у второй подпись пустая. В поле видны их значения `0, false`.
+The first option has no `label`, the second has an empty label. The field shows their values `0, false`.
 
 <Canvas of={Stories.MissingLabel} />
 
 
 ## Multiple selection
 
-Подписи Design и Support отображаются через запятую в порядке выбора.
+The labels Design and Support are shown separated by a comma in selection order.
 
 <Canvas of={Stories.Multiple} />
 
 
 ## Many selected
 
-В поле шириной 200 px выбраны десять отделов. Подпись показывает "Selected: 10". Переход на счётчик зависит от количества опций при любой ширине поля.
+Ten departments are selected in a 200 px wide field. The label shows "Selected: 10". The switch to the counter depends on the number of options at any field width.
 
 <Canvas of={Stories.ManySelected} />
 
 
 ## Localized count
 
-Проп `formatCount(count)` возвращает всю строку счётчика. Например, `:format-count="n => t('select.selectedCount', n)"` позволяет приложению выбрать перевод и форму слова для своего языка. В этом примере функция возвращает "10 selected".
+The `formatCount(count)` prop returns the whole counter string. For example, `:format-count="n => t('select.selectedCount', n)"` lets the application choose the translation and the word form for its language. In this example the function returns "10 selected".
 
 <Canvas of={Stories.LocalizedCount} />
 
 
 ## Long label
 
-Ширина примера ограничена, поэтому длинная подпись обрезается с многоточием.
+The example width is limited, so the long label is truncated with an ellipsis.
 
 <Canvas of={Stories.LongLabel} />
 
 
 ## Object without label
 
-Выбрана опция со значением `{ id: 42 }`, подпись ещё отсутствует. В поле отображается содержимое объекта.
+An option with the value `{ id: 42 }` is selected and its label is not available yet. The field shows the object content.
 
 <Canvas of={Stories.ObjectWithoutLabel} />

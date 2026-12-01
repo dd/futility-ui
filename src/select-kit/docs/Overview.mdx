@@ -3,8 +3,8 @@ import layers from './assets/select-kit-layers.svg';
 import composition from './assets/select-kit-composition.svg';
 
 {/*
-Заметка для авторов: обзор ограничен частями, используемыми FSelect.
-Старые спецификации хранятся в _drafts/; новые механики добавляются вместе с разбором использующих их виджетов.
+Note for authors: the overview is limited to the parts used by FSelect.
+The only remaining draft is the `FTagInput` spec in _drafts/; new mechanics are added together with the analysis of the widgets that use them.
 */}
 
 <Meta title="Internal/Select kit/Overview" parameters={{ docs: { toc: true } }} />
@@ -14,82 +14,82 @@ import composition from './assets/select-kit-composition.svg';
 
 ## Introduction
 
-Select kit - внутренний набор визуальных компонентов, композаблов и утилит для построения селектов. Каждая часть отвечает за свою задачу: отображение значения, индикатор открытия, список опций, навигацию или работу с данными. Виджет использует нужные части и задаёт правила их совместной работы.
+The select kit is an internal set of visual components, composables and utilities for building selects. Each part is responsible for its own task: displaying the value, the open indicator, the option list, navigation or data handling. A widget uses the parts it needs and defines the rules of how they work together.
 
-Пользователь библиотеки получает готовый публичный виджет, например `FSelect`, с пропсами, событиями и слотами. Детали `select-kit` не являются публичным API и не имеют отдельных экспортов в `package.json`; в сборку они попадают как зависимости виджетов.
+The library user gets a ready-made public widget, for example `FSelect`, with props, events and slots. The details of `select-kit` are not a public API and have no separate exports in `package.json`; they are included in the build as dependencies of the widgets.
 
-Здесь устройство кита показано на примере `FSelect` - виджета одиночного выбора с кнопкой-триггером и панелью опций.
+Here the structure of the kit is shown using `FSelect`, a single-selection widget with a trigger button and an options panel.
 
 
 ## Architecture
 
 ### Layers and responsibilities
 
-Виджет соединяет две части кита: визуальные компоненты и логику без разметки. Общие компоненты библиотеки служат основой для интерфейса.
+The widget connects two parts of the kit: visual components and logic without markup. The library's shared components serve as the basis of the interface.
 
-<img src={layers} alt="FSelect - публичный компонент библиотеки. Он связывает логику кита (optionList.js, useSelectionModel и useListboxNavigation) с визуальными компонентами (FSelectLabel, FSelectArrow, FSelectDropdown, FSelectOptions, FSelectOption). Стили контрола принадлежат киту; панель использует общий FDropdown." style={{ width: '100%', maxWidth: 880, height: 'auto' }} />
+<img src={layers} alt="FSelect is a public library component. It connects the kit logic (optionList.js, useSelectionModel and useListboxNavigation) with the visual components (FSelectLabel, FSelectArrow, FSelectDropdown, FSelectOptions, FSelectOption). The control styles belong to the kit; the panel uses the shared FDropdown." style={{ width: '100%', maxWidth: 880, height: 'auto' }} />
 
-| Уровень | За что отвечает | Где заканчивается ответственность |
+| Layer | Responsible for | Where its responsibility ends |
 | --- | --- | --- |
-| Виджет | Публичный API, сборка интерфейса и правила взаимодействия: изменение значения, открытие и закрытие, перенос фокуса, работа с формой | Использует общую навигацию и компоненты списка |
-| Композаблы и функции кита | Переиспользуемые механики: нормализация опций, операции со значением, поиск выбранных опций и навигация | Не рисуют интерфейс, не управляют панелью и DOM-фокусом |
-| Визуальные компоненты кита | Значение, стрелка, панель, список и строки; отображение состояний и события взаимодействия | Не определяют значение модели и сценарий виджета целиком |
-| Общие компоненты библиотеки | Базовые задачи интерфейса: размещение всплывающей панели и оформление контрола | Не знают о модели выбора селекта |
+| Widget | The public API, assembling the interface and the interaction rules: value changes, opening and closing, moving focus, working with the form | Uses the shared navigation and list components |
+| Kit composables and functions | Reusable mechanics: option normalization, value operations, finding selected options and navigation | Do not render the interface and do not manage the panel or DOM focus |
+| Kit visual components | The value, the arrow, the panel, the list and rows; displaying states and interaction events | Do not define the model value or the whole widget scenario |
+| Shared library components | Basic interface tasks: placing the popup panel and styling the control | Know nothing about the select's selection model |
 
-Композабл может хранить состояние своей механики: `useListboxNavigation` хранит подсветку. Визуальный компонент может обслуживать DOM: список прокручивает подсвеченную строку, а панель закрывается по внешнему клику. Разделение проходит по ответственности, а не по правилу "вся логика только в одном месте".
+A composable can store the state of its own mechanics: `useListboxNavigation` stores the highlight. A visual component can serve the DOM: the list scrolls the highlighted row into view, and the panel closes on an outside click. The split follows responsibility, not the rule "all logic in one place".
 
-Виджет собирает триггер из общей рамки, компонента отображения значения `FSelectLabel` и индикатора `FSelectArrow`, а панель со списком получает через `FSelectDropdown`. Модель передаётся в `useSelectionModel`: он предоставляет операции выбора и вычисляет выбранные опции. Виджет определяет, когда вызвать эти операции и что сделать с панелью и фокусом. Визуальные детали получают данные для отображения и сообщают о действиях пользователя.
+The widget builds the trigger from the shared frame, the value display component `FSelectLabel` and the indicator `FSelectArrow`, and gets the panel with the list through `FSelectDropdown`. The model is passed to `useSelectionModel`: it provides the selection operations and computes the selected options. The widget decides when to call these operations and what to do with the panel and focus. The visual parts receive data to display and report user actions.
 
 ### Visual composition
 
-Схема показывает шаблон `FSelect`: триггер открывает панель, панель содержит список, список состоит из групп и строк опций.
+The diagram shows the `FSelect` template: the trigger opens the panel, the panel contains the list, and the list consists of groups and option rows.
 
-<img src={composition} alt="Шаблон FSelect: триггер с FSelectLabel для значения или placeholder и FSelectArrow для индикатора, а также панель FSelectDropdown со списком FSelectOptions и строками FSelectOption." style={{ width: '100%', maxWidth: 880, height: 'auto' }} />
+<img src={composition} alt="The FSelect template: a trigger with FSelectLabel for the value or placeholder and FSelectArrow for the indicator, and an FSelectDropdown panel with an FSelectOptions list and FSelectOption rows." style={{ width: '100%', maxWidth: 880, height: 'auto' }} />
 
-| Часть интерфейса | Кто её рисует | Что можно заменить |
+| Part of the interface | Rendered by | What can be replaced |
 | --- | --- | --- |
-| Рамка и кнопка-триггер | `FSelect`, со стилями select-kit | Размер и состояния через пропсы виджета |
-| Значение или placeholder | `FSelectLabel` | `#value` виджета передаётся в слот лейбла |
-| Индикатор открытия | `FSelectArrow` | Получает `open`; сам не открывает список |
-| Панель | `FSelectDropdown` поверх `FDropdown` | Позиционирование, отступ и класс панели через пропсы |
-| Список, заголовки групп, пустое состояние | `FSelectOptions` | `#group-label`, `#empty` |
-| Строка опции | `FSelectOption` | Содержимое через `#option` или `optionComponent`; оболочка и состояния остаются в ките |
+| Frame and trigger button | `FSelect`, with select-kit styles | Size and states through the widget props |
+| Value or placeholder | `FSelectLabel` | The widget's `#value` is passed to the label slot |
+| Open indicator | `FSelectArrow` | Receives `open`; does not open the list itself |
+| Panel | `FSelectDropdown` on top of `FDropdown` | Positioning, offset and panel class through props |
+| List, group headings, empty state | `FSelectOptions` | `#group-label`, `#empty` |
+| Option row | `FSelectOption` | Content through `#option` or `optionComponent`; the wrapper and states stay in the kit |
 
-`FSelectLabel` получает массив выбранных опций и отображает их подписи: до трёх подписей через запятую. При четырёх и более опциях виден счётчик выбранных. Пустой массив показывает placeholder. Лейбл и стрелка не хранят выбор: `model` объявляется в FSelect и передаётся в `useSelectionModel`, который вычисляет `selectedOptions`. Открытость `isOpen` остаётся в виджете, а `highlightedIndex` - в `useListboxNavigation`.
+`FSelectLabel` receives an array of selected options and shows their labels: up to three labels separated by commas. With four or more options a counter of the selected ones is shown. An empty array shows the placeholder. The label and the arrow do not store the selection: `model` is declared in FSelect and passed to `useSelectionModel`, which computes `selectedOptions`. The open state `isOpen` stays in the widget, and `highlightedIndex` stays in `useListboxNavigation`.
 
-В FSelect нет чипов, поля поиска, загрузки данных и сообщения об ошибке запроса. Его `error` обозначает ошибку самого поля и влияет на оформление и `aria-invalid`. Чипы и загрузку нельзя показать на этой схеме как уже существующие части этого виджета.
+FSelect has no chips, search field, data loading or request error message. Its `error` marks an error of the field itself and affects the styling and `aria-invalid`. Chips and loading cannot be shown in this diagram as already existing parts of this widget.
 
 ### How the parts interact
 
-Выбор, подсветка и DOM-фокус - три разных понятия. Выбор задаёт значение виджета; подсветка указывает опцию для действия с клавиатуры; фокус определяет элемент, получающий клавиши. Перемещение подсветки не меняет выбранное значение.
+Selection, highlight and DOM focus are three different concepts. The selection sets the widget value; the highlight points to the option for a keyboard action; focus determines the element that receives the keys. Moving the highlight does not change the selected value.
 
-Например, при работе с открытым списком:
+For example, with an open list:
 
-1. Список передаёт `keydown` виджету. `useSelectPopup` передаёт клавишу в `useListboxNavigation`, который перемещает подсветку.
-2. Виджет передаёт новый `highlightedIndex` списку. Список выделяет строку, обновляет `aria-activedescendant` и прокручивает её в видимую область. DOM-фокус остаётся на списке.
-3. Клик по строке приходит как `select(option, index)`. При `Enter` навигация вызывает переданный виджетом обработчик выбора. Оба пути приводят к `selectOption` в FSelect.
-4. Виджет вызывает `select(option)` из `useSelectionModel`, затем закрывает панель и возвращает фокус на кнопку. Это правила FSelect; панель и строка сами их не задают.
+1. The list passes `keydown` to the widget. `useSelectPopup` passes the key to `useListboxNavigation`, which moves the highlight.
+2. The widget passes the new `highlightedIndex` to the list. The list marks the row, updates `aria-activedescendant` and scrolls the row into view. DOM focus stays on the list.
+3. A click on a row arrives as `select(option, index)`. On `Enter` the navigation calls the selection handler passed by the widget. Both paths lead to `selectOption` in FSelect.
+4. The widget calls `select(option)` from `useSelectionModel`, then closes the panel and returns focus to the button. These are rules of FSelect; the panel and the row do not define them.
 
-Точные переходы и обработчики описаны в [сборке FSelect](?path=/docs/internal-select-kit-fselect--docs).
+The exact transitions and handlers are described in the [FSelect assembly](?path=/docs/internal-select-kit-fselect--docs).
 
 
 ## Contracts and parts
 
-Внутренние контракты определяют обмен данными между частями кита: виджет передаёт данные и состояния, компоненты сообщают о действиях, а виджет определяет результат. Источник опций и публичный способ их получения задаёт конкретный виджет. Публичные пропсы виджета и внутренние пропсы списка не совпадают: например, одиночная модель превращается в массив `selectedValues` для общего списка.
+The internal contracts define the data exchange between the kit parts: the widget passes data and states, the components report actions, and the widget determines the result. The option source and the public way to get options are set by the specific widget. The public props of a widget and the internal props of the list do not match: for example, a single model is turned into a `selectedValues` array for the shared list.
 
-| Документ | Что в нём описано |
+| Document | What it describes |
 | --- | --- |
-| [Contracts](?path=/docs/internal-select-kit-contracts--docs) | Внутренние договорённости: формат опций, представление состояний, события и слоты частей кита |
-| [Parts](?path=/docs/internal-select-kit-parts-reference--docs) | Справочник компонентов, композаблов и утилит кита с описанием их API |
-| [FSelect](?path=/docs/internal-select-kit-fselect--docs) | Публичный API, пример использования и пошаговая сборка конкретного виджета |
+| [Contracts](?path=/docs/internal-select-kit-contracts--docs) | Internal agreements: the option format, state representation, events and slots of the kit parts |
+| [Parts](?path=/docs/internal-select-kit-parts-reference--docs) | A reference of the kit components, composables and utilities with their API |
+| [FSelect](?path=/docs/internal-select-kit-fselect--docs) | The public API, a usage example and a step-by-step assembly of a specific widget |
 
-Общей заготовки пропсов сейчас нет: они объявлены в `defineProps` каждого компонента. Совпадение имён и значений по умолчанию поддерживается вручную; переиспользуется `SIZE_CHOICES` из select-kit. Подробнее - [Shared prop definitions](?path=/docs/internal-select-kit-contracts--docs#shared-prop-definitions).
+There is no shared set of prop definitions yet: they are declared in the `defineProps` of each component. Matching names and defaults are maintained by hand; `SIZE_CHOICES` from select-kit is reused. See [Shared prop definitions](?path=/docs/internal-select-kit-contracts--docs#shared-prop-definitions) for details.
 
 
 ## File layout
 
-- `src/select-kit/` - внутренние компоненты, композабл навигации, функции работы с опциями и стили списка.
-- `src/forms/select/FSelect/` - готовый виджет, его стили и публичные примеры.
-- `src/FDropdown/` - общий компонент панели; `src/select-kit/style.tailwind.css` - общие стили контрола, панели и опций.
+- `src/select-kit/` holds the internal components, the navigation composable, the option helper functions and the list styles.
+- `src/forms/select/FSelect/` holds the ready-made widget, its styles and the public examples.
+- `src/FDropdown/` is the shared panel component; `src/select-kit/style.tailwind.css` holds the shared styles of the control, the panel and the options.
 
-Документация и сторис кита находятся в `Internal/Select kit` локального Storybook. Публичный Storybook показывает [готовый FSelect](?path=/docs/forms-select-fselect--docs).
+The kit documentation and stories are in `Internal/Select kit` of the local Storybook. The public Storybook shows the [ready-made FSelect](?path=/docs/forms-select-fselect--docs).

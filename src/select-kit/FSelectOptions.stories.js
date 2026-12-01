@@ -9,63 +9,63 @@ export default {
 	argTypes: {
 		density: { options: ['default', 'compact'], control: 'select' },
 		select: {
-			description: 'При клике по доступной строке передаёт опцию и её индекс среди всех опций.',
+			description: 'On click of an enabled row, emits the option and its index among all options.',
 			control: false,
 			table: { category: 'events', type: { summary: '(option, index)' } },
 		},
 		pointerInteraction: {
 			name: 'pointer-interaction',
-			description: 'Передаёт исходное событие pointerdown или pointermove на строке.',
+			description: 'Emits the original pointerdown or pointermove event on a row.',
 			control: false,
 			table: { category: 'events', type: { summary: '(event: PointerEvent)' } },
 		},
 		'update:highlightedIndex': {
-			description: 'Просит сбросить подсветку до -1 при взаимодействии указателем со строкой или когда индекс выходит за границы укоротившегося списка.',
+			description: 'Asks to reset the highlight to -1 when the pointer interacts with a row or when the index goes out of the bounds of a shortened list.',
 			control: false,
 			table: { category: 'events', type: { summary: '(index: -1)' } },
 		},
 		keydown: {
-			description: 'Передаёт нажатие клавиши в списке виджету для обработки.',
+			description: 'Passes a key press in the list to the widget for handling.',
 			control: false,
 			table: { category: 'events', type: { summary: '(event: KeyboardEvent)' } },
 		},
 		option: {
 			name: '#option',
-			description: 'Заменяет содержимое строки. Имеет приоритет над optionComponent.',
+			description: 'Replaces the row content. Takes precedence over optionComponent.',
 			control: false,
 			table: { category: 'slots', type: { summary: rowSlotScope } },
 		},
 		indicator: {
 			name: '#indicator',
-			description: 'Индикатор перед подписью строки. По умолчанию виден при multiple=true.',
+			description: 'Indicator before the row label. Visible by default when multiple=true.',
 			control: false,
 			table: { category: 'slots', type: { summary: rowSlotScope } },
 		},
 		'group-label': {
 			name: '#group-label',
-			description: 'Заменяет заголовок группы. index указывает на позицию группы в optionList.',
+			description: 'Replaces the group heading. index is the position of the group in optionList.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ group, index }' } },
 		},
 		empty: {
 			name: '#empty',
-			description: 'Заменяет emptyText, когда список пуст и загрузка выключена. Без аргументов.',
+			description: 'Replaces emptyText when the list is empty and loading is off. No arguments.',
 			control: false,
 			table: { category: 'slots', type: { summary: 'vnode' } },
 		},
 		'slot:loading': {
 			name: '#loading',
-			description: 'Заменяет loadingText под списком во время загрузки. Без аргументов.',
+			description: 'Replaces loadingText below the list while loading. No arguments.',
 			control: false,
 			table: { category: 'slots', type: { summary: 'vnode' } },
 		},
 		focus: {
-			description: 'Переводит фокус клавиатуры на список. Родитель вызывает метод через ref компонента.',
+			description: 'Moves keyboard focus to the list. The parent calls the method through the component ref.',
 			control: false,
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 		scrollToOption: {
-			description: 'Прокручивает к опции по её индексу в плоском списке.',
+			description: 'Scrolls to an option by its index in the flat list.',
 			control: false,
 			table: { category: 'expose', type: { summary: '(index: number) => void' } },
 		},
@@ -81,8 +81,8 @@ export default {
 		highlightedIndex: -1,
 		multiple: false,
 		loading: false,
-		emptyText: 'Нет вариантов',
-		loadingText: 'Загрузка…',
+		emptyText: 'No options',
+		loadingText: 'Loading…',
 	},
 	decorators: [() => ({
 		template: `
@@ -96,7 +96,7 @@ export default {
 	render: args => ({
 		components: { FSelectOptions },
 		setup: () => ({ args, id: useId() }),
-		template: '<FSelectOptions :id="id" v-bind="args" aria-label="Отдел" style="max-width: 20rem" />',
+		template: '<FSelectOptions :id="id" v-bind="args" aria-label="Department" style="max-width: 20rem" />',
 	}),
 };
 

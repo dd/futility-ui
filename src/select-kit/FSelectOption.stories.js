@@ -7,25 +7,25 @@ export default {
 	component: FSelectOption,
 	argTypes: {
 		select: {
-			description: 'При клике передаёт опцию и её индекс в плоском списке.',
+			description: 'On click, emits the option and its index in the flat list.',
 			control: false,
 			table: { category: 'events', type: { summary: '(option, index)' } },
 		},
 		pointerInteraction: {
 			name: 'pointer-interaction',
-			description: 'Передаёт исходное событие pointerdown или pointermove на строке.',
+			description: 'Emits the original pointerdown or pointermove event on a row.',
 			control: false,
 			table: { category: 'events', type: { summary: '(event: PointerEvent)' } },
 		},
 		'slot:option': {
 			name: '#option',
-			description: 'Заменяет содержимое строки. Имеет приоритет над optionComponent.',
+			description: 'Replaces the row content. Takes precedence over optionComponent.',
 			control: false,
 			table: { category: 'slots', type: { summary: slotScope } },
 		},
 		indicator: {
 			name: '#indicator',
-			description: 'Индикатор перед подписью. По умолчанию отображается при multiple=true.',
+			description: 'Indicator before the label. Shown by default when multiple=true.',
 			control: false,
 			table: { category: 'slots', type: { summary: slotScope } },
 		},
@@ -37,7 +37,7 @@ export default {
 	decorators: [() => ({
 		template: `
 			<div style="display: inline-block; max-width: 100%; box-sizing: border-box; padding: 16px; border-radius: 8px; background: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-950));">
-				<div role="listbox" aria-label="Отдел" style="width: 16rem; max-width: 100%; border-radius: 6px; background: light-dark(var(--fui-color-white), var(--fui-color-gray-700));">
+				<div role="listbox" aria-label="Department" style="width: 16rem; max-width: 100%; border-radius: 6px; background: light-dark(var(--fui-color-white), var(--fui-color-gray-700));">
 					<story />
 				</div>
 			</div>

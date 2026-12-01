@@ -145,97 +145,97 @@ defineOptions({
 	inheritAttrs: false,
 });
 
-/** Выбранные значения в порядке выбора. Пустой выбор представлен массивом []. */
+/** Selected values in selection order. An empty selection is the array []. */
 const model = defineModel({
 	type: Array,
 	default: () => [],
 });
 
-/** Управляет выпадающей панелью через v-model:open. */
+/** Controls the dropdown panel through v-model:open. */
 const isOpen = defineModel('open', {
 	type: Boolean,
 	default: false,
 });
 
 const props = defineProps({
-	/** Отдельные опции { value, label, disabled? } или группы { key?, label, options }. */
+	/** Individual options { value, label, disabled? } or groups { key?, label, options }. */
 	optionList: {
 		type: Array,
 		default: () => [],
 	},
 
-	/** Подсказка, когда ничего не выбрано. */
+	/** Hint shown when nothing is selected. */
 	placeholder: {
 		type: String,
 		default: 'Select…',
 	},
 
-	/** Открывает системный список на устройствах с основным сенсорным вводом. */
+	/** Uses the system picker on devices whose primary input is touch. */
 	nativeOnMobile: {
 		type: Boolean,
 		default: true,
 	},
 
-	/** Имя, под которым форма отправляет каждое выбранное значение. */
+	/** Name under which the form submits each selected value. */
 	name: String,
-	/** ID HTML-формы, с которой связано поле. */
+	/** ID of the HTML form the field is associated with. */
 	form: String,
 
-	/** Доступное имя и подсказка кнопки очистки. */
+	/** Accessible name and tooltip of the clear button. */
 	clearLabel: { type: String, default: 'Clear selection' },
 
-	/** ID видимого контрола для связи с внешней меткой. */
+	/** ID of the visible control, used to link it to an external label. */
 	id: String,
 
-	/** Размер поля. */
+	/** Field size. */
 	size: {
 		type: String,
 		default: 'm',
 		validator: (size) => SIZE_CHOICES.includes(size),
 	},
 
-	/** Отключает поле и исключает его значения из отправки формы. */
+	/** Disables the field and excludes its values from form submission. */
 	disabled: Boolean,
-	/** Требует хотя бы один выбор для отправки формы и скрывает кнопку очистки. */
+	/** Requires at least one selection to submit the form and hides the clear button. */
 	required: Boolean,
-	/** Включает оформление поля с ошибкой. */
+	/** Applies the error styling to the field. */
 	error: Boolean,
 
-	/** Плотность строк и заголовков групп в панели. */
+	/** Density of rows and group headings in the panel. */
 	density: {
 		type: String,
 		default: 'default',
 		validator: (density) => [ 'default', 'compact' ].includes(density),
 	},
 
-	/** Текст пустого списка при выключенной загрузке. */
+	/** Text of the empty list when loading is off. */
 	emptyText: {
 		type: String,
 		default: 'No options',
 	},
 
-	/** Сравнивает значения, например по ID объекта. */
+	/** Compares values, for example by object ID. */
 	isValueEqual: {
 		type: Function,
 		default: isSelectValueEqual,
 	},
-	/** Возвращает ключ строки по опции и её индексу. */
+	/** Returns the row key for an option and its index. */
 	getOptionKey: {
 		type: Function,
 		default: defaultGetOptionKey,
 	},
-	/** Возвращает ключ группы по группе и её индексу. */
+	/** Returns the group key for a group and its index. */
 	getGroupKey: {
 		type: Function,
 		default: defaultGetGroupKey,
 	},
-	/** Компонент содержимого строки. Слот option имеет приоритет. */
+	/** Component for the row content. The option slot takes precedence. */
 	optionComponent: {
 		type: [ Object, Function, String ],
 		default: null,
 	},
 
-	/** Преобразует одно выбранное значение в строку для HTML-формы. */
+	/** Converts one selected value to a string for the HTML form. */
 	serializeValue: {
 		type: Function,
 		default: (value) => {
@@ -244,41 +244,41 @@ const props = defineProps({
 		},
 	},
 
-	/** Добавляет CSS-классы выпадающей панели. */
+	/** Adds CSS classes to the dropdown panel. */
 	dropdownClass: {
 		type: [ String, Array, Object ],
 		default: null,
 	},
-	/** Предпочтительная позиция панели относительно поля. */
+	/** Preferred panel position relative to the field. */
 	placement: {
 		type: String,
 		default: 'bottom-start',
 	},
-	/** Расстояние между полем и панелью в пикселях. */
+	/** Distance between the field and the panel in pixels. */
 	offset: {
 		type: Number,
 		default: 8,
 	},
-	/** CSS-селектор или DOM-элемент для монтирования панели. */
+	/** CSS selector or DOM element to mount the panel into. */
 	teleportTo: {
 		type: [ String, Object ],
 		default: 'body',
 	},
 
-	/** При открытии поднимает выбранные опции наверх. Порядок сохраняется до следующего открытия. */
+	/** Moves selected options to the top when the list opens. The order is kept until the next opening. */
 	selectedFirst: Boolean,
-	/** Форматирует счётчик при выборе четырёх и более опций. */
+	/** Formats the counter when four or more options are selected. */
 	formatCount: { type: Function, default: count => `Selected: ${count}` },
 
-	/** Показывает статус загрузки в панели. */
+	/** Shows the loading status in the panel. */
 	loading: Boolean,
-	/** Текст статуса загрузки. */
+	/** Loading status text. */
 	loadingText: {
 		type: String,
 		default: 'Loading…',
 	},
 
-	/** Форматирует подпись поля по выбранным опциям и значениям. */
+	/** Formats the field label from the selected options and values. */
 	valueFormatter: {
 		type: Function,
 		default: null,

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="504" viewBox="0 0 760 504" fill="none">
   <title>FSelect anatomy</title>
-  <desc>Открытый селект: кнопка со значением Design и стрелкой, под ней панель со списком - заголовки групп, обычная, выбранная, подсвеченная, недоступная опция и опция под курсором. Ниже - закрытый селект с плейсхолдером.</desc>
+  <desc>An open select: a button with the value Design and an arrow, with a list panel below it: group headings and regular, selected, highlighted, disabled and hovered options. Below is a closed select with a placeholder.</desc>
   <rect width="760" height="504" rx="12" fill="#F8FAFC"/>
   <g font-family="Arial, sans-serif" font-size="16" fill="#475569">
-    <text x="24" y="30" font-size="12" fill="#64748B">АНАТОМИЯ FSELECT · СПИСОК ОТКРЫТ / НИЧЕГО НЕ ВЫБРАНО</text>
+    <text x="24" y="30" font-size="12" fill="#64748B">FSELECT ANATOMY · LIST OPEN / NOTHING SELECTED</text>
 
     <!-- Trigger, open, with value -->
     <rect x="24" y="56" width="400" height="44" rx="8" fill="#F9FAFB" stroke="#2563EB" stroke-width="1.5"/>
@@ -25,7 +25,7 @@
 
     <!-- Trigger, closed, placeholder -->
     <rect x="24" y="362" width="400" height="44" rx="8" fill="#F9FAFB" stroke="#CBD5E1" stroke-width="1.5"/>
-    <text x="40" y="390" fill="#94A3B8">Выберите отдел</text>
+    <text x="40" y="390" fill="#94A3B8">Choose a department</text>
     <path d="m396 382 6 6 6-6" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
     <!-- Badges -->
@@ -56,28 +56,28 @@
 
     <!-- Legend -->
     <g font-size="14">
-      <text x="500" y="64" font-weight="bold" fill="#1E293B">Кнопка</text>
-      <text x="500" y="80" font-size="12">рамка, фон, кольцо фокуса</text>
-      <text x="500" y="104" font-weight="bold" fill="#1E293B">Значение</text>
-      <text x="500" y="120" font-size="12">label выбранной опции · слот #value</text>
-      <text x="500" y="144" font-weight="bold" fill="#1E293B">Индикатор</text>
-      <text x="500" y="160" font-size="12">стрелка; вверх, пока список открыт</text>
-      <text x="500" y="184" font-weight="bold" fill="#1E293B">Плейсхолдер</text>
-      <text x="500" y="200" font-size="12">серый текст, пока значение null</text>
-      <text x="500" y="224" font-weight="bold" fill="#1E293B">Панель со списком</text>
-      <text x="500" y="240" font-size="12">ширина кнопки, до 320px, прокрутка</text>
-      <text x="500" y="264" font-weight="bold" fill="#1E293B">Заголовок группы</text>
-      <text x="500" y="280" font-size="12">нельзя выбрать</text>
-      <text x="500" y="304" font-weight="bold" fill="#1E293B">Опция</text>
-      <text x="500" y="320" font-size="12">обычное состояние</text>
-      <text x="500" y="344" font-weight="bold" fill="#1E293B">Выбранная опция</text>
-      <text x="500" y="360" font-size="12">цветной текст</text>
-      <text x="500" y="384" font-weight="bold" fill="#1E293B">Подсвеченная</text>
-      <text x="500" y="400" font-size="12">рамка; двигается клавиатурой</text>
-      <text x="500" y="424" font-weight="bold" fill="#1E293B">Недоступная</text>
-      <text x="500" y="440" font-size="12">серая; стрелки её пропускают</text>
-      <text x="500" y="464" font-weight="bold" fill="#1E293B">Под курсором</text>
-      <text x="500" y="480" font-size="12">только фон, подсветку не двигает</text>
+      <text x="500" y="64" font-weight="bold" fill="#1E293B">Button</text>
+      <text x="500" y="80" font-size="12">frame, background, focus ring</text>
+      <text x="500" y="104" font-weight="bold" fill="#1E293B">Value</text>
+      <text x="500" y="120" font-size="12">label of the selected option · #value slot</text>
+      <text x="500" y="144" font-weight="bold" fill="#1E293B">Indicator</text>
+      <text x="500" y="160" font-size="12">arrow; points up while the list is open</text>
+      <text x="500" y="184" font-weight="bold" fill="#1E293B">Placeholder</text>
+      <text x="500" y="200" font-size="12">gray text while the value is null</text>
+      <text x="500" y="224" font-weight="bold" fill="#1E293B">List panel</text>
+      <text x="500" y="240" font-size="12">button width, up to 320px, scrolling</text>
+      <text x="500" y="264" font-weight="bold" fill="#1E293B">Group heading</text>
+      <text x="500" y="280" font-size="12">cannot be selected</text>
+      <text x="500" y="304" font-weight="bold" fill="#1E293B">Option</text>
+      <text x="500" y="320" font-size="12">regular state</text>
+      <text x="500" y="344" font-weight="bold" fill="#1E293B">Selected option</text>
+      <text x="500" y="360" font-size="12">colored text</text>
+      <text x="500" y="384" font-weight="bold" fill="#1E293B">Highlighted</text>
+      <text x="500" y="400" font-size="12">outline; moved with the keyboard</text>
+      <text x="500" y="424" font-weight="bold" fill="#1E293B">Disabled</text>
+      <text x="500" y="440" font-size="12">gray; the arrow keys skip it</text>
+      <text x="500" y="464" font-weight="bold" fill="#1E293B">Under the cursor</text>
+      <text x="500" y="480" font-size="12">background only, does not move the highlight</text>
     </g>
   </g>
 </svg>

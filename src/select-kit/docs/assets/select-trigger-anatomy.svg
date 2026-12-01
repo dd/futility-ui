@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="354" viewBox="0 0 760 354" fill="none">
   <title>Select trigger anatomy</title>
-  <desc>Рамка содержит кнопку открытия списка с индикатором у правого края. Кнопка отмечена светлой заливкой. Панель опций под ней имеет ту же ширину.</desc>
+  <desc>The frame contains a button that opens the list with an indicator at the right edge. The button is marked with a light fill. The options panel below it has the same width.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8" fill="context-stroke"/></marker>
   </defs>
   <rect width="760" height="354" rx="12" fill="#F8FAFC"/>
   <g font-family="Arial, sans-serif" font-size="16" fill="#475569">
-    <text x="24" y="30" font-size="12" fill="#64748B">СХЕМА КОМПОЗИЦИИ · БЕЗ ПОИСКА</text>
-    <text x="24" y="66" font-weight="bold" fill="#2563EB">1. Общая рамка</text>
-    <text x="280" y="66" font-weight="bold" fill="#0F766E">2. Кнопка открытия</text>
-    <text x="280" y="87" font-size="14" fill="#0F766E">button · вся область с заливкой</text>
-    <text x="580" y="66">3. Индикатор</text>
+    <text x="24" y="30" font-size="12" fill="#64748B">COMPOSITION DIAGRAM · WITHOUT SEARCH</text>
+    <text x="24" y="66" font-weight="bold" fill="#2563EB">1. Common frame</text>
+    <text x="280" y="66" font-weight="bold" fill="#0F766E">2. Open button</text>
+    <text x="280" y="87" font-size="14" fill="#0F766E">button · the whole filled area</text>
+    <text x="580" y="66">3. Indicator</text>
     <g stroke-width="1.5" fill="none">
       <rect x="24" y="120" width="664" height="64" rx="6" fill="#F0FDFA" stroke="#2563EB"/>
       <rect x="628" y="132" width="40" height="40" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
@@ -30,10 +30,10 @@
         <path d="M184 333 H520 V279" stroke="#64748B"/>
       </g>
     </g>
-    <text x="44" y="158" fill="#0F766E">Выбрано: 2</text>
+    <text x="44" y="158" fill="#0F766E">Selected: 2</text>
     <text x="74" y="225">Design</text>
     <text x="74" y="257">Development</text>
     <text x="74" y="289">Analytics</text>
-    <text x="24" y="338" font-weight="bold">4. Список опций</text>
+    <text x="24" y="338" font-weight="bold">4. Option list</text>
   </g>
 </svg>

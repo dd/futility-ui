@@ -4,9 +4,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Request handlers
 
-Обе фабрики импортируются из `futility-ui/forms/select/requestHandlers`. Хендлер поиска возвращает `{ options, hasNext }`, а хендлер текущего значения восстанавливает его подпись.
+Both factories are imported from `futility-ui/forms/select/requestHandlers`. The search handler returns `{ options, hasNext }`, and the current value handler restores the label of the selected value.
 
-- [Local](?path=/docs/forms-select-request-handlers-local--docs) показывает поиск по массиву, стандартный фильтр и замену правила фильтрации.
-- [REST](?path=/docs/forms-select-request-handlers-rest--docs) показывает запросы к REST API с имитацией ответа Django REST Framework. Можно подставить свой fetch-совместимый клиент через `fetcher`.
+- [Local](?path=/docs/forms-select-request-handlers-local--docs) shows searching an array, the default filter and replacing the filtering rule.
+- [REST](?path=/docs/forms-select-request-handlers-rest--docs) shows requests to a REST API with a simulated Django REST Framework response. You can plug in your own fetch-compatible client through `fetcher`.
 
-`requestHandler` подходит для одиночного и множественного поиска. Для локального множественного выбора передайте `multiple: true` в `createLocalHandlers`. Для REST передайте пакетный обработчик подписей, если API поддерживает поиск по нескольким значениям.
+`requestHandler` works for both single and multiple search. For local multiple selection, pass `multiple: true` to `createLocalHandlers`. For REST, pass a batch label handler if the API supports looking up several values at once.

@@ -6,9 +6,9 @@ import * as Stories from './FSelectArrow.stories';
 
 # FSelectArrow
 
-Декоративный индикатор открытия. Поворот стрелки задаётся классом `.is-open`. Компонент не хранит состояние и не обрабатывает клики; `aria-hidden="true"` исключает его из озвучивания.
+A decorative open indicator. The arrow rotation is set by the `.is-open` class. The component stores no state and does not handle clicks; `aria-hidden="true"` excludes it from screen reader output.
 
-Размещается внутри `.fui-select` рядом с кнопкой. Общие стили задают положение и размер стрелки. При наличии компонента прежняя CSS-стрелка рамки скрывается; для нативной ветки без компонента она сохраняется.
+It is placed inside `.fui-select` next to the button. Shared styles set the arrow position and size. When the component is present, the former CSS arrow of the frame is hidden; for the native branch without the component it is kept.
 
 
 ## Props
@@ -18,6 +18,6 @@ import * as Stories from './FSelectArrow.stories';
 
 ## Open state
 
-Изначально стрелка показывает закрытое состояние. Переключите `open` в Controls этой story, чтобы увидеть поворот индикатора.
+The arrow initially shows the closed state. Toggle `open` in the Controls of this story to see the indicator rotate.
 
 <Canvas of={Stories.Default} />

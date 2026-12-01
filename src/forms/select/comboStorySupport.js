@@ -33,47 +33,47 @@ export const comboArgTypes = {
 		control: 'select',
 		table: { type: { summary: "'s' | 'm' | 'xl'" } },
 	},
-	class: { description: 'CSS-классы внешнего контейнера.', table: { category: 'attributes' } },
-	style: { description: 'Стили внешнего контейнера.', table: { category: 'attributes' } },
+	class: { description: 'CSS classes of the outer container.', table: { category: 'attributes' } },
+	style: { description: 'Styles of the outer container.', table: { category: 'attributes' } },
 	'update:modelValue': {
-		description: 'Передаёт новое значение при выборе, очистке или сбросе формы.',
+		description: 'Emits the new value on selection, clearing or form reset.',
 		action: 'update:modelValue',
 		control: false,
 		table: { category: 'events' },
 	},
 	'update:query': {
-		description: 'Передаёт новый текст поиска, включая сброс при закрытии.',
+		description: 'Emits the new search text, including the reset on close.',
 		action: 'update:query',
 		control: false,
 		table: { category: 'events' },
 	},
 	'update:open': {
-		description: 'Передаёт новое состояние открытия.',
+		description: 'Emits the new open state.',
 		action: 'update:open',
 		control: false,
 		table: { category: 'events' },
 	},
 	'option-label': {
 		name: '#option-label',
-		description: 'Заменяет содержимое строки. Поле `value` содержит текущее значение `v-model`.',
+		description: 'Replaces the row content. The `value` field holds the current `v-model` value.',
 		control: false,
 		table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group, value }' } },
 	},
 	'expose:open': {
 		name: 'open()',
-		description: 'Открывает панель, если поле доступно.',
+		description: 'Opens the panel if the field is available.',
 		control: false,
 		table: { category: 'expose', type: { summary: '() => void' } },
 	},
 	close: {
 		name: 'close()',
-		description: 'Закрывает панель и сбрасывает текст поиска.',
+		description: 'Closes the panel and resets the search text.',
 		control: false,
 		table: { category: 'expose', type: { summary: '() => void' } },
 	},
 	focus: {
 		name: 'focus()',
-		description: 'Переводит фокус в поле ввода без открытия панели.',
+		description: 'Moves focus to the input without opening the panel.',
 		control: false,
 		table: { category: 'expose', type: { summary: '() => void' } },
 	},
@@ -87,7 +87,7 @@ const comparisonArgs = (args) => computed(() => {
 export function makeComboAppearanceStories(Combo, empty, sample) {
 	const States = {
 		parameters: {
-			...storyDescription('Пустое и заполненное поле, с ошибкой и без неё. Нижние две строки показывают недоступное поле.'),
+			...storyDescription('Empty and filled field, with and without an error. The bottom two rows show the disabled field.'),
 			layout: 'padded',
 			controls: { exclude: ['modelValue', 'query', 'open', 'style', 'disabled', 'error'] },
 		},
@@ -128,7 +128,7 @@ export function makeComboAppearanceStories(Combo, empty, sample) {
 
 	const Sizes = {
 		parameters: {
-			...storyDescription('Размеры s, m и xl. Слева указана высота поля.'),
+			...storyDescription('Sizes s, m and xl. The field height is shown on the left.'),
 			layout: 'padded',
 			controls: { exclude: ['modelValue', 'query', 'open', 'style', 'size'] },
 		},
@@ -158,7 +158,7 @@ export function makeComboAppearanceStories(Combo, empty, sample) {
 	const Scheme = {
 		name: 'Scheme (Light/Dark)',
 		parameters: {
-			...storyDescription('Светлая тема слева, тёмная справа. Откройте список в каждой колонке, чтобы сравнить оформление панели.'),
+			...storyDescription('Light theme on the left, dark on the right. Open the list in each column to compare the panel styling.'),
 			layout: 'fullscreen',
 			controls: { exclude: ['modelValue', 'query', 'open', 'style', 'disabled'] },
 		},

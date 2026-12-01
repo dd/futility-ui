@@ -6,14 +6,14 @@ export default {
 	argTypes: {
 		default: {
 			name: '#default',
-			description: 'Заменяет подпись, счётчик или placeholder. Вызывается без аргументов.',
+			description: 'Replaces the label, the counter or the placeholder. Called without arguments.',
 			control: false,
 			table: { category: 'slots', type: { summary: 'vnode' } },
 		},
 	},
 	args: {
 		options: [],
-		placeholder: 'Выберите отдел',
+		placeholder: 'Choose a department',
 	},
 	decorators: [() => ({ template: '<div style="width: 14rem"><story /></div>' })],
 };
@@ -47,7 +47,7 @@ export const ManySelected = {
 		style: { width: '200px' },
 		options: Array.from(
 			{ length: 10 },
-			(_, index) => ({ value: index, label: `Отдел ${index + 1}` }),
+			(_, index) => ({ value: index, label: `Department ${index + 1}` }),
 		),
 	},
 };

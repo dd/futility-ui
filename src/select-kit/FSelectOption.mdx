@@ -6,9 +6,9 @@ import * as Stories from './FSelectOption.stories';
 
 # FSelectOption
 
-Опция выбора в списке селекта. Отображает переданные состояния и сообщает о взаимодействии, не знает о модели выбора, соседних строках и открытости панели.
+A select option in the list. Renders the given states and reports interaction; it knows nothing about the selection model, neighboring rows or whether the panel is open.
 
-Обычно строки создаёт `FSelectOptions`. При замене содержимого через слот оболочка строки и её обработчики остаются в `FSelectOption`.
+Rows are usually created by `FSelectOptions`. When the content is replaced through a slot, the row wrapper and its handlers stay in `FSelectOption`.
 
 
 ## API
@@ -18,20 +18,20 @@ import * as Stories from './FSelectOption.stories';
 
 ## Default
 
-Доступная строка Design в обычном состоянии.
+An enabled Design row in its regular state.
 
 <Canvas of={Stories.Default} />
 
 
 ## Selected and highlighted
 
-Строка Design одновременно отмечена как выбранная и подсвечена для действия с клавиатуры.
+The Design row is both marked as selected and highlighted for a keyboard action.
 
 <Canvas of={Stories.SelectedAndActive} />
 
 
 ## Disabled
 
-Строка Design отображается в приглушённом цвете. Кнопка недоступна для выбора.
+The Design row is shown in a muted color. The button cannot be selected.
 
 <Canvas of={Stories.Disabled} />

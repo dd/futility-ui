@@ -1,6 +1,6 @@
 # FSelectCombo
 
-Одиночный выбор из списка с поиском. `v-model` хранит значение опции, а `v-model:query` хранит текст поиска, пока список открыт. Для свободного ввода используйте [FInputAutocomplete](?path=/docs/forms-finputautocomplete--docs).
+Single selection from a list with search. `v-model` stores the option value, and `v-model:query` stores the search text while the list is open. For free-form text input, use [FInputAutocomplete](?path=/docs/forms-finputautocomplete--docs).
 
 ```vue
 <FSelectCombo
@@ -8,8 +8,8 @@
 	name="city"
 	:request-handler="searchCities"
 	:request-current-handler="resolveCity"
-	placeholder-label="Выберите город"
-	placeholder-filter="Найти город"
+	placeholder-label="Choose a city"
+	placeholder-filter="Find a city"
 	required
 />
 ```

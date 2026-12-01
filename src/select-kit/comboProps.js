@@ -2,43 +2,43 @@ import { SIZE_CHOICES } from './constants.js';
 import { isSelectValueEqual } from './optionList.js';
 
 export const comboProps = {
-	/** Загружает страницу по `(query, page, { signal })`. Возвращает `{ options, hasNext }` или `null`, чтобы скрыть список. Нумерация страниц начинается с 1. */
+	/** Loads a page for `(query, page, { signal })`. Returns `{ options, hasNext }`, or `null` to hide the list. Page numbering starts at 1. */
 	requestHandler: { type: Function, required: true },
 	/**
-	 * Восстанавливает подписи выбранных опций. При одиночном выборе получает значение и возвращает опцию или `null`.
-	 * При множественном получает массив значений без известных подписей и возвращает массив найденных опций.
-	 * Второй аргумент в обоих случаях - `{ signal }`.
+	 * Restores the labels of selected options. For single selection it receives a value and returns an option or `null`.
+	 * For multiple selection it receives an array of values with unknown labels and returns an array of the options it found.
+	 * In both cases the second argument is `{ signal }`.
 	 */
 	requestCurrentHandler: Function,
-	/** Альтернативный ID поля поиска. Если задан `id`, используется он. */
+	/** Alternative ID of the search field. If `id` is set, it takes precedence. */
 	filterInputID: String,
-	/** ID поля поиска. Позволяет связать его с внешним `<label for>`. */
+	/** ID of the search field. Lets you link it with an external `<label for>`. */
 	id: String,
-	/** Имя поля при отправке HTML-формы. */
+	/** Field name used when submitting the HTML form. */
 	name: String,
-	/** ID HTML-формы, с которой связано поле. */
+	/** ID of the HTML form the field is associated with. */
 	form: String,
-	/** Требует выбрать опцию для отправки формы и скрывает кнопку очистки. */
+	/** Requires choosing an option to submit the form and hides the clear button. */
 	required: Boolean,
-	/** Отключает поле и исключает его значение из отправки формы. */
+	/** Disables the field and excludes its value from form submission. */
 	disabled: Boolean,
-	/** Включает оформление поля с ошибкой. */
+	/** Applies the error styling to the field. */
 	error: Boolean,
-	/** Подсказка в закрытом поле, пока ничего не выбрано. */
+	/** Hint shown in the closed field while nothing is selected. */
 	placeholderLabel: { type: String, default: 'Select…' },
-	/** Подсказка в пустом поле поиска при открытии списка. */
+	/** Hint shown in the empty search field when the list opens. */
 	placeholderFilter: { type: String, default: 'Search…' },
-	/** Размер поля. */
+	/** Field size. */
 	size: { type: String, default: 'm', validator: value => SIZE_CHOICES.includes(value) },
-	/** Переопределяет тексты интерфейса. Поддерживаются `noOptions`, `loading`, `requestError`, `retry`, `loadMore`, `clearButtonAriaLabel` и `clearButtonTitle`. */
+	/** Overrides interface texts. Supported keys: `noOptions`, `loading`, `requestError`, `retry`, `loadMore`, `clearButtonAriaLabel` and `clearButtonTitle`. */
 	texts: { type: Object, default: () => ({}) },
-	/** Дополнительные CSS-классы выпадающей панели. */
+	/** Additional CSS classes for the dropdown panel. */
 	dropdownClass: [String, Array, Object],
-	/** CSS-селектор или DOM-элемент для монтирования панели. По умолчанию `body`. */
+	/** CSS selector or DOM element to mount the panel into. Defaults to `body`. */
 	teleportTo: { type: [String, Object], default: 'body' },
-	/** Функция сравнения значений. Используется при определении выбранной строки и объединении страниц. */
+	/** Value comparison function. Used to determine the selected row and to merge pages. */
 	isValueEqual: { type: Function, default: isSelectValueEqual },
-	/** Преобразует выбранное значение в строку для HTML-формы. Объекты по умолчанию отправляются как JSON. */
+	/** Converts the selected value to a string for the HTML form. Objects are submitted as JSON by default. */
 	serializeValue: {
 		type: Function,
 		default: value => typeof value === 'object' ? JSON.stringify(value) : String(value),

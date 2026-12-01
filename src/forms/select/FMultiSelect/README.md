@@ -1,6 +1,6 @@
 # FMultiSelect
 
-Множественный выбор из плоского или сгруппированного списка. `v-model` содержит массив значений в порядке выбора.
+Multiple selection from a flat or grouped list. `v-model` holds an array of values in selection order.
 
 ```vue
 <script setup>
@@ -18,8 +18,8 @@ const options = [
 </script>
 
 <template>
-	<label for="departments">Отделы</label>
+	<label for="departments">Departments</label>
 	<FMultiSelect id="departments" v-model="departments" name="departments"
-		:option-list="options" placeholder="Выберите отделы" selected-first />
+		:option-list="options" placeholder="Choose departments" selected-first />
 </template>
 ```

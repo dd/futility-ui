@@ -21,18 +21,18 @@ import { comboProps } from '@/select-kit/comboProps.js';
 
 defineOptions({ name: 'FMultiSelectCombo', inheritAttrs: false });
 
-/** Массив выбранных значений в порядке выбора. */
+/** Array of selected values in selection order. */
 const model = defineModel({ type: Array, default: () => [] });
-/** Текст поиска. При закрытии списка сбрасывается. */
+/** Search text. Reset when the list closes. */
 const query = defineModel('query', { type: String, default: '' });
-/** Состояние поиска. Связывается через `v-model:open`. */
+/** Panel open state. Bound with `v-model:open`. */
 const open = defineModel('open', { type: Boolean, default: false });
 
 const props = defineProps({
 	...comboProps,
-	/** При пустом поиске показывает сверху опции, выбранные на момент открытия списка. Новые отметки изменят порядок при следующем открытии. */
+	/** With an empty search, shows the options that were selected when the list opened at the top. New selections change the order the next time the list opens. */
 	selectedFirst: Boolean,
-	/** Форматирует сводку при четырёх и более выбранных опциях. */
+	/** Formats the summary when four or more options are selected. */
 	formatCount: Function,
 });
 

@@ -43,9 +43,9 @@ const GROUPED_OPTIONS = [
 ];
 
 const USERS = [
-	{ value: 1, label: 'Анна Смирнова', role: 'Дизайнер' },
-	{ value: 2, label: 'Иван Петров', role: 'Разработчик' },
-	{ value: 3, label: 'Мария Козлова', role: 'Менеджер' },
+	{ value: 1, label: 'Anna Smirnova', role: 'Designer' },
+	{ value: 2, label: 'Ivan Petrov', role: 'Developer' },
+	{ value: 3, label: 'Maria Kozlova', role: 'Manager' },
 ];
 
 const UserOption = markRaw({
@@ -135,59 +135,59 @@ export default {
 			control: 'select',
 			table: { type: { summary: "'s' | 'm' | 'xl'" } },
 		},
-		class: { description: 'CSS-классы внешнего контейнера.', table: { category: 'attributes' } },
-		style: { description: 'Стили внешнего контейнера.', table: { category: 'attributes' } },
+		class: { description: 'CSS classes of the outer container.', table: { category: 'attributes' } },
+		style: { description: 'Styles of the outer container.', table: { category: 'attributes' } },
 		'update:modelValue': {
-			description: 'Передаёт новое значение при выборе, очистке или сбросе формы.',
+			description: 'Emits the new value on selection, clearing or form reset.',
 			action: 'update:modelValue',
 			control: false,
 			table: { category: 'events', type: { summary: '(value: unknown)' } },
 		},
 		'update:open': {
-			description: 'Передаёт новое состояние открытия панели.',
+			description: 'Emits the new panel open state.',
 			action: 'update:open',
 			control: false,
 			table: { category: 'events', type: { summary: '(open: boolean)' } },
 		},
 		value: {
 			name: '#value',
-			description: 'Заменяет подпись в кнопке. Пока опция неизвестна, `option` равна `null`.',
+			description: 'Replaces the label in the button. While the option is unknown, `option` is `null`.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ value, option }' } },
 		},
 		option: {
 			name: '#option',
-			description: 'Заменяет содержимое строки опции.',
+			description: 'Replaces the content of an option row.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group }' } },
 		},
 		'group-label': {
 			name: '#group-label',
-			description: 'Заменяет заголовок группы.',
+			description: 'Replaces the group heading.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ group, index }' } },
 		},
 		empty: {
 			name: '#empty',
-			description: 'Заменяет сообщение пустого списка. Слот без параметров.',
+			description: 'Replaces the empty list message. The slot has no parameters.',
 			control: false,
 			table: { category: 'slots', type: { summary: 'vnode' } },
 		},
 		'expose:open': {
 			name: 'open()',
-			description: 'Открывает панель и переводит фокус в список. Доступен в кастомном режиме.',
+			description: 'Opens the panel and moves focus to the list. Available in custom mode.',
 			control: false,
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 		close: {
 			name: 'close()',
-			description: 'Закрывает панель. `restoreFocus: true` возвращает фокус на кнопку.',
+			description: 'Closes the panel. `restoreFocus: true` returns focus to the button.',
 			control: false,
 			table: { category: 'expose', type: { summary: '(options?: { restoreFocus?: boolean }) => void' } },
 		},
 		focus: {
 			name: 'focus()',
-			description: 'Фокусирует кнопку или нативное поле.',
+			description: 'Focuses the button or the native field.',
 			control: false,
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
@@ -197,7 +197,7 @@ export default {
 		modelValue: 'design',
 		open: false,
 		optionList: OPTIONS,
-		placeholder: 'Выберите отдел',
+		placeholder: 'Choose a department',
 		nativeOnMobile: true,
 		size: 'm',
 		disabled: false,
@@ -217,7 +217,7 @@ export const States = {
 	parameters: {
 		layout: 'padded',
 		controls: { exclude: [ 'modelValue', 'open', 'style', 'disabled', 'error' ] },
-		docs: { description: { story: 'Обычное поле и поле с ошибкой, с выбранным значением и без него. Нижние две строки показывают те же варианты для недоступного поля.' } },
+		docs: { description: { story: 'Regular field and field with an error, with and without a selected value. The bottom two rows show the same variants for the disabled field.' } },
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
@@ -268,7 +268,7 @@ export const Sizes = {
 	parameters: {
 		layout: 'padded',
 		controls: { exclude: [ 'modelValue', 'open', 'style', 'size' ] },
-		docs: { description: { story: 'Сравнение размеров s, m и xl. Слева указана высота поля в пикселях.' } },
+		docs: { description: { story: 'Comparison of sizes s, m and xl. The field height in pixels is shown on the left.' } },
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
@@ -304,7 +304,7 @@ export const Scheme = {
 	parameters: {
 		layout: 'fullscreen',
 		controls: { exclude: [ 'modelValue', 'open', 'style', 'disabled' ] },
-		docs: { description: { story: 'Светлая тема слева, тёмная справа. В каждой теме можно открыть активный селект и сравнить оформление поля и списка. Нижнее поле недоступно.' } },
+		docs: { description: { story: 'Light theme on the left, dark on the right. In each theme you can open the active select and compare the field and list styling. The bottom field is disabled.' } },
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
@@ -363,36 +363,36 @@ export const Grouped = {
 };
 
 export const TypeAhead = {
-	parameters: { docs: { description: { story: 'Наберите d, de или del при открытом списке и подтвердите подсвеченную опцию клавишей Enter.' } } },
+	parameters: { docs: { description: { story: 'Type d, de or del with the list open and confirm the highlighted option with Enter.' } } },
 	args: {
 		modelValue: null,
 	},
 };
 
 export const CustomOption = {
-	parameters: { docs: { description: { story: 'В строках показаны аватар и должность. Для этого примера системный список отключён.' } } },
+	parameters: { docs: { description: { story: 'Rows show an avatar and a job title. The system picker is disabled for this example.' } } },
 	args: {
 		modelValue: 2,
 		optionList: USERS,
 		optionComponent: UserOption,
 		nativeOnMobile: false,
-		placeholder: 'Выберите пользователя',
+		placeholder: 'Choose a user',
 		name: 'user',
 	},
 };
 
 export const EmptyOption = {
-	parameters: { docs: { description: { story: 'Пункт "Без отдела" записывает null. Он доступен и в обязательном поле; placeholder выбранной опцией не считается.' } } },
-	args: { modelValue: 'design', required: true, allowEmpty: true, emptyOptionLabel: 'Без отдела' },
+	parameters: { docs: { description: { story: 'The "No department" item writes null. It is available in a required field too; the placeholder does not count as a selected option.' } } },
+	args: { modelValue: 'design', required: true, allowEmpty: true, emptyOptionLabel: 'No department' },
 };
 
 export const ClearValue = {
-	parameters: { docs: { description: { story: 'Кнопка очистки необязательного поля записывает emptyOptionValue. Здесь это строка "none"; поскольку allowEmpty выключен, после очистки показан placeholder.' } } },
-	args: { emptyOptionValue: 'none', clearLabel: 'Очистить выбор' },
+	parameters: { docs: { description: { story: 'The clear button of an optional field writes emptyOptionValue. Here it is the string "none"; because allowEmpty is off, the placeholder is shown after clearing.' } } },
+	args: { emptyOptionValue: 'none', clearLabel: 'Clear selection' },
 };
 
 export const ObjectValues = {
-	parameters: { docs: { description: { story: 'Значение модели и value опции - разные объекты с одинаковыми данными. По умолчанию сравнение соответствует v-model нативного select во Vue. Для сравнения по ссылке можно передать Object.is.' } } },
+	parameters: { docs: { description: { story: 'The model value and the option value are different objects with the same data. By default the comparison matches the native select v-model in Vue. Pass Object.is to compare by reference.' } } },
 	args: {
 		modelValue: { id: 1 },
 		optionList: [ { value: { id: 1 }, label: 'Design' }, { value: { id: 2 }, label: 'Development' } ],
@@ -400,8 +400,8 @@ export const ObjectValues = {
 };
 
 export const FormValidation = {
-	parameters: { docs: { description: { story: 'Отправка проверяет required и показывает FormData. Включите allowEmpty, чтобы добавить допустимый пустой пункт, или выключите required, чтобы проверить очистку. Сброс возвращает значение, переданное формой при монтировании.' } } },
-	args: { modelValue: null, required: true, nativeOnMobile: false, emptyOptionLabel: 'Без отдела' },
+	parameters: { docs: { description: { story: 'Submit checks required and shows the FormData. Turn on allowEmpty to add a valid empty item, or turn off required to test clearing. Reset restores the value passed when the form was mounted.' } } },
+	args: { modelValue: null, required: true, nativeOnMobile: false, emptyOptionLabel: 'No department' },
 	render: (args) => ({
 		components: { FSelect },
 		setup() {
@@ -412,12 +412,12 @@ export const FormValidation = {
 		},
 		template: `
 			<form @submit.prevent="submit" @reset="submitted = null" style="display: grid; gap: 12px;">
-				<FSelect v-bind="args" v-model="value" aria-label="Отдел" />
+				<FSelect v-bind="args" v-model="value" aria-label="Department" />
 				<div style="display: flex; gap: 16px;">
-					<button type="submit">Отправить</button>
-					<button type="reset">Сбросить</button>
+					<button type="submit">Submit</button>
+					<button type="reset">Reset</button>
 				</div>
-				<pre>Модель: {{ JSON.stringify(value) }}</pre>
+				<pre>Model: {{ JSON.stringify(value) }}</pre>
 				<pre v-if="submitted">FormData: {{ submitted }}</pre>
 			</form>
 		`,
@@ -425,7 +425,7 @@ export const FormValidation = {
 };
 
 export const PendingOption = {
-	parameters: { docs: { description: { story: 'В модели уже есть 42. Нажмите "Загрузить опцию", чтобы увидеть подпись Design после появления опции в списке.' } } },
+	parameters: { docs: { description: { story: 'The model already holds 42. Click "Load option" to see the Design label once the option appears in the list.' } } },
 	args: { modelValue: 42, optionList: [{ value: 42, label: 'Design' }], required: true },
 	render: (args) => ({
 		components: { FSelect },
@@ -434,9 +434,9 @@ export const PendingOption = {
 		},
 		template: `
 			<div style="display: grid; gap: 12px;">
-				<FSelect v-bind="args" :option-list="loaded ? args.optionList : []" aria-label="Отдел" />
+				<FSelect v-bind="args" :option-list="loaded ? args.optionList : []" aria-label="Department" />
 				<button type="button" @click="loaded = !loaded">
-					{{ loaded ? 'Сбросить список' : 'Загрузить опцию' }}
+					{{ loaded ? 'Reset list' : 'Load option' }}
 				</button>
 			</div>
 		`,

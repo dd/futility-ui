@@ -19,10 +19,10 @@ export const Keyboard = {
 		},
 		template: `
 			<div style="max-width: 22rem">
-				<p>Перейдите в список клавишей Tab. Попробуйте стрелки, Home, End и поиск по первым буквам.</p>
-				<FSelectOptions :id="id" aria-label="Отдел" tabindex="0" :option-list="options"
+				<p>Move to the list with the Tab key. Try the arrows, Home, End and search by first letters.</p>
+				<FSelectOptions :id="id" aria-label="Department" tabindex="0" :option-list="options"
 					:highlighted-index="highlightedIndex" @keydown="handleKeydown" @pointer-interaction="reset" />
-				<output>highlightedIndex: {{ highlightedIndex }} · {{ highlightedOption?.label ?? 'Без подсветки' }}</output>
+				<output>highlightedIndex: {{ highlightedIndex }} · {{ highlightedOption?.label ?? 'No highlight' }}</output>
 			</div>
 		`,
 	}),

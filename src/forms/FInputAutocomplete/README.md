@@ -1,28 +1,28 @@
 # FInputAutocomplete
 
-Текстовое поле с подсказками. `v-model` хранит строку и обновляется при вводе. Можно оставить любой текст или подставить название из списка. Для выбора значения из каталога используйте [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs).
+A text field with suggestions. `v-model` stores a string and is updated as the user types. The user can keep any text or insert a name from the list. To pick a value from a catalog, use [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs).
 
 ```vue
 <FInputAutocomplete
 	v-model="city"
 	name="city"
 	:request-handler="searchCities"
-	placeholder="Введите город"
+	placeholder="Enter a city"
 />
 ```
 
 
 ## Suggestions
 
-`requestHandler(text, page, { signal })` возвращает `{ options, hasNext }`. Каждая подсказка имеет ключ `value` и подпись `label`. Смена текста отменяет предыдущий запрос. Список можно скрыть, вернув `null`, например при слишком коротком запросе. [Готовые хендлеры](?path=/docs/forms-select-request-handlers-overview--docs)
+`requestHandler(text, page, { signal })` returns `{ options, hasNext }`. Each suggestion has a `value` key and a `label`. Changing the text cancels the previous request. The list can be hidden by returning `null`, for example when the query is too short. [Ready-made handlers](?path=/docs/forms-select-request-handlers-overview--docs)
 
-Стрелки перемещают подсветку. Enter на подсвеченной строке подставляет её подпись и отправляет событие `select(option)`. Через `getSuggestionText(option)` можно задать свой текст для подстановки, а через слот `option-label` оформить строку списка. Escape и Tab закрывают подсказки и сохраняют введённый текст.
+The arrow keys move the highlight. Enter on a highlighted row inserts its label and emits `select(option)`. Use `getSuggestionText(option)` to set a custom text to insert, and the `option-label` slot to style a list row. Escape and Tab close the suggestions and keep the typed text.
 
-При наличии следующей страницы её можно загрузить прокруткой, кнопкой **Load more** или стрелкой вниз на последней доступной строке. После ошибки **Retry** повторяет запрос.
+If a next page exists, load it by scrolling, with the **Load more** button, or with the down arrow on the last enabled row. After an error, **Retry** repeats the request.
 
 
 ## Forms and appearance
 
-Видимое текстовое поле отправляет своё значение под именем `name`. `required` требует непустую строку. Enter без подсвеченной подсказки сохраняет обычное поведение поля в форме. Внешнюю форму можно связать через `form`. Сброс восстанавливает исходный текст.
+The visible text field submits its value under `name`. `required` requires a non-empty string. Enter without a highlighted suggestion keeps the regular behavior of a form field. An external form can be linked through `form`. Reset restores the initial text.
 
-Поддерживаются размеры `s`, `m`, `xl`, состояния `disabled`, `readonly` и `error`. `clearable` управляет кнопкой очистки. Проп `id` связывает внешнюю подпись с полем.
+Sizes `s`, `m` and `xl` and the states `disabled`, `readonly` and `error` are supported. `clearable` controls the clear button. The `id` prop links an external label to the field.

@@ -7,7 +7,7 @@ export default {
 	component: FSelectClear,
 	argTypes: {
 		clear: {
-			description: 'При нажатии кнопки передаёт исходное событие клика.',
+			description: 'Emits the original click event when the button is pressed.',
 			control: false,
 			table: { category: 'events', type: { summary: '(event: MouseEvent)' } },
 		},

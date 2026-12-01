@@ -6,62 +6,62 @@ import * as Stories from './FSelectOptions.stories';
 
 # FSelectOptions
 
-Список опций селекта. Отвечает за структуру списка - пустой список, группировка опций, состояния строк, ARIA-атрибуты и прокрутку подсветки. Не хранит выбор и не разбирает клавиши навигации.
+The select option list. Responsible for the list structure: the empty list, option grouping, row states, ARIA attributes and scrolling to the highlight. It does not store the selection and does not handle navigation keys.
 
 
 ## API
 
 <Controls of={Stories.Default} />
 
-Для доступного имени списка передайте `aria-label` или `aria-labelledby`. Без них имя списка - "Options". Сообщения о загрузке и пустом списке выводятся в отдельном регионе `role="status"` рядом со списком.
+Pass `aria-label` or `aria-labelledby` to give the list an accessible name. Without them the list name is "Options". Loading and empty list messages are rendered in a separate `role="status"` region next to the list.
 
 
 ## Default
 
-Три доступные опции без выбора и подсветки.
+Three enabled options with no selection and no highlight.
 
 <Canvas of={Stories.Default} />
 
 
 ## Selection and focus
 
-Design выбрана (`selectedValues`), Frontend подсвечена (`highlightedIndex`), Backend недоступна (`disabled`). Выбранная строка и подсвеченная могут совпадать.
+Design is selected (`selectedValues`), Frontend is highlighted (`highlightedIndex`), Backend is disabled (`disabled`). The selected row and the highlighted row can be the same.
 
-Виджет может перевести фокус на список вызовом `focus()`. При смене `highlightedIndex` список обновляет `aria-activedescendant` и по возможности прокручивает подсвеченную строку к центру.
+The widget can move focus to the list by calling `focus()`. When `highlightedIndex` changes, the list updates `aria-activedescendant` and, where possible, scrolls the highlighted row to the center.
 
 <Canvas of={Stories.SelectionAndFocus} />
 
 
 ## Grouped options
 
-Design стоит отдельно, а Frontend и Backend входят в группу Engineering.
+Design stands alone, while Frontend and Backend belong to the Engineering group.
 
 <Canvas of={Stories.Grouped} />
 
 
 ## Compact density
 
-Те же три опции, что в Default, с уменьшенными отступами строк (`density="compact"`).
+The same three options as in Default, with reduced row padding (`density="compact"`).
 
 <Canvas of={Stories.Compact} />
 
 
 ## Multiple selection
 
-Индикаторы отмечают две выбранные строки, Design и Frontend.
+The indicators mark the two selected rows, Design and Frontend.
 
 <Canvas of={Stories.Multiple} />
 
 
 ## Empty list
 
-При пустом списке отображается текст "Нет вариантов".
+With an empty list the text "No options" is shown.
 
 <Canvas of={Stories.Empty} />
 
 
 ## Loading
 
-Под уже загруженными опциями отображается статус "Загрузка…".
+The status "Loading…" is shown below the already loaded options.
 
 <Canvas of={Stories.Loading} />

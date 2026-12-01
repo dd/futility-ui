@@ -5,39 +5,39 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Kit parts
 
-Компоненты, композаблы и утилиты select kit. Формат данных и события между ними описаны в [Contracts](?path=/docs/internal-select-kit-contracts--docs).
+The components, composables and utilities of the select kit. The data format and the events between them are described in [Contracts](?path=/docs/internal-select-kit-contracts--docs).
 
 
 ## Visual components
 
-- [FSelectLabel](?path=/docs/internal-select-kit-parts-fselectlabel--docs) показывает подписи выбранных опций или placeholder.
-- [FSelectClear](?path=/docs/internal-select-kit-parts-fselectclear--docs) показывает кнопку очистки и сообщает о её активации.
-- [FSelectArrow](?path=/docs/internal-select-kit-parts-fselectarrow--docs) отображает состояние открытия панели.
-- [FSelectDropdown](?path=/docs/internal-select-kit-parts-fselectdropdown--docs) размещает список опций во всплывающей панели и связывает панель с триггером.
-- [FSelectOptions](?path=/docs/internal-select-kit-parts-fselectoptions--docs) отображает группы, строки опций, загрузку и пустое состояние.
-- [FSelectOption](?path=/docs/internal-select-kit-parts-fselectoption--docs) отображает одну строку и сообщает о выборе опции.
+- [FSelectLabel](?path=/docs/internal-select-kit-parts-fselectlabel--docs) shows the labels of the selected options or the placeholder.
+- [FSelectClear](?path=/docs/internal-select-kit-parts-fselectclear--docs) shows the clear button and reports its activation.
+- [FSelectArrow](?path=/docs/internal-select-kit-parts-fselectarrow--docs) shows whether the panel is open.
+- [FSelectDropdown](?path=/docs/internal-select-kit-parts-fselectdropdown--docs) places the option list in a popup panel and links the panel to the trigger.
+- [FSelectOptions](?path=/docs/internal-select-kit-parts-fselectoptions--docs) renders groups, option rows, loading and the empty state.
+- [FSelectOption](?path=/docs/internal-select-kit-parts-fselectoption--docs) renders a single row and reports the option choice.
 
 
 ## Composables
 
-- `useSelectPopup` связывает кнопку с панелью: открывает список, переводит фокус, обрабатывает клавиши и вызывает обработчик выбора виджета.
-- `useSelectForm` связывает контрол с HTML-формой: возвращает фокус при ошибке валидации и вызывает восстановление исходной модели после сброса формы.
+- `useSelectPopup` links the button with the panel: opens the list, moves focus, handles keys and calls the widget's selection handler.
+- `useSelectForm` links the control with the HTML form: returns focus on a validation error and restores the initial model after the form is reset.
 
-- [useSelectionModel](?path=/docs/internal-select-kit-parts-useselectionmodel--docs) работает с моделью выбора и находит выбранные опции.
-- [useListboxNavigation](?path=/docs/internal-select-kit-parts-uselistboxnavigation--docs) перемещает подсветку по доступным опциям и обрабатывает клавиши списка.
+- [useSelectionModel](?path=/docs/internal-select-kit-parts-useselectionmodel--docs) works with the selection model and finds the selected options.
+- [useListboxNavigation](?path=/docs/internal-select-kit-parts-uselistboxnavigation--docs) moves the highlight across enabled options and handles list keys.
 
 
 ## Helpers
 
-- [normalizeOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#normalizeoptionlist) готовит структуру групп и строк для отображения и плоский массив для навигации.
-- [flattenOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#flattenoptionlist) возвращает плоский массив опций в исходном порядке.
-- [isOptionGroup](?path=/docs/internal-select-kit-parts-helpers--docs#isoptiongroup) определяет группу по полю `options`.
-- [defaultGetGroupKey](?path=/docs/internal-select-kit-parts-helpers--docs#defaultgetgroupkey) вычисляет ключ группы по её данным и позиции.
-- [defaultGetOptionKey](?path=/docs/internal-select-kit-parts-helpers--docs#defaultgetoptionkey) возвращает значение опции как ключ.
-- [getOptionText](?path=/docs/internal-select-kit-parts-helpers--docs#getoptiontext) возвращает подпись опции или её текстовое значение.
-- [isSelectValueEqual](?path=/docs/internal-select-kit-parts-helpers--docs#isselectvalueequal) сравнивает значения по правилам нативного Vue select.
+- [normalizeOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#normalizeoptionlist) prepares the structure of groups and rows for rendering and a flat array for navigation.
+- [flattenOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#flattenoptionlist) returns a flat array of options in the original order.
+- [isOptionGroup](?path=/docs/internal-select-kit-parts-helpers--docs#isoptiongroup) detects a group by its `options` field.
+- [defaultGetGroupKey](?path=/docs/internal-select-kit-parts-helpers--docs#defaultgetgroupkey) computes a group key from its data and position.
+- [defaultGetOptionKey](?path=/docs/internal-select-kit-parts-helpers--docs#defaultgetoptionkey) returns the option value as the key.
+- [getOptionText](?path=/docs/internal-select-kit-parts-helpers--docs#getoptiontext) returns the option label or its text value.
+- [isSelectValueEqual](?path=/docs/internal-select-kit-parts-helpers--docs#isselectvalueequal) compares values using the rules of the native Vue select.
 
 
 ## Control classes
 
-Класс `.fui-select` задаёт рамку и положение индикатора, а `.fui-select-select` оформляет кнопку или нативный select. Для размера на рамку добавляют класс `.fui-select-size-*`. Константа `SIZE_CHOICES` из `constants.js` содержит допустимые размеры `s`, `m` и `xl`. Стили контрола, панели и опций находятся в `style.tailwind.css`.
+The `.fui-select` class sets the frame and the indicator position, and `.fui-select-select` styles the button or the native select. For the size, add the `.fui-select-size-*` class to the frame. The `SIZE_CHOICES` constant from `constants.js` holds the allowed sizes `s`, `m` and `xl`. The styles of the control, the panel and the options are in `style.tailwind.css`.

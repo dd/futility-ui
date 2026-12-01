@@ -6,9 +6,9 @@ import * as Stories from './FSelectClear.stories';
 
 # FSelectClear
 
-Кнопка очистки с иконкой `close` из FIcon. Виджет обрабатывает очистку значения, видимость кнопки и возврат фокуса.
+A clear button with the `close` icon from FIcon. The widget handles clearing the value, the button visibility and returning focus.
 
-Кнопка размещается справа внутри контейнера с `position: relative`. В рамке `.fui-select` она скрывает соседнюю FSelectArrow и CSS-стрелку. После удаления кнопки стрелка снова видна. Фокус с клавиатуры оформлен общей обводкой библиотеки толщиной 4 px.
+The button is placed on the right inside a container with `position: relative`. In the `.fui-select` frame it hides the neighboring FSelectArrow and the CSS arrow. After the button is removed, the arrow is visible again. Keyboard focus uses the library's common 4 px outline.
 
 
 ## API
@@ -18,20 +18,20 @@ import * as Stories from './FSelectClear.stories';
 
 ## Without arrow
 
-Отдельная кнопка очистки без индикатора открытия. Для проверки обводки перейдите к кнопке клавишей Tab.
+A standalone clear button without an open indicator. To check the outline, move to the button with the Tab key.
 
 <Canvas of={Stories.Default} />
 
 
 ## With arrow
 
-Кнопка очистки занимает место стрелки. Очистите значение, чтобы увидеть стрелку, затем нажмите Select Design для повторного выбора.
+The clear button takes the place of the arrow. Clear the value to see the arrow, then click Select Design to select again.
 
 <Canvas of={Stories.WithArrow} />
 
 
 ## Disabled
 
-Недоступная кнопка не отправляет событие очистки.
+A disabled button does not emit the clear event.
 
 <Canvas of={Stories.Disabled} />

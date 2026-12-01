@@ -1,6 +1,6 @@
 # FMultiSelectCombo
 
-Множественный выбор из списка с поиском. `v-model` хранит массив значений в порядке выбора. Пока поле открыто, подписи выбранных опций или их количество видны над строкой поиска. Для свободного ввода строки используйте [FInputAutocomplete](?path=/docs/forms-finputautocomplete--docs).
+Multiple selection from a list with search. `v-model` stores an array of values in selection order. While the field is open, the labels of the selected options, or their count, stay visible above the search row. For free-form text input, use [FInputAutocomplete](?path=/docs/forms-finputautocomplete--docs).
 
 ```vue
 <FMultiSelectCombo
@@ -8,7 +8,7 @@
 	name="cities"
 	:request-handler="searchCities"
 	:request-current-handler="resolveCities"
-	placeholder-label="Выберите города"
-	placeholder-filter="Найти город"
+	placeholder-label="Choose cities"
+	placeholder-filter="Find a city"
 />
 ```

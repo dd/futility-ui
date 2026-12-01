@@ -14,20 +14,20 @@ import Readme from './README.md?raw';
 
 ### Local options
 
-Опции возвращает `requestHandler`. Для локального массива можно использовать `createLocalHandlers({ options, multiple: true })`. Готовые фабрики описаны на странице [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs).
+Options are returned by `requestHandler`. For a local array you can use `createLocalHandlers({ options, multiple: true })`. Ready-made factories are described on the [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) page.
 
 <Description of={Stories.Local} />
 
 <Canvas of={Stories.Local} />
 
-Клик по строке или Enter переключает отметку. Фокус остаётся в поле ввода, где пробел вводит символ поиска. Escape и Tab закрывают список и сбрасывают запрос.
+A click on a row or Enter toggles the mark. Focus stays in the input, where Space types a search character. Escape and Tab close the list and reset the query.
 
 
 ### Remote options and preselected values
 
-`requestHandler` получает текст поиска, номер страницы и `AbortSignal`. Результаты догружаются при прокрутке, по кнопке **Load more** или по стрелке вниз на последней доступной строке. Примеры загрузки и повторного запроса доступны на странице [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs#loading-and-pagination).
+`requestHandler` receives the search text, the page number and an `AbortSignal`. Results are loaded further by scrolling, with the **Load more** button, or with the down arrow on the last enabled row. Examples of loading and retrying are on the [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs#loading-and-pagination) page.
 
-Пока подписи выбранных значений неизвестны, поле показывает сами значения. `requestCurrentHandler` получает их одним массивом и возвращает найденные опции в любом порядке. Загруженные подписи сохраняются при поиске и закрытии списка.
+While the labels of the selected values are unknown, the field shows the values themselves. `requestCurrentHandler` receives them as one array and returns the options it found in any order. Loaded labels are kept across searches and when the list closes.
 
 <Description of={Stories.Remote} />
 
@@ -36,7 +36,7 @@ import Readme from './README.md?raw';
 
 ### Selected first
 
-При пустой строке поиска `selectedFirst` поднимает известные опции, выбранные на момент открытия панели. Отметки обновляются сразу, а порядок пересчитывается при следующем открытии. При вводе запроса строки следуют порядку выдачи хендлера.
+With an empty search string, `selectedFirst` moves the known options that were selected when the panel opened to the top. Marks are updated immediately, and the order is recalculated the next time the panel opens. While a query is typed, rows follow the order of the handler's results.
 
 <Description of={Stories.SelectedFirst} />
 
@@ -45,7 +45,7 @@ import Readme from './README.md?raw';
 
 ### Selection summary
 
-Поле показывает до трёх подписей. Для четырёх и более опций используется счётчик `Selected: N`. Его текст можно изменить через `formatCount(count)`.
+The field shows up to three labels. For four or more options a `Selected: N` counter is used. Its text can be changed through `formatCount(count)`.
 
 <Description of={Stories.SelectionSummary} />
 
@@ -77,7 +77,7 @@ import Readme from './README.md?raw';
 
 ## Forms
 
-При `required` форма требует хотя бы одну выбранную опцию. Крестик в необязательном поле очищает весь выбор. `FormData.getAll(name)` возвращает значения в порядке модели. Формат каждой записи можно задать через `serializeValue(value)`.
+With `required`, the form requires at least one selected option. In an optional field the cross clears the whole selection. `FormData.getAll(name)` returns the values in model order. The format of each entry can be set through `serializeValue(value)`.
 
 <Description of={Stories.FormValidation} />
 

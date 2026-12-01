@@ -5,12 +5,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Helpers
 
-Утилиты для работы с опциями и группами находятся в `optionList.js`.
+Utilities for working with options and groups live in `optionList.js`.
 
 
 ## normalizeOptionList
 
-`normalizeOptionList(optionList, getGroupKey = defaultGetGroupKey)` возвращает плоский массив `options` для выбора и навигации и структуру `items` для отображения строк и групп. Оба содержат ссылки на исходные опции.
+`normalizeOptionList(optionList, getGroupKey = defaultGetGroupKey)` returns a flat `options` array for selection and navigation and an `items` structure for rendering rows and groups. Both contain references to the original options.
 
 ```js
 normalizeOptionList([
@@ -19,41 +19,41 @@ normalizeOptionList([
 	{ key: 'empty', label: 'Empty', options: [] },
 ]);
 // → {
-//     options: [ A, B ],                         плоский список для навигации
-//     items: [                                   порядок для отрисовки
+//     options: [ A, B ],                         flat list for navigation
+//     items: [                                   rendering order
 //       { type: 'option', option: A, index: 0, group: null, groupIndex: -1 },
 //       { type: 'group', group, groupIndex: 1, key: 'g',
 //         options: [ { option: B, index: 1, group, groupIndex: 1 } ] },
-//     ],                                         пустая группа выпала
+//     ],                                         the empty group is dropped
 //   }
 ```
 
 
 ## flattenOptionList
 
-`flattenOptionList(optionList)` возвращает плоский массив исходных опций в порядке их появления. Результат совпадает с `normalizeOptionList(optionList).options`.
+`flattenOptionList(optionList)` returns a flat array of the original options in order of appearance. The result matches `normalizeOptionList(optionList).options`.
 
 
 ## isOptionGroup
 
-`isOptionGroup(item)` возвращает `true`, если поле `item.options` содержит массив, в том числе пустой.
+`isOptionGroup(item)` returns `true` if the `item.options` field contains an array, including an empty one.
 
 
 ## defaultGetGroupKey
 
-`defaultGetGroupKey(group, index)` вычисляет ключ группы по правилу `group.key ?? group.label ?? index`. Здесь `index` - позиция группы в исходном списке.
+`defaultGetGroupKey(group, index)` computes a group key using the rule `group.key ?? group.label ?? index`. Here `index` is the position of the group in the original list.
 
 
 ## defaultGetOptionKey
 
-`defaultGetOptionKey(option)` возвращает `option.value`, включая `null` для явной пустой опции. Этот ключ по умолчанию используют список и навигация.
+`defaultGetOptionKey(option)` returns `option.value`, including `null` for an explicit empty option. The list and navigation use this key by default.
 
 
 ## getOptionText
 
-`getOptionText(option)` возвращает подпись опции. Если `label` отсутствует или пуст, функция отображает `value` через `toDisplayString` из Vue. Её используют строка списка, подпись выбранного значения и переход по буквам.
+`getOptionText(option)` returns the option label. If `label` is missing or empty, the function renders `value` through Vue's `toDisplayString`. It is used by the list row, the selected value label and type-ahead.
 
 
 ## isSelectValueEqual
 
-`isSelectValueEqual(a, b)` сравнивает значения по правилам нативного Vue select. Например, `1` и `'1'` считаются равными, а обычные объекты сравниваются по содержимому. `FSelect` использует эту функцию по умолчанию.
+`isSelectValueEqual(a, b)` compares values using the rules of the native Vue select. For example, `1` and `'1'` are considered equal, and plain objects are compared by content. `FSelect` uses this function by default.

@@ -6,7 +6,7 @@ import * as Stories from '../useSelectionModel.stories';
 
 # useSelectionModel
 
-Операции со значением без разметки и DOM. Получает существующую записываемую модель (`ref`, `defineModel` или writable `computed`), не создаёт её копию. Прямое присваивание модели и методы композабла используют одно состояние.
+Value operations without markup or the DOM. Receives an existing writable model (`ref`, `defineModel` or a writable `computed`) and does not create a copy of it. Direct assignment to the model and the composable's methods use the same state.
 
 ```js
 const {
@@ -19,40 +19,40 @@ const {
 });
 ```
 
-`optionList` - плоский массив, ref или getter; `multiple` - boolean, ref или getter, по умолчанию `false`. Сравнение значений по умолчанию - `Object.is`. Для реактивной замены функции сравнения передавайте обёртку, как в примере.
+`optionList` is a flat array, ref or getter; `multiple` is a boolean, ref or getter, `false` by default. Values are compared with `Object.is` by default. To replace the comparison function reactively, pass a wrapper as in the example.
 
-| Результат | Назначение |
+| Result | Purpose |
 | --- | --- |
-| `selectedValues` | Computed-массив значений модели; по умолчанию одиночные `null` / `undefined` дают `[]`. В множественном режиме ожидается массив; другое значение читается как пустой выбор |
-| `selectedOptions` | Computed-массив найденных опций в порядке значений модели. Отсутствующие опции пропускаются, но их значения из модели не удаляются |
-| `isSelected(option)` | Проверка присутствия значения опции по `isValueEqual` |
-| `select(option)` | Заменить выбор одной опцией: скаляр в одиночном режиме, массив из одного значения в множественном |
-| `add(option)` | Добавить значение в конец без дубля |
-| `remove(option)` | Удалить все значения, равные значению опции |
-| `toggle(option)` | Удалить выбранную опцию или добавить невыбранную |
-| `clear()` | Присвоить `null` в одиночном режиме или `[]` в множественном |
+| `selectedValues` | Computed array of model values; by default a single `null` / `undefined` gives `[]`. In multiple mode an array is expected; any other value is read as an empty selection |
+| `selectedOptions` | Computed array of the found options in model value order. Missing options are skipped, but their values are not removed from the model |
+| `isSelected(option)` | Checks whether the option value is present, using `isValueEqual` |
+| `select(option)` | Replaces the selection with one option: a scalar in single mode, a one-value array in multiple mode |
+| `add(option)` | Appends the value to the end without duplicating it |
+| `remove(option)` | Removes all values equal to the option value |
+| `toggle(option)` | Removes a selected option or adds an unselected one |
+| `clear()` | Assigns `null` in single mode or `[]` in multiple mode |
 
-`add`, `remove` и `toggle` предназначены только для множественного выбора; при `multiple=false` выбрасывают `TypeError`. Операции заменяют массив модели и не мутируют его на месте. Смена `multiple` сама по себе не преобразует модель.
+`add`, `remove` and `toggle` are for multiple selection only; with `multiple=false` they throw a `TypeError`. The operations replace the model array and do not mutate it in place. Changing `multiple` does not convert the model by itself.
 
-Перед вызовом операции виджет проверяет доступность действия, в том числе `disabled`. За открытие панели и перенос фокуса отвечают обработчики виджета.
+Before calling an operation, the widget checks whether the action is available, including `disabled`. The widget handlers are responsible for opening the panel and moving focus.
 
 
 ## Empty values
 
-Настройка `isEmptyValue(value)` определяет, считать ли одиночное значение отсутствием выбора. По умолчанию это `value == null`. Виджет может передать свою функцию, например `() => false`, если `null` является значением допустимой опции. Тогда `selectedValues` содержит `[null]`, а `selectedOptions` ищет соответствующую опцию как обычно.
+The `isEmptyValue(value)` setting decides whether a single value counts as no selection. By default it is `value == null`. A widget can pass its own function, for example `() => false`, if `null` is the value of a valid option. Then `selectedValues` contains `[null]`, and `selectedOptions` looks up the matching option as usual.
 
-Эта настройка не меняет `clear()`: он по-прежнему записывает `null` или `[]`. Для очистки в другое значение виджет присваивает его модели напрямую. В множественном режиме `isEmptyValue` не используется: отсутствие выбора представлено пустым массивом.
+This setting does not change `clear()`: it still writes `null` or `[]`. To clear to a different value, the widget assigns it to the model directly. `isEmptyValue` is not used in multiple mode: no selection is represented by an empty array.
 
 
 ## Single selection
 
-Нажмите Design, затем Support. `select(option)` заменяет значение модели, а `selectedValues` показывает его в массиве. "Очистить" возвращает модель к `null`.
+Click Design, then Support. `select(option)` replaces the model value, and `selectedValues` shows it in an array. "Clear" returns the model to `null`.
 
 <Canvas of={Stories.Single} />
 
 
 ## Multiple selection
 
-Нажмите Support, затем Design. `toggle(option)` добавляет значения в порядке выбора. Повторное нажатие удаляет опцию, а "Очистить" записывает пустой массив.
+Click Support, then Design. `toggle(option)` adds values in selection order. Clicking again removes the option, and "Clear" writes an empty array.
 
 <Canvas of={Stories.Multiple} />

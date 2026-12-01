@@ -14,18 +14,18 @@ import Readme from './README.md?raw';
 
 ### Local options
 
-Опции возвращает `requestHandler`. Для локального массива можно использовать `createLocalHandlers`, как в примере ниже. Фабрики для локального поиска и REST API описаны на странице [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs).
+Options are returned by `requestHandler`. For a local array you can use `createLocalHandlers`, as in the example below. Factories for local search and REST APIs are described on the [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) page.
 
 <Description of={Stories.Local} />
 
 <Canvas of={Stories.Local} />
 
-Стрелки перемещают подсветку, пока фокус остаётся в поле ввода. Enter выбирает опцию и закрывает список. Escape закрывает список, а Tab переводит фокус на следующий элемент. При закрытии запрос сбрасывается.
+The arrow keys move the highlight while focus stays in the input. Enter selects an option and closes the list. Escape closes the list, and Tab moves focus to the next element. The query is reset when the list closes.
 
 
 ### Changing the search rule
 
-Если заменить хендлер при открытом списке, компонент заново запросит первую страницу для текущего текста. Ответ предыдущего запроса игнорируется.
+If the handler is replaced while the list is open, the component requests the first page again for the current text. The response of the previous request is ignored.
 
 <Description of={Stories.ChangeRequestHandler} />
 
@@ -34,9 +34,9 @@ import Readme from './README.md?raw';
 
 ### Selected first
 
-`requestCurrentHandler` может отдельно получить подпись уже выбранного значения. До ответа в поле отображается само значение.
+`requestCurrentHandler` can separately fetch the label of an already selected value. Until it responds, the field shows the value itself.
 
-При `selectedFirst` известная выбранная опция появляется сверху, пока строка поиска пуста. Если та же опция придёт в результатах, данные верхней строки обновятся. Опция, впервые найденная при догрузке, остаётся на своей странице до следующего открытия панели.
+With `selectedFirst`, the known selected option appears on top while the search string is empty. If the same option arrives in the results, the data of the top row is updated. An option first found while loading more stays on its own page until the panel is opened again.
 
 <Description of={Stories.SelectedFirst} />
 
@@ -47,7 +47,7 @@ import Readme from './README.md?raw';
 
 ### Loading and empty results
 
-При открытии панели и при изменении поиска хендлер получает первую страницу и `AbortSignal`. Возврат `null` скрывает список. Если хендлер вернул пустой список, панель показывает сообщение об отсутствии опций.
+When the panel opens and when the search changes, the handler receives the first page and an `AbortSignal`. Returning `null` hides the list. If the handler returns an empty list, the panel shows the no-options message.
 
 <Description of={Stories.Loading} />
 
@@ -56,7 +56,7 @@ import Readme from './README.md?raw';
 
 ### Loading more options
 
-При `hasNext: true` следующую страницу можно загрузить прокруткой, стрелкой вниз на последней доступной строке или кнопкой **Load more**. Новые опции добавляются к текущим результатам.
+With `hasNext: true`, the next page can be loaded by scrolling, with the down arrow on the last enabled row, or with the **Load more** button. New options are appended to the current results.
 
 <Description of={Stories.Paged} />
 
@@ -65,7 +65,7 @@ import Readme from './README.md?raw';
 
 ### Retrying a failed request
 
-**Retry** повторяет запрос той же страницы. После ошибки первой страницы показано сообщение об ошибке. При ошибке следующей страницы ранее загруженные строки остаются доступны.
+**Retry** repeats the request for the same page. After the first page fails, an error message is shown. If a later page fails, the rows loaded earlier remain available.
 
 <Description of={Stories.Retry} />
 
@@ -101,7 +101,7 @@ import Readme from './README.md?raw';
 
 ## Forms
 
-Свяжите внешнюю подпись с полем через `id` и задайте `name` для отправки значения с формой. При `required` форма требует выбрать опцию. В необязательном поле крестик или повторный выбор текущей опции сбрасывает значение в `null`. Объекты по умолчанию отправляются как JSON. Для своего формата передайте `serializeValue(value)`.
+Link an external label with the field through `id` and set `name` to submit the value with the form. With `required`, the form requires an option to be selected. In an optional field the cross, or choosing the current option again, resets the value to `null`. Objects are submitted as JSON by default. Pass `serializeValue(value)` for a custom format.
 
 
 ## API reference
