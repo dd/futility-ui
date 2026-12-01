@@ -14,7 +14,7 @@
 ```js
 import { FSelectCustom } from 'futility-ui';
 // или
-import FSelectCustom from 'futility-ui/forms/FSelectCustom';
+import FSelectCustom from 'futility-ui/forms/select/FSelectCustom';
 ```
 
 

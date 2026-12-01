@@ -1,2 +1,2 @@
 /* Compatibility entry for the native select. Shared styles belong to select-kit. */
-@import "../../select-kit/style.tailwind.css";
+@import "../../../select-kit/style.tailwind.css";

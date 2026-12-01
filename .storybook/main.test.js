@@ -8,7 +8,7 @@ test('public Storybook excludes select-kit stories and documentation', async () 
 	try {
 		const { default: config } = await import('./main.js?test=public');
 		assert.ok(config.stories.length > 0);
-		assert.ok(config.stories.includes('../src/forms/FMultiSelect/FMultiSelect.stories.js'));
+		assert.ok(config.stories.includes('../src/forms/select/FMultiSelect/FMultiSelect.stories.js'));
 		assert.ok(config.stories.every((story) => !story.includes('/select-kit/')));
 	} finally {
 		if (previous === undefined) delete process.env.STORYBOOK_PUBLIC;

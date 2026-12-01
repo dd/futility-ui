@@ -15,7 +15,7 @@ you provide on the meta entry:
   externally set value. Must return a Promise resolving to \`{ value, label }\`.
 
 For REST APIs, you can use the [createRestHandlers](?path=/docs/forms-select-request-handlers-rest--docs)
-utility from \`futility-ui/forms/requestHandlers\` to generate both handlers from a URL and
+utility from \`futility-ui/forms/select/requestHandlers\` to generate both handlers from a URL and
 a mapping function - no boilerplate required.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded

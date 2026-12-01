@@ -1,1 +1,1 @@
-export { createLocalHandlers, createRestHandlers } from '../requestHandlers/index.js';
+export { createLocalHandlers, createRestHandlers } from '../select/requestHandlers/index.js';

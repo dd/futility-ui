@@ -177,37 +177,61 @@
       "require": "./dist/forms/FInputAutocomplete/constants.cjs",
       "import": "./dist/forms/FInputAutocomplete/constants.es.js"
     },
+    "./forms/select/requestHandlers": {
+      "require": "./dist/forms/select/requestHandlers/index.cjs",
+      "import": "./dist/forms/select/requestHandlers/index.es.js"
+    },
     "./forms/requestHandlers": {
-      "require": "./dist/forms/requestHandlers/index.cjs",
-      "import": "./dist/forms/requestHandlers/index.es.js"
+      "require": "./dist/forms/select/requestHandlers/index.cjs",
+      "import": "./dist/forms/select/requestHandlers/index.es.js"
     },
     "./forms/FInputAutocomplete/requestHandlers": {
-      "require": "./dist/forms/requestHandlers/index.cjs",
-      "import": "./dist/forms/requestHandlers/index.es.js"
+      "require": "./dist/forms/select/requestHandlers/index.cjs",
+      "import": "./dist/forms/select/requestHandlers/index.es.js"
+    },
+    "./forms/select/FMultiSelect": {
+      "require": "./dist/forms/select/FMultiSelect/index.cjs",
+      "import": "./dist/forms/select/FMultiSelect/index.es.js"
     },
     "./forms/FMultiSelect": {
-      "require": "./dist/forms/FMultiSelect/index.cjs",
-      "import": "./dist/forms/FMultiSelect/index.es.js"
+      "require": "./dist/forms/select/FMultiSelect/index.cjs",
+      "import": "./dist/forms/select/FMultiSelect/index.es.js"
+    },
+    "./forms/select/FSelect": {
+      "require": "./dist/forms/select/FSelect/index.cjs",
+      "import": "./dist/forms/select/FSelect/index.es.js"
     },
     "./forms/FSelect": {
-      "require": "./dist/forms/FSelect/index.cjs",
-      "import": "./dist/forms/FSelect/index.es.js"
+      "require": "./dist/forms/select/FSelect/index.cjs",
+      "import": "./dist/forms/select/FSelect/index.es.js"
+    },
+    "./forms/select/FSelectCombo": {
+      "require": "./dist/forms/select/FSelectCombo/index.cjs",
+      "import": "./dist/forms/select/FSelectCombo/index.es.js"
     },
     "./forms/FSelectCombo": {
-      "require": "./dist/forms/FSelectCombo/index.cjs",
-      "import": "./dist/forms/FSelectCombo/index.es.js"
+      "require": "./dist/forms/select/FSelectCombo/index.cjs",
+      "import": "./dist/forms/select/FSelectCombo/index.es.js"
     },
     "./forms/FSelectCombo/requestHandlers": {
-      "require": "./dist/forms/requestHandlers/index.cjs",
-      "import": "./dist/forms/requestHandlers/index.es.js"
+      "require": "./dist/forms/select/requestHandlers/index.cjs",
+      "import": "./dist/forms/select/requestHandlers/index.es.js"
+    },
+    "./forms/select/FSelectCustom": {
+      "require": "./dist/forms/select/FSelectCustom/index.cjs",
+      "import": "./dist/forms/select/FSelectCustom/index.es.js"
     },
     "./forms/FSelectCustom": {
-      "require": "./dist/forms/FSelectCustom/index.cjs",
-      "import": "./dist/forms/FSelectCustom/index.es.js"
+      "require": "./dist/forms/select/FSelectCustom/index.cjs",
+      "import": "./dist/forms/select/FSelectCustom/index.es.js"
+    },
+    "./forms/select/FSelect/constants": {
+      "require": "./dist/forms/select/FSelect/constants.cjs",
+      "import": "./dist/forms/select/FSelect/constants.es.js"
     },
     "./forms/FSelect/constants": {
-      "require": "./dist/forms/FSelect/constants.cjs",
-      "import": "./dist/forms/FSelect/constants.es.js"
+      "require": "./dist/forms/select/FSelect/constants.cjs",
+      "import": "./dist/forms/select/FSelect/constants.es.js"
     },
     "./forms/FRadioButton": {
       "require": "./dist/forms/FRadioButton/index.cjs",

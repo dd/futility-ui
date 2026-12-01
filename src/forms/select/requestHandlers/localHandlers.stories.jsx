@@ -53,7 +53,7 @@ from an existing local options list. The default filter performs a case-insensit
 search against each option's \`label\`.
 
 \`\`\`js
-import { createLocalHandlers } from 'futility-ui/forms/requestHandlers';
+import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
 
 const handlers = createLocalHandlers({
 	options: [{ value: 1, label: 'Amsterdam' }, { value: 2, label: 'Berlin' }],

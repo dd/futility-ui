@@ -29,7 +29,7 @@
 <script setup >
 import { computed } from 'vue';
 
-import FSelect from '@/forms/FSelect';
+import FSelect from '@/forms/select/FSelect';
 import FFormRow from '@/forms/FFormRow';
 import { useWidget, useWidgetField, WIDGET_PROPS, WIDGET_EMITS } from '../useWidget';
 

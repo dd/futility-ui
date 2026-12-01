@@ -216,9 +216,9 @@ export default defineConfig({
 				...findBundleEntries(resolve('src')),
 				'forms/FInput/ClearButton': resolve(__dirname, 'src/forms/FInput/ClearButton.vue'),
 				'forms/FInput/ShowPasswordButton': resolve(__dirname, 'src/forms/FInput/ShowPasswordButton.vue'),
-				'forms/requestHandlers/index': resolve(
+				'forms/select/requestHandlers/index': resolve(
 					__dirname,
-					'src/forms/requestHandlers/index.js',
+					'src/forms/select/requestHandlers/index.js',
 				),
 				'forms/FGenericForm/useWidget': resolve(__dirname, 'src/forms/FGenericForm/useWidget.js'),
 				'FModal/useFModal': resolve(__dirname, 'src/FModal/useFModal.js'),

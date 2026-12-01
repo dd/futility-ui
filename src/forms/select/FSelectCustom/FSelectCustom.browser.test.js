@@ -13,7 +13,7 @@ before(async () => {
 	server = await createServer({
 		configFile: false,
 		logLevel: 'error',
-		resolve: { extensions: [ '.js', '.vue', '.json' ], alias: { '@': fileURLToPath(new URL('../../', import.meta.url)) } },
+		resolve: { extensions: [ '.js', '.vue', '.json' ], alias: { '@': fileURLToPath(new URL('../../../', import.meta.url)) } },
 		plugins: [ vue(), {
 			name: 'select-test-fixture',
 			resolveId: (id) => {
@@ -25,14 +25,14 @@ before(async () => {
 				import { createVfm } from 'vue-final-modal';
 				import 'vue-final-modal/style.css';
 				import FModal from '/src/FModal/index.vue';
-				import FSelectCustom from '/src/forms/FSelectCustom/index.vue';
-				import FSelectCombo from '/src/forms/FSelectCombo/index.vue';
-				import { createLocalHandlers } from '/src/forms/requestHandlers/index.js';
-				import FMultiSelect from '/src/forms/FMultiSelect/index.vue';
+				import FSelectCustom from '/src/forms/select/FSelectCustom/index.vue';
+				import FSelectCombo from '/src/forms/select/FSelectCombo/index.vue';
+				import { createLocalHandlers } from '/src/forms/select/requestHandlers/index.js';
+				import FMultiSelect from '/src/forms/select/FMultiSelect/index.vue';
 				import FSelectDropdown from '/src/select-kit/FSelectDropdown.vue';
 				import { useListboxNavigation } from '/src/select-kit/useListboxNavigation.js';
-				import '/src/forms/FSelectCustom/style.tailwind.css';
-				import '/src/forms/FMultiSelect/style.tailwind.css';
+				import '/src/forms/select/FSelectCustom/style.tailwind.css';
+				import '/src/forms/select/FMultiSelect/style.tailwind.css';
 				let app;
 				window.mountDropdown = async () => {
 					app?.unmount();

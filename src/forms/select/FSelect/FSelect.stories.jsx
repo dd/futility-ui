@@ -18,7 +18,7 @@ Import the component:
 \`\`\`js
 import { FSelect } from 'futility-ui'
 // or
-import FSelect from 'futility-ui/forms/FSelect'
+import FSelect from 'futility-ui/forms/select/FSelect'
 \`\`\`
 
 Use it in your template:

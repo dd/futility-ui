@@ -1,4 +1,4 @@
-/* Shared control and option styles are defined in ../../select-kit/style.tailwind.css. */
+/* Shared control and option styles are defined in ../../../select-kit/style.tailwind.css. */
 .fui-select-combo {
 	--fui-select-combo-height: 42px;
 	min-width: 0;

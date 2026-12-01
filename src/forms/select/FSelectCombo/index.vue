@@ -85,7 +85,7 @@ import { useListboxNavigation } from '@/select-kit/useListboxNavigation.js';
 import { useOptionSource } from '@/select-kit/useOptionSource.js';
 import { useResolvedOption } from '@/select-kit/useResolvedOption.js';
 import { useSelectForm } from '@/select-kit/useSelectForm.js';
-import { DEFAULT_TEXTS } from '../FInputAutocomplete/constants.js';
+import { DEFAULT_TEXTS } from '../../FInputAutocomplete/constants.js';
 
 defineOptions({ name: 'FSelectCombo', inheritAttrs: false });
 const model = defineModel({ default: null });

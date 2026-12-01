@@ -1,4 +1,4 @@
-import { flattenOptionList, getOptionText, isOptionGroup } from '../../select-kit/optionList.js';
+import { flattenOptionList, getOptionText, isOptionGroup } from '../../../select-kit/optionList.js';
 
 
 /**

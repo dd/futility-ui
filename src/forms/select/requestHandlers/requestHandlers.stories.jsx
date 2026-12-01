@@ -12,7 +12,7 @@ const DEFAULT_DESCRIPTION = `Creates search and label lookup handlers for \`FSel
 function - so you don't have to write fetch boilerplate by hand.
 
 \`\`\`js
-import { createRestHandlers } from 'futility-ui/forms/requestHandlers';
+import { createRestHandlers } from 'futility-ui/forms/select/requestHandlers';
 
 const { requestHandler, requestCurrentHandler } = createRestHandlers({
 	listUrl: '/api/cities/',
