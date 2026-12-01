@@ -26,6 +26,7 @@ export declare const FMLayoutDialog: Component;
 export declare const FMLayoutForm: Component;
 export declare const FModal: Component;
 export declare const FMultiSelect: Component;
+export declare const FMultiSelectCombo: Component;
 export declare const FNumberPicker: Component;
 export declare const FRadioButton: Component;
 export declare const FSelect: Component;

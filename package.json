@@ -193,6 +193,10 @@
       "require": "./dist/forms/select/FMultiSelect/index.cjs",
       "import": "./dist/forms/select/FMultiSelect/index.es.js"
     },
+    "./forms/select/FMultiSelectCombo": {
+      "require": "./dist/forms/select/FMultiSelectCombo/index.cjs",
+      "import": "./dist/forms/select/FMultiSelectCombo/index.es.js"
+    },
     "./forms/FMultiSelect": {
       "require": "./dist/forms/select/FMultiSelect/index.cjs",
       "import": "./dist/forms/select/FMultiSelect/index.es.js"

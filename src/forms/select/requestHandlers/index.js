@@ -117,6 +117,7 @@ export function createRestHandlers({
  *                                                 or a function returning them.
  * @param {Function} [options.getSearchText]     - Returns the text searched by the default filter.
  *                                                 Defaults to the option label, with its value as a fallback.
+ * @param {boolean}  [options.multiple=false]  - Resolve an array of selected values in one call.
  * @param {Function} [options.filterOption]      - Custom `(option, query) => boolean` filter.
  *
  * @returns {{ requestHandler: Function, requestCurrentHandler: Function }}
@@ -125,6 +126,7 @@ export function createLocalHandlers({
 	options,
 	getSearchText = getOptionText,
 	filterOption = null,
+	multiple = false,
 }) {
 	const getOptions = () => typeof options === 'function' ? options() : options;
 	const defaultFilterOption = (option, query) => String(getSearchText(option) ?? '')
@@ -147,10 +149,12 @@ export function createLocalHandlers({
 		return { options: filtered, hasNext: false };
 	};
 
-	const requestCurrentHandler = async (value) => (
-		flattenOptionList(getOptions()).find((option) => option.value === value)
-		?? { value, label: String(value) }
-	);
+	const requestCurrentHandler = async (value) => {
+		const items = flattenOptionList(getOptions());
+		const resolve = selected => items.find(option => option.value === selected);
+		if (multiple) return value.map(resolve).filter(option => option !== undefined);
+		return resolve(value) ?? { value, label: String(value) };
+	};
 
 	return { requestHandler, requestCurrentHandler };
 }

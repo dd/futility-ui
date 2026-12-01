@@ -9,4 +9,4 @@ import { Meta } from '@storybook/addon-docs/blocks';
 - [Local](?path=/docs/forms-select-request-handlers-local--docs) показывает поиск по массиву, стандартный фильтр и замену правила фильтрации.
 - [REST](?path=/docs/forms-select-request-handlers-rest--docs) показывает запросы к REST API с имитацией ответа Django REST Framework. Можно подставить свой fetch-совместимый клиент через `fetcher`.
 
-`requestHandler` подходит для одиночного и множественного поиска. Готовые `requestCurrentHandler` работают с одним значением. Для множественного выбора передайте обработчик, который восстанавливает подписи сразу для массива значений.
+`requestHandler` подходит для одиночного и множественного поиска. Для локального множественного выбора передайте `multiple: true` в `createLocalHandlers`. Для REST передайте пакетный обработчик подписей, если API поддерживает поиск по нескольким значениям.

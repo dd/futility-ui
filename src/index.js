@@ -8,6 +8,7 @@ import FCheckbox from './forms/FCheckbox';
 import FInput from './forms/FInput';
 import FInputAutocomplete from './forms/FInputAutocomplete';
 import FMultiSelect from './forms/select/FMultiSelect';
+import FMultiSelectCombo from './forms/select/FMultiSelectCombo';
 import FSelect from './forms/select/FSelect';
 import FSelectCombo from './forms/select/FSelectCombo';
 import FSelectCustom from './forms/select/FSelectCustom';
@@ -45,6 +46,7 @@ export {
 	FInput,
 	FInputAutocomplete,
 	FMultiSelect,
+	FMultiSelectCombo,
 	FRadioButton,
 	FSelect,
 	FSelectCombo,
@@ -86,6 +88,7 @@ const components = {
 	FInput,
 	FInputAutocomplete,
 	FMultiSelect,
+	FMultiSelectCombo,
 	FRadioButton,
 	FSelect,
 	FSelectCombo,

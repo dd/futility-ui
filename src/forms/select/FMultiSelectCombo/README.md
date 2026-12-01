@@ -1,97 +1,41 @@
-# FMultiSelectCombo - implementation brief
+# FMultiSelectCombo
 
-Status: planned, not exported. Formerly named `FMultiAutocomplete`; renamed because values come only from the option source, while `FInputAutocomplete` becomes a free-text field. The single-value twin is `FSelectCombo`.
-
-The widget gets its options from a handler, which can filter a local array or request data from an API.
-
-
-## Purpose
-
-Multiple selection from a large or remote collection. The closed state should look like `FMultiSelect`; when opened/focused it additionally exposes a query field and asynchronously loaded options.
-
-It is not a tag editor: values must come from the option source.
-
-
-## Proposed API
+Множественный выбор из списка с поиском. `v-model` хранит массив значений в порядке выбора. Пока поле открыто, подписи выбранных опций или их количество видны над строкой поиска.
 
 ```vue
 <FMultiSelectCombo
-	v-model="values"
-	v-model:query="query"
-	:request-handler="requestOptions"
-	:request-current-handler="requestSelectedOptions"
-	placeholder-label="Select users"
-	placeholder-filter="Search users"
+	v-model="cityIds"
+	name="cities"
+	:request-handler="searchCities"
+	:request-current-handler="resolveCities"
+	placeholder-label="Выберите города"
+	placeholder-filter="Найти город"
 />
 ```
 
-Request contracts:
 
-```js
-requestHandler(query, page, { signal })
-	=> Promise<{ options, hasNext }>
+## Sources
 
-requestCurrentHandler(values, { signal })
-	=> Promise<option[]>
-```
+`requestHandler(query, page, { signal })` возвращает `{ options, hasNext }`. Нумерация страниц начинается с 1. Новый запрос отменяет предыдущий. Следующая страница добавляется в список; совпадающие значения объединяются по `isValueEqual`.
 
-`requestCurrentHandler` receives all unresolved selected values in one request. Do not issue one request per selected value by default.
+`requestCurrentHandler(values, { signal })` получает массив выбранных значений, чьи подписи ещё неизвестны. Он возвращает массив найденных опций в любом порядке. Пока ответ загружается, в поле видны сами значения. Подписи сохраняются при смене поиска и закрытии списка.
+
+Для локального массива используйте `createLocalHandlers({ options, multiple: true })`. Фабрика поиска REST подходит для обоих Combo, а пакетный поиск подписей зависит от возможностей конкретного API. [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs)
 
 
-## Data sources and adapters
+## Interaction
 
-Both Combo widgets consume the same search handler contract. A handler can read a local array, use a cache, or fetch data through an application service. The widget uses the returned options and pagination state. The handler owns URLs, authentication, request parameters, and response mapping. See [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) for reusable search handlers for local lists and REST APIs.
+Клик по строке или Enter на подсвеченной опции переключает отметку. Пробел вводит символ поиска. Фокус остаётся в поле ввода, а список и поисковый запрос сохраняются после выбора. Escape и Tab закрывают список и сбрасывают запрос.
 
-A planned Django REST Framework adapter will provide ready-to-use handlers. The application supplies a configured HTTP client, such as an Axios instance, the endpoint, and a record-to-option mapper. The adapter forwards the abort signal, reads `results` and `next` from paginated responses, and maps them to `{ options, hasNext }`. If the API provides a lookup for selected values, the adapter can expose a batched `requestCurrentHandler`. Other integrations can provide handlers with the same signatures.
+С `selectedFirst` при пустом поиске сверху показываются известные опции, выбранные на момент открытия списка. Отметки меняются сразу, а состав верхних строк пересчитывается при следующем открытии. Если закреплённая опция появляется на следующей странице, её данные обновляют верхнюю строку. Опция, впервые найденная при догрузке, остаётся на своей странице до следующего открытия. При вводе текста результаты следуют порядку хендлера.
 
+На последней доступной опции стрелка вниз догружает следующую страницу или повторяет неудачный запрос. Также работают прокрутка и кнопки **Load more** и **Retry**.
 
-## Behavior
-
-- Closed presentation matches `FMultiSelect`.
-- Focusing/opening exposes the query without removing the selected summary.
-- Typing resets pagination and aborts the previous request.
-- Selecting toggles an option and keeps the popup/query active.
-- Selected values remain selected when they are absent from the current result page.
-- A selected option may be deselected from either search results or an optional selected-items
-  area.
-- Loading the next page must not clear the current options or highlighted item.
-- Closing clears the transient query by default; selection remains unchanged.
+По умолчанию поле показывает до трёх подписей. Для четырёх и более опций используется `formatCount(count)`, по умолчанию `Selected: N`. Слот `option-label` позволяет оформить строку списка. `update:options` передаёт опции в порядке модели после изменения выбора или загрузки подписей.
 
 
-## State model
+## Forms and appearance
 
-Keep these states independent:
+`required` требует хотя бы одно выбранное значение при отправке формы. Для необязательного поля крестик сбрасывает весь выбор. `FormData.getAll(name)` возвращает значения в порядке модели. Для преобразования значений используйте `serializeValue`. Сброс формы восстанавливает выбор на момент монтирования.
 
-```text
-modelValue          persistent selected values
-selectedOptions     resolved labels for selected values
-query               transient search string
-optionList          current result pages
-highlightedIndex    visual keyboard focus
-loadingPage         request state
-nextPage            pagination cursor/page
-open                popup state
-```
-
-
-## Composition and migration
-
-Before implementation, extract the following from `FInputAutocomplete`:
-
-- abortable request lifecycle;
-- first-page reset and next-page append;
-- scroll-to-load behavior;
-- option-label resolution;
-- query text constants.
-
-The extracted request state must support both scalar and array selection without importing either public component.
-
-
-## Acceptance criteria
-
-- All `FMultiSelect` keyboard and visual-state criteria apply.
-- Stale requests cannot replace newer results.
-- Errors and aborted requests are distinct states.
-- Pagination does not produce duplicate options.
-- Selected labels survive query changes and popup reopening.
-- Storybook includes slow request, cancellation, empty result, pagination and initial values.
+Поддерживаются размеры `s`, `m`, `xl`, состояния `disabled` и `error`, а также светлая и тёмная темы.

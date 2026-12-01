@@ -25,6 +25,11 @@ export default {
 			control: 'object',
 			table: { type: { summary: 'SelectOptionList | (() => SelectOptionList)' } },
 		},
+		multiple: {
+			description: 'Resolve an array of selected values for FMultiSelectCombo.',
+			control: false,
+			table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+		},
 		getSearchText: {
 			description: 'Text matched by the default filter. Uses the option label and falls back to its value.',
 			control: false,
