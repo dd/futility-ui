@@ -289,7 +289,7 @@
 
 #### 🐛 Bug Fix
 
-- 📄 (license): Сhange license LGPLv3 -> MPL-2 [#17](https://github.com/dd/futility-ui/pull/17) ([@dd](https://github.com/dd))
+- 📄 (license): Change license LGPLv3 -> MPL-2 [#17](https://github.com/dd/futility-ui/pull/17) ([@dd](https://github.com/dd))
 
 #### Authors: 1
 

@@ -26,7 +26,7 @@ function FixFIconSpriteImport() {
 	const RAW_ID = './__spritemap';
 	const VIRTUAL_ID = '\0virtual:__spritemap';
 
-	// Массив замен: [что заменить, на что заменить]
+	// Array of replacements: [what to replace, what to replace it with]
 	const replacements = [
 		['./assets/sprite.svg', '../assets/sprite.svg'],
 		['FIcon/assets/sprite.svg', 'assets/sprite.svg'],
