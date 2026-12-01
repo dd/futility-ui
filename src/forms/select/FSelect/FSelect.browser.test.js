@@ -25,7 +25,8 @@ before(async () => {
 				import { createVfm } from 'vue-final-modal';
 				import 'vue-final-modal/style.css';
 				import FModal from '/src/FModal/index.vue';
-				import FSelectCustom from '/src/forms/select/FSelectCustom/index.vue';
+				import FSelect from '/src/forms/select/FSelect/index.vue';
+				import FSelectWidget from '/src/forms/FGenericForm/widgets/FSelectWidget.vue';
 				import FSelectCombo from '/src/forms/select/FSelectCombo/index.vue';
 				import FMultiSelectCombo from '/src/forms/select/FMultiSelectCombo/index.vue';
 				import FInputAutocomplete from '/src/forms/FInputAutocomplete/index.vue';
@@ -33,9 +34,30 @@ before(async () => {
 				import FMultiSelect from '/src/forms/select/FMultiSelect/index.vue';
 				import FSelectDropdown from '/src/select-kit/FSelectDropdown.vue';
 				import { useListboxNavigation } from '/src/select-kit/useListboxNavigation.js';
-				import '/src/forms/select/FSelectCustom/style.tailwind.css';
+				import '/src/forms/select/FSelect/style.tailwind.css';
 				import '/src/forms/select/FMultiSelect/style.tailwind.css';
 				let app;
+				window.mountSelectWidget = async (required, emptyOptionValue) => {
+					app?.unmount();
+					const selection = ref({ choice: null });
+					window.getValue = () => selection.value.choice;
+					const meta = {
+						label: 'Plan',
+						choices: [{ value: 'pro', label: 'Pro' }],
+						emptyOptionLabel: 'Choose a plan',
+						emptyOptionValue,
+						fields: [{ fieldName: 'choice', required, attrs: { nativeOnMobile: false } }],
+					};
+					app = createApp({
+						render: () => h(FSelectWidget, {
+							meta,
+							modelValue: selection.value,
+							'onUpdate:modelValue': next => { selection.value = next; },
+						}),
+					});
+					app.mount('#app');
+					await nextTick();
+				};
 				window.mountDropdown = async () => {
 					app?.unmount();
 					app = createApp({
@@ -92,7 +114,7 @@ before(async () => {
 						event.preventDefault();
 						submitCount += 1;
 					};
-					const Component = autocomplete ? FInputAutocomplete : multiCombo ? FMultiSelectCombo : multiple === 'combo' ? FSelectCombo : multiple ? FMultiSelect : FSelectCustom;
+					const Component = autocomplete ? FInputAutocomplete : multiCombo ? FMultiSelectCombo : multiple === 'combo' ? FSelectCombo : multiple ? FMultiSelect : FSelect;
 					const renderForm = () => h('form', { id: 'test-form', onSubmit }, [
 						renderControl.value && h(Component, {
 							...sourceProps,
@@ -143,6 +165,36 @@ async function fixture(t, props = {}, touch = false, modal = false, multiple = f
 	await page.evaluate(({ props, modal, multiple }) => window.mountSelect(props, modal, multiple), { props, modal, multiple });
 	return page;
 }
+
+// The built-in select widget preserves a legacy empty option and its model value.
+test('generic form select supports an explicit empty option', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSelectWidget(false, 'none'));
+	const trigger = page.getByRole('button', { name: 'Plan' });
+	assert.match(await trigger.textContent(), /Choose a plan/);
+
+	await trigger.click();
+	await page.getByRole('option', { name: 'Pro', exact: true }).click();
+	assert.equal(await page.evaluate(() => window.getValue()), 'pro');
+
+	await trigger.click();
+	await page.getByRole('option', { name: 'Choose a plan', exact: true }).click();
+	assert.equal(await page.evaluate(() => window.getValue()), 'none');
+});
+
+
+// A required field with the legacy null placeholder must require a real choice.
+test('generic form select keeps its required placeholder invalid', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSelectWidget(true, null));
+	const trigger = page.getByLabel('Plan');
+	assert.equal(await page.locator('select').evaluate(select => select.checkValidity()), false);
+	await trigger.click();
+	assert.deepEqual(await page.getByRole('option').allTextContents(), ['Pro']);
+	await page.getByRole('option', { name: 'Pro', exact: true }).click();
+	assert.equal(await page.locator('select').evaluate(select => select.checkValidity()), true);
+});
+
 
 // Empty required fields block submission and direct focus to the visible trigger.
 test('required validates the custom control and selection clears the error', async (t) => {

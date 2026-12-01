@@ -1,13 +1,13 @@
 # FSelect
 
-Одиночный выбор из плоского списка. Компонент оформляет нативный `<select>`, а меню и клавиатурное управление предоставляет браузер. Для групп и своего оформления строк используйте [FSelectCustom](?path=/docs/forms-select-fselectcustom--docs).
+Одиночный выбор из списка опций. Поддерживает группы, навигацию с клавиатуры и своё оформление строк. Для одиночного выбора с полем поиска используйте [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs).
 
 ```vue
 <FSelect
 	v-model="department"
 	name="department"
 	:option-list="options"
-	empty-option-label="Выберите отдел"
+	placeholder="Выберите отдел"
 />
 ```
 

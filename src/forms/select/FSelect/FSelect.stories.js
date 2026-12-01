@@ -1,7 +1,7 @@
 import { computed, markRaw, ref } from 'vue';
 
 import { makeRenderer } from '@/sb.stuff.js';
-import FSelectCustom from './index.vue';
+import FSelect from './index.vue';
 import ComponentSource from './index.vue?raw';
 import { readPropDescriptions } from '../storyPropDescriptions.js';
 import { SIZE_CHOICES } from './constants.js';
@@ -49,7 +49,7 @@ const USERS = [
 ];
 
 const UserOption = markRaw({
-	name: 'FSelectCustomUserOption',
+	name: 'FSelectUserOption',
 	props: {
 		option: Object,
 		selected: Boolean,
@@ -90,8 +90,8 @@ const UserOption = markRaw({
 const modelDescriptions = readPropDescriptions(ComponentSource);
 
 export default {
-	title: 'Forms/Select/FSelectCustom',
-	component: FSelectCustom,
+	title: 'Forms/Select/FSelect',
+	component: FSelect,
 	parameters: { layout: 'centered' },
 	argTypes: {
 		modelValue: {
@@ -221,7 +221,7 @@ export const States = {
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
-		components: { FSelectCustom },
+		components: { FSelect },
 		setup() {
 			const columns = [
 				{ label: 'Default', error: false },
@@ -249,7 +249,7 @@ export const States = {
 					<tr v-for="row in rows" :key="row.label">
 						<th scope="row" class="sbfui-pt-min_label" style="padding: 8px; text-align: left">{{ row.label }}</th>
 						<td v-for="(column, index) in columns" :key="column.label">
-							<FSelectCustom
+							<FSelect
 								v-bind="selectArgs"
 								v-model="row.values[index]"
 								:aria-label="row.label + ', ' + column.label"
@@ -272,7 +272,7 @@ export const Sizes = {
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
-		components: { FSelectCustom },
+		components: { FSelect },
 		setup() {
 			const rows = ref(SIZE_CHOICES.map(size => ({ size, value: null })));
 			return { rows, heights: SIZE_HEIGHTS, selectArgs: comparisonArgs(args) };
@@ -285,7 +285,7 @@ export const Sizes = {
 						<td class="sbfui-pt-label">{{ heights[row.size] }}</td>
 						<th scope="row" class="sbfui-pt-min_label">{{ row.size }}</th>
 						<td>
-							<FSelectCustom
+							<FSelect
 								v-bind="selectArgs"
 								v-model="row.value"
 								:aria-label="'Size ' + row.size"
@@ -308,7 +308,7 @@ export const Scheme = {
 	},
 	args: { nativeOnMobile: false },
 	render: (args) => ({
-		components: { FSelectCustom },
+		components: { FSelect },
 		setup() {
 			const schemes = ref([
 				{ name: 'light', value: null },
@@ -326,7 +326,7 @@ export const Scheme = {
 					<table class="sbfui-preview-table" style="width: 100%">
 						<tbody>
 							<tr><td>
-								<FSelectCustom
+								<FSelect
 									v-bind="selectArgs"
 									v-model="scheme.value"
 									:aria-label="scheme.name + ' scheme'"
@@ -335,7 +335,7 @@ export const Scheme = {
 								/>
 							</td></tr>
 							<tr><td>
-								<FSelectCustom
+								<FSelect
 									v-bind="selectArgs"
 									:aria-label="scheme.name + ' scheme, disabled'"
 									:dropdown-class="[selectArgs.dropdownClass, 'sbfui-select-panel-' + scheme.name]"
@@ -403,7 +403,7 @@ export const FormValidation = {
 	parameters: { docs: { description: { story: 'Отправка проверяет required и показывает FormData. Включите allowEmpty, чтобы добавить допустимый пустой пункт, или выключите required, чтобы проверить очистку. Сброс возвращает значение, переданное формой при монтировании.' } } },
 	args: { modelValue: null, required: true, nativeOnMobile: false, emptyOptionLabel: 'Без отдела' },
 	render: (args) => ({
-		components: { FSelectCustom },
+		components: { FSelect },
 		setup() {
 			const value = ref(args.modelValue);
 			const submitted = ref(null);
@@ -412,7 +412,7 @@ export const FormValidation = {
 		},
 		template: `
 			<form @submit.prevent="submit" @reset="submitted = null" style="display: grid; gap: 12px;">
-				<FSelectCustom v-bind="args" v-model="value" aria-label="Отдел" />
+				<FSelect v-bind="args" v-model="value" aria-label="Отдел" />
 				<div style="display: flex; gap: 16px;">
 					<button type="submit">Отправить</button>
 					<button type="reset">Сбросить</button>
@@ -428,13 +428,13 @@ export const PendingOption = {
 	parameters: { docs: { description: { story: 'В модели уже есть 42. Нажмите "Загрузить опцию", чтобы увидеть подпись Design после появления опции в списке.' } } },
 	args: { modelValue: 42, optionList: [{ value: 42, label: 'Design' }], required: true },
 	render: (args) => ({
-		components: { FSelectCustom },
+		components: { FSelect },
 		setup() {
 			return { args, loaded: ref(false) };
 		},
 		template: `
 			<div style="display: grid; gap: 12px;">
-				<FSelectCustom v-bind="args" :option-list="loaded ? args.optionList : []" aria-label="Отдел" />
+				<FSelect v-bind="args" :option-list="loaded ? args.optionList : []" aria-label="Отдел" />
 				<button type="button" @click="loaded = !loaded">
 					{{ loaded ? 'Сбросить список' : 'Загрузить опцию' }}
 				</button>

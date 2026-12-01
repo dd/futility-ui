@@ -14,6 +14,8 @@
 			:id="id"
 			:name="name"
 			:option-list="meta.choices"
+			:placeholder="meta.emptyOptionLabel"
+			:allow-empty="allowEmpty"
 			:empty-option-label="meta.emptyOptionLabel"
 			:empty-option-value="meta.emptyOptionValue ?? null"
 			:error="error"
@@ -42,4 +44,10 @@ const { fields, error } = useWidget(model, props);
 const { id, name, value, attrs, disabled, required, errorText } = useWidgetField(
 	model, props, computed(() => fields.value[0])
 );
+
+// Preserve native required validation for an empty legacy placeholder.
+const allowEmpty = computed(() => {
+	const { emptyOptionLabel, emptyOptionValue } = props.meta;
+	return Boolean(emptyOptionLabel) && (!required.value || (emptyOptionValue != null && emptyOptionValue !== ''));
+});
 </script>

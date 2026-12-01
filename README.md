@@ -88,9 +88,7 @@ For more details about stylesheet selection and integration options, see the [Us
 * [x] Widgets group (A component that visually merges widgets without spacing, such as an input
 field immediately followed by a button.)
 * [x] Radio button
-* [x] Select
-	- [x] `FSelectCustom` for single selection with a custom dropdown
-	- [ ] Replace `FSelect` with `FSelectCustom`
+* [x] `FSelect` for single selection with a custom dropdown
 * [x] `FMultiSelect` for multiple selection
 * [x] `FSelectCombo` and `FMultiSelectCombo` for searching and selecting local or remote options
 * [x] `FInputAutocomplete` for free-text input with suggestions

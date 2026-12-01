@@ -1,4 +1,4 @@
-import { Canvas, Controls, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './FSelect.stories';
 import Readme from './README.md?raw';
 
@@ -10,38 +10,137 @@ import Readme from './README.md?raw';
 <Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
 
 
-## Selection and forms
+## Selection
 
-Передайте плоский массив `{ value, label, disabled? }` в `optionList`. Выбранное `value` попадает в `v-model`. Если задан `emptyOptionLabel`, браузер показывает отдельный пункт со значением `emptyOptionValue`.
+### Basic selection
 
-В примере выберите **Option 1**, затем вернитесь на **Select...**. **Option 2** недоступна.
+Откройте список и выберите отдел. Выбранное значение записывается в `v-model`, панель закрывается. Стрелки перемещают подсветку, Enter подтверждает выбор, Escape возвращает фокус на кнопку.
 
 <Canvas of={Stories.Default} />
 
-Компонент передаёт `id`, `name`, `form`, `required` и другие атрибуты нативному полю. Браузер проверяет обязательность и отправляет выбранное значение с формой.
+
+### Placeholder
+
+Пока поле пустое, оно показывает подсказку. Откройте список, чтобы увидеть доступные опции.
+
+<Canvas of={Stories.Placeholder} />
+
+
+### Groups
+
+В `optionList` можно смешивать отдельные опции `{ value, label, disabled? }` и группы `{ key?, label, options }`. В примере опции под заголовками остаются частью общего списка для клавиатурной навигации.
+
+<Canvas of={Stories.Grouped} />
+
+Публичные типы `SelectOption<T>`, `SelectOptionGroup<T>` и `SelectOptionList<T>` доступны из `futility-ui`. Проверка через `satisfies` сохраняет типы дополнительных полей, которые можно использовать при отрисовке.
+
+```ts
+import type { SelectOptionList } from 'futility-ui';
+
+const departments = [
+	{ value: 1, label: 'Design', icon: 'brush' },
+	{ label: 'Engineering', options: [{ value: 2, label: 'Frontend' }] },
+] satisfies SelectOptionList<number>;
+```
+
+
+### Type-ahead
+
+<Description of={Stories.TypeAhead} />
+
+<Canvas of={Stories.TypeAhead} />
+
+
+### Value comparison
+
+Число `1` по умолчанию совпадает со строкой `'1'`, массивы и обычные объекты сравниваются по содержимому, даты по времени. Циклические объекты требуют своей функции сравнения. Передайте `isValueEqual(a, b)`, например чтобы сравнивать объекты по ID.
+
+<Description of={Stories.ObjectValues} />
+
+<Canvas of={Stories.ObjectValues} />
+
+
+### Values missing from the list
+
+Если в модели уже есть значение, компонент сохраняет его, даже когда опция недоступна или ещё не появилась в списке. Пока подпись неизвестна, поле показывает само значение.
+
+<Description of={Stories.PendingOption} />
+
+<Canvas of={Stories.PendingOption} />
 
 
 ## Appearance
 
 ### States
 
-Слева обычные поля, справа поля с ошибкой. В каждой колонке есть пустое, заполненное и недоступное поле.
+<Description of={Stories.States} />
 
 <Canvas of={Stories.States} />
 
 
 ### Sizes
 
-Доступны `s`, `m` и `xl`. Слева указана высота поля в пикселях.
+<Description of={Stories.Sizes} />
 
 <Canvas of={Stories.Sizes} />
 
 
 ### Light and dark schemes
 
-Обе темы показывают активное и отключённое поле. Оформление раскрытого меню зависит от браузера и операционной системы.
+<Description of={Stories.Scheme} />
 
 <Canvas of={Stories.Scheme} />
+
+
+## Customization
+
+### Option content
+
+Передайте `optionComponent` или используйте слот `option`, чтобы оформить строки списка. Для собственной подписи выбранного значения используйте слот `value`.
+
+На устройствах с основным указателем типа `coarse` по умолчанию открывается системный список с текстовыми подписями. Передайте `:native-on-mobile="false"`, если своё оформление должно работать и на таких устройствах.
+
+<Description of={Stories.CustomOption} />
+
+<Canvas of={Stories.CustomOption} />
+
+
+## Forms
+
+### Clearing a selection
+
+В необязательном поле крестик записывает `emptyOptionValue`. По умолчанию это `null`.
+
+<Description of={Stories.ClearValue} />
+
+<Canvas of={Stories.ClearValue} />
+
+
+### Explicit empty option
+
+С `allowEmpty` в списке появляется отдельный пункт со значением `emptyOptionValue`. Его выбор допустим и при `required`. Если модель уже содержит это значение, пункт сразу отображается как выбранный. Значения `null`, `undefined` и значения, равные `emptyOptionValue`, зарезервированы и исключаются из обычных опций.
+
+<Description of={Stories.EmptyOption} />
+
+<Canvas of={Stories.EmptyOption} />
+
+
+### Validation and submission
+
+При `required` нужно выбрать опцию, а кнопка очистки скрыта. Значение, уже заданное извне, проходит проверку обязательности и отправляется, даже если его опция стала недоступной или исчезла из списка.
+
+<Description of={Stories.FormValidation} />
+
+<Canvas of={Stories.FormValidation} />
+
+Необязательное поле без выбора отправляет сериализованное `emptyOptionValue`. По умолчанию `null` и `undefined` становятся пустой строкой, объекты отправляются как JSON, остальные значения как строки. Для своего формата передайте `serializeValue(value)`.
+
+
+## Migration from the native select
+
+Чтобы настроить подсказку пустого поля, передайте `placeholder`. Если в списке нужен отдельный пустой пункт, включите `allowEmpty` и задайте `emptyOptionLabel`. Такой пункт допустим и в обязательном поле.
+
+Используйте `v-model` или событие `update:modelValue` для обработки выбора в обоих режимах. На десктопе `id` относится к кнопке, а `name` и `form` относятся к полю, которое отправляет значение. Имя `FSelectCustom` остаётся алиасом `FSelect`.
 
 
 ## API reference

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="592" viewBox="0 0 880 592" role="img" aria-labelledby="title desc">
-<title id="title">Select kit: слои и ответственность</title><desc id="desc">Публичный компонент библиотеки FSelectCustom связывает логику и визуальные компоненты кита. Кит содержит стили контрола.</desc>
+<title id="title">Select kit: слои и ответственность</title><desc id="desc">Публичный компонент библиотеки FSelect связывает логику и визуальные компоненты кита. Кит содержит стили контрола.</desc>
 <style>text{font-family:Arial,sans-serif;fill:#203047}.title{font-size:20px;font-weight:700}.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#52647b}</style>
 <rect width="880" height="592" rx="16" fill="#f6f8fc"/>
-<text x="28" y="38" class="title">Сборка FSelectCustom</text>
+<text x="28" y="38" class="title">Сборка FSelect</text>
 <rect x="28" y="58" width="824" height="108" rx="10" fill="#eee9ff" stroke="#aa93d4"/>
-<text x="48" y="87" class="label">FSelectCustom · публичный компонент библиотеки</text>
+<text x="48" y="87" class="label">FSelect · публичный компонент библиотеки</text>
 <text x="48" y="115" class="body">Предоставляет пользователю пропсы, события и слоты</text>
 <text x="48" y="142" class="body">Связывает события с выбором, открытием, закрытием и переносом фокуса</text>
 <path d="M240 166 V198 M640 166 V198" stroke="#71839b" stroke-width="2"/>

@@ -9,8 +9,8 @@ const DEFAULT_DESCRIPTION = `\`FSelectWidget\` is the built-in widget for \`type
 It renders \`FSelect\` inside \`FFormRow\`, driven by \`meta.choices\` - the same shape used by
 \`FRadioButtonWidget\`: \`[{ value, label, disabled? }]\`.
 
-Set \`meta.emptyOptionLabel\` to add a blank placeholder option at the top of the list
-(its value defaults to \`null\`, overridable via \`meta.emptyOptionValue\`).
+Set \`meta.emptyOptionLabel\` to customize the placeholder and add an empty option.
+In a required field the option is available only when \`meta.emptyOptionValue\` supplies a nonempty value.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded
 automatically from the meta.`;
@@ -39,7 +39,7 @@ export default {
 			table: { category: 'props', subcategory: 'meta' },
 		},
 		emptyOptionLabel: {
-			description: 'Label for the blank placeholder option at the top of the list.',
+			description: 'Text for the placeholder and, when available, the empty option.',
 			control: 'text',
 			table: { category: 'props', subcategory: 'meta' },
 		},

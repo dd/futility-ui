@@ -222,12 +222,12 @@
       "import": "./dist/forms/select/requestHandlers/index.es.js"
     },
     "./forms/select/FSelectCustom": {
-      "require": "./dist/forms/select/FSelectCustom/index.cjs",
-      "import": "./dist/forms/select/FSelectCustom/index.es.js"
+      "require": "./dist/forms/select/FSelect/index.cjs",
+      "import": "./dist/forms/select/FSelect/index.es.js"
     },
     "./forms/FSelectCustom": {
-      "require": "./dist/forms/select/FSelectCustom/index.cjs",
-      "import": "./dist/forms/select/FSelectCustom/index.es.js"
+      "require": "./dist/forms/select/FSelect/index.cjs",
+      "import": "./dist/forms/select/FSelect/index.es.js"
     },
     "./forms/select/FSelect/constants": {
       "require": "./dist/forms/select/FSelect/constants.cjs",

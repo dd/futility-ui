@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="830" viewBox="0 0 880 830" role="img" aria-labelledby="title desc">
-<title id="title">Шаблон FSelectCustom</title><desc id="desc">Пунктирные рамки и стрелки связывают области шаблона с названиями компонентов: значение с FSelectLabel, индикатор открытия с FSelectArrow, панель с FSelectDropdown, список с FSelectOptions и строку с FSelectOption.</desc>
+<title id="title">Шаблон FSelect</title><desc id="desc">Пунктирные рамки и стрелки связывают области шаблона с названиями компонентов: значение с FSelectLabel, индикатор открытия с FSelectArrow, панель с FSelectDropdown, список с FSelectOptions и строку с FSelectOption.</desc>
 <defs>
 <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#52647b" stroke-width="1.2"/></marker>
 </defs>
 <style>text{font-family:Arial,sans-serif;fill:#203047}.title{font-size:20px;font-weight:700}.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#52647b}.region{fill:none;stroke:#52647b;stroke-width:1.3;stroke-dasharray:5 4}.leader{fill:none;stroke:#52647b;stroke-width:1.3;marker-end:url(#arrow)}</style>
 <rect width="880" height="830" rx="16" fill="#f6f8fc"/>
-<text x="28" y="44" class="title">Шаблон FSelectCustom</text>
+<text x="28" y="44" class="title">Шаблон FSelect</text>
 <text x="28" y="70" class="body">Кнопка и раскрытая панель с опциями</text>
 
 <rect x="28" y="92" width="824" height="210" rx="10" fill="#eee9ff" stroke="#aa93d4"/>
@@ -45,7 +45,7 @@
 <text x="492" y="619" class="body">emptyText или слот #empty</text>
 
 <text x="28" y="694" class="label">Данные и состояние</text>
-<text x="28" y="722" class="body">FSelectCustom: модель model и открытость isOpen</text>
+<text x="28" y="722" class="body">FSelect: модель model и открытость isOpen</text>
 <text x="28" y="750" class="body">useSelectionModel: операции с model и вычисляемые selectedOptions</text>
 <text x="28" y="778" class="body">useListboxNavigation: highlightedIndex; визуальные части получают данные через props</text>
 </svg>

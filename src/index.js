@@ -11,7 +11,6 @@ import FMultiSelect from './forms/select/FMultiSelect';
 import FMultiSelectCombo from './forms/select/FMultiSelectCombo';
 import FSelect from './forms/select/FSelect';
 import FSelectCombo from './forms/select/FSelectCombo';
-import FSelectCustom from './forms/select/FSelectCustom';
 import FRadioButton from './forms/FRadioButton';
 import FControlLabel from './forms/FControlLabel';
 import FDropdown from './FDropdown';
@@ -34,6 +33,9 @@ import FTab from './FTabs/FTab';
 import FNumberPicker from './forms/FNumberPicker';
 import FFormRow from './forms/FFormRow';
 import FBooleanFlag from './FBooleanFlag';
+
+
+const FSelectCustom = FSelect;
 
 
 export {

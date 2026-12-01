@@ -1,2 +1,28 @@
-/* Compatibility entry for the native select. Shared styles belong to select-kit. */
-@import "../../../select-kit/style.tailwind.css";
+/* Shared select styles are defined in ../../../select-kit/style.tailwind.css. */
+.fui-select-custom {
+	min-width: 0;
+}
+
+.fui-select-custom-trigger {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+
+/* Kept in the form validation tree; the visible trigger receives invalid focus. */
+.fui-select-custom-native {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.fui-select-custom-error {
+	margin-top: 4px;
+	font-size: 12px;
+	@apply fui:text-sk-ce;
+}

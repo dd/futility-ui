@@ -31,7 +31,8 @@ export declare const FNumberPicker: Component;
 export declare const FRadioButton: Component;
 export declare const FSelect: Component;
 export declare const FSelectCombo: Component;
-export declare const FSelectCustom: Component;
+/** @deprecated Use FSelect. */
+export declare const FSelectCustom: typeof FSelect;
 export declare const FStack: Component;
 export declare const FSwitch: Component;
 export declare const FTab: Component;

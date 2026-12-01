@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="504" viewBox="0 0 760 504" fill="none">
-  <title>FSelectCustom anatomy</title>
+  <title>FSelect anatomy</title>
   <desc>Открытый селект: кнопка со значением Design и стрелкой, под ней панель со списком - заголовки групп, обычная, выбранная, подсвеченная, недоступная опция и опция под курсором. Ниже - закрытый селект с плейсхолдером.</desc>
   <rect width="760" height="504" rx="12" fill="#F8FAFC"/>
   <g font-family="Arial, sans-serif" font-size="16" fill="#475569">
-    <text x="24" y="30" font-size="12" fill="#64748B">АНАТОМИЯ FSELECTCUSTOM · СПИСОК ОТКРЫТ / НИЧЕГО НЕ ВЫБРАНО</text>
+    <text x="24" y="30" font-size="12" fill="#64748B">АНАТОМИЯ FSELECT · СПИСОК ОТКРЫТ / НИЧЕГО НЕ ВЫБРАНО</text>
 
     <!-- Trigger, open, with value -->
     <rect x="24" y="56" width="400" height="44" rx="8" fill="#F9FAFB" stroke="#2563EB" stroke-width="1.5"/>

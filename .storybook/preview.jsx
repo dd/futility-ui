@@ -73,7 +73,6 @@ const preview = {
 						'Select',
 						[
 							'FSelect',
-							'FSelectCustom',
 							'FMultiSelect',
 							'FSelectCombo',
 							'FMultiSelectCombo',
@@ -101,7 +100,7 @@ const preview = {
 								'FSelectDropdown',
 								'*',
 							],
-							'FSelectCustom',
+							'FSelect',
 							'*',
 						],
 						'*',
