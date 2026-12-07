@@ -1,3 +1,5 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import { computed } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -137,7 +139,7 @@ export const Layouts = {
 };
 
 
-const STATES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
+const STATES_TEMPLATE = `<PreviewTable><tbody>
 	<tr>
 		<td></td>
 		<td style="text-align:center;" class="sbfui-pt-label" >default</td>
@@ -173,44 +175,48 @@ const STATES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
 			</FControlLabel>
 		</td>
 	</tr>
-</tbody></table>`;
+</tbody></PreviewTable>`;
 
 
-export const States = {
-	parameters: {
-		docs: {
-			description: {
-				story: 'The label color reflects the current state of the control: '
-					+ 'it dims when the control is `disabled` and turns red when `error` is set. '
-					+ 'Both props can be combined.',
+export const States = makeAppearanceStories(FControlLabel, {
+	States: {
+		content: (args, { argTypes }) => {
+			return {
+				components: { FControlLabel, FCheckbox, FRadioButton, FSwitch, PreviewTable },
+				props: Object.keys(argTypes),
+				setup() {
+					const clearArgs = computed(() => {
+						const { 'disabled': _a, 'error': _b, ...filteredArgs } = args;
+						return filteredArgs;
+					});
+					return { args: clearArgs };
+				},
+				template: STATES_TEMPLATE,
+			};
+		},
+		story: {
+			parameters: {
+				docs: {
+					description: {
+						story: 'The label color reflects the current state of the control: '
+							+ 'it dims when the control is `disabled` and turns red when `error` is set. '
+							+ 'Both props can be combined.',
+					},
+				},
+			},
+			argTypes: {
+				disabled: { control: { type: null }},
+				error: { control: { type: null }},
+			},
+			args: {
+				label: 'Label',
+				error: '<error>',
+				disabled: '<disabled>',
+				labelSlot: '',
 			},
 		},
 	},
-	render: (args, { argTypes }) => {
-		return {
-			components: { FControlLabel, FCheckbox, FRadioButton, FSwitch },
-			props: Object.keys(argTypes),
-			setup() {
-				const clearArgs = computed(() => {
-					const { 'disabled': _a, 'error': _b, ...filteredArgs } = args;
-					return filteredArgs;
-				});
-				return { args: clearArgs };
-			},
-			template: STATES_TEMPLATE,
-		};
-	},
-	argTypes: {
-		disabled: { control: { type: null }},
-		error: { control: { type: null }},
-	},
-	args: {
-		label: 'Label',
-		error: '<error>',
-		disabled: '<disabled>',
-		labelSlot: '',
-	},
-};
+}).States;
 
 
 const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y" style="align-items:flex-start;" >
@@ -227,38 +233,42 @@ const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y" style="align-items:fle
 </div>`;
 
 
-export const Sizes = {
-	parameters: {
-		docs: {
-			description: {
-				story: 'Pass the same `size` value to both `FControlLabel` and the wrapped control to keep them aligned.',
+export const Sizes = makeAppearanceStories(FControlLabel, {
+	Sizes: {
+		content: (args, { argTypes }) => ({
+			name: 'FControlLabelSizesStory',
+			props: Object.keys(argTypes),
+			components: { FControlLabel, FCheckbox, FRadioButton, FSwitch },
+			setup() {
+				const clearArgs = computed(() => {
+					const { 'size': _a, 'label': _b, 'labelSlot': _c, ...filteredArgs } = args;
+					return filteredArgs;
+				});
+				return { args: clearArgs, SIZE_CHOICES };
+			},
+			template: SIZES_TEMPLATE,
+		}),
+		story: {
+			parameters: {
+				docs: {
+					description: {
+						story: 'Pass the same `size` value to both `FControlLabel` and the wrapped control to keep them aligned.',
+					},
+				},
+			},
+			argTypes: {
+				label: { control: { type: null }},
+				size: { control: { type: null }},
+				labelSlot: { control: { type: null }},
+			},
+			args: {
+				label: '<label>',
+				size: '<size>',
+				labelSlot: '<label slot>',
 			},
 		},
 	},
-	render: (args, { argTypes }) => ({
-		name: 'FControlLabelSizesStory',
-		props: Object.keys(argTypes),
-		components: { FControlLabel, FCheckbox, FRadioButton, FSwitch },
-		setup() {
-			const clearArgs = computed(() => {
-				const { 'size': _a, 'label': _b, 'labelSlot': _c, ...filteredArgs } = args;
-				return filteredArgs;
-			});
-			return { args: clearArgs, SIZE_CHOICES };
-		},
-		template: SIZES_TEMPLATE,
-	}),
-	argTypes: {
-		label: { control: { type: null }},
-		size: { control: { type: null }},
-		labelSlot: { control: { type: null }},
-	},
-	args: {
-		label: '<label>',
-		size: '<size>',
-		labelSlot: '<label slot>',
-	},
-};
+}).Sizes;
 
 
 const CONTROLS_TEMPLATE = `<div class="sbfui-preview-flex-y" style="align-items: stretch;" >
@@ -303,118 +313,77 @@ export const Controls = {
 };
 
 
+const SCHEME_TEMPLATE = `<PreviewTable><tbody>
+		<tr>
+			<td>
+				<FControlLabel v-bind="args" >
+					<component :is="args.default" :size="args.size" />
+					<template #label v-if="args.labelSlot" >
+						<span v-html="args.labelSlot" />
+					</template>
+				</FControlLabel>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<FControlLabel v-bind="args" disabled >
+					<component :is="args.default" :size="args.size" disabled />
+					<template #label v-if="args.labelSlot" >
+						<span v-html="args.labelSlot" />
+					</template>
+				</FControlLabel>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<FControlLabel v-bind="args" error >
+					<component :is="args.default" :size="args.size" />
+					<template #label v-if="args.labelSlot" >
+						<span v-html="args.labelSlot" />
+					</template>
+				</FControlLabel>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<FControlLabel v-bind="args" error disabled >
+					<component :is="args.default" :size="args.size" disabled />
+					<template #label v-if="args.labelSlot" >
+						<span v-html="args.labelSlot" />
+					</template>
+				</FControlLabel>
+			</td>
+		</tr>
+</tbody></PreviewTable>`;
+
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes }) => ({
-		props: Object.keys(argTypes),
-		components: { FControlLabel, FCheckbox },
-		setup() {
-			const newArgs = computed(() => {
-				const result = { ...args };
-				delete result['error'];
-				delete result['disabled'];
-				return result;
-			});
-			return { args: newArgs };
+	...makeAppearanceStories(FControlLabel, {
+		Scheme: {
+			content: (args, { argTypes }) => ({
+				props: Object.keys(argTypes),
+				components: { FControlLabel, FCheckbox },
+				setup() {
+					const newArgs = computed(() => {
+						const result = { ...args };
+						delete result['error'];
+						delete result['disabled'];
+						return result;
+					});
+					return { args: newArgs };
+				},
+				template: SCHEME_TEMPLATE,
+			}),
+			story: {
+				argTypes: {
+					error: { control: { type: null }},
+					disabled: { control: { type: null }},
+				},
+				args: {
+					error: '<error>',
+					disabled: '<disabled>',
+				},
+			},
 		},
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" >
-						<component :is="args.default" :size="args.size" />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" disabled >
-						<component :is="args.default" :size="args.size" disabled />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" error >
-						<component :is="args.default" :size="args.size" />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" error disabled >
-						<component :is="args.default" :size="args.size" disabled />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" >
-						<component :is="args.default" :size="args.size" />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" disabled >
-						<component :is="args.default" :size="args.size" disabled />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" error >
-						<component :is="args.default" :size="args.size" />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FControlLabel v-bind="args" error disabled >
-						<component :is="args.default" :size="args.size" disabled />
-						<template #label v-if="args.labelSlot" >
-							<span v-html="args.labelSlot" />
-						</template>
-					</FControlLabel>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`,
-	}),
-	argTypes: {
-		error: { control: { type: null }},
-		disabled: { control: { type: null }},
-	},
-	args: {
-		error: '<error>',
-		disabled: '<disabled>',
-	},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

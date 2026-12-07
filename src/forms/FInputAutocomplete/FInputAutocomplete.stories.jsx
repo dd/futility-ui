@@ -1,11 +1,12 @@
 import { computed, ref } from 'vue';
 
-import { makeRenderer } from '@/sb.stuff.js';
-import { makeComboAppearanceStories, storyDescription } from '../select/comboStorySupport.js';
+import { makeRenderer, storyDescription } from '@/sb.stuff.js';
+import { makeComboAppearanceStories } from '../comboAppearanceStories.js';
 import { createLocalHandlers } from '../select/requestHandlers/index.js';
 import FInputAutocomplete from './index.vue';
 import Readme from './README.md?raw';
 import { SIZE_CHOICES } from './constants.js';
+
 
 const cities = ['Amsterdam', 'Belgrade', 'Berlin', 'Copenhagen', 'Dublin', 'Lisbon', 'Paris', 'Rome', 'Vienna', 'Warsaw']
 	.map((label, value) => ({ label, value }));
@@ -82,11 +83,18 @@ export const ChangeRequestHandler = {
 		components: { FInputAutocomplete },
 		setup() {
 			const startsWith = ref(false);
-			const prefix = createLocalHandlers({
-				options: cities,
-				filterOption: (option, query) => option.label.toLowerCase().startsWith(query.toLowerCase()),
-			}).requestHandler;
-			return { args, text: ref(args.modelValue), startsWith, handler: computed(() => startsWith.value ? prefix : local) };
+			const prefix = createLocalHandlers(
+				{
+					options: cities,
+					filterOption: (option, query) => option.label.toLowerCase().startsWith(query.toLowerCase()),
+				}
+			).requestHandler;
+			return {
+				args,
+				text: ref(args.modelValue),
+				startsWith,
+				handler: computed(() => startsWith.value ? prefix : local),
+			};
 		},
 		template: `
 			<div>
@@ -100,7 +108,10 @@ export const ChangeRequestHandler = {
 const appearance = makeComboAppearanceStories(FInputAutocomplete, () => '', () => 'Berlin');
 export const States = appearance.States;
 export const Sizes = appearance.Sizes;
-export const Scheme = appearance.Scheme;
+export const Scheme = {
+	...appearance.Scheme,
+	name: 'Scheme (Light/Dark)',
+};
 
 export const FormSubmission = {
 	parameters: storyDescription('Type your own text and submit the form. FormData receives the string from the field. Reset restores the initial text.'),

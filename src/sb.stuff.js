@@ -89,3 +89,5 @@ export const makeRenderer = (updatableArgs) => {
 		};
 	};
 };
+
+export const storyDescription = story => ({ docs: { description: { story } } });

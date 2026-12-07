@@ -88,6 +88,11 @@ h1 {
 		font-weight: normal;
 		line-height: 150%;
 	}
+
+	.sbfui-pt-left {
+		text-align: left;
+		@apply fui:p-2;
+	}
 }
 
 .sbfui-preview-flex-x {

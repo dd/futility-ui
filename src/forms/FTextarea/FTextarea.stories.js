@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -95,123 +96,27 @@ export default {
 export const Default = {};
 
 
-const STATES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
-	<tr>
-		<td></td>
-		<td style="text-align:center;" class="sbfui-pt-label" >default</td>
-		<td style="text-align:center;" class="sbfui-pt-label" >error</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >default</td>
-		<td>
-			<FTextarea
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-			/>
-		</td>
-		<td>
-			<FTextarea
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-			/>
-		</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >with&nbsp;value</td>
-		<td>
-			<FTextarea
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-			/>
-		</td>
-		<td>
-			<FTextarea
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-			/>
-		</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >disabled</td>
-		<td>
-			<FTextarea
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-				disabled
-			/>
-		</td>
-		<td>
-			<FTextarea
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-				disabled
-			/>
-		</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >disabled<br />+&nbsp;value</td>
-		<td>
-			<FTextarea
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-				disabled
-			/>
-		</td>
-		<td>
-			<FTextarea
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-				disabled
-			/>
-		</td>
-	</tr>
-</tbody></table>`;
-
-
-export const States = {
-	argTypes: {
-		modelValue: { control: { type: null }},
-		disabled: { control: { type: null }},
-		error: { control: { type: null }},
-	},
-	render: (args, { argTypes }) => {
-		return {
-			name: 'FTextareaStatesStory',
-			props: Object.keys(argTypes),
-			components: { FTextarea },
-			setup() {
-				const {
-					modelValue,
-					'update:modelValue': _a,
-					'disabled': _b,
-					'error': _c,
-					...filteredArgs
-				} = args;  // eslint-disable-line no-unused-vars
-				const modelValue1 = ref();
-				const modelValue2 = ref('Brown fox jumps over the lazy dog');
-				return { args: filteredArgs, modelValue1, modelValue2 };
+export const States = makeAppearanceStories(FTextarea, {
+	States: {
+		rows: [
+			{ label: 'default', initial: () => undefined, modelKey: 'empty', props: { placeholder: 'Placeholder' } },
+			{ label: 'with value', initial: () => 'Brown fox jumps over the lazy dog', modelKey: 'filled', props: { placeholder: 'Placeholder' } },
+			{ label: 'disabled', initial: () => undefined, modelKey: 'empty', props: { placeholder: 'Placeholder', disabled: true } },
+			{ label: 'disabled + value', initial: () => 'Brown fox jumps over the lazy dog', modelKey: 'filled', props: { placeholder: 'Placeholder', disabled: true } },
+		],
+		columns: [{ label: 'default', props: { error: false } }, { label: 'error', props: { error: true } }],
+		model: 'modelValue',
+		omit: ['disabled', 'error'],
+		story: {
+			argTypes: {
+				modelValue: { control: { type: null } },
+				disabled: { control: { type: null } },
+				error: { control: { type: null } },
 			},
-			template: STATES_TEMPLATE,
-		};
+			args: { modelValue: '<value>', disabled: '<disabled>', error: '<error>' },
+		},
 	},
-	args: {
-		modelValue: '<value>',
-		disabled: '<disabled>',
-		error: '<error>',
-	},
-};
+}).States;
 
 
 const SIZES_DESCRIPTION = `The \`size\` prop defines the textarea font size and padding:
@@ -221,109 +126,68 @@ const SIZES_DESCRIPTION = `The \`size\` prop defines the textarea font size and 
 \`\`\`
 `;
 
-const SIZES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
-	<tr v-for="size, i in SIZE_CHOICES" :key="size" >
-		<td class="sbfui-pt-label" >{{ size }}</td>
-		<td>
-			<FTextarea v-bind="args" :size="size" placeholder="Placeholder" />
-		</td>
-	</tr>
-</tbody></table>`;
-
-
-export const Sizes = {
-	parameters: {
-		docs: {
-			description: { story: SIZES_DESCRIPTION },
+export const Sizes = makeAppearanceStories(FTextarea, {
+	Sizes: {
+		sizes: SIZE_CHOICES.map(size => ({ size, props: { placeholder: 'Placeholder' } })),
+		model: 'modelValue',
+		linkModel: true,
+		story: {
+			parameters: { docs: { description: { story: SIZES_DESCRIPTION } } },
+			argTypes: { size: { control: { type: null } } },
+			args: { size: '<size>' },
 		},
 	},
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FTextareaSizesStory',
-			components: { FTextarea },
-			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result['size'];
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
-				return { args: newArgs, SIZE_CHOICES };
-			},
-			template: SIZES_TEMPLATE,
-		};
-	},
-	argTypes: {
-		size: { control: { type: null }},
-	},
-	args: {
-		size: '<size>',
-	},
-};
+}).Sizes;
 
 
-const SCHEME_TEMPLATE = `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FTextarea v-bind="args" placeholder="Placeholder" />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FTextarea v-bind="args" disabled placeholder="Placeholder" />
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FTextarea v-bind="args" placeholder="Placeholder" />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FTextarea v-bind="args" disabled placeholder="Placeholder" />
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`;
+const SCHEME_TEMPLATE = `
+<PreviewTable><tbody>
+	<tr>
+		<td>
+			<FTextarea v-bind="args" placeholder="Placeholder" />
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<FTextarea v-bind="args" disabled placeholder="Placeholder" />
+		</td>
+	</tr>
+</tbody></PreviewTable>
+`;
 
 
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FTextareaSchemeStory',
-			components: { FTextarea },
-			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result['disabled'];
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
+	...makeAppearanceStories(FTextarea, {
+		Scheme: {
+			content: (args) => {
+				const [ , updateArgs ] = useArgs();
+				const modelValueArg = makeUpdateArg('modelValue', updateArgs);
+				return {
+					name: 'FTextareaSchemeStory',
+					components: { FTextarea },
+					setup() {
+						const newArgs = computed(() => {
+							const result = { ...args };
+							delete result['disabled'];
+							delete result[modelValueArg[1]];
+							result[modelValueArg[0]] = modelValueArg[2];
+							return result;
+						});
 
-				return { args: newArgs };
+						return { args: newArgs };
+					},
+					template: SCHEME_TEMPLATE,
+				};
 			},
-			template: SCHEME_TEMPLATE,
-		};
-	},
-	argTypes: {
-		disabled: { control: { type: null }},
-	},
-	args: {
-		disabled: '<disabled>',
-	},
+			story: {
+				argTypes: {
+					disabled: { control: { type: null }},
+				},
+				args: {
+					disabled: '<disabled>',
+				},
+			},
+		},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

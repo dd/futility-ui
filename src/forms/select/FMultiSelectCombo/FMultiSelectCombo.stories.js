@@ -1,10 +1,11 @@
 import { ref } from 'vue';
 
-import { makeRenderer } from '@/sb.stuff.js';
+import { makeRenderer, storyDescription } from '@/sb.stuff.js';
 import FMultiSelectCombo from './index.vue';
 import ComponentSource from './index.vue?raw';
 import { readPropDescriptions } from '../storyPropDescriptions.js';
-import { comboArgTypes, makeComboAppearanceStories, storyDescription } from '../comboStorySupport.js';
+import { comboArgTypes } from '../comboStorySupport.js';
+import { makeComboAppearanceStories } from '../../comboAppearanceStories.js';
 import { createLocalHandlers } from '../requestHandlers/index.js';
 
 const cities = [
@@ -61,7 +62,10 @@ export const Local = {
 const appearance = makeComboAppearanceStories(FMultiSelectCombo, () => [], () => [0, 1]);
 export const States = appearance.States;
 export const Sizes = appearance.Sizes;
-export const Scheme = appearance.Scheme;
+export const Scheme = {
+	...appearance.Scheme,
+	name: 'Scheme (Light/Dark)',
+};
 
 export const Remote = {
 	parameters: storyDescription('Warsaw and Lisbon are preselected. Their labels arrive through a separate request. Type Ber to mark one more option, or open the next page.'),

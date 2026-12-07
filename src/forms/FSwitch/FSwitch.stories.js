@@ -1,3 +1,5 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import { ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 import FSwitch from '.';
@@ -104,14 +106,14 @@ However, by enabling the \`nullable\` flag, you can make the switch three-state,
 		return {
 			name: 'FSwitchTypesStory',
 			props: Object.keys(argTypes),
-			components: { FSwitch },
+			components: { FSwitch, PreviewTable },
 			setup() {
 				const dvalue = ref(false);
 				const tvalue = ref(null);
 				return { args, dvalue, tvalue };
 			},
 			template: `
-			<table class="sbfui-preview-table" >
+			<PreviewTable>
 				<thead>
 					<tr>
 						<th class="sbfui-pt-min_label" >Default</th>
@@ -128,7 +130,7 @@ However, by enabling the \`nullable\` flag, you can make the switch three-state,
 						</td>
 					</tr>
 				</tbody>
-			</table>`,
+			</PreviewTable>`,
 		}
 	},
 	argTypes: {
@@ -153,112 +155,28 @@ However, by enabling the \`nullable\` flag, you can make the switch three-state,
 
 
 export const Scheme = {
+	...makeAppearanceStories(FSwitch, {
+		Scheme: {
+			rows: [
+				{ modelValue: false, nullable: false },
+				{ modelValue: true, nullable: false },
+				{ modelValue: false, nullable: true },
+				{ modelValue: null, nullable: true },
+				{ modelValue: true, nullable: true },
+			].map(props => [false, true].map(disabled => ({ props: { ...props, disabled } }))),
+			story: {
+				argTypes: {
+					modelValue: { control: { type: null }},
+					nullable: { control: { type: null }},
+					disabled: { control: { type: null }},
+				},
+				args: {
+					modelValue: '<value>',
+					nullable: '<nullable>',
+					disabled: '<disabled>',
+				},
+			},
+		},
+	}).Scheme,
 	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes }) => ({
-		name: 'FSwitchSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FSwitch },
-		setup() { return { args }; },
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="false" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="false" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="false" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="false" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="true" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="true" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="null" :nullable="true" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="null" :nullable="true" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="true" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="true" disabled />
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="false" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="false" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="false" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="false" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="true" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="false" :nullable="true" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="null" :nullable="true" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="null" :nullable="true" disabled />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="true" :disabled="false" />
-				</td>
-				<td>
-					<FSwitch v-bind="args" :modelValue="true" :nullable="true" disabled />
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`,
-	}),
-	argTypes: {
-		modelValue: { control: { type: null }},
-		nullable: { control: { type: null }},
-		disabled: { control: { type: null }},
-	},
-	args: {
-		modelValue: '<value>',
-		nullable: '<nullable>',
-		disabled: '<disabled>',
-	},
 };

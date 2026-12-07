@@ -1,10 +1,11 @@
 import { computed, ref } from 'vue';
 
-import { comboArgTypes, makeComboAppearanceStories, storyDescription } from '../comboStorySupport.js';
+import { comboArgTypes } from '../comboStorySupport.js';
+import { makeComboAppearanceStories } from '../../comboAppearanceStories.js';
 import FSelectCombo from './index.vue';
 import ComponentSource from './index.vue?raw';
 import { readPropDescriptions } from '../storyPropDescriptions.js';
-import { makeRenderer } from '@/sb.stuff.js';
+import { makeRenderer, storyDescription } from '@/sb.stuff.js';
 import { createLocalHandlers } from '../requestHandlers/index.js';
 
 const cities = [
@@ -51,7 +52,10 @@ export const SelectedFirst = {
 const appearance = makeComboAppearanceStories(FSelectCombo, () => null, () => 0);
 export const States = appearance.States;
 export const Sizes = appearance.Sizes;
-export const Scheme = appearance.Scheme;
+export const Scheme = {
+	...appearance.Scheme,
+	name: 'Scheme (Light/Dark)',
+};
 
 const cityOptions = [
 	...cities,

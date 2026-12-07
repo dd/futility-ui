@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -73,35 +74,39 @@ const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fgenericform-size
 </div>`;
 
 
-export const Sizes = {
-	parameters: {
-		docs: { description: { story: SIZES_DESCRIPTION }},
-	},
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FGenericFormSizesStory',
-			components: { FGenericForm },
-			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
-				return { args: newArgs, SIZE_CHOICES };
+export const Sizes = makeAppearanceStories(FGenericForm, {
+	Sizes: {
+		content: (args) => {
+			const [ , updateArgs ] = useArgs();
+			const modelValueArg = makeUpdateArg('modelValue', updateArgs);
+			return {
+				name: 'FGenericFormSizesStory',
+				components: { FGenericForm },
+				setup() {
+					const newArgs = computed(() => {
+						const result = { ...args };
+						delete result[modelValueArg[1]];
+						result[modelValueArg[0]] = modelValueArg[2];
+						return result;
+					});
+					return { args: newArgs, SIZE_CHOICES };
+				},
+				template: SIZES_TEMPLATE,
+			};
+		},
+		story: {
+			parameters: {
+				docs: { description: { story: SIZES_DESCRIPTION }},
 			},
-			template: SIZES_TEMPLATE,
-		};
+			argTypes: {
+				widgetSize: { control: false },
+			},
+			args: {
+				widgetSize: '<size>',
+			},
+		},
 	},
-	argTypes: {
-		widgetSize: { control: false },
-	},
-	args: {
-		widgetSize: '<size>',
-	},
-};
+}).Sizes;
 
 
 const UTILITIES_DESCRIPTION = `Three utility functions ship alongside the component.
@@ -263,37 +268,35 @@ export const Layouts = {
 };
 
 
-const SCHEME_TEMPLATE = `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<FGenericForm v-bind="args" />
-	</div>
-	<div class="sbpst-dark" >
-		<FGenericForm v-bind="args" />
-	</div>
-</div>`;
+const SCHEME_TEMPLATE = `
+<FGenericForm v-bind="args" />
+`;
 
 
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FGenericFormSchemeStory',
-			components: { FGenericForm },
-			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
-				return { args: newArgs };
+	...makeAppearanceStories(FGenericForm, {
+		Scheme: {
+			content: (args) => {
+				const [ , updateArgs ] = useArgs();
+				const modelValueArg = makeUpdateArg('modelValue', updateArgs);
+				return {
+					name: 'FGenericFormSchemeStory',
+					components: { FGenericForm },
+					setup() {
+						const newArgs = computed(() => {
+							const result = { ...args };
+							delete result[modelValueArg[1]];
+							result[modelValueArg[0]] = modelValueArg[2];
+							return result;
+						});
+						return { args: newArgs };
+					},
+					template: SCHEME_TEMPLATE,
+				};
 			},
-			template: SCHEME_TEMPLATE,
-		};
-	},
+		},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };
 
 

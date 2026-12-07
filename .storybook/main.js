@@ -84,6 +84,7 @@ const config = {
 
 		config.resolve.alias = {
 			...config.resolve.alias,
+			'@storybook-internals': resolve(__dirname, 'internals'),
 			'./assets/sprite.svg': resolve(__dirname, '../dist/assets/sprite.svg'),
 		};
 		return config;

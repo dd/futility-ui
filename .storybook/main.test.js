@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { readCsf } from 'storybook/internal/csf-tools';
 
 // Public documentation excludes the internal kit while retaining public widget stories.
 test('public Storybook excludes select-kit stories and documentation', async () => {
@@ -30,5 +32,19 @@ test('local Storybook includes internal stories and MDX through recursive patter
 	} finally {
 		if (previous === undefined) delete process.env.STORYBOOK_PUBLIC;
 		else process.env.STORYBOOK_PUBLIC = previous;
+	}
+});
+
+// Storybook indexes the display name from CSF before running the appearance factory.
+test('scheme stories keep their IDs and expose the Light/Dark name in the index', async () => {
+	const cases = [
+		['../src/FBooleanFlag/FBooleanFlag.stories.js', 'fbooleanflag--scheme'],
+		['../src/forms/select/FSelect/FSelect.stories.js', 'forms-select-fselect--scheme'],
+	];
+	for (const [path, id] of cases) {
+		const source = await readCsf(fileURLToPath(new URL(path, import.meta.url)), { makeTitle: title => title });
+		const scheme = source.parse().indexInputs.find(story => story.exportName === 'Scheme');
+		assert.equal(scheme?.name, 'Scheme (Light/Dark)');
+		assert.equal(scheme?.__id, id);
 	}
 });
