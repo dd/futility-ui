@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { readCsf } from 'storybook/internal/csf-tools';
+import { getStorySortParameter, readCsf } from 'storybook/internal/csf-tools';
 
 // Public documentation excludes the internal kit while retaining public widget stories.
 test('public Storybook excludes select-kit stories and documentation', async () => {
@@ -47,4 +48,17 @@ test('scheme stories keep their IDs and expose the Light/Dark name in the index'
 		assert.equal(scheme?.name, 'Scheme (Light/Dark)');
 		assert.equal(scheme?.__id, id);
 	}
+});
+
+// Keep the usual examples in declaration order and group the appearance stories at the end.
+test('Storybook sorts the standard appearance stories last within each component', async () => {
+	const preview = await readFile(new URL('./preview.jsx', import.meta.url), 'utf8');
+	const compare = getStorySortParameter(preview);
+	const title = 'Forms/Select/FSelect';
+	const names = ['Docs', 'Default', 'Scheme (Light/Dark)', 'Sizes', 'States', 'Grouped', 'Placeholder'];
+	const entries = names.map(name => ({ name, title, type: name === 'Docs' ? 'docs' : 'story' }));
+	assert.deepEqual(entries.sort(compare).map(entry => entry.name), [
+		'Docs', 'Default', 'Grouped', 'Placeholder', 'Sizes', 'States', 'Scheme (Light/Dark)',
+	]);
+	assert.ok(compare({ title }, { title: 'Forms/Select/FMultiSelect' }) < 0);
 });

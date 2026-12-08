@@ -1,4 +1,4 @@
-import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -151,17 +151,17 @@ export const Default = {};
 
 export const States = makeAppearanceStories(FNumberPicker, {
 	States: {
-		rows: [
-			{ label: 'default', initial: () => 0 },
-			{ label: 'with value', initial: () => 42 },
-			{ label: 'disabled', initial: () => 0, props: { disabled: true } },
-			{ label: 'disabled + value', initial: () => 42, props: { disabled: true } },
-			{ label: 'input disabled', initial: () => 7, props: { disableInput: true } },
-		],
-		columns: [{ label: 'default', props: { error: false } }, { label: 'error', props: { error: true } }],
+		...fieldStates({
+			empty: () => 0,
+			filled: () => 42,
+			extraRows: [{ label: 'Input disabled', initial: () => 7, props: { disableInput: true } }],
+		}),
 		model: 'modelValue',
 		inheritArgs: false,
 		story: {
+			parameters: {
+				docs: { description: { story: 'Input disabled blocks direct editing and keeps the step buttons available. Disabled turns off the entire control.' } },
+			},
 			argTypes: {
 				modelValue: { control: { type: null } },
 				disabled: { control: { type: null } },

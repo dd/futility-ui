@@ -101,6 +101,22 @@ export const CheckboxGroup = {
 	},
 };
 
+export const States = makeAppearanceStories(FCheckbox, {
+	States: {
+		rows: [
+			{ label: 'Unchecked', initial: () => false },
+			{ label: 'Checked', initial: () => true },
+		],
+		columns: [
+			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Disabled', props: { disabled: true } },
+		],
+		model: 'modelValue',
+		story: { parameters: { controls: { exclude: ['modelValue', 'disabled'] } } },
+	},
+}).States;
+
+
 export const Scheme = {
 	...makeAppearanceStories(FCheckbox, {
 		Scheme: {

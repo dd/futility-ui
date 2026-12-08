@@ -1,4 +1,4 @@
-import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -98,20 +98,24 @@ export const Default = {};
 
 export const States = makeAppearanceStories(FTextarea, {
 	States: {
-		rows: [
-			{ label: 'default', initial: () => undefined, modelKey: 'empty', props: { placeholder: 'Placeholder' } },
-			{ label: 'with value', initial: () => 'Brown fox jumps over the lazy dog', modelKey: 'filled', props: { placeholder: 'Placeholder' } },
-			{ label: 'disabled', initial: () => undefined, modelKey: 'empty', props: { placeholder: 'Placeholder', disabled: true } },
-			{ label: 'disabled + value', initial: () => 'Brown fox jumps over the lazy dog', modelKey: 'filled', props: { placeholder: 'Placeholder', disabled: true } },
-		],
-		columns: [{ label: 'default', props: { error: false } }, { label: 'error', props: { error: true } }],
+		...fieldStates({
+			empty: () => undefined,
+			filled: () => 'Brown fox jumps over the lazy dog',
+			readonly: true,
+			shareValues: true,
+			props: { placeholder: 'Placeholder' },
+		}),
 		model: 'modelValue',
-		omit: ['disabled', 'error'],
+		omit: ['disabled', 'error', 'readonly'],
 		story: {
+			parameters: {
+				docs: { description: { story: 'The read-only field stays focusable and its text can be selected. The disabled field cannot receive focus.' } },
+			},
 			argTypes: {
 				modelValue: { control: { type: null } },
 				disabled: { control: { type: null } },
 				error: { control: { type: null } },
+				readonly: { control: false },
 			},
 			args: { modelValue: '<value>', disabled: '<disabled>', error: '<error>' },
 		},

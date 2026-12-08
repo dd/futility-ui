@@ -108,6 +108,23 @@ export const RadioButtonGroup = {
 };
 
 
+export const States = makeAppearanceStories(FRadioButton, {
+	States: {
+		rows: [
+			{ label: 'Unselected', initial: () => undefined, props: { value: 'option' } },
+			{ label: 'Selected', initial: () => 'option', props: { value: 'option' } },
+		],
+		columns: [
+			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Disabled', props: { disabled: true } },
+		],
+		model: 'modelValue',
+		omit: ['name'],
+		story: { parameters: { controls: { exclude: ['modelValue', 'disabled'] } } },
+	},
+}).States;
+
+
 export const Scheme = {
 	...makeAppearanceStories(FRadioButton, {
 		Scheme: {

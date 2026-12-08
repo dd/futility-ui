@@ -10,18 +10,22 @@ const parameters = (description, controlled) => ({
 	controls: { exclude: ['modelValue', ...OMIT, ...controlled] },
 });
 
-export function makeComboAppearanceStories(Component, empty, sample) {
+export function makeComboAppearanceStories(Component, empty, sample, { readonly = false } = {}) {
+	const stateArgs = readonly ? ['disabled', 'error', 'readonly'] : ['disabled', 'error'];
+	const stateDescription = readonly
+		? 'Empty, filled, read-only and disabled fields, with and without an error. The read-only field stays focusable and keeps its value.'
+		: 'Empty and filled field, with and without an error. The bottom two rows show the disabled field.';
 	return makeAppearanceStories(Component, {
 		States: {
-			...fieldStates({ empty, filled: sample, wrapLastLabel: true }),
+			...fieldStates({ empty, filled: sample, readonly, wrapLastLabel: true }),
 			model: 'modelValue',
-			omit: OMIT,
+			omit: readonly ? [...OMIT, 'readonly'] : OMIT,
 			renderCell: ({ props, row, column }) => h(Component, {
 				...props,
 				'aria-label': [row.label, row.labelSuffix].filter(Boolean).join(' ') + ', ' + column.label,
 			}),
 			story: {
-				parameters: parameters('Empty and filled field, with and without an error. The bottom two rows show the disabled field.', ['disabled', 'error']),
+				parameters: parameters(stateDescription, stateArgs),
 			},
 		},
 		Sizes: {

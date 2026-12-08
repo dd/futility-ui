@@ -272,6 +272,7 @@ export default defineConfig({
 		extensions: [ '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json', '.vue', '.mdx' ],
 		alias: {
 			'@': fileURLToPath(new URL('./src', import.meta.url)),
+			'@storybook-internals': fileURLToPath(new URL('./.storybook/internals', import.meta.url)),
 		},
 	},
 });

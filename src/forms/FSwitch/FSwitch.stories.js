@@ -154,6 +154,25 @@ However, by enabling the \`nullable\` flag, you can make the switch three-state,
 // };
 
 
+export const States = makeAppearanceStories(FSwitch, {
+	States: {
+		rows: [
+			{ label: 'Off', initial: () => false, props: { nullable: false } },
+			{ label: 'On', initial: () => true, props: { nullable: false } },
+			{ label: 'Nullable off', initial: () => false, props: { nullable: true } },
+			{ label: 'Indeterminate', initial: () => null, props: { nullable: true } },
+			{ label: 'Nullable on', initial: () => true, props: { nullable: true } },
+		],
+		columns: [
+			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Disabled', props: { disabled: true } },
+		],
+		model: 'modelValue',
+		story: { parameters: { controls: { exclude: ['modelValue', 'disabled', 'nullable'] } } },
+	},
+}).States;
+
+
 export const Scheme = {
 	...makeAppearanceStories(FSwitch, {
 		Scheme: {

@@ -135,21 +135,25 @@ export function makeAppearanceStories(Component, config = { Scheme: {} }) {
 	}));
 }
 
-/** A field with empty and filled values, enabled and disabled, with and without an error. */
-export function fieldStates({ empty, filled, wrapLastLabel = false }) {
+/** Standard field rows. Enable readonly for fields that support it and append component-specific rows. */
+export function fieldStates({ empty, filled, readonly = false, extraRows = [], props = {}, shareValues = false, wrapLastLabel = false }) {
+	const emptyValue = { initial: empty, modelKey: shareValues ? 'empty' : undefined };
+	const filledValue = { initial: filled, modelKey: shareValues ? 'filled' : undefined };
 	return {
 		columns: [{ label: 'Default', props: { error: false } }, { label: 'Error', props: { error: true } }],
 		rows: [
-			{ label: 'Default', initial: empty, props: { disabled: false } },
-			{ label: 'With value', initial: filled, props: { disabled: false } },
-			{ label: 'Disabled', initial: empty, props: { disabled: true } },
+			{ label: 'Default', ...emptyValue, props: { ...props, disabled: false } },
+			{ label: 'With value', ...filledValue, props: { ...props, disabled: false } },
+			...(readonly ? [{ label: 'Read only', ...filledValue, props: { ...props, readonly: true, disabled: false } }] : []),
+			{ label: 'Disabled', ...emptyValue, props: { ...props, disabled: true } },
 			{
 				label: wrapLastLabel ? 'Disabled' : 'Disabled + value',
 				labelSuffix: wrapLastLabel ? '+ value' : undefined,
 				key: 'disabled-with-value',
-				initial: filled,
-				props: { disabled: true },
+				...filledValue,
+				props: { ...props, disabled: true },
 			},
+			...extraRows,
 		],
 	};
 }
