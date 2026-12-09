@@ -30,6 +30,15 @@ pnpm run build-storybook
 ```
 
 
+## Tests
+
+- `pnpm test` runs both suites.
+- `pnpm test:unit` runs unit and Storybook configuration tests without a browser.
+- `pnpm test:browser` runs the browser tests using Google Chrome. If Chrome is missing, install it with `pnpm exec playwright install chrome`. The tests start their own local Vite servers.
+
+The scripts discover `*.test.js` under `src` and `.storybook`. Use the suffix `.browser.test.js` for tests that need a browser. CI runs both suites on pull requests.
+
+
 ## Storybook Examples
 
 - Use `States` to compare meaningful component states at a glance. Put states in rows and use columns for the variants being compared, such as default and error styling. Only show `Read only` when the component supports it. Keep component-specific rows such as `Input disabled` for `FNumberPicker`.
