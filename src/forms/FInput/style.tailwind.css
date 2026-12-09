@@ -246,6 +246,11 @@
 	}
 
 	/* Extra Button + Disabled */
+	.fui-input-clear_btn:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+
 	&:has(.fui-input-input:disabled) {
 		.fui-input-extra_btn {
 			display: none;
