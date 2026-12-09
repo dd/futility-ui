@@ -39,14 +39,12 @@ export function makeComboAppearanceStories(Component, empty, sample, { readonly 
 			},
 		},
 		Scheme: {
-			rows: [
-				[{ initial: sample, props: ({ scheme }) => ({
-					disabled: false,
-					'aria-label': scheme + ' scheme',
-					dropdownClass: ['sbfui-select-panel', 'sbfui-select-panel-' + scheme],
-				}) }],
-				[{ initial: sample, props: ({ scheme }) => ({ disabled: true, 'aria-label': scheme + ' scheme, disabled' }) }],
-			],
+			teleport: true,
+			rows: [false, true].map(disabled => [{ initial: sample, props: ({ scheme, teleportTo }) => ({
+				disabled,
+				'aria-label': scheme + (disabled ? ' scheme, disabled' : ' scheme'),
+				teleportTo,
+			}) }]),
 			model: 'modelValue',
 			omit: OMIT,
 			story: {

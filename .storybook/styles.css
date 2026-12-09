@@ -45,24 +45,18 @@ h1 {
 }
 /* In Docs the toolbar sets the scheme on each canvas. Floating panels teleport to body. */
 :where(:root:has(.docs-story.sbpst-dark)) :is(
-	.sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
 	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
 ) {
 	color-scheme: only dark;
 }
 :where(:root:has(.docs-story.sbpst-light)) :is(
-	.sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
 	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
 ) {
 	color-scheme: only light;
 }
 
-:root .sbfui-select-panel.sbfui-select-panel-dark {
-	color-scheme: only dark;
-}
-:root .sbfui-select-panel.sbfui-select-panel-light {
-	color-scheme: only light;
-}
 /* End Of Preview Scheme Toggler */
 
 

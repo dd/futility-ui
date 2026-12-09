@@ -240,14 +240,12 @@ const appearance = makeAppearanceStories(FTagInput, {
 		},
 	},
 	Scheme: {
-		rows: [
-			[{ props: ({ args, scheme }) => ({
-				disabled: false,
-				'aria-label': scheme + ' scheme',
-				dropdownClass: [args.dropdownClass, 'sbfui-select-panel-' + scheme],
-			}) }],
-			[{ props: ({ scheme }) => ({ disabled: true, 'aria-label': scheme + ' scheme, disabled' }) }],
-		],
+		teleport: true,
+		rows: [false, true].map(disabled => [{ props: ({ scheme, teleportTo }) => ({
+			disabled,
+			'aria-label': scheme + (disabled ? ' scheme, disabled' : ' scheme'),
+			teleportTo,
+		}) }]),
 		model: 'modelValue',
 		omit: ['style'],
 		table: { class: 'sbfui-tag-input-scheme' },

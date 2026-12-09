@@ -30,10 +30,11 @@ export function makeSelectAppearanceStories(Component, { sizes, heights, empty, 
 			story: { args, parameters: parameters('Comparison of sizes s, m and xl. The field height in pixels is shown on the left.', 'size') },
 		},
 		Scheme: {
-			rows: [false, true].map(disabled => [{ initial: empty, props: ({ args, scheme }) => ({
+			teleport: true,
+			rows: [false, true].map(disabled => [{ initial: empty, props: ({ scheme, teleportTo }) => ({
 				disabled,
 				'aria-label': scheme + (disabled ? ' scheme, disabled' : ' scheme'),
-				dropdownClass: [args.dropdownClass, 'sbfui-select-panel-' + scheme],
+				teleportTo,
 			}) }]),
 			model: 'modelValue',
 			omit,
