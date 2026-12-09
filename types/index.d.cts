@@ -36,6 +36,7 @@ export declare const FSelectCustom: typeof FSelect;
 export declare const FStack: Component;
 export declare const FSwitch: Component;
 export declare const FTab: Component;
+export declare const FTagInput: Component;
 export declare const FTabsContainer: Component;
 export declare const FTextarea: Component;
 export declare const FTooltip: Component;

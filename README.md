@@ -104,7 +104,7 @@ field immediately followed by a button.)
 * [x] Tabs
 * [x] Number picker
 * [x] Header panel **`<- you are here`**
-* [ ] `FTagInput`
+* [x] `FTagInput` for editing and creating tags
 * [ ] Tree Editor
 * [ ] FileSelect
 * [ ] FileSelectArea

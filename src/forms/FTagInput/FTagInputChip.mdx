@@ -1,0 +1,76 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagInputChip.stories';
+
+<Meta of={Stories} />
+
+
+# FTagInput chip
+
+Внутренний компонент, который отображает один тег в поле `FTagInput`. После события `remove` поле обновляет выбранные значения и возвращает фокус в инпут.
+
+
+## Content
+
+<Description of={Stories.Content} />
+
+<Canvas of={Stories.Content} />
+
+Удаляемый круглый чип целиком работает как кнопка. Подпись входит в её доступное имя, даже если в чипе видна только иконка.
+
+
+## Avatars
+
+`avatar` задаёт изображение рядом с подписью, а `iconOnly` оставляет только изображение, как в чипе `Lana`. В примере используются изображения из [Alohe Avatars](https://github.com/alohe/avatars).
+
+<Canvas of={Stories.Avatars} />
+
+
+## Shapes
+
+`auto` выбирает круг для одного видимого символа или одной иконки. `default` задаёт обычную форму, `pill` полностью скругляет края, а `compact` ещё уменьшает отступы. Компактный чип с более длинным текстом расширяется по содержимому.
+
+<Canvas of={Stories.Shapes} />
+
+
+## Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+## States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+## Colors
+
+У цвета `surface` белая подложка в светлой теме и тёмная в тёмной. Цвет `gray` даёт обычную серую подложку в обеих темах.
+
+<Canvas of={Stories.Colors} />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} />
+
+
+## In FTagInput
+
+- Пропсы `chipColor` и `chipShape` задают оформление всех чипов. Поля `color` и `shape` в данных варианта переопределяют его для отдельного тега. По умолчанию поле использует `surface`. Для серой подложки задайте `chip-color="gray"`.
+- В данных варианта `icon` задаёт имя иконки `FIcon`, а `avatar` принимает URL изображения. С `iconOnly: true` чип показывает только иконку или аватар. Для своей разметки используйте слот `#chip-icon`, который получает `{ option, index }`.
+- Размеры поля `s` и `m` используют малые чипы, размеры `l` и `xl` используют большие.
+
+В [Customization](?path=/docs/forms-ftaginput--docs#customization) можно посмотреть, как задать цвет новому тегу через `createOption`.
+
+
+## Playground
+
+<Description of={Stories.Playground} />
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />

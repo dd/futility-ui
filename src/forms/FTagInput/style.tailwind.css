@@ -1,0 +1,186 @@
+@import "./chip.tailwind.css";
+
+
+/* Layout, sizes and focus */
+
+.fui-tag-input {
+	--tag-input-padding: 10px;
+	--tag-input-row-height: 22px;
+	--tag-input-focus-color: var(--fui-color-focus);
+	--tag-input-placeholder-color: var(--fui-color-sk-placeholder);
+
+	min-width: 0;
+	@apply fui:font-sans;
+	@apply fui:text-sm;
+	@apply fui:text-sk-c;
+}
+
+.fui-tag-input-size-s {
+	--tag-input-padding: 8px;
+}
+
+.fui-tag-input-size-l,
+.fui-tag-input-size-xl {
+	--tag-input-padding: 12px;
+	--tag-input-row-height: 26px;
+}
+
+.fui-tag-input-size-xl {
+	--tag-input-padding: 14px;
+}
+
+.fui-tag-input-control {
+	--tag-input-clear-size: calc(var(--tag-input-row-height) + 2 * var(--tag-input-padding));
+
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	box-sizing: border-box;
+	padding: var(--tag-input-padding);
+	border: 1px solid;
+	@apply fui:rounded-lg fui:border-sk-b fui:bg-sk-bg fui:outline-focus-prepear;
+	transition-property: outline-color, border-color;
+	transition-duration: var(--fui-transition-duration-default);
+
+	&:has(> .fui-tag-input-clear) {
+		padding-inline-end: calc(var(--tag-input-clear-size) + 4px);
+	}
+
+	&:has(.fui-tag-input-input:focus) {
+		@apply fui:border-sk-bf;
+		outline-color: var(--tag-input-focus-color);
+	}
+}
+
+.fui-tag-input-content {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+
+.fui-tag-input-input {
+	flex: 1 1 3ch;
+	min-width: 0;
+	min-height: var(--tag-input-row-height);
+	padding-inline: 4px;
+	background: transparent;
+	color: var(--tag-input-text-color, inherit);
+	outline: none;
+
+	&::placeholder {
+		color: var(--tag-input-placeholder-color);
+	}
+}
+
+
+/* Clear button */
+
+.fui-tag-input-control > .fui-tag-input-clear {
+	--tag-input-clear-outline-inset: calc((var(--tag-input-clear-size) - 26px) / 2);
+
+	inset-inline: auto 0;
+	width: var(--tag-input-clear-size);
+	height: var(--tag-input-clear-size);
+	border-radius: calc(var(--fui-radius-md) + var(--tag-input-clear-outline-inset));
+	outline-offset: calc(-1 * var(--tag-input-clear-outline-inset));
+	outline-width: 2px;
+
+	&:focus-visible {
+		outline-color: var(--fui-color-focus-alter);
+	}
+
+	.fui-icon {
+		width: 20px;
+		height: 20px;
+	}
+}
+
+
+/* Field states */
+
+.fui-tag-input:is(.has-success, .has-error):not(.is-disabled) {
+	.fui-tag-input-input::placeholder {
+		opacity: 0.8;
+	}
+
+	.fui-tag-input-clear {
+		color: var(--tag-input-text-color);
+	}
+}
+
+.fui-tag-input.has-success {
+	--tag-input-focus-color: light-dark(var(--fui-color-green-200), var(--fui-color-green-900));
+	--tag-input-text-color: light-dark(var(--fui-color-green-800), var(--fui-color-green-300));
+	--tag-input-placeholder-color: light-dark(
+		var(--fui-color-green-700),
+		color-mix(in oklab, var(--fui-color-green-400) 60%, var(--fui-color-gray-300))
+	);
+
+	.fui-tag-input-control {
+		border-color: light-dark(var(--fui-color-green-600), var(--fui-color-green-500));
+		background-color: light-dark(var(--fui-color-green-50), var(--fui-color-green-950));
+	}
+}
+
+.fui-tag-input.has-error {
+	--tag-input-focus-color: var(--fui-color-focus-error);
+	--tag-input-text-color: light-dark(var(--fui-color-red-800), var(--fui-color-red-300));
+	--tag-input-placeholder-color: light-dark(
+		color-mix(in oklab, var(--fui-color-red-700) 90%, var(--fui-color-red-100)),
+		var(--fui-color-red-400)
+	);
+
+	.fui-tag-input-control {
+		@apply fui:border-sk-be;
+		background-color: light-dark(
+			var(--fui-color-red-50),
+			color-mix(in srgb, var(--fui-color-red-500) 16%, var(--fui-color-gray-800))
+		);
+	}
+}
+
+.fui-tag-input.is-disabled {
+	--tag-input-text-color: inherit;
+	--tag-input-placeholder-color: var(--fui-color-sk-placeholder-disabled);
+	@apply fui:text-sk-cd;
+
+	.fui-tag-input-control {
+		@apply fui:border-sk-bd fui:bg-sk-bgd;
+	}
+}
+
+/* Create option */
+
+.fui-tag-input-create {
+	flex: 1;
+	min-width: 0;
+	font-weight: 600;
+}
+
+.fui-tag-input-create-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	overflow-wrap: anywhere;
+
+	kbd {
+		flex: none;
+		padding-inline: 4px;
+		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+		white-space: nowrap;
+		@apply fui:rounded-sm fui:text-xs fui:font-medium;
+	}
+}
+
+
+/* Form value and screen reader messages */
+
+.fui-tag-input-form,
+.fui-tag-input-error,
+.fui-tag-input-announcement {
+	@apply fui:sr-only;
+}

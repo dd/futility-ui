@@ -169,6 +169,10 @@
       "require": "./dist/forms/FInput/ShowPasswordButton.cjs",
       "import": "./dist/forms/FInput/ShowPasswordButton.es.js"
     },
+    "./forms/FTagInput": {
+      "require": "./dist/forms/FTagInput/index.cjs",
+      "import": "./dist/forms/FTagInput/index.es.js"
+    },
     "./forms/FInputAutocomplete": {
       "require": "./dist/forms/FInputAutocomplete/index.cjs",
       "import": "./dist/forms/FInputAutocomplete/index.es.js"

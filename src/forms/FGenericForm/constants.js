@@ -8,6 +8,7 @@ const FSwitchWidget = defineAsyncComponent(() => import('./widgets/FSwitchWidget
 const FSelectWidget = defineAsyncComponent(() => import('./widgets/FSelectWidget.vue'));
 const FSelectComboWidget = defineAsyncComponent(() => import('./widgets/FSelectComboWidget.vue'));
 const FInputAutocompleteWidget = defineAsyncComponent(() => import('./widgets/FInputAutocompleteWidget.vue'));
+const FTagInputWidget = defineAsyncComponent(() => import('./widgets/FTagInputWidget.vue'));
 const FTextareaWidget = defineAsyncComponent(() => import('./widgets/FTextareaWidget.vue'));
 const FNumberPickerWidget = defineAsyncComponent(() => import('./widgets/FNumberPickerWidget.vue'));
 
@@ -100,6 +101,11 @@ const SELECT_WIDGETS = {
 	},
 	multiselect_combo: {
 		component: FSelectComboWidget,
+		normalize: normalizeSelection,
+		isEqual: isSameSelection,
+	},
+	tags: {
+		component: FTagInputWidget,
 		normalize: normalizeSelection,
 		isEqual: isSameSelection,
 	},

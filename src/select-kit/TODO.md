@@ -8,7 +8,7 @@
 | `FSelect`, `FMultiSelect` | Choosing from a ready list. A button opens the list, which receives focus for keyboard navigation. |
 | `FSelectCombo`, `FMultiSelectCombo` | Choosing from search results. Focus stays in the input, and the options are loaded by the passed handler. |
 | `FInputAutocomplete` | Free text input with suggestions. The model stores the field text. |
-| `FTagInput` | A planned field for editing tags and creating new values. |
+| `FTagInput` | Edits tags and can create values from free text. The model stores the tag values in insertion order. |
 
 
 ## Review (2026-12-01)
@@ -35,9 +35,9 @@ Findings from the review of the Combo widgets and `FInputAutocomplete`. Items 1 
 
 ## Pending
 
+- [ ] Add `chipComponent` to `FTagInput`, following `FSelect`'s `optionComponent` pattern. Keep the current chip as the default and add a `click-to-remove` preset with a keyboard-accessible whole-chip button and no cross icon. Allow a custom Vue component to receive the tag data and state and emit `remove`. Keep model updates and focus restoration in `FTagInput`, prevent removal in `readonly` and `disabled`, and document both presets and a custom component in Storybook.
 - [ ] Add the `readonly` prop to `FSelect`, `FMultiSelect`, `FSelectCombo` and `FMultiSelectCombo`. Preserve focus and form submission while blocking changes to the value, including clearing. Add `Read only` examples to their `States` stories.
 - [ ] Show in the `FMultiSelect` stories actions above and below the list through `before-options` and `after-options`, a custom label through `valueFormatter`, a custom counter text through `formatCount` and a replacement mark through `indicator`.
 - [ ] Make scrolling of the option list separate from the panel so that the actions in `before-options` and `after-options` stay visible.
 - [ ] Check whether a separate way to turn on the standard option indicator in a single select is needed.
 - [ ] Simplify resetting the highlight on pointer interaction. Currently `FSelectOptions` emits both `pointerInteraction` and `update:highlightedIndex(-1)`.
-- [ ] Implement [FTagInput](../forms/FTagInput/README.md); the old spec is in `docs/_drafts/07-tag-input.mdx` and must be revised first. Define the value format when a tag is created and reuse the loading and keyboard navigation of suggestions.

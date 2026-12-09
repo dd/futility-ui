@@ -1,0 +1,131 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagInput.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FTagInput
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Editing tags
+
+<Description of={Stories.FreeText} />
+
+<Canvas of={Stories.FreeText} />
+
+Проп `delimiters` задаёт, какие символы разделяют теги. По умолчанию при вставке текст разбивается по запятым и переносам строк. Их можно смешивать. Поле пропускает пустые части и добавляет теги одним обновлением модели. При ручном вводе запятая завершает текущий тег.
+
+Чтобы изменить разделители, передайте свой массив, например `:delimiters="[';']"`. Пустой массив `:delimiters="[]"` отключает разбиение текста на теги. Добавить тег клавишей <kbd>Enter</kbd> по-прежнему можно.
+
+<kbd>Tab</kbd> переводит фокус сразу в поле ввода, пропуская чипы. <kbd>Backspace</kbd> в пустом поле выбирает последний чип. Стрелками <kbd>←</kbd> и <kbd>→</kbd> можно перейти к другому чипу, а клавишей <kbd>Backspace</kbd> или <kbd>Delete</kbd> удалить выбранный. Мышью можно нажать крестик или сам круглый чип.
+
+Кнопка справа очищает все теги и текущий запрос. Она доступна по <kbd>Tab</kbd>, когда есть что очистить, а её видимость задаёт `clearable`.
+
+
+### Placeholder and focus
+
+Плейсхолдер задаётся пропсом `placeholder`. По умолчанию поле без выбранных значений остаётся пустым.
+
+<Description of={Stories.Placeholder} />
+
+<Canvas of={Stories.Placeholder} />
+
+
+## Options
+
+### Search and creation
+
+`requestHandler(query, page, { signal })` загружает варианты для выбора и возвращает `{ options, hasNext }`. Для локального списка можно передать результат `createLocalHandlers({ options, multiple: true })`. На странице [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) есть примеры для локальных данных и REST API.
+
+Новый ввод сбрасывает выбор в списке. Когда варианты загрузились, <kbd>Enter</kbd> без выбора стрелками ищет точное совпадение по подписи. По умолчанию регистр игнорируется. Передайте `case-sensitive`, чтобы сравнивать с учётом регистра после `normalizeText`. Этот проп влияет только на точное совпадение. Поиск вариантов по-прежнему выполняет `requestHandler`. Если совпадения нет, возможность создать тег задаёт `allowCreate`.
+
+<Description of={Stories.WithSuggestions} />
+
+<Canvas of={Stories.WithSuggestions} />
+
+У строки создания появляется подсказка <kbd>Enter</kbd>, когда эта клавиша запускает создание тега. Подпись клавиши можно изменить через `texts.createHint`, а пустая строка её скрывает.
+
+`requestCurrentHandler(values, { signal })` восстанавливает подписи для уже выбранных значений. Пока подпись неизвестна, чип показывает само значение.
+
+
+### Selection only
+
+С `allowCreate: false` добавить тег можно только из списка вариантов.
+
+<Canvas of={Stories.SelectionOnly} />
+
+
+### Customization
+
+В примере можно сравнить, как тег выглядит в списке и в поле, и какое значение сохраняется в модели.
+
+- Слот `#option-label` показывает ID рядом с названием варианта, например `Jewel Beetle (jewel-beetle)`.
+- Слот `#create` выводит строку `Add to collection: Blue Morpho`.
+- Введите `Jewel Beetle` с двумя пробелами между словами и нажмите <kbd>Enter</kbd>. Поле добавит существующий тег `Jewel Beetle`. Здесь `normalizeText` сводит повторные пробелы к одному, и обработчик поиска применяет ту же нормализацию к запросу. По умолчанию `normalizeText` убирает только пробелы по краям.
+- Строка `normalizeText` в таблице `Input` / `Output` обновляется прямо при вводе. Например, у `cicada` вход и результат совпадают, а в `Blue Morpho` с двумя пробелами между словами остаётся один. При создании `Blue Morpho` заполняются ещё две строки: `createValue` формирует `blue-morpho`, а `createOption` возвращает данные синего чипа.
+
+<Description of={Stories.Customization} />
+
+<Canvas of={Stories.Customization} />
+
+Для тегов-объектов `createValue(text)` может возвращать объект, а `isValueEqual(a, b)` может сравнивать такие значения по ID.
+
+
+## Appearance
+
+Примеры оформления и настройки чипов собраны на странице [Chip](?path=/docs/forms-ftaginput-chip--docs).
+
+### States
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Tag limit
+
+`max` ограничивает количество тегов при добавлении. По умолчанию верхней границы нет. Лимит применяется и к новым тегам, и к вариантам из списка.
+
+<Description of={Stories.TagLimit} />
+
+<Canvas of={Stories.TagLimit} />
+
+
+## Text validation
+
+`validateText(text)` проверяет текст перед созданием нового тега. Чтобы отклонить ввод, верните сообщение или `false`. При отказе поле подсвечивается и сообщает причину скринридеру. Для вывода сообщения в форме обработайте событие `invalid`, которое передаёт `{ text, reason }`.
+
+<Description of={Stories.Validation} />
+
+<Canvas of={Stories.Validation} />
+
+
+## Form submission
+
+С `required` форма требует хотя бы один тег. `FormData.getAll(name)` возвращает отдельную строку на каждый тег. Объекты по умолчанию отправляются как JSON, а `serializeValue(value)` задаёт другой формат. Поле с `readonly` отправляет текущие теги. Поле с `disabled` исключается из отправки.
+
+<Description of={Stories.Form} />
+
+<Canvas of={Stories.Form} />
+
+В [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete) используйте `type: 'tags'` и при необходимости передайте список `choices` или хендлеры загрузки вариантов.
+
+
+## API reference
+
+<Controls of={Stories.FreeText} />

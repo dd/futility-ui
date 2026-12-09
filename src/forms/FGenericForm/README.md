@@ -8,7 +8,7 @@ Some widgets from `DEFAULT_WIDGETS` have their own dependencies:
 
 | Widget type | Extra dependency |
 |---|---|
-| `select`, `multiselect`, `select_combo`, `multiselect_combo`, `input_autocomplete` | [`@floating-ui/vue`](https://floating-ui.com/docs/vue), [`@vueuse/core`](https://vueuse.org/) |
+| `select`, `multiselect`, `select_combo`, `multiselect_combo`, `input_autocomplete`, `tags` | [`@floating-ui/vue`](https://floating-ui.com/docs/vue), [`@vueuse/core`](https://vueuse.org/) |
 
 ```sh
 pnpm add @floating-ui/vue @vueuse/core
@@ -77,6 +77,7 @@ This means `allowNull` affects the starting value of a field only when no explic
 | `select_combo` | `FSelectCombo` | One option value | `meta.requestHandler` |
 | `multiselect_combo` | `FMultiSelectCombo` | Array of option values | `meta.requestHandler` |
 | `input_autocomplete` | `FInputAutocomplete` | Editable text | `meta.requestHandler` |
+| `tags` | `FTagInput` | Array of tag values | Optional `meta.choices` or `meta.requestHandler` |
 
 Both Combo widgets accept `requestCurrentHandler` to resolve labels for existing values, `placeholderLabel` for the closed field, `placeholderFilter` for the search input, and `selectedFirst` to pin the selection. The handler receives one value for `select_combo` and an array for `multiselect_combo`. Both multiselects accept `formatCount`. Use the [request handler factories](?path=/docs/forms-select-request-handlers-overview--docs) for local or remote options.
 
@@ -85,3 +86,5 @@ For `input_autocomplete`, set `placeholder` and optionally provide `getSuggestio
 Use `fields[0].attrs` to pass extra component props or listeners, such as `dropdownClass`, `onUpdate:option` for `FSelectCombo`, `onUpdate:options` for `FMultiSelectCombo`, or `onSelect` for `FInputAutocomplete`.
 
 With `DEFAULT_WIDGETS`, `getFormDefaults` uses `null` for scalar selections, `[]` for multiple selections, and `''` for text autocomplete unless `allowNull` is set. `getDiff` compares multiple selections by value and order.
+
+For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. See [FTagInput](?path=/docs/forms-ftaginput--docs) for creation, validation and keyboard behavior.

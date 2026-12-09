@@ -71,6 +71,17 @@ h1 {
 	display: inline;
 }
 
+.sbdocs-content kbd {
+	display: inline-block;
+	padding-inline: 0.35em;
+	border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+	font-size: 0.875em;
+	line-height: 1.4;
+}
+
 
 /* Preview tables */
 .sbfui-preview-table {
@@ -287,6 +298,44 @@ h1 {
 	}
 }
 /* End of FFormRow */
+
+
+/* FTagInput */
+.sbfui-tag-input-states,
+.sbfui-tag-input-sizes,
+.sbfui-tag-input-scheme,
+.sbfui-tag-creation-table {
+	width: 100%;
+}
+
+.sbfui-tag-input-states {
+	table-layout: fixed;
+}
+
+.sbfui-tag-input-sizes {
+	max-width: 700px;
+	margin-inline: auto;
+}
+
+.sbfui-tag-input-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.sbfui-tag-creation-table {
+	table-layout: fixed;
+	margin-block-start: 16px;
+
+	:is(th, td) {
+		vertical-align: top;
+	}
+
+	th[scope="row"] {
+		padding-block-start: 18px;
+	}
+}
 
 
 /* FGenericForm */

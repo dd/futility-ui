@@ -86,6 +86,11 @@ const preview = {
 							'Request Handlers',
 							['Overview', 'Local', 'REST'],
 						],
+						'FTagInput',
+						[
+							'*',
+							'Chip',
+						],
 						'FControlLabel',
 						'FFormRow',
 						'FGenericForm',
