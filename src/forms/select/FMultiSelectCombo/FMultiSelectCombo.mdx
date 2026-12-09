@@ -1,0 +1,89 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FMultiSelectCombo.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FMultiSelectCombo
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Search and selection
+
+### Local options
+
+Options are returned by `requestHandler`. For a local array you can use `createLocalHandlers({ options, multiple: true })`. Ready-made factories are described on the [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) page.
+
+<Description of={Stories.Local} />
+
+<Canvas of={Stories.Local} />
+
+A click on a row or Enter toggles the mark. Focus stays in the input, where Space types a search character. Escape and Tab close the list and reset the query.
+
+
+### Remote options and preselected values
+
+`requestHandler` receives the search text, the page number and an `AbortSignal`. Results are loaded further by scrolling, with the **Load more** button, or with the down arrow on the last enabled row. Examples of loading and retrying are on the [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs#loading-and-pagination) page.
+
+While the labels of the selected values are unknown, the field shows the values themselves. `requestCurrentHandler` receives them as one array and returns the options it found in any order. Loaded labels are kept across searches and when the list closes.
+
+<Description of={Stories.Remote} />
+
+<Canvas of={Stories.Remote} />
+
+
+### Selected first
+
+With an empty search string, `selectedFirst` moves the known options that were selected when the panel opened to the top. Marks are updated immediately, and the order is recalculated the next time the panel opens. While a query is typed, rows follow the order of the handler's results.
+
+<Description of={Stories.SelectedFirst} />
+
+<Canvas of={Stories.SelectedFirst} />
+
+
+### Selection summary
+
+The field shows up to three labels. For four or more options a `Selected: N` counter is used. Its text can be changed through `formatCount(count)`.
+
+<Description of={Stories.SelectionSummary} />
+
+<Canvas of={Stories.SelectionSummary} />
+
+
+## Appearance
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Forms
+
+With `required`, the form requires at least one selected option. In an optional field the cross clears the whole selection. `FormData.getAll(name)` returns the values in model order. The format of each entry can be set through `serializeValue(value)`.
+
+<Description of={Stories.FormValidation} />
+
+<Canvas of={Stories.FormValidation} />
+
+
+## API reference
+
+<Controls of={Stories.Local} />

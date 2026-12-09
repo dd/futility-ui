@@ -26,13 +26,17 @@ export declare const FMLayoutDialog: Component;
 export declare const FMLayoutForm: Component;
 export declare const FModal: Component;
 export declare const FMultiSelect: Component;
+export declare const FMultiSelectCombo: Component;
 export declare const FNumberPicker: Component;
 export declare const FRadioButton: Component;
 export declare const FSelect: Component;
-export declare const FSelectCustom: Component;
+export declare const FSelectCombo: Component;
+/** @deprecated Use FSelect. */
+export declare const FSelectCustom: typeof FSelect;
 export declare const FStack: Component;
 export declare const FSwitch: Component;
 export declare const FTab: Component;
+export declare const FTagInput: Component;
 export declare const FTabsContainer: Component;
 export declare const FTextarea: Component;
 export declare const FTooltip: Component;

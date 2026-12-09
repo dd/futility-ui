@@ -1,8 +1,11 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewData from '@storybook-internals/PreviewData.vue';
 import { computed } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
 import { makeRenderer, makeUpdateArg } from '@/sb.stuff.js';
 
+import { createLocalHandlers } from '../select/requestHandlers/index.js';
 import Readme from './README.md?raw';
 import { META_BASIC } from './sb.stuff.js';
 import FGenericForm from '.';
@@ -61,7 +64,7 @@ const SIZES_DESCRIPTION = `The \`widgetSize\` prop is forwarded to each widget's
 corresponding size index. All built-in widgets support \`'s'\`, \`'m'\` (default), and \`'xl'\`.`;
 
 
-const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fgenericform-sizes" style="gap:64px;" >
+const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fgenericform-sizes" >
 	<div
 		v-for="size in SIZE_CHOICES"
 		:key="size"
@@ -72,35 +75,39 @@ const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fgenericform-size
 </div>`;
 
 
-export const Sizes = {
-	parameters: {
-		docs: { description: { story: SIZES_DESCRIPTION }},
-	},
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FGenericFormSizesStory',
-			components: { FGenericForm },
-			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
-				return { args: newArgs, SIZE_CHOICES };
+export const Sizes = makeAppearanceStories(FGenericForm, {
+	Sizes: {
+		content: (args) => {
+			const [ , updateArgs ] = useArgs();
+			const modelValueArg = makeUpdateArg('modelValue', updateArgs);
+			return {
+				name: 'FGenericFormSizesStory',
+				components: { FGenericForm },
+				setup() {
+					const newArgs = computed(() => {
+						const result = { ...args };
+						delete result[modelValueArg[1]];
+						result[modelValueArg[0]] = modelValueArg[2];
+						return result;
+					});
+					return { args: newArgs, SIZE_CHOICES };
+				},
+				template: SIZES_TEMPLATE,
+			};
+		},
+		story: {
+			parameters: {
+				docs: { description: { story: SIZES_DESCRIPTION }},
 			},
-			template: SIZES_TEMPLATE,
-		};
+			argTypes: {
+				widgetSize: { control: false },
+			},
+			args: {
+				widgetSize: '<size>',
+			},
+		},
 	},
-	argTypes: {
-		widgetSize: { control: false },
-	},
-	args: {
-		widgetSize: '<size>',
-	},
-};
+}).Sizes;
 
 
 const UTILITIES_DESCRIPTION = `Three utility functions ship alongside the component.
@@ -135,26 +142,26 @@ const UTILITIES_TEMPLATE = `<div class="sbfui-fgenericform-utils" >
 		<FGenericForm v-bind="args" />
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >initialData</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(initialData, null, 2) }}</pre>
+			<PreviewData :value="initialData" />
 		</div>
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >modelValue (v-model)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(args.modelValue, null, 2) }}</pre>
+			<PreviewData :value="args.modelValue" />
 		</div>
 	</div>
 	<div>
 		<p class="sbfui-fgenericform-label" >Utils</p>
 		<div>
-			<p class="sbfui-fgf-utils-label-second" style="padding-top:0;" >getFormDefaults (defaults data)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(defaultData, null, 2) }}</pre>
+			<p class="sbfui-fgf-utils-label-second is-first" >getFormDefaults (defaults data)</p>
+			<PreviewData :value="defaultData" />
 		</div>
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >getDiff (vs initialData)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(diff, null, 2) }}</pre>
+			<PreviewData :value="diff" />
 		</div>
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >getDataForQuery (vs defaults)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(queryData, null, 2) }}</pre>
+			<PreviewData :value="queryData" />
 		</div>
 	</div>
 </div>`;
@@ -169,7 +176,7 @@ export const Utilities = {
 		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
 		return {
 			name: 'FGenericFormUtilitiesStory',
-			components: { FGenericForm },
+			components: { FGenericForm, PreviewData },
 			setup() {
 				const newArgs = computed(() => {
 					const result = { ...args };
@@ -219,12 +226,12 @@ and switches between \`two_columns\` and \`one_column\` at the \`autoLayoutBreak
 const LAYOUT_TEMPLATE = `<div class="sbfui-fgenericform-layouts" >
 	<div>
 		<p class="sbfui-fgenericform-label" >wide container (≥ 400px) → two_columns</p>
-		<FGenericForm v-bind="args" style="width:400px;" />
+		<FGenericForm v-bind="args" class="is-wide" />
 	</div>
 
 	<div>
 		<p class="sbfui-fgenericform-label" >narrow container (< 400px) → one_column</p>
-		<FGenericForm v-bind="args" style="width:260px;" />
+		<FGenericForm v-bind="args" class="is-narrow" />
 	</div>
 </div>`;
 
@@ -262,35 +269,81 @@ export const Layouts = {
 };
 
 
-const SCHEME_TEMPLATE = `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<FGenericForm v-bind="args" />
-	</div>
-	<div class="sbpst-dark" >
-		<FGenericForm v-bind="args" />
-	</div>
-</div>`;
+const SCHEME_TEMPLATE = `
+<FGenericForm v-bind="args" />
+`;
 
 
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FGenericFormSchemeStory',
-			components: { FGenericForm },
-			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
-				return { args: newArgs };
+	...makeAppearanceStories(FGenericForm, {
+		Scheme: {
+			content: (args) => {
+				const [ , updateArgs ] = useArgs();
+				const modelValueArg = makeUpdateArg('modelValue', updateArgs);
+				return {
+					name: 'FGenericFormSchemeStory',
+					components: { FGenericForm },
+					setup() {
+						const newArgs = computed(() => {
+							const result = { ...args };
+							delete result[modelValueArg[1]];
+							result[modelValueArg[0]] = modelValueArg[2];
+							return result;
+						});
+						return { args: newArgs };
+					},
+					template: SCHEME_TEMPLATE,
+				};
 			},
-			template: SCHEME_TEMPLATE,
-		};
+		},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
+};
+
+
+const REGION_OPTIONS = [
+	{ value: 'eu', label: 'Europe' },
+	{ value: 'as', label: 'Asia' },
+];
+const CITY_OPTIONS = [
+	{ value: 0, label: 'Berlin' },
+	{ value: 1, label: 'Lisbon' },
+	{ value: 2, label: 'Paris' },
+];
+const cityHandlers = createLocalHandlers({ options: CITY_OPTIONS });
+const citiesHandlers = createLocalHandlers({ options: CITY_OPTIONS, multiple: true });
+
+const SELECT_META = [
+	{ type: 'select', label: 'Region', choices: REGION_OPTIONS, fields: [{ fieldName: 'region' }] },
+	{ type: 'multiselect', label: 'Regions', choices: REGION_OPTIONS, fields: [{ fieldName: 'regions' }] },
+	{ type: 'select_combo', label: 'City ID', ...cityHandlers, fields: [{ fieldName: 'city_id', default: 1 }] },
+	{ type: 'multiselect_combo', label: 'City IDs', ...citiesHandlers, fields: [{ fieldName: 'city_ids', default: [0, 1] }] },
+	{
+		type: 'input_autocomplete',
+		label: 'City name',
+		placeholder: 'Type a city name',
+		requestHandler: cityHandlers.requestHandler,
+		fields: [{ fieldName: 'city_name' }],
 	},
+];
+
+
+export const SelectWidgets = {
+	parameters: {
+		docs: { description: { story: 'Compare the form values for static and searchable selects. In City name, type a place outside the list or choose a suggestion to insert its label.' } },
+	},
+	args: {
+		meta: SELECT_META,
+		modelValue: getFormDefaults(SELECT_META, DEFAULT_WIDGETS),
+	},
+	render: (args, context) => ({
+		...makeRenderer(['modelValue'])(args, context),
+		components: { FGenericForm, PreviewData },
+		template: `
+			<div>
+				<FGenericForm v-bind="args" />
+				<PreviewData :value="args.modelValue" />
+			</div>
+		`,
+	}),
 };

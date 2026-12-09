@@ -7,8 +7,11 @@ import FSwitch from './forms/FSwitch';
 import FCheckbox from './forms/FCheckbox';
 import FInput from './forms/FInput';
 import FInputAutocomplete from './forms/FInputAutocomplete';
-import FSelect from './forms/FSelect';
-import FSelectCustom from './forms/FSelectCustom';
+import FTagInput from './forms/FTagInput';
+import FMultiSelect from './forms/select/FMultiSelect';
+import FMultiSelectCombo from './forms/select/FMultiSelectCombo';
+import FSelect from './forms/select/FSelect';
+import FSelectCombo from './forms/select/FSelectCombo';
 import FRadioButton from './forms/FRadioButton';
 import FControlLabel from './forms/FControlLabel';
 import FDropdown from './FDropdown';
@@ -33,6 +36,9 @@ import FFormRow from './forms/FFormRow';
 import FBooleanFlag from './FBooleanFlag';
 
 
+const FSelectCustom = FSelect;
+
+
 export {
 	FIcon,
 	FLoader,
@@ -42,8 +48,12 @@ export {
 	FCheckbox,
 	FInput,
 	FInputAutocomplete,
+	FTagInput,
+	FMultiSelect,
+	FMultiSelectCombo,
 	FRadioButton,
 	FSelect,
+	FSelectCombo,
 	FSelectCustom,
 	FStack,
 	FControlLabel,
@@ -81,8 +91,12 @@ const components = {
 	FCheckbox,
 	FInput,
 	FInputAutocomplete,
+	FTagInput,
+	FMultiSelect,
+	FMultiSelectCombo,
 	FRadioButton,
 	FSelect,
+	FSelectCombo,
 	FSelectCustom,
 	FStack,
 	FControlLabel,

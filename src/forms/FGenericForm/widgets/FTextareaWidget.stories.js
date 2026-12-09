@@ -1,4 +1,4 @@
-import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer } from '../sb.stuff.js';
+import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetStatesStory } from '../sb.stuff.js';
 import { DEFAULT_WIDGETS } from '../constants.js';
 import FTextareaWidgetComponent from './FTextareaWidget.vue';
 import { getFormDefaults } from '../utils';
@@ -64,11 +64,10 @@ const STATES_META = [
 ];
 
 
-export const States = {
+export const States = makeFGFWidgetStatesStory({
 	parameters: {
 		docs: { description: { story: STATES_DESCRIPTION }},
 	},
-	render: makeFGFWidgetManyRenderer(),
 	argTypes: {
 		meta: { control: false },
 		modelValue: { control: false },
@@ -77,7 +76,7 @@ export const States = {
 		meta: STATES_META,
 		modelValue: getFormDefaults(STATES_META, DEFAULT_WIDGETS),
 	},
-};
+});
 
 
 const ERRORS_DESCRIPTION = `Pass a \`fieldErrors\` object keyed by \`fieldName\` to surface

@@ -1,0 +1,286 @@
+import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewData from '@storybook-internals/PreviewData.vue';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
+import { action } from 'storybook/actions';
+import { computed, h, ref } from 'vue';
+import FTagInput from './index.vue';
+import ComponentSource from './index.vue?raw';
+import { readPropDescriptions } from '../select/storyPropDescriptions.js';
+import { makeRenderer } from '@/sb.stuff.js';
+import { CHIP_COLORS, CHIP_SHAPES, SIZE_CHOICES } from './constants.js';
+import { createLocalHandlers } from '@/forms/select/requestHandlers/index.js';
+
+const TAGS = [
+	{ value: 'cicada', label: 'Cicada' },
+	{ value: 'firefly', label: 'Firefly' },
+	{ value: 'jewel-beetle', label: 'Jewel Beetle' },
+	{ value: 'ladybug', label: 'Ladybug' },
+	{ value: 'stag-beetle', label: 'Stag Beetle', disabled: true },
+];
+const tagHandlers = createLocalHandlers({ options: TAGS, multiple: true });
+
+const propDescriptions = readPropDescriptions(ComponentSource);
+const propGroups = {
+	Value: ['modelValue', 'isValueEqual'],
+	'Data sources': ['requestHandler', 'requestCurrentHandler'],
+	'Text input and matching': ['delimiters', 'normalizeText', 'caseSensitive'],
+	'Tag creation': ['allowCreate', 'createValue', 'createOption'],
+	Validation: ['validateText', 'max', 'required'],
+	'Form integration': ['id', 'name', 'form', 'serializeValue'],
+	'Field interaction': ['readonly', 'disabled', 'clearable'],
+	Appearance: ['size', 'chipColor', 'chipShape', 'success', 'error'],
+	'Labels and messages': ['placeholder', 'clearLabel', 'texts'],
+	Dropdown: ['dropdownClass', 'teleportTo'],
+};
+const groupedProps = Object.fromEntries(Object.entries(propGroups).flatMap(([subcategory, names]) =>
+	names.map(name => [name, { table: { category: 'props', subcategory } }]),
+));
+
+export default {
+	title: 'Forms/FTagInput',
+	component: FTagInput,
+	parameters: { layout: 'centered' },
+	argTypes: {
+		...groupedProps,
+		modelValue: {
+			...propDescriptions.modelValue,
+			control: 'object',
+			table: { ...groupedProps.modelValue.table, type: { summary: 'array' } },
+		},
+		size: { ...groupedProps.size, options: SIZE_CHOICES, control: 'select' },
+		chipColor: { ...groupedProps.chipColor, options: CHIP_COLORS, control: 'select' },
+		chipShape: { ...groupedProps.chipShape, options: CHIP_SHAPES, control: 'select' },
+		class: { description: 'CSS-классы внешнего контейнера.', table: { category: 'attributes' } },
+		style: { description: 'Стили внешнего контейнера.', table: { category: 'attributes' } },
+		'aria-label': { description: 'Доступное имя поля ввода и списка вариантов.', table: { category: 'attributes' } },
+		'chip-icon': {
+			name: '#chip-icon',
+			description: 'Заменяет изображение или иконку чипа.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ option, index }' } },
+		},
+		'option-label': {
+			name: '#option-label',
+			description: 'Заменяет содержимое варианта в списке.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group }' } },
+		},
+		create: {
+			name: '#create',
+			description: 'Заменяет содержимое строки создания тега.',
+			control: false,
+			table: { category: 'slots', type: { summary: '{ text }' } },
+		},
+		invalid: {
+			control: false,
+			description: 'Передаёт исходный текст и причину отклонения тега.',
+			table: { category: 'events', type: { summary: '({ text, reason })' } },
+		},
+		'update:modelValue': {
+			action: 'update:modelValue',
+			control: false,
+			description: 'Передаёт массив после добавления, удаления, очистки или сброса формы.',
+			table: { category: 'events', type: { summary: '(values: unknown[])' } },
+		},
+		focus: {
+			name: 'focus()',
+			control: false,
+			description: 'Переводит фокус в поле ввода.',
+			table: { category: 'expose', type: { summary: '() => void' } },
+		},
+		close: {
+			name: 'close()',
+			control: false,
+			description: 'Закрывает список и сбрасывает выбор чипа для удаления.',
+			table: { category: 'expose', type: { summary: '() => void' } },
+		},
+	},
+	render: makeRenderer(['modelValue']),
+	args: { modelValue: ['cicada', 'firefly'], style: 'width: min(420px, 88vw)', 'aria-label': 'Tags', dropdownClass: 'sbfui-select-panel' },
+};
+
+export const FreeText = {
+	args: tagHandlers,
+	parameters: {
+		docs: { description: { story: 'Введите `Jewel`, выберите `Jewel Beetle` стрелками <kbd>↑</kbd> и <kbd>↓</kbd> и подтвердите выбор клавишей <kbd>Enter</kbd>. Затем введите `Blue Morpho` и нажмите <kbd>Enter</kbd>, чтобы создать новый тег.' } },
+	},
+};
+
+export const Placeholder = {
+	args: { modelValue: [], placeholder: 'Add insects' },
+	parameters: { docs: { description: { story: 'Нажмите <kbd>Tab</kbd>, чтобы увидеть рамку фокуса, и добавьте тег. Плейсхолдер вернётся после очистки.' } } },
+};
+
+export const WithSuggestions = {
+	name: 'Options and creation',
+	args: { modelValue: ['cicada'], ...tagHandlers },
+	parameters: { docs: { description: { story: 'Введите `ladybug` и нажмите <kbd>Enter</kbd>, чтобы выбрать `Ladybug`.' } } },
+};
+
+export const SelectionOnly = {
+	args: { modelValue: ['cicada'], ...tagHandlers, allowCreate: false },
+};
+
+const normalizeTagText = text => text.trim().replace(/\s+/g, ' ');
+
+export const Customization = {
+	args: {
+		modelValue: [],
+		placeholder: 'Add insects',
+		...tagHandlers,
+		requestHandler: query => tagHandlers.requestHandler(normalizeTagText(query)),
+	},
+	parameters: { docs: { description: { story: 'Введите `Blue Morpho` с двумя пробелами между словами и выберите **Add to collection**. В этой story все теги, созданные вручную, отображаются синим.' } } },
+	render: args => ({
+		components: { FTagInput, PreviewData, PreviewTable },
+		setup() {
+			const values = ref([...args.modelValue]);
+			const typedText = ref();
+			const createdOption = ref();
+			const steps = computed(() => {
+				const option = createdOption.value;
+				const normalizedText = typedText.value === undefined ? option?.label : normalizeTagText(typedText.value);
+				return [
+					{ label: 'normalizeText', input: typedText.value, output: normalizedText },
+					{ label: 'createValue', input: option?.label, output: option?.value },
+					{ label: 'createOption', input: option ? [option.value, option.label] : undefined, output: option },
+				];
+			});
+			const rememberInput = event => {
+				typedText.value = event.target.value;
+				createdOption.value = undefined;
+			};
+			const createValue = text => text.toLowerCase().replaceAll(' ', '-');
+			const createOption = (value, label) => {
+				const option = { value, label, color: 'blue' };
+				if (typedText.value !== undefined && normalizeTagText(typedText.value) !== label) typedText.value = undefined;
+				createdOption.value = option;
+				return option;
+			};
+			return { args, values, steps, rememberInput, normalizeText: normalizeTagText, createValue, createOption };
+		},
+		template: `
+			<div :style="args.style">
+				<FTagInput v-bind="args" v-model="values" :normalize-text="normalizeText"
+					:create-value="createValue" :create-option="createOption" @input="rememberInput">
+					<template #option-label="{ option }">
+						{{ option.label }} <code>({{ option.value }})</code>
+					</template>
+					<template #create="{ text }">Add to collection: {{ text }}</template>
+				</FTagInput>
+				<PreviewTable class="sbfui-tag-creation-table" :rows="steps" :columns="[
+					{ label: 'Input', key: 'input' }, { label: 'Output', key: 'output' },
+					]" aria-label="Tag creation">
+					<template #default="{ row, column }">
+						<PreviewData :value="row[column.key]" empty-text="-" />
+					</template>
+				</PreviewTable>
+			</div>
+		`,
+	}),
+};
+
+export const TagLimit = {
+	args: {
+		modelValue: ['Cicada', 'Firefly'],
+		max: 2,
+		onInvalid: action('invalid'),
+	},
+	parameters: { docs: { description: { story: 'Попробуйте добавить `Ladybug`, когда в поле уже два тега. Затем удалите один тег и попробуйте снова. При превышении лимита в **Actions** видно `invalid` с причиной `max`.' } } },
+};
+
+export const Validation = {
+	name: 'Text validation',
+	args: {
+		modelValue: [],
+		placeholder: 'Add insects',
+		validateText: text => text.length < 12 || 'Тег должен содержать не больше 11 символов.',
+		onInvalid: action('invalid'),
+	},
+	parameters: { docs: { description: { story: 'Попробуйте добавить `Madagascar Moth`, затем `Moth`. В **Actions** отдельной story видно, какой текст отклонён и почему.' } } },
+};
+
+const SAMPLE_TAGS = ['Cicada', 'Firefly', 'Ladybug'];
+const SIZE_HEIGHTS = { s: '40px', m: '44px', l: '52px', xl: '56px' };
+
+const appearance = makeAppearanceStories(FTagInput, {
+	States: {
+		...fieldStates({ empty: () => [], readonly: true }),
+		columns: [
+			{ label: 'Default', props: { success: false, error: false } },
+			{ label: 'Success', props: { success: true, error: false } },
+			{ label: 'Error', props: { success: false, error: true } },
+		],
+		model: 'modelValue',
+		omit: ['style', 'readonly', 'disabled'],
+		table: { class: 'sbfui-tag-input-states' },
+		widths: ['7rem', undefined, undefined, undefined],
+		renderCell: ({ props, row, column }) => h(FTagInput, { ...props, 'aria-label': row.label + ', ' + column.label }),
+		story: {
+			args: { modelValue: SAMPLE_TAGS, placeholder: 'Add insects' },
+			parameters: {
+				layout: 'padded',
+				controls: { exclude: ['modelValue', 'style', 'disabled', 'readonly', 'success', 'error'] },
+			},
+		},
+	},
+	Sizes: {
+		sizes: SIZE_CHOICES.map(size => ({ size, height: SIZE_HEIGHTS[size], props: { 'aria-label': 'Size ' + size } })),
+		model: 'modelValue',
+		omit: ['style'],
+		table: { class: 'sbfui-tag-input-sizes' },
+		widths: ['3rem', '2rem', undefined],
+		story: {
+			args: { modelValue: SAMPLE_TAGS },
+			parameters: {
+				layout: 'padded',
+				controls: { exclude: ['modelValue', 'style', 'size'] },
+				docs: { description: { story: 'Слева указана высота поля в одну строку. При переносе чипов поле становится выше.' } },
+			},
+		},
+	},
+	Scheme: {
+		rows: [
+			[{ props: ({ args, scheme }) => ({
+				disabled: false,
+				'aria-label': scheme + ' scheme',
+				dropdownClass: [args.dropdownClass, 'sbfui-select-panel-' + scheme],
+			}) }],
+			[{ props: ({ scheme }) => ({ disabled: true, 'aria-label': scheme + ' scheme, disabled' }) }],
+		],
+		model: 'modelValue',
+		omit: ['style'],
+		table: { class: 'sbfui-tag-input-scheme' },
+		story: {
+			args: { modelValue: ['cicada'], ...tagHandlers },
+			parameters: {
+				controls: { exclude: ['modelValue', 'style', 'disabled'] },
+				docs: { description: { story: 'Откройте список вариантов в верхнем поле каждой колонки, чтобы сравнить панели.' } },
+			},
+		},
+	},
+});
+
+export const States = appearance.States;
+export const Sizes = appearance.Sizes;
+export const Scheme = {
+	...appearance.Scheme,
+	name: 'Scheme (Light/Dark)',
+};
+
+export const Form = {
+	parameters: { docs: { description: { story: 'Нажмите **Submit** с пустым полем. Затем добавьте тег и отправьте форму повторно, чтобы увидеть отправленное значение. **Reset** возвращает исходное значение поля.' } } },
+	args: { modelValue: [], name: 'tags', required: true, placeholder: 'Add insects' },
+	render: args => ({
+		components: { FTagInput },
+		setup: () => ({ args, values: ref([...args.modelValue]), submitted: ref(null), getValues: form => new FormData(form).getAll(args.name) }),
+		template: `
+			<form @submit.prevent="submitted = getValues($event.target)">
+				<FTagInput v-bind="args" v-model="values" />
+				<button type="submit">Submit</button>
+				<button type="reset">Reset</button>
+				<output>{{ submitted }}</output>
+			</form>
+		`,
+	}),
+};

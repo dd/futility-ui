@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import React from 'react';
 import { Title, Primary, Controls, Stories, Markdown, Subtitle, Description } from '@storybook/addon-docs/blocks';
 
@@ -219,50 +220,41 @@ export const Colors = {
 };
 
 
-export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes }) => ({
-		name: 'FButtonTextSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FButtonText, FIcon },
-		setup() {
-			return { args, COLOR_CHOICES };
-		},
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr v-for="color in COLOR_CHOICES" :key="color" >
-				<td>
-					<FButtonText v-bind="args" :color="color" >
-						{{ color }}
-						<FIcon v-if="args.iconName" :name="args.iconName" />
-					</FButtonText>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr v-for="color in COLOR_CHOICES" :key="color" >
-				<td>
-					<FButtonText v-bind="args" :color="color" >
-						{{ color }}
-						<FIcon v-if="args.iconName" :name="args.iconName" />
-					</FButtonText>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`,
-	}),
+const SCHEME_TEMPLATE = `<PreviewTable><tbody>
+	<tr v-for="color in COLOR_CHOICES" :key="color" >
+		<td>
+			<FButtonText v-bind="args" :color="color" >
+				{{ color }}
+				<FIcon v-if="args.iconName" :name="args.iconName" />
+			</FButtonText>
+		</td>
+	</tr>
+</tbody></PreviewTable>`;
 
-	argTypes: {
-		color: { control: { type: null }},
-		default: { control: { type: null }},
-	},
-	args: {
-		color: '<color>',
-		default: '<button_content>',
-	},
+
+export const Scheme = {
+	...makeAppearanceStories(FButtonText, {
+		Scheme: {
+			content: (args, { argTypes }) => ({
+				name: 'FButtonTextSchemeStory',
+				props: Object.keys(argTypes),
+				components: { FButtonText, FIcon },
+				setup() {
+					return { args, COLOR_CHOICES };
+				},
+				template: SCHEME_TEMPLATE,
+			}),
+			story: {
+				argTypes: {
+					color: { control: { type: null }},
+					default: { control: { type: null }},
+				},
+				args: {
+					color: '<color>',
+					default: '<button_content>',
+				},
+			},
+		},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

@@ -1,0 +1,127 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FMultiSelect.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FMultiSelect
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Selection and ordering
+
+### Basic selection
+
+<Description of={Stories.Default} />
+
+The arrow keys move the highlight, Home and End jump to the edges of the list, and typing letters searches for an option by its label. Enter or Space toggles the highlighted option. Escape closes the list and returns focus to the button. The panel state can be controlled through `v-model:open`.
+
+<Canvas of={Stories.Default} />
+
+On devices whose primary pointer is `coarse`, the system multiple-selection list opens by default. Pass `:native-on-mobile="false"` to use the dropdown panel with custom rows, indicators and extra actions.
+
+
+### Groups
+
+`optionList` accepts individual options and groups of the form `{ key?, label, options }`. The list format is described by the public type `SelectOptionList<T>`. `getOptionKey` and `getGroupKey` set the keys of rows and groups.
+
+<Description of={Stories.Grouped} />
+
+<Canvas of={Stories.Grouped} />
+
+By default values are compared the same way as in the single select, including comparing objects by content. Pass `isValueEqual(a, b)` if values must be compared differently, for example by ID.
+
+
+### Selection summary
+
+With an empty array `[]` the field shows `placeholder`. Up to three selected options are shown as comma-separated labels. If a label is missing, the value itself is shown. From four options on, the field shows a counter. `formatCount(count)` changes its text; the default is `Selected: N`.
+
+<Canvas of={Stories.SelectionSummary} />
+
+For a custom label, use `valueFormatter(options, values)` or the `value` slot. The slot receives `values`, `options`, `open` and `clear`. In the example it shows the first label and the number of the other selected options.
+
+<Canvas of={Stories.CustomValue} />
+
+
+### Selected first
+
+By default the row order is set by `optionList`. With `selectedFirst`, the widget remembers the selection when the list opens and moves the marked rows to the top in their original order. The remaining rows stay under their headings. The order of values in `v-model` is preserved.
+
+Remove the mark from a top row and open the list again to see the new order.
+
+<Canvas of={Stories.SelectedFirst} />
+
+
+## Appearance
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+`size` sets the field height. Available sizes are `s` (37 px), `m` (42 px) and `xl` (52 px).
+
+<Canvas of={Stories.Sizes} />
+
+
+### Compact options
+
+`density="compact"` reduces the row height in the panel. Open the list in the example to see compact rows at the regular field size.
+
+<Canvas of={Stories.Compact} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Loading and empty results
+
+`loading` shows the loading status. If there are no options after loading, the panel shows the empty state. `loadingText` and `emptyText` set the texts, and the `loading` and `empty` slots replace the content.
+
+<Canvas of={Stories.Loading} />
+
+
+## Customization
+
+### Option content
+
+`optionComponent` sets the component used for the content of each row. In the example the row shows initials and a department description.
+
+<Canvas of={Stories.CustomOptionComponent} />
+
+The `option` slot receives `option`, `selected`, `active`, `disabled`, `group` and `toggle`. The `group-label` slot receives `group` and `index`. In the example the slots change the group headings and add a caption to each row.
+
+<Canvas of={Stories.OptionSlotOverride} />
+
+The `indicator` slot replaces the row mark. It receives `option`, `selected`, `active`, `disabled` and `group`. The `before-options` and `after-options` slots place extra actions next to the list and receive `values`, `options`, `open`, `clear` and `close`.
+
+
+### Panel placement
+
+`placement` and `offset` set the panel position, `teleportTo` sets where it is mounted, and `dropdownClass` adds CSS classes to the panel.
+
+
+## Forms
+
+`id` links a label with the visible field, `name` sets the name used on submit, and `form` associates the field with an external form. With `required`, at least one value must be selected. In an optional field the cross writes `[]`. Its accessible name is set by `clearLabel`.
+
+<Description of={Stories.FormValidation} />
+
+<Canvas of={Stories.FormValidation} />
+
+`FormData.getAll(name)` returns one string per value in model order. An empty array and a disabled field add no entries. Objects are submitted as JSON by default. Pass `serializeValue(value)` for a custom format. Values passed in from outside are kept and submitted even if the option is missing from the list or has become unavailable.
+
+
+## API reference
+
+<Controls of={Stories.Default} />

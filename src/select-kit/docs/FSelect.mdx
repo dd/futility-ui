@@ -1,0 +1,215 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Internal/Select kit/FSelect" parameters={{ docs: { toc: true } }} />
+
+
+# FSelect
+
+`FSelect` lets the user choose one value from a list of options. The closed field shows the label of the selected option, or the placeholder while nothing is selected. Clicking the field opens the list. After an option is chosen, the widget writes its `value` to `v-model`, shows its label and closes the list.
+
+The widget supports option groups, keyboard selection, clearing and required fields. On devices whose primary input is touch, the system picker is used by default; on other devices, a panel built from the kit components is used.
+
+Below, it is described how `FSelect` is assembled from the kit parts: how the visual components, the selection model and navigation are connected. Usage examples and the public API are on the [public FSelect page](?path=/docs/forms-select-fselect--docs).
+
+
+## Selection and empty values
+
+Selection and the row highlight are different states. The arrow keys move the highlight but do not change the field value. A choice is confirmed with `Enter`, `Space` or a click on an option.
+
+An empty field and a separate empty option serve different purposes:
+
+- **Placeholder** says that no suitable option is selected, for example "Choose a department". By itself it is not an item that can be chosen.
+- **Empty option** lets the user explicitly choose a value such as "No department". It is added with `allowEmpty=true`, gets the label `emptyOptionLabel` and the value `emptyOptionValue`.
+
+By default `emptyOptionValue` is `null`, `emptyOptionLabel` is `---`, and `allowEmpty` is off.
+
+| Settings | Behavior |
+| --- | --- |
+| `required=false` | The field can be left empty. A clear button is available for a non-empty value. |
+| `required=true`, `allowEmpty=false` | The field must have a value for the form to be submitted. |
+| `required=true`, `allowEmpty=true` | A regular option or the separate empty item satisfies the form submission. |
+
+For example, with `required=true`, `allowEmpty=true`, `emptyOptionValue=null` and `emptyOptionLabel="No department"`, the model value `null` is shown as "No department" right away and passes the required check. The initial value is defined by the form; the widget does not distinguish "never chosen" from "already cleared" when the model value is the same.
+
+Clearing writes `emptyOptionValue`, closes the list and returns focus to the field. With `allowEmpty=true`, the label of the empty option is visible afterwards, otherwise the placeholder. `allowEmpty` can also be used without `required`. A disabled field has no clear button.
+
+The value `emptyOptionValue` is reserved for the empty choice. The widget removes options matching it from the input list and, with `allowEmpty=true`, adds its own empty item. Options with `null` and `undefined` are also excluded from the regular list. So the label and availability of the empty item are set through the widget props.
+
+
+## Building blocks
+
+In `FSelect` the kit parts solve separate tasks:
+
+| Part | Role in FSelect |
+| --- | --- |
+| [FSelectLabel](?path=/docs/internal-select-kit-parts-fselectlabel--docs) | Receives the selected option and shows its label; before the option loads it can show the model value itself. |
+| [FSelectClear](?path=/docs/internal-select-kit-parts-fselectclear--docs) | The clear button in place of the arrow. Passes the `clear` event to the widget handler. |
+| [FSelectArrow](?path=/docs/internal-select-kit-parts-fselectarrow--docs) | Shows whether the panel is open. |
+| [FSelectDropdown](?path=/docs/internal-select-kit-parts-fselectdropdown--docs) | Places the panel relative to the button and shows the list through FSelectOptions and FSelectOption. Reports option choices and keyboard events to the widget. |
+| [normalizeOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#normalizeoptionlist) | Returns a structure with groups for the native select and a flat array of options for selection and navigation. |
+| [useSelectionModel](?path=/docs/internal-select-kit-parts-useselectionmodel--docs) | Finds an option by the model value and provides `select(option)` to change the value. |
+| `useSelectPopup` | Links the trigger and the list, manages focus and passes the choice to the widget. |
+| `useSelectForm` | Handles native validation errors and form reset. |
+| [useListboxNavigation](?path=/docs/internal-select-kit-parts-uselistboxnavigation--docs) | Stores the index of the highlighted row, moves the highlight and handles list keys. |
+| [Control styles](?path=/docs/internal-select-kit-parts-reference--docs#control-classes) | Set the frame, sizes, colors and styling of the field elements. |
+
+`FSelect` itself connects these parts: it renders the button, passes data to the label and the list, handles the choice, opens and closes the panel and moves DOM focus. This is also where the empty choice rules, the switch to the system picker and the HTML form integration live.
+
+The template is organized like this:
+
+```text
+FSelect
+├─ Field frame: div.fui-select.fui-select-custom
+│  ├─ Native <select>
+│  │  └─ Placeholder, groups and options
+│  ├─ FSelectDropdown                       in kit panel mode
+│  │  ├─ #trigger: button → FSelectLabel
+│  │  └─ List: FSelectOptions → FSelectOption
+│  ├─ FSelectArrow                          in kit panel mode
+│  └─ FSelectClear                        for a non-empty optional field
+└─ Message for an unfilled required field
+```
+
+The native select is present in both modes. In kit panel mode it is visually hidden and is used for working with the form; in native mode it becomes the selection field itself.
+
+
+## Options and value
+
+`optionList` accepts options and groups with a nested `options` array. The widget receives a ready list: server requests and data conversion are done by the calling code. The data format is described in [Option list](?path=/docs/internal-select-kit-contracts--docs#option-list).
+
+Before rendering, the widget prepares `effectiveOptionList`: the list from `optionList` with the empty option rules applied. This list goes to `FSelectDropdown`. For computations it is additionally converted through `normalizeOptionList`:
+
+```js
+const normalized = computed(() => normalizeOptionList(effectiveOptionList.value, props.getGroupKey));
+const normalizedItems = computed(() => normalized.value.items);
+const flatOptions = computed(() => normalized.value.options);
+```
+
+`normalizedItems` keeps the groups and is used to build the native `optgroup` and `option` elements. `flatOptions` contains only the options in display order. Both composables receive it: the selection model looks the selected option up in it, and navigation moves across its indexes, skipping disabled options.
+
+[useSelectionModel](?path=/docs/internal-select-kit-parts-useselectionmodel--docs) works directly with the widget's `v-model`. For example, for the value `'design'` it finds the object `{ value: 'design', label: 'Design' }`. Found options are available in `selectedOptions`, and `select(option)` writes `option.value` to the model.
+
+From the result, the widget prepares data for the visual parts:
+
+```js
+const selectedOption = computed(() => selectedOptions.value[0] ?? null);
+const selectedIndex = computed(() => flatOptions.value.indexOf(selectedOption.value));
+const selectedValues = computed(() => selectedOption.value ? [ model.value ] : []);
+```
+
+- `FSelectLabel` receives `selectedOptions`: it needs objects with labels.
+- `FSelectDropdown` receives `selectedValues`: the list marks the selected row by its value. Here the array holds one value or is empty, because the shared list also supports multiple selection.
+- `selectedIndex` is needed to keep the native select in sync with the same selected option.
+
+While the option is missing from the list, the widget shows the model value itself, including the object content. With no selection it shows the placeholder. The list receives an empty array of selected values. The model value is preserved: when the matching option appears in `optionList`, the field shows its label.
+
+For the allowed empty option, the widget passes its own `isEmptyValue` function to `useSelectionModel`. Thanks to it, for example, `null` with `allowEmpty=true` takes part in the search for the selected option instead of counting as no selection. The setting is described in [Empty values](?path=/docs/internal-select-kit-parts-useselectionmodel--docs#empty-values).
+
+### Value comparison
+
+The `isValueEqual(a, b)` prop determines whether two values match. `FSelect` passes this function to the selection model, the list and navigation: the field label, the mark on the selected row and the initial highlight must refer to the same option.
+
+By default the widget uses a comparison compatible with the native select `v-model` in Vue: `1` and `'1'` match, and plain objects and arrays are compared by content. So a new object `{ id: 1 }` can match an option holding a different object `{ id: 1 }`. For strict comparison pass `:is-value-equal="Object.is"`, and for comparison by identifier pass your own function. Example: [Object values](?path=/story/forms-select-fselect--object-values).
+
+`getOptionKey` and `getGroupKey` set the keys of rows and groups when rendering. Navigation uses `getOptionKey` to restore the highlight after option objects are replaced.
+
+
+## Panel, selection and focus
+
+The panel state is stored in `isOpen` and linked to `FSelectDropdown` through `v-model:open`. If needed, the calling code can control it through the model of the same name on `FSelect`. Without an external `v-model:open` the widget keeps this state itself.
+
+The widget passes the `open-on="manual"` setting to `FSelectDropdown`: opening is triggered by the button handlers in `FSelect`. Closing on an outside click is provided by the panel. The panel position is configured with `placement`, `offset` and `teleportTo`.
+
+After the user opens the panel, the widget waits for the list to appear and calls `dropdownRef.focusListbox()`. Focus goes to the list, not to an individual option. The current row is indicated by the highlight and `aria-activedescendant`. If the panel is opened by assigning to an external `v-model:open`, focus is not moved automatically.
+
+When opened with the mouse, the widget passes the index of the selected option to `focusListbox()`. The panel scrolls to that row, and the keyboard highlight stays unset.
+
+A click on a row arrives from `FSelectDropdown` as a `select` event. Pressing `Enter` on a highlighted row reaches the same handler through `useListboxNavigation`:
+
+```js
+const selectOption = (option) => {
+	if (props.disabled || option.disabled) return;
+	select(option);
+	close({ restoreFocus: true });
+};
+```
+
+Here `select` is a method of `useSelectionModel`, and `close` is a function of the widget itself. It closes the panel, resets the highlight and, with `restoreFocus: true`, returns focus to the button. The selection composable does not manage the panel or DOM focus.
+
+Methods available through the component `ref`: `open()` opens the kit panel, `close()` closes it, and `focus()` focuses the button or the visible native select. `open()` does not open the system picker and has no effect when `disabled=true`.
+
+
+## Keyboard and pointer
+
+In kit panel mode the keys work as follows:
+
+| Action | While the list is closed and focus is on the button | While focus is in the list |
+| --- | --- | --- |
+| `Enter` / `Space` | Open the list and highlight the selected enabled option, if there is one. | Select the highlighted option, or keep the current value if there is no highlight. Close the list and return focus to the button. |
+| `↓` / `↑` | Open the list. Highlight the selected enabled option, or the first / last enabled one if there is none. | Move the highlight across enabled options, wrapping around. If there is no highlight yet, start from the selected enabled option or from the first / last one. |
+| `Home` / `End` | No separate widget handler. | Highlight the first / last enabled option. |
+| Letters | Open the list and jump to an option by the beginning of its label. | Jump to an option by the beginning of its label. |
+| `Escape` | No separate widget action. | Close without selecting and return focus to the button. |
+| `Tab` / `Shift+Tab` | Regular focus movement. | Close without selecting and continue moving focus from the field button. |
+
+Jumping by typed letters is called type-ahead. It uses the option `label` and only moves the highlight: it does not filter the list and does not select a value. For example, quickly typing "d", "e", "l" jumps to Delivery. You can check it in the [Type ahead](?path=/story/forms-select-fselect--type-ahead) story.
+
+A click on the button opens the list without a keyboard highlight; a second click closes it. When the pointer moves over the options, the widget resets the keyboard highlight and keeps the selected value. A click on an option confirms the choice, and a click outside closes the panel without changing the value.
+
+
+## Slots and attributes
+
+By default the selected option and the list rows show `label`. Slots let you replace their content:
+
+| Slot | Data received | What it replaces |
+| --- | --- | --- |
+| `value` | `{ value, option }` | The label or placeholder inside FSelectLabel; `option` is `null` if the option is not found. |
+| `option` | `{ option, selected, active, disabled, group }` | The content of the FSelectOption row. |
+| `group-label` | `{ group, index }` | The group heading; `index` is the position of the group in the prepared list. |
+| `empty` | None | The message when there are no options; without the slot `emptyText` is used. |
+
+The `option` slot replaces the row content; the row button and the choice handling stay in `FSelectOption`. Nested interactive elements, such as buttons or input fields, are not suitable for this slot. Instead of the slot you can pass `optionComponent`: it receives the same data. If both are given, the slot is used. A more detailed example: [Custom option](?path=/story/forms-select-fselect--custom-option).
+
+`class` and `style` are applied to the field frame, and additional attributes such as `aria-label` and `data-*` to the button or the visible native select. `id` lets you link the field with a `label`. The name of the open list comes from `aria-labelledby`, `aria-label` or the button name. The panel is styled separately with `dropdownClass`.
+
+`size` sets the field size, and `density` the density of the list rows. `error` turns on the field error styling; by itself it does not define a form validation rule.
+
+
+## Native mode
+
+With `nativeOnMobile=true` and the media query `(pointer: coarse)`, the user interacts with a regular HTML select, and the list is opened by the browser or the operating system. The condition checks the primary input method, not the screen width. `nativeOnMobile` is on by default.
+
+The value model, groups, disabled options, the empty choice and the required state keep the same meaning. The browser handles the list display, the keyboard and focus inside it. `v-model:open` applies only to the kit panel.
+
+The system picker shows text labels. It does not use custom slot markup or `optionComponent`. If you need it, pass `:native-on-mobile="false"`, as in the [Custom option](?path=/story/forms-select-fselect--custom-option) story. The presence of a slot does not turn native mode off by itself.
+
+
+## Forms
+
+To submit through an HTML form, set `name`; to link with a form outside the parent markup, set `form` to its id. These props are not needed for `v-model` alone.
+
+In both modes the value is submitted by a single native select. `serializeValue` converts the model value to a string. By default `null` and `undefined` become an empty string, objects become JSON, and other values the result of `String(value)`. An optional field with no selection submits the serialized `emptyOptionValue`. With `disabled=true` the field is excluded from submission and validation.
+
+The native select is tied to the selected option through `selectedIndex`, not through the serialized string. This makes it possible to tell options apart even when `serializeValue` returns the same strings for them. The model keeps the original `option.value` on selection.
+
+### Required validation
+
+`required` is checked by the native select in both modes. While its first service option with the placeholder is selected, a required field is invalid. The separate allowed empty option comes after it and passes the check even if its value serializes to an empty string.
+
+If the model has a value but its option is missing or disabled, the native select selects a separate hidden option with the current value. This way the field passes `required` and ends up in `FormData`. The widget shows the known label or the value itself, and an enabled option can be chosen from the list.
+
+In kit panel mode the hidden select takes part in form validation. On the `invalid` event the widget shows the browser message under the field. After form validation the widget moves focus to its button if it is the first invalid field. In native mode the browser handles the message and focus.
+
+### Form reset
+
+A standard form reset restores the model value passed when the widget was mounted, closes the panel and removes the validation message. If the form cancels the `reset` event, the widget does not reset: the calling code can assign the needed value to the model itself.
+
+Selection, validation and reset can be checked in the [Form validation](?path=/story/forms-select-fselect--form-validation) story, clearing in [Clear value](?path=/story/forms-select-fselect--clear-value), and the allowed empty option in [Empty option](?path=/story/forms-select-fselect--empty-option).
+
+
+## Known limitations
+
+- The widget supports single selection only. It has no search, filtering or option loading fields.
+- By default, value comparison does not support circular objects.
+
+The widget is implemented in `src/forms/select/FSelect/index.vue`, and its additional styles are in `src/forms/select/FSelect/style.tailwind.css`. Descriptions of the individual components and composables are collected in [Parts](?path=/docs/internal-select-kit-parts-reference--docs).

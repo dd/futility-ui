@@ -26,7 +26,7 @@ function FixFIconSpriteImport() {
 	const RAW_ID = './__spritemap';
 	const VIRTUAL_ID = '\0virtual:__spritemap';
 
-	// Массив замен: [что заменить, на что заменить]
+	// Array of replacements: [what to replace, what to replace it with]
 	const replacements = [
 		['./assets/sprite.svg', '../assets/sprite.svg'],
 		['FIcon/assets/sprite.svg', 'assets/sprite.svg'],
@@ -216,9 +216,9 @@ export default defineConfig({
 				...findBundleEntries(resolve('src')),
 				'forms/FInput/ClearButton': resolve(__dirname, 'src/forms/FInput/ClearButton.vue'),
 				'forms/FInput/ShowPasswordButton': resolve(__dirname, 'src/forms/FInput/ShowPasswordButton.vue'),
-				'forms/FInputAutocomplete/requestHandlers': resolve(
+				'forms/select/requestHandlers/index': resolve(
 					__dirname,
-					'src/forms/FInputAutocomplete/requestHandlers.js',
+					'src/forms/select/requestHandlers/index.js',
 				),
 				'forms/FGenericForm/useWidget': resolve(__dirname, 'src/forms/FGenericForm/useWidget.js'),
 				'FModal/useFModal': resolve(__dirname, 'src/FModal/useFModal.js'),
@@ -272,6 +272,7 @@ export default defineConfig({
 		extensions: [ '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json', '.vue', '.mdx' ],
 		alias: {
 			'@': fileURLToPath(new URL('./src', import.meta.url)),
+			'@storybook-internals': fileURLToPath(new URL('./.storybook/internals', import.meta.url)),
 		},
 	},
 });

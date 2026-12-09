@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { useArgs } from 'storybook/preview-api';
 
 import FRadioButton from '.';
@@ -107,65 +108,38 @@ export const RadioButtonGroup = {
 };
 
 
+export const States = makeAppearanceStories(FRadioButton, {
+	States: {
+		rows: [
+			{ label: 'Unselected', initial: () => undefined, props: { value: 'option' } },
+			{ label: 'Selected', initial: () => 'option', props: { value: 'option' } },
+		],
+		columns: [
+			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Disabled', props: { disabled: true } },
+		],
+		model: 'modelValue',
+		omit: ['name'],
+		story: { parameters: { controls: { exclude: ['modelValue', 'disabled'] } } },
+	},
+}).States;
+
+
 export const Scheme = {
+	...makeAppearanceStories(FRadioButton, {
+		Scheme: {
+			rows: [false, true].map(disabled => ['1', '2'].map(value => ({ props: { disabled, value } }))),
+			story: {
+				argTypes: {
+					modelValue: { control: { type: null }},
+					disabled: { control: { type: null }},
+				},
+				args: {
+					modelValue: 1,
+					disabled: '<disabled>',
+				},
+			},
+		},
+	}).Scheme,
 	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes, component }) => {
-		return {
-			name: 'FRadioButtonSchemeStory',
-			props: Object.keys(argTypes),
-			components: { FRadioButton },
-			setup() { return { args }; },
-			template: `<div class="sbpst-scheme_preview sbpst-row" >
-		<div class="sbpst-light" >
-			<table class="sbfui-preview-table" ><tbody>
-				<tr>
-					<td>
-						<FRadioButton v-bind="args" value=1 :disabled="false" />
-					</td>
-					<td>
-						<FRadioButton v-bind="args" value=2 :disabled="false" />
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<FRadioButton v-bind="args" value=1 disabled />
-					</td>
-					<td>
-						<FRadioButton v-bind="args" value=2 disabled />
-					</td>
-				</tr>
-			</tbody></table>
-		</div>
-		<div class="sbpst-dark" >
-			<table class="sbfui-preview-table" ><tbody>
-				<tr>
-					<td>
-						<FRadioButton v-bind="args" value=1 :disabled="false" />
-					</td>
-					<td>
-						<FRadioButton v-bind="args" value=2 :disabled="false" />
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<FRadioButton v-bind="args" value=1 disabled />
-					</td>
-					<td>
-						<FRadioButton v-bind="args" value=2 disabled />
-					</td>
-				</tr>
-			</tbody></table>
-		</div>
-	</div>`,
-		};
-	},
-	argTypes: {
-		modelValue: { control: { type: null }},
-		disabled: { control: { type: null }},
-	},
-	args: {
-		modelValue: 1,
-		disabled: '<disabled>',
-	},
 };

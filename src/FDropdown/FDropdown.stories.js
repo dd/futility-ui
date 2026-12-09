@@ -1,7 +1,7 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
-import SchemeOverlayPreview from '../../.storybook/internals/SchemeOverlayPreview.vue';
 import { makeUpdateArg } from '@/sb.stuff.js';
 import FButton from '@/FButton';
 import Readme from './README.md?raw';
@@ -142,30 +142,35 @@ export default {
 export const Default = {};
 
 
+const SCHEME_TEMPLATE = `<FDropdown v-bind="args" :teleport-to="teleportTo">
+	<template #trigger="{ triggerAttrs }">
+		<FButton v-bind="triggerAttrs">Open menu</FButton>
+	</template>
+	<template #default="{ close }">
+		<button class="fui-dropdown-menu_item" @click="close">Edit</button>
+		<button class="fui-dropdown-menu_item" @click="close">Duplicate</button>
+	</template>
+</FDropdown>`;
+
+
 export const Scheme = {
+	...makeAppearanceStories(FDropdown, {
+		Scheme: {
+			teleport: true,
+			content: (args) => ({
+				components: { FDropdown, FButton },
+				setup: () => ({ args }),
+				template: SCHEME_TEMPLATE,
+			}),
+			story: {
+				parameters: {
+					docs: { description: { story: 'Open each menu to compare its panel and actions in light and dark.' } },
+				},
+				args: { appearance: 'menu', class: undefined },
+			},
+		},
+	}).Scheme,
 	name: 'Scheme (Light/Dark)',
-	parameters: {
-		layout: 'fullscreen',
-		docs: { description: { story: 'Open each menu to compare its panel and actions in light and dark.' } },
-	},
-	args: { appearance: 'menu', class: undefined },
-	render: (args) => ({
-		components: { SchemeOverlayPreview, FDropdown, FButton },
-		setup: () => ({ args }),
-		template: `
-			<SchemeOverlayPreview v-slot="{ teleportTo }">
-				<FDropdown v-bind="args" :teleport-to="teleportTo">
-					<template #trigger="{ triggerAttrs }">
-						<FButton v-bind="triggerAttrs">Open menu</FButton>
-					</template>
-					<template #default="{ close }">
-						<button class="fui-dropdown-menu_item" @click="close">Edit</button>
-						<button class="fui-dropdown-menu_item" @click="close">Duplicate</button>
-					</template>
-				</FDropdown>
-			</SchemeOverlayPreview>
-		`,
-	}),
 };
 
 

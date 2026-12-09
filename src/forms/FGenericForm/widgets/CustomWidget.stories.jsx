@@ -1,6 +1,7 @@
 import { computed } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 import React from 'react';
+import PreviewData from '@storybook-internals/PreviewData.vue';
 
 import { makeUpdateArg } from '@/sb.stuff.js';
 import DemoColorWidget from './DemoColorWidget';
@@ -151,7 +152,7 @@ const SINGLE_FIELD_TEMPLATE = `<div class="sbfui-fgenericform-utils" >
 	</div>
 	<div>
 		<p class="sbfui-fgenericform-label" >v-model</p>
-		<pre class="sbfui-pre" >{{ JSON.stringify(args.modelValue, null, 2) }}</pre>
+		<PreviewData :value="args.modelValue" />
 		<div class="sbfui-color-swatch"
 			:style="{
 				background: args.modelValue?.bg_color,
@@ -184,7 +185,7 @@ export const SingleFieldWidget = {
 		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
 		return {
 			name: 'FGenericFormSingleFieldWidgetStory',
-			components: { FGenericForm },
+			components: { FGenericForm, PreviewData },
 			setup() {
 				const newArgs = computed(() => {
 					const result = {
@@ -311,7 +312,7 @@ const MULTI_FIELD_TEMPLATE = `<div class="sbfui-fgenericform-utils" >
 	</div>
 	<div>
 		<p class="sbfui-fgenericform-label" >v-model</p>
-		<pre class="sbfui-pre" >{{ JSON.stringify(args.modelValue, null, 2) }}</pre>
+		<PreviewData :value="args.modelValue" />
 	</div>
 </div>`;
 
@@ -326,7 +327,7 @@ export const MultiFieldWidget = {
 		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
 		return {
 			name: 'FGenericFormMultiFieldStory',
-			components: { FGenericForm },
+			components: { FGenericForm, PreviewData },
 			setup() {
 				const newArgs = computed(() => {
 					const result = {

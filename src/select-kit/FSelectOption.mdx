@@ -1,0 +1,37 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectOption.stories';
+
+<Meta of={Stories} />
+
+
+# FSelectOption
+
+A select option in the list. Renders the given states and reports interaction; it knows nothing about the selection model, neighboring rows or whether the panel is open.
+
+Rows are usually created by `FSelectOptions`. When the content is replaced through a slot, the row wrapper and its handlers stay in `FSelectOption`.
+
+
+## API
+
+<Controls of={Stories.Default} />
+
+
+## Default
+
+An enabled Design row in its regular state.
+
+<Canvas of={Stories.Default} />
+
+
+## Selected and highlighted
+
+The Design row is both marked as selected and highlighted for a keyboard action.
+
+<Canvas of={Stories.SelectedAndActive} />
+
+
+## Disabled
+
+The Design row is shown in a muted color. The button cannot be selected.
+
+<Canvas of={Stories.Disabled} />

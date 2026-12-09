@@ -88,24 +88,23 @@ For more details about stylesheet selection and integration options, see the [Us
 * [x] Widgets group (A component that visually merges widgets without spacing, such as an input
 field immediately followed by a button.)
 * [x] Radio button
-* [x] Input Autocomplete (with loading options)
-	- [ ] Ability to group options when needed
-* [x] Select
-	- [ ] Custom dropdown for desktop screen and native for mobile [???]
-	- [ ] Multiple select ability [???]
+* [x] `FSelect` for single selection with a custom dropdown
+* [x] `FMultiSelect` for multiple selection
+* [x] `FSelectCombo` and `FMultiSelectCombo` for searching and selecting local or remote options
+* [x] `FInputAutocomplete` for free-text input with suggestions
 * [x] Tooltip
 * [x] Form row (A component that renders a form row with a label, widget, help text, and error text.)
 * [x] Control label (A component that adds a label for widgets such as checkbox, radio button, etc.)
 * [x] Generic Form
+	- [x] Add searchable selects and text autocomplete. [Widget metadata](src/forms/FGenericForm/README.md#selects-and-autocomplete)
 	- [ ] utils for make meta from DRF metadata
 * [x] Dropdown
 * [x] Textarea
 * [x] Modal
 * [x] Tabs
 * [x] Number picker
-* [x] Header pannel **`<- you are here`**
-* [ ] MultiSelect
-* [ ] Tag Select
+* [x] Header panel **`<- you are here`**
+* [x] `FTagInput` for editing and creating tags
 * [ ] Tree Editor
 * [ ] FileSelect
 * [ ] FileSelectArea
@@ -126,9 +125,6 @@ field immediately followed by a button.)
 
 * [x] Integrate Tailwind configuration and theming (seems implemented, but needs verification)
 * [ ] Tag panel
-* [ ] Multi-select autocomplete
-* [ ] Select with custom dropdown (search, loading, etc...)
-* [ ] Select Autocomplete (likely not needed if Input Autocomplete exists)
 * [ ] Custom DatePicker [???]
 * [ ] Custom TimePicker [???]
 * [ ] Custom MultiSelect with filters

@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { useClipboard } from '@vueuse/core';
 import { useToast } from 'vue-toastification';
 
@@ -94,86 +95,65 @@ export const Diversity = {
 	},
 };
 
+const SCHEME_TEMPLATE = `<div class="sbfui-icon_preview" >
+	<FIcon
+		v-for="icon in ICON_LIST_SOLID"
+		:key="icon"
+		:name="icon"
+		@click="copyHandler(icon)"
+	/>
+</div>
+<div class="sbfui-icon_preview" style="margin-top:40px" >
+	<FIcon
+		v-for="icon in ICON_LIST_OUTLINE"
+		:key="icon"
+		:name="icon"
+		@click="copyHandler(icon)"
+	/>
+</div>
+<div class="sbfui-icon_preview" style="margin-top:40px" >
+	<FIcon
+		v-for="icon in ICON_LIST_OTHER"
+		:key="icon"
+		:name="icon"
+		:title="icon"
+		@click="copyHandler(icon)"
+	/>
+</div>`;
+
+
 export const Scheme = {
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes, updateArgs }) => ({
-		name: 'FIconSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FIcon },
-		setup() {
-			const toaster = useToast();
-			const copyHandler = (data) => {
-				const { copy, isSupported } = useClipboard({ source: data });
-				if (isSupported) {
-					copy();
-					toaster.success('Copied', { timeout: 3000 });
-				} else {
-					toaster.error('Copying is not supported');
-				}
-			};
-			return { ...args, copyHandler, ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER };
+	...makeAppearanceStories(FIcon, {
+		Scheme: {
+			columnClass: 'sbfui-icon_preview-wrapper',
+			content: (args, { argTypes, updateArgs }) => ({
+				name: 'FIconSchemeStory',
+				props: Object.keys(argTypes),
+				components: { FIcon },
+				setup() {
+					const toaster = useToast();
+					const copyHandler = (data) => {
+						const { copy, isSupported } = useClipboard({ source: data });
+						if (isSupported) {
+							copy();
+							toaster.success('Copied', { timeout: 3000 });
+						} else {
+							toaster.error('Copying is not supported');
+						}
+					};
+					return { ...args, copyHandler, ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER };
+				},
+				template: SCHEME_TEMPLATE,
+			}),
+			story: {
+				argTypes: {
+					name: { control: { type: null }},
+				},
+				args: {
+					name: '<name>',
+				},
+			},
 		},
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light sbfui-icon_preview-wrapper" >
-		<div class="sbfui-icon_preview" >
-			<FIcon
-				v-for="icon in ICON_LIST_SOLID"
-				:key="icon"
-				:name="icon"
-				@click="copyHandler(icon)"
-			/>
-		</div>
-		<div class="sbfui-icon_preview" style="margin-top:40px" >
-			<FIcon
-				v-for="icon in ICON_LIST_OUTLINE"
-				:key="icon"
-				:name="icon"
-				@click="copyHandler(icon)"
-			/>
-		</div>
-		<div class="sbfui-icon_preview" style="margin-top:40px" >
-			<FIcon
-				v-for="icon in ICON_LIST_OTHER"
-				:key="icon"
-				:name="icon"
-				:title="icon"
-				@click="copyHandler(icon)"
-			/>
-		</div>
-	</div>
-	<div class="sbpst-dark sbfui-icon_preview-wrapper" >
-		<div class="sbfui-icon_preview" >
-			<FIcon
-				v-for="icon in ICON_LIST_SOLID"
-				:key="icon"
-				:name="icon"
-				@click="copyHandler(icon)"
-			/>
-		</div>
-		<div class="sbfui-icon_preview" style="margin-top:40px" >
-			<FIcon
-				v-for="icon in ICON_LIST_OUTLINE"
-				:key="icon"
-				:name="icon"
-				@click="copyHandler(icon)"
-			/>
-		</div>
-		<div class="sbfui-icon_preview" style="margin-top:40px" >
-			<FIcon
-				v-for="icon in ICON_LIST_OTHER"
-				:key="icon"
-				:name="icon"
-				:title="icon"
-				@click="copyHandler(icon)"
-			/>
-		</div>
-	</div>
-</div>`,
-	}),
-	argTypes: {
-		name: { control: { type: null }},
-	},
-	args: {
-		name: '<name>',
-	},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

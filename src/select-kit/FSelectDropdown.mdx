@@ -1,0 +1,81 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as FSelectDropdownStories from './FSelectDropdown.stories';
+
+<Meta of={FSelectDropdownStories} />
+
+
+# FSelectDropdown
+
+A panel with a list. A wrapper around `FDropdown` + `FSelectOptions`; widgets get their popup through it.
+
+`FDropdown` positions the panel relative to the trigger and closes it on an outside click when `closeOnOutside` is on.
+
+When an enabled option is clicked, `FSelectDropdown` passes the widget a `select(option, index)` event, and when a key is pressed in the list it passes `keydown(event)`. For example, [FSelect](?path=/docs/internal-select-kit-fselect--docs) changes the highlighted option with the arrows, and selects the option and closes the panel on Enter or click.
+
+
+## API
+
+<Controls of={FSelectDropdownStories.Single} />
+
+`placement`, `offset`, `teleportTo`, `class` and other attributes go to `FDropdown` as they are. They are attributes of the panel, not of the list.
+
+For the accessible name of the list itself, use `listboxLabel` or `listboxLabelledBy`.
+
+
+## Single selection
+
+Design is selected initially. The `select` handler in the story replaces the selected value, closes the panel and returns focus to the trigger. Closing after a choice is a rule of this example; `FSelectDropdown` itself has no such rule.
+
+<Canvas of={FSelectDropdownStories.Single} />
+
+
+## Compact density
+
+Open the panel to see options with reduced padding. The `density="compact"` prop is passed to the inner list.
+
+<Canvas of={FSelectDropdownStories.Compact} />
+
+
+## Multiple selection
+
+The same components are used for multiple selection. `multiple` turns on the matching list semantics and row indicators. The story handler adds and removes values.
+
+Design and Development are selected initially. Choosing an option toggles its state, and the panel stays open. The keyboard highlight is independent of the selected values; `Enter` or `Space` toggles only the highlighted option.
+
+<Canvas of={FSelectDropdownStories.Multiple} />
+
+
+## Long option labels
+
+A long `label` wraps onto several lines. The row height grows with the content; the indicator stays part of the same option. The example shows the list styling, not the truncation of a value in the widget trigger.
+
+<Canvas of={FSelectDropdownStories.LongLabels} />
+
+
+## Empty collection
+
+If there are no options after normalization and `loading=false`, the list shows `emptyText`. The `#empty` slot lets you replace this content. Navigation has nowhere to move the highlight, and `Enter` and `Space` select nothing.
+
+<Canvas of={FSelectDropdownStories.Empty} />
+
+
+## Loading
+
+Here the list is empty and `loading=true`, so `loadingText` is shown instead of the empty state. The `#loading` slot replaces the content of the loading row.
+
+The `loading` flag itself does not start a request and does not block selection: if a non-empty `optionList` is passed, the options stay visible and available, and the loading row appears next to them. The consumer controls data loading.
+
+<Canvas of={FSelectDropdownStories.Loading} />
+
+
+## Example interaction
+
+These rules belong to the story handlers, not to mandatory behavior of every widget built on the kit:
+
+- A click opens the panel through the standard `openOn="click"` of `FDropdown`. `Enter` and `Space` on the trigger open it through the story handler. In both cases no highlight is set and focus stays on the trigger.
+- The arrows on the trigger open the panel, highlight the first / last enabled option and move focus to the list. Support is disabled and is skipped by navigation.
+- In the list the arrows move the highlight, and `Enter` and `Space` pass the option to the selection handler.
+- Pointer events remove the keyboard highlight; the hover background is set by CSS.
+- `Escape` closes the panel and returns focus to the trigger. `Tab` with focus in the list closes the panel and continues traversal from the trigger.
+
+`FSelect` has a different opening policy: opening by the user always moves focus to the list, and opening with the keyboard starts the highlight at the selected enabled option. The widget defines these differences, while the details of the list stay shared.

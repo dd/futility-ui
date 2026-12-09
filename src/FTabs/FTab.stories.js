@@ -58,11 +58,11 @@ export const Default = {
 const WITH_TAG_TEMP = `<div style="min-width: 320px">
 	<FTabsContainer>
 		<FTab name="With tag" tag="div">
-			<p>Этот таб обёрнут в <code>&lt;div&gt;</code>.</p>
-			<p>Удобно когда нужен единый корневой элемент — например для <code>&lt;Transition&gt;</code>.</p>
+			<p>This tab is wrapped in a <code>&lt;div&gt;</code>.</p>
+			<p>Handy when a single root element is needed, for example for <code>&lt;Transition&gt;</code>.</p>
 		</FTab>
 		<FTab name="Without tag">
-			<p>Этот таб рендерится как фрагмент — без обёртки в DOM.</p>
+			<p>This tab is rendered as a fragment, without a wrapper in the DOM.</p>
 		</FTab>
 	</FTabsContainer>
 </div>`;

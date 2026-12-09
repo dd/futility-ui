@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { ref } from 'vue';
 
 import FButton from '@/FButton';
@@ -116,30 +117,34 @@ const SIZE_TEMP = `<div style="display:flex;gap:8px;flex-wrap:wrap;">
 </FModal>`;
 
 
-export const Sizes = {
-	parameters: {
-		docs: {
-			story: { inline: false, iframeHeight: 360 },
-			description: {
-				story: 'The `size` prop controls the panel size. Use one of the built-in presets, provide a custom size key for your own CSS, or pass an empty value to render without a size class. When omitted, it defaults to `md`.',
+export const Sizes = makeAppearanceStories(FMLayoutDefault, {
+	Sizes: {
+		content: () => ({
+			components: { FModal, FMLayoutDefault, FButton },
+			setup() {
+				const isOpen = ref(false);
+				const SIZES = [
+					['sm', '28rem'],
+					['md', '32rem'],
+					['lg', '48rem'],
+					['xl', '64rem'],
+					['full', '100%.'],
+				];
+				const activeSize = ref(SIZES[0]);
+				const open = (size) => { activeSize.value = size; isOpen.value = true; };
+				return { isOpen, activeSize, SIZES, SIZE_CHOICES, open };
+			},
+			template: SIZE_TEMP,
+		}),
+		story: {
+			parameters: {
+				docs: {
+					story: { inline: false, iframeHeight: 360 },
+					description: {
+						story: 'The `size` prop controls the panel size. Use one of the built-in presets, provide a custom size key for your own CSS, or pass an empty value to render without a size class. When omitted, it defaults to `md`.',
+					},
+				},
 			},
 		},
 	},
-	render: () => ({
-		components: { FModal, FMLayoutDefault, FButton },
-		setup() {
-			const isOpen = ref(false);
-			const SIZES = [
-				['sm', '28rem'],
-				['md', '32rem'],
-				['lg', '48rem'],
-				['xl', '64rem'],
-				['full', '100%.'],
-			];
-			const activeSize = ref(SIZES[0]);
-			const open = (size) => { activeSize.value = size; isOpen.value = true; };
-			return { isOpen, activeSize, SIZES, SIZE_CHOICES, open };
-		},
-		template: SIZE_TEMP,
-	}),
-};
+}).Sizes;

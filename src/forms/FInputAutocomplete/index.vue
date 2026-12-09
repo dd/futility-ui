@@ -1,490 +1,172 @@
 <template>
 	<div
-		ref="fInputWidget"
+		ref="root"
 		:class="[
-			attrs.class,
-			'fui-input-autocomplete',
-			`fui-iauto-size-${size}`,
-			{
-				'has-error': error,
-				'has-value': model,
-			},
+			'fui-input', 'fui-input-text', 'fui-input-autocomplete', `fui-input-size-${size}`, attrs.class,
+			{ 'has-error': error, 'has-slot_end': canClear },
 		]"
+		:style="attrs.style"
 	>
 		<input
-			v-model="filterValue"
-			ref="filterInputRef"
-			:id="filterInputID"
-			type="text"
-			class="fui-iauto-query_input"
-			:disabled="disabled"
-			role="searchbox"
-			:aria-expanded="showOptions.toString()"
-			aria-haspopup="listbox"
-			:aria-controls="`listbox-${filterInputID}`"
-			:aria-activedescendant="highlightedOptionValue"
-			:placeholder="placeholderFilter"
-			@focus="openDropDown"
-			@keydown="handleKeydown"
-			@blur="handleBlur"
-		>
-		<div class="fui-iauto-label" >
-			<label
-				class="fui-iauto-label_text"
-				:for="filterInputID"
-			>
-				{{ (currentOption && currentOption.label) || model || placeholderLabel }}
-			</label>
-			<button
-				v-if="model && !required"
-				type="button"
-				class="fui-iauto-label_remove"
-				:aria-label="resolvedTexts.clearButtonAriaLabel"
-				:title="resolvedTexts.clearButtonTitle"
-				:disabled="disabled"
-				@click.stop="clearSelect"
-			>
-				<FIcon name="close" />
-			</button>
-		</div>
-
-		<FDropdown
-			v-model:open="showOptions"
-			:id="`listbox-${filterInputID}`"
-			open-on="manual"
-			appearance="select"
-			:disabled="disabled"
-			match-trigger-width
-			:class="[
-				'fui-iauto-dropdown',
-				{ 'fui-iauto-options_loading': loadingPage == 1 },
-				dropdownClass,
-			]"
-			role="listbox"
-			tabindex="-1"
-			:triggerRef="fInputWidget"
-			@mousedown.prevent
-			@scroll="handleScroll"
-		>
-			<button
-				v-for="(option, index) in optionList"
-				:key="option.value"
-
-				:id="`option-${option.value}`"
-				ref="optionListRefs"
-				type="button"
-				role="option"
-				tabindex="-1"
-				:class="[
-					'fui-dropdown-select_option',
-					{
-						'is-current': option.value === model,
-						'is-active': index === highlightedIndex,
-					},
-				]"
-				:disabled="option.disabled || false"
-				:aria-disabled="option.disabled ? 'true' : undefined"
-				:aria-selected="option.value === model"
-				@click="selectOption(option)"
-			>
-				<slot
-					name="option-label"
-					:option="option"
-					:value="model"
-				>
-					{{ option.label }}
-				</slot>
-			</button>
-			<div v-if="loadingPage || nextPage" class="fui-iauto-option-loader" ref="loader" ><FLoader /></div>
-			<div
-				v-else-if="!(optionList && optionList.length)"
-				class="fui-iauto-option-empty"
-				role="status"
-			>{{ resolvedTexts.noOptions }}</div>
-		</FDropdown>
-
-		<input
+			ref="input"
 			v-model="model"
 			v-bind="inputAttrs"
-			:required="required"
+			:id="inputId"
+			type="text"
+			class="fui-input-input"
+			role="combobox"
+			:autocomplete="attrs.autocomplete ?? 'off'"
 			:disabled="disabled"
-			type="hidden"
-			class="fui-iauto-input"
+			:readonly="readonly"
+			:required="required"
+			:name="name"
+			:form="form"
+			:placeholder="placeholder"
+			:aria-expanded="panelOpen"
+			:aria-controls="panelOpen ? listboxId : undefined"
+			:aria-activedescendant="panelOpen && highlightedIndex >= 0 ? optionId(highlightedIndex) : undefined"
+			:aria-invalid="error || undefined"
+			aria-autocomplete="list"
+			@focus="show"
+			@click="show"
+			@input="showOnInput"
+			@blur="close"
+			@keydown="onInputKeydown"
 		>
+		<ClearButton
+			v-if="canClear"
+			:aria-label="texts.clearButtonAriaLabel ?? DEFAULT_TEXTS.clearButtonAriaLabel"
+			:title="texts.clearButtonTitle ?? DEFAULT_TEXTS.clearButtonTitle"
+			@mousedown.prevent
+		/>
+
+		<FSelectDropdown
+			v-if="root"
+			:open="panelOpen"
+			:trigger-ref="root"
+			:listbox-id="listboxId"
+			:get-option-id="(_, index) => optionId(index)"
+			:class="dropdownClass"
+			:teleport-to="teleportTo"
+			:listbox-label="attrs['aria-label']"
+			:listbox-labelled-by="attrs['aria-labelledby'] || (attrs['aria-label'] ? undefined : inputId)"
+			open-on="manual"
+			:option-list="options"
+			:highlighted-index="highlightedIndex"
+			:loading="loadingPage === 1"
+			:loading-text="texts.loading ?? 'Loading…'"
+			:hide-empty="!!requestError"
+			:empty-text="texts.noOptions ?? 'No suggestions'"
+			@update:open="value => { if (!value) close(); }"
+			@select="choose"
+			@pointer-interaction="reset"
+			@mousedown.prevent
+			@scroll.passive="onScroll"
+		>
+			<template v-if="$slots['option-label']" #option="slotProps">
+				<slot name="option-label" v-bind="slotProps" :value="model" />
+			</template>
+			<template #after-options>
+				<FOptionLoadStatus :error="!!requestError" :has-options="!!flatOptions.length" :has-next="hasNext"
+					:loading="loadingPage != null" :texts="texts" @retry="retry" @load-more="loadNext" />
+			</template>
+		</FSelectDropdown>
 	</div>
 </template>
 
+<script setup>
+import { computed, provide, ref, useAttrs, useId, watch } from 'vue';
+import ClearButton from '@/forms/FInput/ClearButton.vue';
+import FOptionLoadStatus from '@/select-kit/FOptionLoadStatus.vue';
+import FSelectDropdown from '@/select-kit/FSelectDropdown.vue';
+import { defaultIsOptionDisabled, flattenOptionList, getOptionText, mergeOptionPages } from '@/select-kit/optionList.js';
+import { useOptionSource } from '@/select-kit/useOptionSource.js';
+import { useSearchListbox } from '@/select-kit/useSearchListbox.js';
+import { useSelectForm } from '@/select-kit/useSelectForm.js';
+import { DEFAULT_TEXTS, SIZE_CHOICES } from './constants.js';
 
-<script setup >
-import { computed, ref, useAttrs, useId, watch, nextTick } from 'vue';
-import FLoader from '@/FLoader';
-import FIcon from '@/FIcon';
-import FDropdown from '@/FDropdown';
+defineOptions({ name: 'FInputAutocomplete', inheritAttrs: false });
 
-import { DEFAULT_TEXTS } from './constants';
-
-
-defineOptions({
-	name: 'FInputAutocomplete',
-	inheritAttrs: false,
-});
-/**
- * The currently selected value (`v-model`).
- * Changing this externally triggers `requestCurrentHandler` to resolve the matching label.
- */
-const model = defineModel({
-	type: [ Number, String, Boolean ],
-});
-
-/**
- * The current search query typed in the filter input (`v-model:query`).
- * Can be bound externally to read or pre-fill the search string.
- */
-const filterValue = defineModel('query', {
-	type: String,
-});
+/** The text in the input, including text entered without choosing a suggestion. */
+const model = defineModel({ type: String, default: '' });
 const props = defineProps({
-	/**
-	 * Called whenever the query changes or the handler itself is replaced.
-	 * Receives `(query, page, { signal })` and must return a Promise resolving to:
-	 *
-	 * ```ts
-	 * {
-	 *   options: { value, label, disabled? }[],
-	 *   hasNext: boolean,
-	 * }
-	 * ```
-	 *
-	 * Return `null` to suppress the dropdown entirely.
-	 * The `signal` is an `AbortSignal` - pass it to `fetch` to cancel the request when a newer one arrives.
-	 * When the handler prop itself changes, options are re-fetched automatically.
-	 */
-	requestHandler: {
-		type: Function,
-		required: true,
-	},
-
-	/**
-	 * Called when a value is set externally (on mount or via `v-model`) to resolve its display label.
-	 * Receives the current value and must return a Promise resolving to the matching option `{ value, label }`.
-	 * Until the promise resolves, the raw value is shown as a fallback label.
-	 */
-	requestCurrentHandler: Function,
-
-	/** Controls the height of the input. */
-	size: {
-		type: String,
-		default: 'm',
-		// validator: (type) => ['small', 'regular', 'large'].includes(type),
-	},
-
-	/**
-	 * When `true`, the clear button is hidden and re-clicking the selected option does not deselect it.
-	 * Also skips the selected option during keyboard navigation.
-	 */
-	required: Boolean,
-
-	/** Disables the input and the clear button. */
+	/** Loads suggestions for (text, page, { signal }). */
+	requestHandler: { type: Function, required: true },
+	/** Text inserted when a suggestion is chosen. Defaults to its label. */
+	getSuggestionText: { type: Function, default: getOptionText },
+	id: String,
+	name: String,
+	form: String,
+	placeholder: String,
+	size: { type: String, default: 'm', validator: value => SIZE_CHOICES.includes(value) },
 	disabled: Boolean,
-
-	/** Applies the error visual state to the input border. */
+	readonly: Boolean,
+	required: Boolean,
 	error: Boolean,
-
-	/**
-	 * ID attribute for the search input.
-	 * Automatically generated via `useId()` if not provided.
-	 * Use when you need to associate an external `<label>` with the input.
-	 */
-	filterInputID: {
-		type: String,
-		default: () => { return useId(); },
-	},
-
-	/** Text shown in the label area when no value is selected. */
-	placeholderLabel: String,
-
-	/** Placeholder text for the search input inside the label area. */
-	placeholderFilter: String,
-
-	/**
-	 * Overrides for UI text labels - useful for localisation.
-	 *
-	 * - `noOptions` - message shown when the options list is empty
-	 * - `clearButtonAriaLabel` - accessible label for the clear button
-	 * - `clearButtonTitle` - tooltip text for the clear button
-	 */
-	texts: {
-		type: Object,
-		default: () => ({}),
-	},
-
-	/**
-	 * Extra class(es) applied to the dropdown panel. Accepts any value valid for Vue's `:class`
-	 * binding.
-	 */
-	dropdownClass: {
-		type: [ String, Array, Object ],
-		default: null,
-	},
+	clearable: { type: Boolean, default: true },
+	texts: { type: Object, default: () => ({}) },
+	dropdownClass: [String, Array, Object],
+	teleportTo: { type: [String, Object], default: 'body' },
 });
+const emit = defineEmits(['select']);
 const attrs = useAttrs();
-
-
-const resolvedTexts = computed(() => ({
-	...DEFAULT_TEXTS,
-	...props.texts,
-}));
-
-
-/**
- * Any attributes for input - id, name, etc.
- */
+const uid = useId();
+const root = ref(null);
+const input = ref(null);
+const open = ref(false);
+const inputId = computed(() => props.id ?? `fui-autocomplete-${uid}`);
+const listboxId = `fui-autocomplete-list-${uid}`;
+const optionId = index => `${listboxId}-option-${index}`;
 const inputAttrs = computed(() => {
-	const { class: __omit, ..._attrs } = attrs; // eslint-disable-line no-unused-vars
-
-	return _attrs;
+	const { class: _class, style: _style, ...rest } = attrs;
+	return rest;
 });
+const editable = computed(() => !props.disabled && !props.readonly);
+const canClear = computed(() => props.clearable && editable.value && !!model.value);
 
-
-const clearSelect = () => {
-	model.value = null;
-	currentOption.value = null;
-};
-
-
-// Request options //////////////////////////////
-const loadingPage = ref();
-let nextPage;
-let abortController = null;
-const requestOptions = (query, page=1) => {
-	if (page != 1 && !nextPage) {
-		return;
-	}
-
-	loadingPage.value = page;
-
-	if (abortController) abortController.abort();
-	abortController = new AbortController();
-	const _abortController = abortController;
-
-	props.requestHandler(query, page, { signal: abortController.signal })
-		.then((result) => {
-			if (result?.options) {
-				if (page == 1) {
-					optionList.value = result.options;
-					highlightedIndex.value = -1;
-				} else {
-					optionList.value = [ ...optionList.value, ...result.options ];
-				}
-				nextPage = result.hasNext ? page + 1 : null;
-			} else {
-				nextPage = null
-			}
-			abortController = null;
-			loadingPage.value = null;
-		})
-		.catch(() => {
-			if (!_abortController.signal.aborted) {
-				abortController = null;
-				loadingPage.value = null;
-			}
-		})
-	;
-};
-watch(filterValue, (newValue) => {
-	requestOptions(newValue);
-	if (filterInputRef.value === document.activeElement && !showOptions.value) {
-		showOptions.value = true;
-	}
+const { options, loadingPage, hasNext, suppressed, error: requestError, loadNext, retry } = useOptionSource({
+	query: () => model.value ?? '',
+	handler: () => props.requestHandler,
+	enabled: () => open.value && editable.value,
+	mergeOptions: (previous, page) => mergeOptionPages(previous, page, Object.is),
 });
-watch(() => props.requestHandler, () => { requestOptions(filterValue.value); });
-requestOptions(filterValue.value);
-
-
-// Options //////////////////////////////////////
-const optionList = ref([]);
-const optionListRefs = ref([]);
-
-
-// Current option ///////////////////////////////
-const currentOption = ref();
-const fillCurrentOption = () => {
-	if (model.value === currentOption.value?.value) {
-		return ;
-	}
-
-	if (!model.value) {
-		currentOption.value = null;
-		return ;
-	}
-
-	currentOption.value = {
-		value: model.value,
-		label: model.value,
-	};
-
-	if (props.requestCurrentHandler) {
-		props.requestCurrentHandler(model.value)
-			.then((response) => {
-				currentOption.value = response;
-			})
-		;
-	} else {
-		throw new Error(
-			'Widget requires the `requestCurrentHandler` to be specified for full functionality.',
-		);
-	}
+const flatOptions = computed(() => flattenOptionList(options.value));
+const panelOpen = computed(() => open.value && editable.value && !suppressed.value);
+const show = () => { if (editable.value) open.value = true; };
+const close = () => { open.value = false; };
+const showOnInput = (event) => {
+	if (!event.target.composing) show();
 };
-watch(model, fillCurrentOption);
-if (model.value && model.value !== currentOption.value?.value) { fillCurrentOption(); }
+const focus = () => input.value?.focus();
 
-const emit = defineEmits([ 'update:option' ]);
-watch(currentOption, (newValue) => {
-	emit('update:option', newValue);
+const choose = (option) => {
+	if (!editable.value || defaultIsOptionDisabled(option)) return;
+	close();
+	model.value = String(props.getSuggestionText(option) ?? '');
+	emit('select', option);
+};
+
+const clear = () => {
+	if (!editable.value) return;
+	close();
+	model.value = '';
+	focus();
+};
+provide('clearValue', clear);
+const { highlightedIndex, reset, onKeydown, onScroll } = useSearchListbox({
+	options: flatOptions, open, panelOpen, show, close, choose, hasNext, error: requestError,
+	loadNext, retry, submitOnEnter: true,
 });
-
-/**
- * Handles selecting a new option.
- */
-const selectOption = (newValue) => {
-	if (model.value != newValue.value) {
-		currentOption.value = newValue;
-		model.value = newValue.value;
-	} else if (!props.required) {
-		model.value = null;
-		currentOption.value = null;
-	} else {
-		return;
-	}
-	closeDropDown();
-	filterInputRef.value?.blur();
+const onInputKeydown = (event) => {
+	if (editable.value) onKeydown(event);
 };
+watch([model, open], reset, { flush: 'sync' });
+watch(editable, value => { if (!value) close(); });
 
-// Scroll
-const loader = ref();
-const handleScroll = (event) => {
-	let scrolled = event.target.scrollTop + event.target.clientHeight;
-	if (loader.value) {
-		scrolled = scrolled + loader.value.clientHeight;
-	}
-	if (scrolled >= event.target.scrollHeight && nextPage && !loadingPage.value) {
-		requestOptions(filterValue.value, nextPage);
-	}
-}
-
-// Dropdown
-const fInputWidget = ref();
-const filterInputRef = ref();
-const showOptions = ref(false);
-
-const openDropDown = () => {
-	showOptions.value = true;
-};
-
-const closeDropDown = () => {
-	showOptions.value = false;
-	highlightedIndex.value = -1;
-};
-
-const handleBlur = () => {
-	setTimeout(() => closeDropDown(), 0);
-};
-
-// Navigation through the options list
-const highlightedIndex = ref(-1);
-
-/**
- * Returns the correct next option index,
- * taking into account disabled options and the currently selected one
- * (in case the field is required).
- *
- * @todo If there are no enabled options at the end of the list, navigation won't reach the end
- *       and the next page won't be loaded. On overflow and wrap to the beginning,
- *       trigger loading of the next page
- */
-const _getHighlightedIndex = (index, shift) => {
-	if (!optionList.value || optionList.value.length == 0) {
-		return -1;
-	}
-
-	// check if there is at least one enabled option
-	// excluding current value when field is required
-	const hasEnabledOption = optionList.value.some(option =>
-		!option.disabled && !(props.required && option.value === model.value)
-	);
-	if (!hasEnabledOption) {
-		return -1;
-	}
-
-	const newIndex = (index + shift + optionList.value.length) % optionList.value.length;
-	const option = optionList.value[newIndex];
-	if (
-		option.disabled // disabled option
-		|| (props.required && option.value === model.value) // selected option when required
-	) {
-		// skip and move to the next option
-		return _getHighlightedIndex(index + shift, shift);
-	}
-	return newIndex;
-};
-
-/**
- * Keyboard handler:
- * Arrow Up/Down moves the highlight,
- * Enter selects the option
- */
-const handleKeydown = (event) => {
-	if (event.key === 'ArrowDown') {
-		event.preventDefault();
-		highlightedIndex.value = _getHighlightedIndex(highlightedIndex.value, 1);
-		if (highlightedIndex.value == -1) {
-			return ;
-		}
-		scrollToOption('center');
-
-	} else if (event.key === 'ArrowUp') {
-		event.preventDefault();
-		highlightedIndex.value = _getHighlightedIndex(highlightedIndex.value, -1);
-		if (highlightedIndex.value == -1) {
-			return ;
-		}
-		scrollToOption('center');
-
-	} else if (event.key === 'Enter') {
-		/** @todo Remove focus from the filter input to show the selected option,
-		 *        or keep the dropdown open (likely more relevant). */
-		event.preventDefault();
-		if (highlightedIndex.value >= 0) {
-			const option = optionList.value[highlightedIndex.value];
-			selectOption(option);
-		}
-	} else if (event.key === 'Escape') {
-		event.preventDefault();
-		closeDropDown();
-		filterInputRef.value?.blur();
-	}
-};
-
-/**
- * Value of the highlighted option.
- */
-const highlightedOptionValue = computed(() => {
-	if (highlightedIndex.value >= 0) {
-		return `option-${optionList.value[highlightedIndex.value].value}`;
-	}
-
-	return null;
+useSelectForm({
+	formSelect: input, formId: () => props.form, snapshot: () => model.value,
+	restore: value => { model.value = value; },
+	focus, close, useNativeValidation: () => true,
 });
-
-/**
- * Scroll to the highlighted option.
- */
-const scrollToOption = (block) => {
-	nextTick(() => {
-		optionListRefs.value[highlightedIndex.value].scrollIntoView({
-			block,
-			behavior: 'instant',
-		});
-	});
-};
+defineExpose({ focus, clear, close });
 </script>

@@ -1,3 +1,5 @@
+import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -128,7 +130,7 @@ const TYPES_DESCRIPTION = `The \`type\` prop defines the input’s behavior, val
 \`\`\``;
 
 
-const TYPES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
+const TYPES_TEMPLATE = `<PreviewTable><tbody>
 	<tr v-for="type in ALL_ALLOWED_TYPES" :key="type" >
 		<td class="sbfui-pt-label" >{{ type }}</td>
 		<td>
@@ -138,7 +140,7 @@ const TYPES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
 			</FInput>
 		</td>
 	</tr>
-</tbody></table>`;
+</tbody></PreviewTable>`;
 
 
 export const Types = {
@@ -152,7 +154,7 @@ export const Types = {
 		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
 		return {
 			name: 'FInputTypesStory',
-			components: { FInput },
+			components: { FInput, PreviewTable },
 			setup() {
 				const newArgs = computed(() => {
 					const result = { ...args };
@@ -177,152 +179,32 @@ export const Types = {
 };
 
 
-const STATES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
-	<tr>
-		<td></td>
-		<td style="text-align:center;" class="sbfui-pt-label" >default</td>
-		<td style="text-align:center;" class="sbfui-pt-label" >error</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >default</td>
-		<td>
-			<FInput
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-		<td>
-			<FInput
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >with&nbsp;value</td>
-		<td>
-			<FInput
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-		<td>
-			<FInput
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >disabled</td>
-		<td>
-			<FInput
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-				disabled
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-		<td>
-			<FInput
-				v-model="modelValue1"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-				disabled
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >disabled<br />+&nbsp;value</td>
-		<td>
-			<FInput
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-				disabled
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-		<td>
-			<FInput
-				v-model="modelValue2"
-				v-bind="args"
-				placeholder="Placeholder"
-				error
-				disabled
-			>
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-	</tr>
-</tbody></table>`;
-
-
-export const States = {
-	argTypes: {
-		modelValue: { control: { type: null }},
-		disabled: { control: { type: null }},
-		error: { control: { type: null }},
-		type: { control: { type: null }},
-	},
-	render: (args, { argTypes }) => {
-		const [ , updateArgs ] = useArgs();
-		return {
-			name: 'FInputStatesStory',
-			props: Object.keys(argTypes),
-			components: { FInput },
-			setup() {
-				const {
-					modelValue,
-					'update:modelValue': _a,
-					'disabled': _b,
-					'error': _c,
-					'start': _d,
-					'end': _e,
-					...filteredArgs
-				} = args;  // eslint-disable-line no-unused-vars
-				const modelValue1 = ref();
-				const modelValue2 = ref('Brown fox');
-				return { args: filteredArgs, modelValue1, modelValue2 };
+export const States = makeAppearanceStories(FInput, {
+	States: {
+		...fieldStates({
+			empty: () => undefined,
+			filled: () => 'Brown fox',
+			readonly: true,
+			shareValues: true,
+			props: { placeholder: 'Placeholder' },
+		}),
+		model: 'modelValue',
+		omit: ['disabled', 'error', 'readonly', 'start', 'end'],
+		story: {
+			parameters: {
+				docs: { description: { story: 'The read-only field stays focusable and its text can be selected. The disabled field cannot receive focus.' } },
 			},
-			template: STATES_TEMPLATE,
-		};
+			argTypes: {
+				modelValue: { control: { type: null } },
+				disabled: { control: { type: null } },
+				error: { control: { type: null } },
+				readonly: { control: false },
+				type: { control: { type: null } },
+			},
+			args: { type: 'text', modelValue: '<value>', disabled: '<disabled>', error: '<error>' },
+		},
 	},
-	args: {
-		type: 'text',
-		modelValue: '<value>',
-		disabled: '<disabled>',
-		error: '<error>',
-	},
-};
+}).States;
 
 
 const SIZES_DESCRIPTION = `The \`size\` prop defines the input height and padding:
@@ -336,55 +218,21 @@ In that case, the input automatically receives the class \`fui-input-size-<size>
 which you can use to apply your own styles.
 `;
 
-const SIZES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
-	<tr v-for="size, i in SIZE_CHOICES" :key="size[0]" >
-		<td class="sbfui-pt-label" >{{ LABELS[i] }}</td>
-		<td class="sbfui-pt-label" >{{ size }}</td>
-		<td>
-			<FInput v-bind="args" :size="size" placeholder="Placeholder" >
-				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-			</FInput>
-		</td>
-	</tr>
-</tbody></table>`;
+const SIZE_HEIGHTS = ['37px', '42px', '52px'];
 
-
-export const Sizes = {
-	parameters: {
-		docs: {
-			description: { story: SIZES_DESCRIPTION },
+export const Sizes = makeAppearanceStories(FInput, {
+	Sizes: {
+		sizes: SIZE_CHOICES.map((size, index) => ({ size, height: SIZE_HEIGHTS[index], props: { placeholder: 'Placeholder' } })),
+		model: 'modelValue',
+		linkModel: true,
+		omit: ['start', 'end'],
+		story: {
+			parameters: { docs: { description: { story: SIZES_DESCRIPTION } } },
+			argTypes: { size: { control: { type: null } } },
+			args: { size: '<size>' },
 		},
 	},
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FInputSizesStory',
-			components: { FInput },
-			setup() {
-				const LABELS = [ '37px', '42px', '52px' ];
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result['size'];
-					delete result['start'];
-					delete result['end'];
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
-				return { args: newArgs, LABELS, SIZE_CHOICES };
-			},
-			template: SIZES_TEMPLATE,
-		};
-	},
-	argTypes: {
-		size: { control: { type: null }},
-	},
-	args: {
-		size: '<size>',
-	},
-};
+}).Sizes;
 
 
 const SLOTS_DESCRIPTION = `The component provides two slots, \`start\` and \`end\`, which can be
@@ -526,79 +374,62 @@ export const AttributesPassthrough = {
 };
 
 
-const SCHEME_TEMPLATE = `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FInput v-bind="args" placeholder="Placeholder" >
-						<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-						<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-					</FInput>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FInput v-bind="args" disabled placeholder="Placeholder" >
-						<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-						<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-					</FInput>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FInput v-bind="args" placeholder="Placeholder" >
-						<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-						<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-					</FInput>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FInput v-bind="args" disabled placeholder="Placeholder" >
-						<template v-if="args.start" v-slot:start >{{ args.start }}</template>
-						<template v-if="args.end" v-slot:end >{{ args.end }}</template>
-					</FInput>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`;
+const SCHEME_TEMPLATE = `
+<PreviewTable><tbody>
+	<tr>
+		<td>
+			<FInput v-bind="args" placeholder="Placeholder" >
+				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
+				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
+			</FInput>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<FInput v-bind="args" disabled placeholder="Placeholder" >
+				<template v-if="args.start" v-slot:start >{{ args.start }}</template>
+				<template v-if="args.end" v-slot:end >{{ args.end }}</template>
+			</FInput>
+		</td>
+	</tr>
+</tbody></PreviewTable>
+`;
 
 
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FInputSchemeStory',
-			components: { FInput },
-			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result['disabled'];
-					delete result['start'];
-					delete result['end'];
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
+	...makeAppearanceStories(FInput, {
+		Scheme: {
+			content: (args) => {
+				const [ , updateArgs ] = useArgs();
+				const modelValueArg = makeUpdateArg('modelValue', updateArgs);
+				return {
+					name: 'FInputSchemeStory',
+					components: { FInput },
+					setup() {
+						const newArgs = computed(() => {
+							const result = { ...args };
+							delete result['disabled'];
+							delete result['start'];
+							delete result['end'];
+							delete result[modelValueArg[1]];
+							result[modelValueArg[0]] = modelValueArg[2];
+							return result;
+						});
 
-				return { args: newArgs };
+						return { args: newArgs };
+					},
+					template: SCHEME_TEMPLATE,
+				};
 			},
-			template: SCHEME_TEMPLATE,
-		};
-	},
-	argTypes: {
-		disabled: { control: { type: null }},
-	},
-	args: {
-		disabled: '<disabled>',
-	},
+			story: {
+				argTypes: {
+					disabled: { control: { type: null }},
+				},
+				args: {
+					disabled: '<disabled>',
+				},
+			},
+		},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };
