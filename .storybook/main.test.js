@@ -55,10 +55,19 @@ test('Storybook sorts the standard appearance stories last within each component
 	const preview = await readFile(new URL('./preview.jsx', import.meta.url), 'utf8');
 	const compare = getStorySortParameter(preview);
 	const title = 'Forms/Select/FSelect';
-	const names = ['Docs', 'Default', 'Scheme (Light/Dark)', 'Sizes', 'States', 'Grouped', 'Placeholder'];
+	const names = ['Default', 'Scheme (Light/Dark)', 'Sizes', 'States', 'Grouped', 'Docs', 'Placeholder'];
 	const entries = names.map(name => ({ name, title, type: name === 'Docs' ? 'docs' : 'story' }));
 	assert.deepEqual(entries.sort(compare).map(entry => entry.name), [
-		'Docs', 'Default', 'Grouped', 'Placeholder', 'Sizes', 'States', 'Scheme (Light/Dark)',
+		'Docs', 'Default', 'Grouped', 'Placeholder', 'States', 'Sizes', 'Scheme (Light/Dark)',
 	]);
 	assert.ok(compare({ title }, { title: 'Forms/Select/FMultiSelect' }) < 0);
+});
+
+// Components only need to provide the appearance examples relevant to them.
+test('Storybook sorts appearance stories when a component has no Sizes story', async () => {
+	const preview = await readFile(new URL('./preview.jsx', import.meta.url), 'utf8');
+	const compare = getStorySortParameter(preview);
+	const names = ['Scheme (Light/Dark)', 'Default', 'States'];
+	const entries = names.map(name => ({ name, title: 'Forms/FSwitch', type: 'story' }));
+	assert.deepEqual(entries.sort(compare).map(entry => entry.name), ['Default', 'States', 'Scheme (Light/Dark)']);
 });

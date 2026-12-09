@@ -120,7 +120,10 @@ export const States = makeAppearanceStories(FRadioButton, {
 		],
 		model: 'modelValue',
 		omit: ['name'],
-		story: { parameters: { controls: { exclude: ['modelValue', 'disabled'] } } },
+		story: { parameters: {
+			controls: { exclude: ['modelValue', 'disabled'] },
+			docs: { description: { story: 'Compare selected and unselected radio buttons. Use the group example to switch between options.' } },
+		} },
 	},
 }).States;
 

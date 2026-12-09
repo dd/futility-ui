@@ -112,7 +112,10 @@ export const States = makeAppearanceStories(FCheckbox, {
 			{ label: 'Disabled', props: { disabled: true } },
 		],
 		model: 'modelValue',
-		story: { parameters: { controls: { exclude: ['modelValue', 'disabled'] } } },
+		story: { parameters: {
+			controls: { exclude: ['modelValue', 'disabled'] },
+			docs: { description: { story: 'Click the checkboxes under Enabled to toggle them. The matching examples under Disabled show both values without allowing changes.' } },
+		} },
 	},
 }).States;
 

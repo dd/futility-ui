@@ -168,7 +168,10 @@ export const States = makeAppearanceStories(FSwitch, {
 			{ label: 'Disabled', props: { disabled: true } },
 		],
 		model: 'modelValue',
-		story: { parameters: { controls: { exclude: ['modelValue', 'disabled', 'nullable'] } } },
+		story: { parameters: {
+			controls: { exclude: ['modelValue', 'disabled', 'nullable'] },
+			docs: { description: { story: 'Click an enabled switch to change its value. The nullable examples cycle through off, on and indeterminate.' } },
+		} },
 	},
 }).States;
 

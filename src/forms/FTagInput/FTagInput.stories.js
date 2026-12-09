@@ -221,6 +221,7 @@ const appearance = makeAppearanceStories(FTagInput, {
 			parameters: {
 				layout: 'padded',
 				controls: { exclude: ['modelValue', 'style', 'disabled', 'readonly', 'success', 'error'] },
+				docs: { description: { story: 'Сравните обычное поле с состояниями успеха и ошибки. В строке Read only поле доступно для фокуса, а теги нельзя изменить. Отключённое поле пропускается при переходе по Tab.' } },
 			},
 		},
 	},
