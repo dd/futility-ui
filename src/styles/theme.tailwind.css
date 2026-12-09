@@ -10,6 +10,7 @@
 	--color-primary-800: var(--fui-color-blue-800);
 	--color-primary-900: var(--fui-color-blue-900);
 	--color-primary-950: var(--fui-color-blue-950);
+	--color-primary-vivid: #005bff;
 
 	/* Text color */
 	--color-text: light-dark(
@@ -33,6 +34,10 @@
 	--color-focus: light-dark(
 		var(--fui-color-primary-200),
 		var(--fui-color-primary-900)
+	);
+	--color-focus-alter: light-dark(
+		var(--fui-color-primary-200),
+		var(--fui-color-primary-vivid)
 	);
 	--color-focus-error: light-dark(
 		var(--fui-color-red-200),
