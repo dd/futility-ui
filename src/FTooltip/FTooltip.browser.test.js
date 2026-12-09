@@ -1,59 +1,13 @@
 import assert from 'node:assert/strict';
-import { after, before, test } from 'node:test';
-import { chromium } from 'playwright';
-import { createServer } from 'vite';
-import vue from '@vitejs/plugin-vue';
+import { test } from 'node:test';
+import { createBrowserFixture } from '../../scripts/browserFixture.js';
 
-let server;
-let browser;
-before(async () => {
-	server = await createServer({
-		configFile: false,
-		logLevel: 'error',
-		resolve: { extensions: ['.js', '.vue', '.json'] },
-		plugins: [vue(), {
-			name: 'tooltip-test-fixture',
-			resolveId: id => id === '/tooltip-fixture.js' ? '\0tooltip-fixture' : undefined,
-			load: id => id === '\0tooltip-fixture' ? `
-				import { createApp, h, nextTick, ref } from 'vue';
-				import FTooltip from '/src/FTooltip/index.vue';
-				const open = ref(true);
-				const replacement = ref(false);
-				const app = createApp({
-					render: () => h(FTooltip, { open: open.value, openOn: 'manual', text: 'Tooltip' }, {
-						default: () => h('button', {
-							key: replacement.value,
-							'aria-describedby': replacement.value ? 'details' : 'help  details',
-						}, replacement.value ? 'Replacement' : 'Trigger'),
-					}),
-				});
-				window.mountTooltip = () => app.mount('#app');
-				window.replaceTrigger = () => { replacement.value = true; return nextTick(); };
-				window.closeTooltip = () => { open.value = false; return nextTick(); };
-				window.unmountTooltip = () => app.unmount();
-			` : undefined,
-			configureServer({ middlewares }) {
-				middlewares.use('/tooltip-test', (_, response) => {
-					response.setHeader('Content-Type', 'text/html');
-					response.end('<p id="help">Help</p><p id="details">Details</p><div id="app"></div><script type="module" src="/tooltip-fixture.js"></script>');
-				});
-			},
-		}],
-		server: { host: '127.0.0.1', port: 0 },
-	});
-	await server.listen();
-	browser = await chromium.launch({ channel: 'chrome', headless: true });
-});
-after(async () => {
-	await browser?.close();
-	await server?.close();
+const browserFixture = createBrowserFixture('/src/FTooltip/FTooltip.browser.fixture.js', 'mountTooltip', {
+	markup: '<p id="help">Help</p><p id="details">Details</p><div id="app"></div>',
 });
 
 async function fixture(t) {
-	const page = await browser.newPage();
-	t.after(() => page.close());
-	await page.goto(new URL('/tooltip-test', server.resolvedUrls.local[0]).href);
-	await page.waitForFunction(() => window.mountTooltip);
+	const page = await browserFixture(t);
 	await page.evaluate(() => { window.mountTooltip(); });
 	const tooltipId = await page.getByRole('tooltip').getAttribute('id');
 	await page.waitForFunction(id => document.querySelector('button')?.getAttribute('aria-describedby')?.endsWith(id), tooltipId);
