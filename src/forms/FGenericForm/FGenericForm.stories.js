@@ -1,4 +1,5 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewData from '@storybook-internals/PreviewData.vue';
 import { computed } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -63,7 +64,7 @@ const SIZES_DESCRIPTION = `The \`widgetSize\` prop is forwarded to each widget's
 corresponding size index. All built-in widgets support \`'s'\`, \`'m'\` (default), and \`'xl'\`.`;
 
 
-const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fgenericform-sizes" style="gap:64px;" >
+const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fgenericform-sizes" >
 	<div
 		v-for="size in SIZE_CHOICES"
 		:key="size"
@@ -141,26 +142,26 @@ const UTILITIES_TEMPLATE = `<div class="sbfui-fgenericform-utils" >
 		<FGenericForm v-bind="args" />
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >initialData</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(initialData, null, 2) }}</pre>
+			<PreviewData :value="initialData" />
 		</div>
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >modelValue (v-model)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(args.modelValue, null, 2) }}</pre>
+			<PreviewData :value="args.modelValue" />
 		</div>
 	</div>
 	<div>
 		<p class="sbfui-fgenericform-label" >Utils</p>
 		<div>
-			<p class="sbfui-fgf-utils-label-second" style="padding-top:0;" >getFormDefaults (defaults data)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(defaultData, null, 2) }}</pre>
+			<p class="sbfui-fgf-utils-label-second is-first" >getFormDefaults (defaults data)</p>
+			<PreviewData :value="defaultData" />
 		</div>
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >getDiff (vs initialData)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(diff, null, 2) }}</pre>
+			<PreviewData :value="diff" />
 		</div>
 		<div>
 			<p class="sbfui-fgf-utils-label-second" >getDataForQuery (vs defaults)</p>
-			<pre class="sbfui-pre" >{{ JSON.stringify(queryData, null, 2) }}</pre>
+			<PreviewData :value="queryData" />
 		</div>
 	</div>
 </div>`;
@@ -175,7 +176,7 @@ export const Utilities = {
 		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
 		return {
 			name: 'FGenericFormUtilitiesStory',
-			components: { FGenericForm },
+			components: { FGenericForm, PreviewData },
 			setup() {
 				const newArgs = computed(() => {
 					const result = { ...args };
@@ -225,12 +226,12 @@ and switches between \`two_columns\` and \`one_column\` at the \`autoLayoutBreak
 const LAYOUT_TEMPLATE = `<div class="sbfui-fgenericform-layouts" >
 	<div>
 		<p class="sbfui-fgenericform-label" >wide container (≥ 400px) → two_columns</p>
-		<FGenericForm v-bind="args" style="width:400px;" />
+		<FGenericForm v-bind="args" class="is-wide" />
 	</div>
 
 	<div>
 		<p class="sbfui-fgenericform-label" >narrow container (< 400px) → one_column</p>
-		<FGenericForm v-bind="args" style="width:260px;" />
+		<FGenericForm v-bind="args" class="is-narrow" />
 	</div>
 </div>`;
 
@@ -337,10 +338,11 @@ export const SelectWidgets = {
 	},
 	render: (args, context) => ({
 		...makeRenderer(['modelValue'])(args, context),
+		components: { FGenericForm, PreviewData },
 		template: `
 			<div>
 				<FGenericForm v-bind="args" />
-				<pre class="sbfui-pre">{{ JSON.stringify(args.modelValue, null, 2) }}</pre>
+				<PreviewData :value="args.modelValue" />
 			</div>
 		`,
 	}),

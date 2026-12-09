@@ -72,7 +72,7 @@ h1 {
 }
 
 
-/* Previews */
+/* Preview tables */
 .sbfui-preview-table {
 	td {
 		@apply fui:p-2;
@@ -95,6 +95,21 @@ h1 {
 	}
 }
 
+
+/* JSON previews */
+.sbfui-pre {
+	@apply fui:text-xs fui:font-mono;
+	background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
+	color: light-dark(var(--fui-color-gray-700), var(--fui-color-gray-300));
+	padding: 10px 12px;
+	border-radius: 6px;
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+
+/* Preview layouts and labels */
 .sbfui-preview-flex-x {
 	display: flex;
 	flex-direction: row;
@@ -114,8 +129,6 @@ h1 {
 	align-content: center;
 	@apply fui:gap-4;
 }
-/* End Of Previews */
-
 
 .sbfui-label {
 	@apply fui:font-sans;
@@ -125,17 +138,6 @@ h1 {
 	letter-spacing: 0.06em;
 	@apply fui:text-text;
 }
-
-.sbfui-pre {
-	@apply fui:text-xs fui:font-mono;
-	@apply fui:bg-gray-100 fui:dark:bg-gray-800;
-	@apply fui:text-gray-700 fui:dark:text-gray-300;
-	padding: 10px 12px;
-	border-radius: 6px;
-	margin: 0;
-	white-space: pre;
-}
-
 
 /* Stories *************************************/
 
@@ -303,10 +305,19 @@ h1 {
 	flex-direction: row;
 	align-items: flex-start;
 	@apply fui:gap-10;
+
+	.is-wide {
+		width: 400px;
+	}
+
+	.is-narrow {
+		width: 260px;
+	}
 }
 
 .sbfui-fgenericform-sizes {
 	align-items: flex-start;
+	gap: 64px;
 }
 
 .sbfui-fgenericform-utils {
@@ -324,12 +335,14 @@ h1 {
 		@apply fui:text-text;
 		@apply fui:pt-4;
 		@apply fui:pb-1;
+
+		&.is-first {
+			padding-top: 0;
+		}
 	}
 }
-/* End of FGenericForm */
 
-
-/* Custom Widget story */
+/* Custom widget preview */
 .sbfui-color-swatch {
 	margin-top: 12px;
 	padding: 10px 14px;
@@ -338,11 +351,7 @@ h1 {
 	@apply fui:text-sm;
 	font-weight: 500;
 }
-/* End of Custom Widget story */
-
-
-/* Multi-field range widget demo */
-/* End of Multi-field range widget demo */
+/* End of FGenericForm */
 
 
 /* FHeader */
