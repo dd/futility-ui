@@ -25,7 +25,7 @@ before(async () => {
 				import FInput from '/src/forms/FInput/index.vue';
 				import ClearButton from '/src/forms/FInput/ClearButton.vue';
 				import ShowPasswordButton from '/src/forms/FInput/ShowPasswordButton.vue';
-				window.mountInput = async (type, readonly) => {
+				window.mountInput = async (type, readonly, toggleMode = true) => {
 					const value = ref('sample value');
 					const locked = ref(readonly);
 					window.getValue = () => value.value;
@@ -38,7 +38,7 @@ before(async () => {
 							'onUpdate:modelValue': next => { value.value = next; },
 						}, { end: () => [
 							h(ClearButton),
-							...(type === 'password' ? [h(ShowPasswordButton, { toggleMode: true })] : []),
+							...(type === 'password' ? [h(ShowPasswordButton, { toggleMode })] : []),
 						] }),
 					});
 					app.mount('#app');
@@ -98,6 +98,45 @@ test('FInput can reveal a readonly password', async t => {
 	const page = await fixture(t);
 	await page.evaluate(() => window.mountInput('password', true));
 	await page.getByRole('button', { name: 'Show password', exact: true }).press('Enter');
+	await page.evaluate(() => window.dispatchEvent(new Event('blur')));
 	assert.equal(await page.locator('input').getAttribute('type'), 'text');
 	assert.equal(await page.evaluate(() => window.getValue()), 'sample value');
+});
+
+// Cancelling a touch ends a hold even without touchend.
+test('FInput hides a held password when a touch is cancelled', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountInput('password', false, false));
+	const button = page.getByRole('button', { name: 'Show password', exact: true });
+	const input = page.locator('input');
+	await button.dispatchEvent('touchstart');
+	assert.equal(await input.getAttribute('type'), 'text');
+	await page.evaluate(() => document.dispatchEvent(new Event('touchcancel')));
+	assert.equal(await input.getAttribute('type'), 'password');
+});
+
+// Moving focus within the page ends a keyboard hold before keyup.
+test('FInput hides a held password when the reveal button loses focus', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountInput('password', false, false));
+	const button = page.getByRole('button', { name: 'Show password', exact: true });
+	const input = page.locator('input');
+	await button.focus();
+	await page.keyboard.down('Space');
+	assert.equal(await input.getAttribute('type'), 'text');
+	await input.focus();
+	assert.equal(await input.getAttribute('type'), 'password');
+	await page.keyboard.up('Space');
+});
+
+// Losing window focus ends a mouse hold even without mouseup.
+test('FInput hides a held password when the window loses focus', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountInput('password', false, false));
+	const button = page.getByRole('button', { name: 'Show password', exact: true });
+	const input = page.locator('input');
+	await button.dispatchEvent('mousedown');
+	assert.equal(await input.getAttribute('type'), 'text');
+	await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+	assert.equal(await input.getAttribute('type'), 'password');
 });
