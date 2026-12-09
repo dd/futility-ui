@@ -39,6 +39,7 @@
 
 <script setup>
 import { ref, computed, watch, onUnmounted, useId } from 'vue';
+import { useMutationObserver } from '@vueuse/core';
 import {
 	useFloating,
 	flip,
@@ -161,8 +162,14 @@ const triggerWrapperRef = ref(null);
 const floatingRef = ref(null);
 const arrowRef = ref(null);
 
-// The actual trigger element (first child of the transparent wrapper)
-const triggerEl = computed(() => props.dirrectiveElement ?? triggerWrapperRef.value?.firstElementChild ?? null);
+// Slot updates can replace the trigger without replacing the wrapper.
+const slotTrigger = ref(null);
+const updateSlotTrigger = () => {
+	slotTrigger.value = triggerWrapperRef.value?.firstElementChild ?? null;
+};
+watch(triggerWrapperRef, updateSlotTrigger, { flush: 'post' });
+useMutationObserver(triggerWrapperRef, updateSlotTrigger, { childList: true });
+const triggerEl = computed(() => props.dirrectiveElement ?? slotTrigger.value);
 
 // Unique ID for aria-describedby
 const tooltipId = useId();
@@ -304,19 +311,26 @@ watch(
 );
 
 
-// aria-describedby - set on the reference element while tooltip is open
-watch(
-	isOpen,
-	(open) => {
-		const el = triggerEl.value;
-		if (!el) return;
+const getDescriptionIds = el => el.getAttribute('aria-describedby')?.match(/[^\t\n\f\r ]+/g) ?? [];
 
-		if (open) {
-			el.setAttribute('aria-describedby', tooltipId);
-		} else {
-			el.removeAttribute('aria-describedby');
-		}
-	}
+watch(
+	[isOpen, triggerEl],
+	([open, el], _, onCleanup) => {
+		if (!open || !el) return;
+
+		const ids = getDescriptionIds(el);
+		if (ids.includes(tooltipId)) return;
+		el.setAttribute('aria-describedby', [...ids, tooltipId].join(' '));
+
+		onCleanup(() => {
+			const current = getDescriptionIds(el);
+			if (!current.includes(tooltipId)) return;
+			const remaining = current.filter(id => id !== tooltipId);
+			if (remaining.length) el.setAttribute('aria-describedby', remaining.join(' '));
+			else el.removeAttribute('aria-describedby');
+		});
+	},
+	{ immediate: true, flush: 'post' },
 );
 
 onUnmounted(() => {
