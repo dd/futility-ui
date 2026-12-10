@@ -1,9 +1,16 @@
 <template>
 	<div
 		ref="root"
-		:class="['fui-tag-input', `fui-tag-input-size-${size}`, attrs.class, {
-			'has-error': error || message, 'has-success': success && !error && !message && !disabled, 'is-disabled': disabled,
-		}]"
+		:class="[
+			'fui-tag-input',
+			`fui-tag-input-size-${size}`,
+			attrs.class,
+			{
+				'has-error': error || message,
+				'has-success': success && !error && !message,
+				'is-disabled': disabled,
+			}
+		]"
 		:style="attrs.style"
 	>
 		<div class="fui-tag-input-control" @click.self="activateInput">
@@ -17,7 +24,7 @@
 					:icon-only="option.iconOnly === true"
 					:color="CHIP_COLORS.includes(option.color) ? option.color : chipColor"
 					:shape="CHIP_SHAPES.includes(option.shape) ? option.shape : chipShape"
-					:size="size === 'l' || size === 'xl' ? 'l' : 's'"
+					:size="size === 's' || size === 'm' ? 's' : 'l'"
 					:active="index === activeTagIndex"
 					:disabled="disabled"
 					:removable="editable"

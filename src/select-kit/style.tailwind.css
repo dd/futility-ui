@@ -1,8 +1,8 @@
 @theme {
-	--color-sk-placeholder: light-dark(var(--fui-color-gray-500), var(--fui-color-gray-400));
+	--color-sk-placeholder: light-dark(var(--fui-color-gray-500), var(--fui-color-gray-600));
 	--color-sk-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-sk-b: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-600));
-	--color-sk-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-700));
+	--color-sk-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
 
 	/* focus */
 	--color-sk-bf: var(--fui-color-primary-600);
@@ -10,8 +10,8 @@
 	/* disabled */
 	--color-sk-cd: light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
 	--color-sk-placeholder-disabled: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-600));
-	--color-sk-bd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
-	--color-sk-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
+	--color-sk-bd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-800));
+	--color-sk-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-900));
 
 	/* error */
 	--color-sk-ce: light-dark(var(--fui-color-red-700), var(--fui-color-red-500));

@@ -11,6 +11,7 @@
 	--color-primary-900: var(--fui-color-blue-900);
 	--color-primary-950: var(--fui-color-blue-950);
 	--color-primary-vivid: #005bff;
+	--color-red-muted: #893133;
 
 	/* Text color */
 	--color-text: light-dark(

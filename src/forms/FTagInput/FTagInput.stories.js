@@ -201,7 +201,7 @@ export const Validation = {
 };
 
 const SAMPLE_TAGS = ['Cicada', 'Firefly', 'Ladybug'];
-const SIZE_HEIGHTS = { s: '40px', m: '44px', l: '52px', xl: '56px' };
+const SIZE_HEIGHTS = { s: '36px', m: '42px', l: '48px', xl: '52px', '2xl': '56px' };
 
 const appearance = makeAppearanceStories(FTagInput, {
 	States: {

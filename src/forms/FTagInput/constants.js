@@ -1,4 +1,4 @@
-export const SIZE_CHOICES = Object.freeze(['s', 'm', 'l', 'xl']);
+export const SIZE_CHOICES = Object.freeze(['s', 'm', 'l', 'xl', '2xl']);
 export const CHIP_SIZES = Object.freeze(['s', 'l']);
 export const CHIP_SHAPES = Object.freeze(['auto', 'default', 'pill', 'compact']);
 
