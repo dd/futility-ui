@@ -279,10 +279,11 @@ test('tag input keeps its vertical spacing when chips wrap', async t => {
 	const single = await measure('500px');
 	const wrapped = await measure('180px');
 	assert.ok(wrapped.height > single.height);
-	assert.equal(single.top, 11);
-	assert.equal(single.bottom, 11);
-	assert.equal(single.left, 11);
-	assert.equal(single.right, 11);
+	// The default size m has 9px padding and a 1px border on each side.
+	assert.equal(single.top, 10);
+	assert.equal(single.bottom, 10);
+	assert.equal(single.left, 10);
+	assert.equal(single.right, 10);
 	assert.equal(wrapped.top, single.top);
 	assert.equal(wrapped.bottom, single.bottom);
 	assert.equal(wrapped.left, single.left);
