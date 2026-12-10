@@ -156,6 +156,7 @@ However, by enabling the \`nullable\` flag, you can make the switch three-state,
 
 export const States = makeAppearanceStories(FSwitch, {
 	States: {
+		table: { class: 'sbfui-choice-states' },
 		rows: [
 			{ label: 'Off', initial: () => false, props: { nullable: false } },
 			{ label: 'On', initial: () => true, props: { nullable: false } },
@@ -165,10 +166,14 @@ export const States = makeAppearanceStories(FSwitch, {
 		],
 		columns: [
 			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Read only', props: { readonly: true } },
 			{ label: 'Disabled', props: { disabled: true } },
 		],
 		model: 'modelValue',
-		story: { parameters: { controls: { exclude: ['modelValue', 'disabled', 'nullable'] } } },
+		story: { parameters: {
+			controls: { exclude: ['modelValue', 'readonly', 'disabled', 'nullable'] },
+			docs: { description: { story: 'Click an enabled switch to change its value. The nullable examples cycle through off, on and indeterminate.' } },
+		} },
 	},
 }).States;
 

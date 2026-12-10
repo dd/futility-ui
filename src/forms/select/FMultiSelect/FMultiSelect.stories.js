@@ -17,7 +17,7 @@ const OPTIONS = [
 	{ value: 'operations', label: 'Operations' },
 ];
 
-const SIZE_HEIGHTS = { s: '37px', m: '42px', xl: '52px' };
+const SIZE_HEIGHTS = { s: '36px', m: '42px', xl: '52px' };
 
 const GROUPED_OPTIONS = [
 	{

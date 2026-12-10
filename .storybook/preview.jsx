@@ -42,8 +42,8 @@ const preview = {
 		options: {
 			storySort: (a, b) => {
 				if (a.title === b.title) {
-					const appearanceStories = ['Sizes', 'States', 'Scheme (Light/Dark)'];
-					const rank = entry => entry.type === 'story' ? appearanceStories.indexOf(entry.name) : -1;
+					const appearanceStories = ['States', 'Sizes', 'Scheme (Light/Dark)'];
+					const rank = entry => entry.type === 'docs' ? -2 : appearanceStories.indexOf(entry.name);
 					return rank(a) - rank(b);
 				}
 
@@ -77,6 +77,9 @@ const preview = {
 					'Forms',
 					[
 						'*',
+						'FRadioButton',
+						'FCheckbox',
+						'FSwitch',
 						'Select',
 						[
 							'FSelect',

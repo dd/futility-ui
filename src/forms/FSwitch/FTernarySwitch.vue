@@ -5,13 +5,14 @@
 		:title="title"
 	>
 		<select
-			v-model="model"
+			v-model="formValue"
+			:inert="readonly"
 			class="fui-tsw-select"
 			tabindex="-1"
 			:disabled="disabled"
 			v-bind="inputAttrs"
 		>
-			<option :value="null" >---</option>
+			<option value="" >---</option>
 			<option :value="true" >True</option>
 			<option :value="false" >False</option>
 		</select>
@@ -23,6 +24,9 @@
 				'fui-value-true': model === true,
 				'fui-value-false': model === false,
 			}"
+			role="checkbox"
+			:aria-checked="model == null ? 'mixed' : model"
+			:aria-readonly="readonly || undefined"
 			:aria-label="ariaLabel"
 			:disabled="disabled"
 			@click="switchValue"
@@ -42,7 +46,14 @@ defineOptions({
 defineEmits([ 'update:modelValue' ]);
 const model = defineModel({ type: [ Boolean, null ]});
 
+const formValue = computed({
+	get: () => model.value ?? '',
+	set: value => { model.value = value === '' ? null : value; },
+});
+
 const props = defineProps({
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Disabled flag. */
 	disabled: Boolean,
 
@@ -60,7 +71,7 @@ const disabled = computed(() => props.disabled);
 
 /** Method to switch current value. */
 const switchValue = (e) => {
-	if (disabled.value) {
+	if (props.readonly || disabled.value) {
 		return ;
 	}
 

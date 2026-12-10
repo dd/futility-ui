@@ -36,7 +36,7 @@ Findings from the review of the Combo widgets and `FInputAutocomplete`. Items 1 
 ## Pending
 
 - [ ] Add `chipComponent` to `FTagInput`, following `FSelect`'s `optionComponent` pattern. Keep the current chip as the default and add a `click-to-remove` preset with a keyboard-accessible whole-chip button and no cross icon. Allow a custom Vue component to receive the tag data and state and emit `remove`. Keep model updates and focus restoration in `FTagInput`, prevent removal in `readonly` and `disabled`, and document both presets and a custom component in Storybook.
-- [ ] Add the `readonly` prop to `FSelect`, `FMultiSelect`, `FSelectCombo` and `FMultiSelectCombo`. Preserve focus and form submission while blocking changes to the value, including clearing. Add `Read only` examples to their `States` stories.
+- [x] Add the `readonly` prop to `FSelect`, `FMultiSelect`, `FSelectCombo` and `FMultiSelectCombo`. Preserve focus and form submission while blocking changes to the value, including clearing. Add `Read only` examples to their `States` stories.
 - [ ] Show in the `FMultiSelect` stories actions above and below the list through `before-options` and `after-options`, a custom label through `valueFormatter`, a custom counter text through `formatCount` and a replacement mark through `indicator`.
 - [ ] Make scrolling of the option list separate from the panel so that the actions in `before-options` and `after-options` stay visible.
 - [ ] Check whether a separate way to turn on the standard option indicator in a single select is needed.

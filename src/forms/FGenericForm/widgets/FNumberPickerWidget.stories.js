@@ -51,10 +51,14 @@ export default {
 export const Default = {};
 
 
-const STATES_DESCRIPTION = `The widget supports several visual and functional states:
-default, disabled, with min/max constraints, and with input editing disabled.`;
+const STATES_DESCRIPTION = `Compare the read-only field with the other field configurations. It stays focusable and keeps its submitted value.`;
 
 const STATES_META = [
+	{
+		type: 'number_picker',
+		label: 'Read only',
+		fields: [{ fieldName: 'read_only', default: 5, readonly: true }],
+	},
 	{
 		type: 'number_picker',
 		label: 'Default',

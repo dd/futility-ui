@@ -154,13 +154,14 @@ export const States = makeAppearanceStories(FNumberPicker, {
 		...fieldStates({
 			empty: () => 0,
 			filled: () => 42,
+			readonly: true,
 			extraRows: [{ label: 'Input disabled', initial: () => 7, props: { disableInput: true } }],
 		}),
 		model: 'modelValue',
 		inheritArgs: false,
 		story: {
 			parameters: {
-				docs: { description: { story: 'Input disabled blocks direct editing and keeps the step buttons available. Disabled turns off the entire control.' } },
+				docs: { description: { story: 'Read only also locks the step buttons. Input disabled blocks direct editing and keeps the step buttons available. Disabled turns off the entire control.' } },
 			},
 			argTypes: {
 				modelValue: { control: { type: null } },
@@ -181,7 +182,7 @@ const SIZES_DESCRIPTION = `The \`size\` prop defines the component height and pa
 \`\`\`
 `;
 
-const SIZE_HEIGHTS = ['20px', '28px', '34px', '37px', '42px', '52px'];
+const SIZE_HEIGHTS = ['20px', '28px', '34px', '36px', '42px', '52px'];
 
 export const Sizes = makeAppearanceStories(FNumberPicker, {
 	Sizes: {

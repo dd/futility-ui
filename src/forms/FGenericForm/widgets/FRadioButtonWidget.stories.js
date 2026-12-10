@@ -53,6 +53,12 @@ export const Default = {};
 const STATES_META = [
 	{
 		type: 'radio',
+		label: 'Read only',
+		choices: [{ value: 'free', label: 'Free' }, { value: 'pro', label: 'Pro' }],
+		fields: [{ fieldName: 'read_only', default: 'pro', readonly: true }],
+	},
+	{
+		type: 'radio',
 		label: 'Notifications',
 		helpText: 'How often would you like to be notified?',
 		choices: [

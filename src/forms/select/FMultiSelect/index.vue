@@ -4,7 +4,7 @@
 		:style="attrs.style"
 	>
 		<select ref="formSelect" multiple class="fui-multi-select-form" tabindex="-1" aria-hidden="true"
-			:name="name" :form="form" :disabled="disabled" :required="required" @invalid="onInvalid">
+			:name="name" :form="form" :disabled="disabled" :required="required && !readonly" @invalid="onInvalid">
 			<option v-for="(value, index) in selectedValues" :key="index" :value="serializeValue(value)" selected />
 		</select>
 
@@ -37,7 +37,8 @@
 		<FSelectDropdown
 			v-if="!isNative"
 			ref="dropdownRef"
-			v-model:open="isOpen"
+			:open="isOpen && !readonly"
+			@update:open="isOpen = $event && !readonly"
 			:class="[ 'fui-multi-select-dropdown', dropdownClass ]"
 			open-on="manual"
 			:listbox-label="attrs['aria-label']"
@@ -70,7 +71,9 @@
 					type="button"
 					class="fui-select-select fui-multi-select-trigger"
 					:disabled="disabled"
-					:aria-expanded="String(isOpen)"
+					:role="readonly ? 'combobox' : undefined"
+					:aria-readonly="readonly || undefined"
+					:aria-expanded="String(isOpen && !readonly)"
 					:aria-controls="isOpen ? listboxId : undefined"
 					:aria-invalid="error || validationMessage ? 'true' : undefined"
 					:aria-describedby="describedBy"
@@ -133,6 +136,7 @@ import {
 	getOptionText,
 	promoteOptions,
 	normalizeOptionList,
+	serializeOptionValue,
 } from '@/select-kit/optionList.js';
 import { useSelectionModel } from '@/select-kit/useSelectionModel.js';
 import { useSelectPopup } from '@/select-kit/useSelectPopup.js';
@@ -196,6 +200,8 @@ const props = defineProps({
 
 	/** Disables the field and excludes its values from form submission. */
 	disabled: Boolean,
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Requires at least one selection to submit the form and hides the clear button. */
 	required: Boolean,
 	/** Applies the error styling to the field. */
@@ -238,10 +244,7 @@ const props = defineProps({
 	/** Converts one selected value to a string for the HTML form. */
 	serializeValue: {
 		type: Function,
-		default: (value) => {
-			if (value == null) return '';
-			return typeof value === 'object' ? JSON.stringify(value) : String(value);
-		},
+		default: serializeOptionValue,
 	},
 
 	/** Adds CSS classes to the dropdown panel. */
@@ -290,11 +293,11 @@ const nativeSelectRef = ref(null);
 const generatedTriggerId = `fui-select-trigger-${useId()}`;
 const triggerId = computed(() => props.id ?? generatedTriggerId);
 const formSelect = ref(null);
-const canClear = computed(() => !props.required && !props.disabled && selectedValues.value.length > 0);
+const canClear = computed(() => !props.required && !props.readonly && !props.disabled && selectedValues.value.length > 0);
 
 // `(pointer: coarse)` - the primary input is a finger (phones, tablets)
 const isCoarsePointer = useMediaQuery('(pointer: coarse)');
-const isNative = computed(() => props.nativeOnMobile && isCoarsePointer.value);
+const isNative = computed(() => !props.readonly && props.nativeOnMobile && isCoarsePointer.value);
 
 const rootClass = computed(() => [
 	attrs.class,
@@ -342,7 +345,7 @@ const formattedValue = computed(() => selectedValues.value.length
 const describedBy = computed(() => [attrs['aria-describedby'], validationMessage.value && validationId].filter(Boolean).join(' ') || undefined);
 const selectedIndex = computed(() => flatOptions.value.findIndex(option => isSelected(option) && !defaultIsOptionDisabled(option)));
 const toggleOption = option => {
-	if (!props.disabled && !defaultIsOptionDisabled(option)) toggle(option);
+	if (!props.disabled && !props.readonly && !defaultIsOptionDisabled(option)) toggle(option);
 };
 const onNativeChange = event => {
 	const choices = Array.from(event.target.selectedOptions, item => flatOptions.value[Number(item.value)]);
@@ -378,6 +381,7 @@ watchPostEffect(() => {
 	void selectedValues.value.length;
 	void props.disabled;
 	void props.required;
+	void props.readonly;
 	if (validationMessage.value) validationMessage.value = formSelect.value?.validationMessage ?? '';
 });
 

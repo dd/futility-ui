@@ -16,18 +16,18 @@ import Readme from './README.md?raw';
 
 <Canvas of={Stories.FreeText} />
 
-Проп `delimiters` задаёт, какие символы разделяют теги. По умолчанию при вставке текст разбивается по запятым и переносам строк. Их можно смешивать. Поле пропускает пустые части и добавляет теги одним обновлением модели. При ручном вводе запятая завершает текущий тег.
+The `delimiters` prop defines which characters separate tags. By default, pasted text is split at commas and line breaks, even when both appear in the same paste. The field skips empty pieces and adds the tags in a single model update. When typing, a comma finishes the current tag.
 
-Чтобы изменить разделители, передайте свой массив, например `:delimiters="[';']"`. Пустой массив `:delimiters="[]"` отключает разбиение текста на теги. Добавить тег клавишей <kbd>Enter</kbd> по-прежнему можно.
+To change the delimiters, pass an array such as `:delimiters="[';']"`. Pass `:delimiters="[]"` to turn off splitting. You can still add a tag with <kbd>Enter</kbd>.
 
-<kbd>Tab</kbd> переводит фокус сразу в поле ввода, пропуская чипы. <kbd>Backspace</kbd> в пустом поле выбирает последний чип. Стрелками <kbd>←</kbd> и <kbd>→</kbd> можно перейти к другому чипу, а клавишей <kbd>Backspace</kbd> или <kbd>Delete</kbd> удалить выбранный. Мышью можно нажать крестик или сам круглый чип.
+<kbd>Tab</kbd> moves focus straight to the input, skipping the chips. In an empty input, <kbd>Backspace</kbd> selects the last chip. Use <kbd>←</kbd> and <kbd>→</kbd> to move between chips, then press <kbd>Backspace</kbd> or <kbd>Delete</kbd> to remove the selected chip. With a mouse, click the remove icon or the round chip itself.
 
-Кнопка справа очищает все теги и текущий запрос. Она доступна по <kbd>Tab</kbd>, когда есть что очистить, а её видимость задаёт `clearable`.
+The clear button removes all tags and clears the current query. It can receive focus with <kbd>Tab</kbd> when there is something to clear. Use `clearable` to control its visibility.
 
 
 ### Placeholder and focus
 
-Плейсхолдер задаётся пропсом `placeholder`. По умолчанию поле без выбранных значений остаётся пустым.
+Use `placeholder` to show a hint when no tags are selected. By default the empty field shows no hint.
 
 <Description of={Stories.Placeholder} />
 
@@ -38,47 +38,49 @@ import Readme from './README.md?raw';
 
 ### Search and creation
 
-`requestHandler(query, page, { signal })` загружает варианты для выбора и возвращает `{ options, hasNext }`. Для локального списка можно передать результат `createLocalHandlers({ options, multiple: true })`. На странице [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) есть примеры для локальных данных и REST API.
+`requestHandler(query, page, { signal })` loads options and returns `{ options, hasNext }`. For a local list, pass the result of `createLocalHandlers({ options, multiple: true })`. See [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) for local data and REST API examples.
 
-Новый ввод сбрасывает выбор в списке. Когда варианты загрузились, <kbd>Enter</kbd> без выбора стрелками ищет точное совпадение по подписи. По умолчанию регистр игнорируется. Передайте `case-sensitive`, чтобы сравнивать с учётом регистра после `normalizeText`. Этот проп влияет только на точное совпадение. Поиск вариантов по-прежнему выполняет `requestHandler`. Если совпадения нет, возможность создать тег задаёт `allowCreate`.
+Typing resets the current choice in the list. Once the options load, pressing <kbd>Enter</kbd> without choosing an option with the arrow keys looks for an exact label match. Matching ignores case by default. Set `case-sensitive` to compare case after applying `normalizeText`. This prop affects exact matching only. The `requestHandler` still controls which options appear. If there is no exact match, `allowCreate` determines whether pressing <kbd>Enter</kbd> can create a tag.
 
 <Description of={Stories.WithSuggestions} />
 
 <Canvas of={Stories.WithSuggestions} />
 
-У строки создания появляется подсказка <kbd>Enter</kbd>, когда эта клавиша запускает создание тега. Подпись клавиши можно изменить через `texts.createHint`, а пустая строка её скрывает.
+The create row shows an <kbd>Enter</kbd> hint when that key would create a tag. Change the label with `texts.createHint` or pass an empty string to hide it.
 
-`requestCurrentHandler(values, { signal })` восстанавливает подписи для уже выбранных значений. Пока подпись неизвестна, чип показывает само значение.
+`requestCurrentHandler(values, { signal })` resolves labels for selected values. Until a label is known, the chip displays the value itself.
 
 
 ### Selection only
 
-С `allowCreate: false` добавить тег можно только из списка вариантов.
+With `allowCreate: false`, tags can only be added from the list of options.
 
 <Canvas of={Stories.SelectionOnly} />
 
 
 ### Customization
 
-В примере можно сравнить, как тег выглядит в списке и в поле, и какое значение сохраняется в модели.
+This example shows how a tag appears in the option list and in the field, and what gets stored in the model.
 
-- Слот `#option-label` показывает ID рядом с названием варианта, например `Jewel Beetle (jewel-beetle)`.
-- Слот `#create` выводит строку `Add to collection: Blue Morpho`.
-- Введите `Jewel Beetle` с двумя пробелами между словами и нажмите <kbd>Enter</kbd>. Поле добавит существующий тег `Jewel Beetle`. Здесь `normalizeText` сводит повторные пробелы к одному, и обработчик поиска применяет ту же нормализацию к запросу. По умолчанию `normalizeText` убирает только пробелы по краям.
-- Строка `normalizeText` в таблице `Input` / `Output` обновляется прямо при вводе. Например, у `cicada` вход и результат совпадают, а в `Blue Morpho` с двумя пробелами между словами остаётся один. При создании `Blue Morpho` заполняются ещё две строки: `createValue` формирует `blue-morpho`, а `createOption` возвращает данные синего чипа.
+- The `#option-label` slot shows the ID alongside the option label, for example `Jewel Beetle (jewel-beetle)`.
+- The `#create` slot renders the create row as `Add to collection: Blue Morpho`.
+- Type `Jewel Beetle` with two spaces between the words and press <kbd>Enter</kbd>. The field adds the existing `Jewel Beetle` tag. In this example, `normalizeText` collapses repeated spaces, and the request handler applies the same normalization to the query. By default, `normalizeText` trims leading and trailing spaces.
+- The `normalizeText` row in the `Input` / `Output` table updates as you type. For `cicada`, the input and output are identical. With two spaces in `Blue Morpho`, the output contains one. Creating `Blue Morpho` fills in two more rows. `createValue` produces `blue-morpho`, and `createOption` returns the data for the blue chip.
 
 <Description of={Stories.Customization} />
 
 <Canvas of={Stories.Customization} />
 
-Для тегов-объектов `createValue(text)` может возвращать объект, а `isValueEqual(a, b)` может сравнивать такие значения по ID.
+For object-valued tags, `createValue(text)` can return an object, and `isValueEqual(a, b)` can compare those values by ID.
 
 
 ## Appearance
 
-Примеры оформления и настройки чипов собраны на странице [Chip](?path=/docs/forms-ftaginput-chip--docs).
+See [Chip](?path=/docs/forms-ftaginput-chip--docs) for chip appearance and customization examples.
 
 ### States
+
+<Description of={Stories.States} />
 
 <Canvas of={Stories.States} />
 
@@ -99,7 +101,7 @@ import Readme from './README.md?raw';
 
 ## Tag limit
 
-`max` ограничивает количество тегов при добавлении. По умолчанию верхней границы нет. Лимит применяется и к новым тегам, и к вариантам из списка.
+`max` limits how many tags can be added. There is no limit by default. It applies to both newly created tags and options chosen from the list.
 
 <Description of={Stories.TagLimit} />
 
@@ -108,7 +110,7 @@ import Readme from './README.md?raw';
 
 ## Text validation
 
-`validateText(text)` проверяет текст перед созданием нового тега. Чтобы отклонить ввод, верните сообщение или `false`. При отказе поле подсвечивается и сообщает причину скринридеру. Для вывода сообщения в форме обработайте событие `invalid`, которое передаёт `{ text, reason }`.
+`validateText(text)` checks the text before creating a tag. Return a message or `false` to reject it. The field shows its error state and announces the reason to screen readers. To display the message in your form, handle the `invalid` event, which carries `{ text, reason }`.
 
 <Description of={Stories.Validation} />
 
@@ -117,13 +119,13 @@ import Readme from './README.md?raw';
 
 ## Form submission
 
-С `required` форма требует хотя бы один тег. `FormData.getAll(name)` возвращает отдельную строку на каждый тег. Объекты по умолчанию отправляются как JSON, а `serializeValue(value)` задаёт другой формат. Поле с `readonly` отправляет текущие теги. Поле с `disabled` исключается из отправки.
+With `required`, the form needs at least one tag before it can be submitted. `FormData.getAll(name)` returns one string per tag. Object values are serialized as JSON by default. Use `serializeValue(value)` to supply another format. A `readonly` field submits its current tags. A `disabled` field is omitted from submission.
 
 <Description of={Stories.Form} />
 
 <Canvas of={Stories.Form} />
 
-В [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete) используйте `type: 'tags'` и при необходимости передайте список `choices` или хендлеры загрузки вариантов.
+In [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete), use `type: 'tags'` and provide `choices` or request handlers if the field needs options.
 
 
 ## API reference

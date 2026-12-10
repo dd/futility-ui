@@ -22,6 +22,7 @@
 				v-model="value"
 				:id="id"
 				:name="name"
+				:readonly="readonly"
 				:disabled="disabled"
 				:required="required"
 				v-bind="attrs"
@@ -32,6 +33,7 @@
 			v-model="value"
 			:id="id"
 			:name="name"
+			:readonly="readonly"
 			:disabled="disabled"
 			:required="required"
 			v-bind="attrs"
@@ -54,7 +56,7 @@ const props = defineProps({ ...WIDGET_PROPS });
 defineEmits(WIDGET_EMITS);
 
 const { fields, error } = useWidget(model, props);
-const { id, name, value, attrs, disabled, required, errorText } = useWidgetField(
+const { id, name, value, attrs, readonly, disabled, required, errorText } = useWidgetField(
 	model, props, computed(() => fields.value[0])
 );
 </script>

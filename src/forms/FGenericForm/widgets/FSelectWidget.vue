@@ -14,6 +14,7 @@
 			v-model="value"
 			:id="id"
 			:name="name"
+			:readonly="readonly"
 			:option-list="meta.choices"
 			:error="error"
 			:size="size"
@@ -39,7 +40,7 @@ const props = defineProps({ ...WIDGET_PROPS });
 defineEmits(WIDGET_EMITS);
 
 const { fields, error } = useWidget(model, props);
-const { id, name, value, attrs, disabled, required, errorText } = useWidgetField(
+const { id, name, value, attrs, readonly, disabled, required, errorText } = useWidgetField(
 	model, props, computed(() => fields.value[0])
 );
 

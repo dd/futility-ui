@@ -12,14 +12,14 @@ export function makeSelectAppearanceStories(Component, { sizes, heights, empty, 
 
 	return makeAppearanceStories(Component, {
 		States: {
-			...fieldStates({ empty, filled: sample }),
+			...fieldStates({ empty, filled: sample, readonly: true }),
 			model: 'modelValue',
 			omit,
 			widths: ['5rem', undefined, undefined],
 			renderCell: ({ props, row, column }) => h(Component, { ...props, 'aria-label': row.label + ', ' + column.label }),
 			story: { args, parameters: parameters(
-				'Regular field and field with an error, with and without a selected value. The bottom two rows show the same variants for the disabled field.',
-				'disabled', 'error',
+				'Compare empty, filled, read-only and disabled selects with and without a validation error.',
+				'disabled', 'readonly', 'error',
 			) },
 		},
 		Sizes: {
@@ -30,10 +30,11 @@ export function makeSelectAppearanceStories(Component, { sizes, heights, empty, 
 			story: { args, parameters: parameters('Comparison of sizes s, m and xl. The field height in pixels is shown on the left.', 'size') },
 		},
 		Scheme: {
-			rows: [false, true].map(disabled => [{ initial: empty, props: ({ args, scheme }) => ({
+			teleport: true,
+			rows: [false, true].map(disabled => [{ initial: empty, props: ({ scheme, teleportTo }) => ({
 				disabled,
 				'aria-label': scheme + (disabled ? ' scheme, disabled' : ' scheme'),
-				dropdownClass: [args.dropdownClass, 'sbfui-select-panel-' + scheme],
+				teleportTo,
 			}) }]),
 			model: 'modelValue',
 			omit,

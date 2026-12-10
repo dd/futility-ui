@@ -16,6 +16,7 @@
 			:request-current-handler="meta.requestCurrentHandler"
 			:id="id"
 			:name="name"
+			:readonly="readonly"
 			:selected-first="meta.selectedFirst"
 			:error="error"
 			:size="size"
@@ -48,7 +49,7 @@ const props = defineProps({ ...WIDGET_PROPS });
 defineEmits(WIDGET_EMITS);
 
 const { fields, error } = useWidget(model, props);
-const { id, name, value, attrs, disabled, required, errorText } = useWidgetField(
+const { id, name, value, attrs, readonly, disabled, required, errorText } = useWidgetField(
 	model, props, computed(() => fields.value[0])
 );
 const multiple = computed(() => props.meta.type === 'multiselect_combo');

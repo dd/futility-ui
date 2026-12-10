@@ -1,6 +1,13 @@
 import { toDisplayString } from 'vue';
 
 
+/** Default string representation of an option value in a native form control. */
+export function serializeOptionValue(value) {
+	if (value == null) return '';
+	return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
+
+
 /** Text for a row or selected value while its display label is unavailable. */
 export function getOptionText(option) {
 	if (option?.label != null && option.label !== '') return String(option.label);

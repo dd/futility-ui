@@ -1,9 +1,16 @@
 <template>
 	<div
 		ref="root"
-		:class="['fui-tag-input', `fui-tag-input-size-${size}`, attrs.class, {
-			'has-error': error || message, 'has-success': success && !error && !message && !disabled, 'is-disabled': disabled,
-		}]"
+		:class="[
+			'fui-tag-input',
+			`fui-tag-input-size-${size}`,
+			attrs.class,
+			{
+				'has-error': error || message,
+				'has-success': success && !error && !message,
+				'is-disabled': disabled,
+			}
+		]"
 		:style="attrs.style"
 	>
 		<div class="fui-tag-input-control" @click.self="activateInput">
@@ -17,7 +24,7 @@
 					:icon-only="option.iconOnly === true"
 					:color="CHIP_COLORS.includes(option.color) ? option.color : chipColor"
 					:shape="CHIP_SHAPES.includes(option.shape) ? option.shape : chipShape"
-					:size="size === 'l' || size === 'xl' ? 'l' : 's'"
+					:size="size === 's' || size === 'm' ? 's' : 'l'"
 					:active="index === activeTagIndex"
 					:disabled="disabled"
 					:removable="editable"
@@ -122,7 +129,7 @@ import FTagInputChip from './FTagInputChip.vue';
 import FSelectClear from '@/select-kit/FSelectClear.vue';
 import FSelectDropdown from '@/select-kit/FSelectDropdown.vue';
 import FOptionLoadStatus from '@/select-kit/FOptionLoadStatus.vue';
-import { flattenOptionList, getOptionText, isSelectValueEqual, mergeOptionPages } from '@/select-kit/optionList.js';
+import { flattenOptionList, getOptionText, isSelectValueEqual, mergeOptionPages, serializeOptionValue } from '@/select-kit/optionList.js';
 import { useOptionSource } from '@/select-kit/useOptionSource.js';
 import { useResolvedOptions } from '@/select-kit/useResolvedOptions.js';
 import { useSearchListbox } from '@/select-kit/useSearchListbox.js';
@@ -132,66 +139,66 @@ import { useTagEditing } from './useTagEditing.js';
 
 defineOptions({ name: 'FTagInput', inheritAttrs: false });
 
-/** Массив значений тегов в порядке добавления. */
+/** Tag values in the order they were added. */
 const model = defineModel({ type: Array, default: () => [] });
 const props = defineProps({
-	/** Разрешает создавать теги из введённого текста. */
+	/** Allows creating tags from typed text. */
 	allowCreate: { type: Boolean, default: true },
-	/** Загружает страницу вариантов по `(query, page, { signal })`. */
+	/** Loads a page of options for `(query, page, { signal })`. */
 	requestHandler: Function,
-	/** Восстанавливает подписи выбранных значений за один вызов. */
+	/** Resolves labels for selected values in a single request. */
 	requestCurrentHandler: Function,
-	/** Подготавливает текст перед сравнением подписей или созданием тега. */
+	/** Normalizes text before matching labels or creating a tag. */
 	normalizeText: { type: Function, default: text => text.trim() },
-	/** Учитывает регистр при точном сравнении текста с подписью варианта. */
+	/** Makes exact comparisons between input text and option labels case-sensitive. */
 	caseSensitive: { type: Boolean, default: false },
-	/** Возвращает `false` или сообщение, если новый тег нужно отклонить. */
+	/** Return `false` or a message to reject a new tag. */
 	validateText: Function,
-	/** Преобразует текст в значение тега. По умолчанию сохраняется строка. */
+	/** Converts input text to a tag value. Defaults to storing a string. */
 	createValue: { type: Function, default: text => text },
-	/** Задаёт подпись и другие данные для чипа нового тега. */
+	/** Supplies the label and other chip data for a newly created tag. */
 	createOption: { type: Function, default: (_, text) => ({ label: text }) },
-	/** Сравнивает значения при проверке дублей и поиске подписей. */
+	/** Compares values when detecting duplicates and resolving labels. */
 	isValueEqual: { type: Function, default: isSelectValueEqual },
-	/** Символы для добавления тега при вводе и разделения тегов при вставке. */
+	/** Characters that finish a tag while typing or split pasted text into tags. */
 	delimiters: { type: Array, default: () => [',', '\n'] },
-	/** Максимальное количество тегов. */
+	/** Maximum number of tags. */
 	max: { type: Number, validator: value => Number.isInteger(value) && value >= 0 },
-	/** ID поля ввода для связи с `<label for>`. */
+	/** Input ID for linking a `<label for>`. */
 	id: String,
-	/** Имя, под которым каждый тег отправляется с формой. */
+	/** Form field name used to submit each tag. */
 	name: String,
-	/** ID внешней HTML-формы. */
+	/** ID of an external HTML form. */
 	form: String,
-	/** Текст в пустом поле без выбранных значений. */
+	/** Hint displayed in the empty field when no tags are selected. */
 	placeholder: String,
-	/** Размер поля. */
+	/** Field size. */
 	size: { type: String, default: 'm', validator: size => SIZE_CHOICES.includes(size) },
-	/** Цвет чипов без собственного цвета в данных опции. */
+	/** Default color for chips whose options do not provide a color. */
 	chipColor: { type: String, default: 'surface', validator: color => CHIP_COLORS.includes(color) },
-	/** Форма чипов. `auto` делает круглыми чипы с одним символом или одной иконкой. */
+	/** Chip shape. `auto` rounds chips with a single visible character or icon. */
 	chipShape: { type: String, default: 'auto', validator: shape => CHIP_SHAPES.includes(shape) },
-	/** Отключает поле и исключает теги из отправки формы. */
+	/** Disables the field and excludes its tags from form submission. */
 	disabled: Boolean,
-	/** Отображает и отправляет теги в режиме только для чтения. */
+	/** Displays and submits the current tags in read-only mode. */
 	readonly: Boolean,
-	/** Требует хотя бы один тег для отправки формы. */
+	/** Requires at least one tag for form submission. */
 	required: Boolean,
-	/** Включает оформление поля с ошибкой. */
+	/** Applies the error styling to the field. */
 	error: Boolean,
-	/** Включает оформление успешной проверки. Ошибка и отключённое состояние имеют приоритет. */
+	/** Applies success styling. Error and disabled states take priority. */
 	success: Boolean,
-	/** Показывает кнопку очистки тегов и текущего текста. */
+	/** Shows the button that clears the tags and the current input. */
 	clearable: { type: Boolean, default: true },
-	/** Доступное имя и подсказка кнопки очистки. */
+	/** Accessible name and tooltip for the clear button. */
 	clearLabel: { type: String, default: 'Clear tags' },
-	/** Преобразует значение тега в строку для отправки формы. */
-	serializeValue: { type: Function, default: value => value == null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value) },
-	/** Задаёт тексты для пустого списка, загрузки, ошибок и кнопок. `createHint` подписывает клавишу создания тега. */
+	/** Converts a tag value to a string for HTML form submission. */
+	serializeValue: { type: Function, default: serializeOptionValue },
+	/** Text overrides for empty results, loading, errors, and buttons. `createHint` labels the shortcut for creating a tag. */
 	texts: { type: Object, default: () => ({}) },
-	/** CSS-классы выпадающего списка. */
+	/** CSS classes for the dropdown. */
 	dropdownClass: [String, Array, Object],
-	/** Селектор или DOM-элемент для монтирования выпадающего списка. */
+	/** Selector or DOM element for the dropdown mount target. */
 	teleportTo: { type: [String, Object], default: 'body' },
 });
 

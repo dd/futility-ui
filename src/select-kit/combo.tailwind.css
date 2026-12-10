@@ -3,7 +3,7 @@
 	min-width: 0;
 
 	&.fui-select-size-s {
-		--fui-select-combo-height: 37px;
+		--fui-select-combo-height: 36px;
 	}
 
 	&.fui-select-size-xl {

@@ -17,7 +17,7 @@
 			:tabindex="isNative ? attrs.tabindex : -1"
 			:aria-hidden="isNative ? undefined : 'true'"
 			:disabled="disabled"
-			:required="required"
+			:required="required && !readonly"
 			:aria-invalid="error || validationMessage ? 'true' : undefined"
 			@invalid="onInvalid"
 			@change="onNativeChange"
@@ -44,7 +44,8 @@
 		<FSelectDropdown
 			v-if="!isNative"
 			ref="dropdownRef"
-			v-model:open="isOpen"
+			:open="isOpen && !readonly"
+			@update:open="isOpen = $event && !readonly"
 			:class="[ 'fui-select-custom-dropdown', dropdownClass ]"
 			open-on="manual"
 			:listbox-label="attrs['aria-label']"
@@ -74,7 +75,9 @@
 					type="button"
 					class="fui-select-select fui-select-custom-trigger"
 					:disabled="disabled"
-					:aria-expanded="String(isOpen)"
+					:role="readonly ? 'combobox' : undefined"
+					:aria-readonly="readonly || undefined"
+					:aria-expanded="String(isOpen && !readonly)"
 					:aria-controls="isOpen ? listboxId : undefined"
 					:aria-invalid="error || validationMessage ? 'true' : undefined"
 					:aria-describedby="[ attrs['aria-describedby'], validationMessage && validationId ].filter(Boolean).join(' ') || undefined"
@@ -129,6 +132,7 @@ import {
 	getOptionText,
 	isOptionGroup,
 	normalizeOptionList,
+	serializeOptionValue,
 } from '@/select-kit/optionList.js';
 import { useSelectionModel } from '@/select-kit/useSelectionModel.js';
 import { useSelectPopup } from '@/select-kit/useSelectPopup.js';
@@ -197,6 +201,8 @@ const props = defineProps({
 
 	/** Disables selection and excludes the field from form submission. */
 	disabled: Boolean,
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Requires a selection to submit the form and hides the clear button. */
 	required: Boolean,
 	/** Applies the error styling to the field. */
@@ -239,10 +245,7 @@ const props = defineProps({
 	/** Converts a value to a string for the HTML form. */
 	serializeValue: {
 		type: Function,
-		default: (value) => {
-			if (value == null) return '';
-			return typeof value === 'object' ? JSON.stringify(value) : String(value);
-		},
+		default: serializeOptionValue,
 	},
 
 	/** Additional CSS classes for the dropdown panel. */
@@ -272,11 +275,11 @@ const nativeSelectRef = ref(null);
 const generatedTriggerId = `fui-select-trigger-${useId()}`;
 const triggerId = computed(() => props.id ?? generatedTriggerId);
 const isEmptyValue = (value) => props.isValueEqual(value, props.emptyOptionValue);
-const canClear = computed(() => !props.required && !props.disabled && model.value != null && !isEmptyValue(model.value));
+const canClear = computed(() => !props.required && !props.readonly && !props.disabled && model.value != null && !isEmptyValue(model.value));
 
 // `(pointer: coarse)` - the primary input is a finger (phones, tablets)
 const isCoarsePointer = useMediaQuery('(pointer: coarse)');
-const isNative = computed(() => props.nativeOnMobile && isCoarsePointer.value);
+const isNative = computed(() => !props.readonly && props.nativeOnMobile && isCoarsePointer.value);
 
 const rootClass = computed(() => [
 	attrs.class,
@@ -330,12 +333,13 @@ const selectedIndex = computed(() => flatOptions.value.indexOf(selectedOption.va
 const selectedValues = computed(() => selectedOption.value ? [ model.value ] : []);
 
 const selectOption = (option) => {
-	if (props.disabled || defaultIsOptionDisabled(option)) return;
+	if (props.disabled || props.readonly || defaultIsOptionDisabled(option)) return;
 	select(option);
 	close({ restoreFocus: true });
 };
 
 const onNativeChange = (event) => {
+	if (props.readonly) return syncNativeSelect();
 	const { selectedIndex: index, options } = event.target;
 	// Native indices include the placeholder and the hidden fallback, when present.
 	const optionOffset = options[1]?.hidden ? 2 : 1;
@@ -383,6 +387,7 @@ watchPostEffect(() => {
 	void model.value;
 	void flatOptions.value;
 	void props.required;
+	void props.readonly;
 	void props.disabled;
 	syncNativeSelect();
 });

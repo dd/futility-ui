@@ -7,6 +7,7 @@
 		@touchstart="pressShowHandler"
 		@keydown="keyShowHandler"
 		@keyup="keyHideHandler"
+		@blur="pressHideHandler"
 		v-bind="buttonAttrs"
 	>
 		<FIcon name="eye_solid" />
@@ -76,11 +77,15 @@ const keyHideHandler =  (e) => {
 onMounted(() => {
 	document.addEventListener('mouseup', pressHideHandler);
 	document.addEventListener('touchend', pressHideHandler);
+	document.addEventListener('touchcancel', pressHideHandler);
+	window.addEventListener('blur', pressHideHandler);
 });
 
 onBeforeUnmount(() => {
 	document.removeEventListener('mouseup', pressHideHandler);
 	document.removeEventListener('touchend', pressHideHandler);
+	document.removeEventListener('touchcancel', pressHideHandler);
+	window.removeEventListener('blur', pressHideHandler);
 });
 
 const resolvedTexts = computed(() => ({

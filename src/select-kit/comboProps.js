@@ -1,5 +1,5 @@
 import { SIZE_CHOICES } from './constants.js';
-import { isSelectValueEqual } from './optionList.js';
+import { isSelectValueEqual, serializeOptionValue } from './optionList.js';
 
 export const comboProps = {
 	/** Loads a page for `(query, page, { signal })`. Returns `{ options, hasNext }`, or `null` to hide the list. Page numbering starts at 1. */
@@ -22,6 +22,8 @@ export const comboProps = {
 	required: Boolean,
 	/** Disables the field and excludes its value from form submission. */
 	disabled: Boolean,
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Applies the error styling to the field. */
 	error: Boolean,
 	/** Hint shown in the closed field while nothing is selected. */
@@ -41,6 +43,6 @@ export const comboProps = {
 	/** Converts the selected value to a string for the HTML form. Objects are submitted as JSON by default. */
 	serializeValue: {
 		type: Function,
-		default: value => typeof value === 'object' ? JSON.stringify(value) : String(value),
+		default: serializeOptionValue,
 	},
 };

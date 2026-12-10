@@ -218,7 +218,7 @@ In that case, the input automatically receives the class \`fui-input-size-<size>
 which you can use to apply your own styles.
 `;
 
-const SIZE_HEIGHTS = ['37px', '42px', '52px'];
+const SIZE_HEIGHTS = ['36px', '42px', '52px'];
 
 export const Sizes = makeAppearanceStories(FInput, {
 	Sizes: {

@@ -45,24 +45,18 @@ h1 {
 }
 /* In Docs the toolbar sets the scheme on each canvas. Floating panels teleport to body. */
 :where(:root:has(.docs-story.sbpst-dark)) :is(
-	.sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
 	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
 ) {
 	color-scheme: only dark;
 }
 :where(:root:has(.docs-story.sbpst-light)) :is(
-	.sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
 	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
 ) {
 	color-scheme: only light;
 }
 
-:root .sbfui-select-panel.sbfui-select-panel-dark {
-	color-scheme: only dark;
-}
-:root .sbfui-select-panel.sbfui-select-panel-light {
-	color-scheme: only light;
-}
 /* End Of Preview Scheme Toggler */
 
 
@@ -103,6 +97,28 @@ h1 {
 	.sbfui-pt-left {
 		text-align: left;
 		@apply fui:p-2;
+	}
+}
+
+
+/* Checkbox, radio and switch state matrices */
+.sbfui-choice-states {
+	th[scope="row"] {
+		min-width: 6rem;
+	}
+
+	th[scope="col"], tbody td {
+		min-width: 4.75rem;
+		text-align: center;
+	}
+
+	th[scope="col"] {
+		padding: 0.25rem 0.5rem;
+		white-space: nowrap;
+	}
+
+	tbody td > * {
+		vertical-align: middle;
 	}
 }
 
@@ -322,6 +338,23 @@ h1 {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
+}
+
+.sbfui-tag-input-form {
+	display: grid;
+	gap: 1rem;
+	width: min(100%, 26rem);
+}
+
+.sbfui-tag-input-form-actions {
+	display: flex;
+	gap: 0.75rem;
+	margin-block-start: 0.75rem;
+}
+
+.sbfui-tag-input-form-label {
+	margin-block-end: 0.25rem;
+	@apply fui:font-sans fui:text-xs fui:font-semibold fui:text-text;
 }
 
 .sbfui-tag-creation-table {

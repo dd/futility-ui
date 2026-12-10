@@ -10,6 +10,7 @@
 			v-model="query"
 			class="fui-select-select"
 			type="text"
+			:readonly="readonly"
 			role="combobox"
 			autocomplete="off"
 			:disabled="disabled"
@@ -24,17 +25,17 @@
 			@focus="onFocus"
 			@click="openList"
 			@input="openList"
-			@keydown="onKeydown"
+			@keydown="editable && onKeydown($event)"
 		>
 		<FSelectLabel v-if="showSummary" class="fui-select-combo-label" :id="labelId"
 			:options="selectedOptions" :placeholder="placeholderLabel" :format-count="formatCount" />
 		<FSelectArrow :open="panelOpen" />
-		<FSelectClear v-if="hasSelection && !required && !disabled"
+		<FSelectClear v-if="hasSelection && !required && editable"
 			:label="texts.clearButtonAriaLabel ?? DEFAULT_TEXTS.clearButtonAriaLabel"
 			:title="texts.clearButtonTitle ?? DEFAULT_TEXTS.clearButtonTitle" @clear="clear" />
 
 		<select ref="formSelect" class="fui-select-combo-form" tabindex="-1" aria-hidden="true"
-			:name="name" :form="form" :disabled="disabled" :required="required" :multiple="multiple" @invalid="onInvalid">
+			:name="name" :form="form" :disabled="disabled" :required="required && !readonly" :multiple="multiple" @invalid="onInvalid">
 			<option v-if="!multiple" value="" :selected="!hasSelection" :disabled="required" />
 			<option v-for="(value, index) in selectedValues" :key="index" :value="serializeValue(value)" selected />
 		</select>
@@ -105,13 +106,14 @@ const inputAttrs = computed(() => {
 	return rest;
 });
 
+const editable = computed(() => !props.disabled && !props.readonly);
 const { options, loadedPage, loadingPage, hasNext, suppressed, error: requestError, loadNext, retry } = useOptionSource({
 	query,
 	handler: () => props.requestHandler,
-	enabled: () => open.value && !props.disabled,
+	enabled: () => open.value && editable.value,
 	mergeOptions: (previous, page) => mergeOptionPages(previous, page, props.isValueEqual),
 });
-const panelOpen = computed(() => open.value && !props.disabled && !suppressed.value);
+const panelOpen = computed(() => open.value && editable.value && !suppressed.value);
 const flatOptions = computed(() => flattenOptionList(options.value));
 const isEqual = (a, b) => props.isValueEqual(a, b);
 const { selectedValues, isSelected, toggle, select, clear: clearSelection } = useSelectionModel(model, {
@@ -166,7 +168,7 @@ watch(selectedOptions, (options) => {
 
 
 const openList = () => {
-	if (!props.disabled) open.value = true;
+	if (editable.value) open.value = true;
 };
 let suppressFocusOpen = false;
 const onFocus = () => {
@@ -179,7 +181,7 @@ const focus = () => {
 };
 const close = () => { open.value = false; };
 const choose = option => {
-	if (props.disabled || defaultIsOptionDisabled(option)) return;
+	if (!editable.value || defaultIsOptionDisabled(option)) return;
 	if (props.multiple) {
 		if (!isSelected(option)) remember(option);
 		toggle(option);
@@ -194,6 +196,7 @@ const choose = option => {
 	focus();
 };
 const clear = () => {
+	if (!editable.value) return;
 	clearSelection();
 	query.value = '';
 	close();
@@ -210,7 +213,9 @@ watch(open, value => {
 		reset();
 	}
 }, { flush: 'sync' });
-watch(() => props.disabled, disabled => { if (disabled) close(); });
+watch([editable, open], ([canEdit, opened]) => {
+	if (!canEdit && opened) close();
+}, { immediate: true });
 watch(query, reset, { flush: 'sync' });
 
 const syncFormSelect = () => {
@@ -235,7 +240,7 @@ watchPostEffect(() => {
 	syncFormSelect();
 	if (validationMessage.value) validationMessage.value = formSelect.value?.validationMessage ?? '';
 });
-watch(() => [props.required, props.disabled], () => {
+watch(() => [props.required, props.disabled, props.readonly], () => {
 	if (validationMessage.value) validationMessage.value = formSelect.value?.validationMessage ?? '';
 }, { flush: 'post' });
 

@@ -45,27 +45,27 @@ import FIcon from '@/FIcon';
 import { CHIP_COLORS, CHIP_SHAPES, CHIP_SIZES } from './constants.js';
 
 const props = defineProps({
-	/** Подпись тега. У чипа из одной иконки доступна скринридеру. */
+	/** Tag label. It remains available to screen readers on icon-only chips. */
 	label: { type: String, required: true },
-	/** Имя иконки FIcon. */
+	/** Name of an FIcon icon. */
 	icon: String,
-	/** URL изображения. Если задан, используется вместо иконки. */
+	/** Image URL. When provided, the avatar takes precedence over the icon. */
 	avatar: String,
-	/** Показывает только иконку или изображение, если они заданы. */
+	/** Shows only the icon or avatar when one is provided. */
 	iconOnly: Boolean,
-	/** Размер чипа. */
+	/** Chip size. */
 	size: { type: String, default: 's', validator: value => CHIP_SIZES.includes(value) },
-	/** `pill` скругляет края, `compact` дополнительно уменьшает отступы. */
+	/** `pill` rounds the ends, and `compact` also reduces padding. */
 	shape: { type: String, default: 'auto', validator: value => CHIP_SHAPES.includes(value) },
-	/** Цветовая палитра чипа. */
+	/** Chip color. */
 	color: { type: String, default: 'gray', validator: value => CHIP_COLORS.includes(value) },
-	/** Отмечает чип, выбранный для удаления с клавиатуры. */
+	/** Marks the chip currently selected for keyboard removal. */
 	active: Boolean,
-	/** Приглушает чип и отключает удаление. */
+	/** Dims the chip and disables removal. */
 	disabled: Boolean,
-	/** Добавляет возможность удалить чип. */
+	/** Allows the chip to be removed. */
 	removable: Boolean,
-	/** Порядок фокуса кнопки удаления. Значение `-1` исключает её из обхода Tab. */
+	/** Tab order of the remove button. Use `-1` to skip it when tabbing. */
 	removeTabindex: Number,
 });
 
