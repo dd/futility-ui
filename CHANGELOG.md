@@ -1,8 +1,61 @@
-# Unreleased
+# v0.8.0 (Thu Dec 10 2026)
 
-- `FInputAutocomplete` now stores the editable text in `v-model`. Use `FSelectCombo` for fields that store the value of a selected option.
-- In `FGenericForm` metadata, replace the `autocomplete` type with `select_combo` to store a selected option value, or use `input_autocomplete` to store text.
-- `FSelect` now uses the custom dropdown on desktop and the system picker by default on touch devices. Use `placeholder` for the empty field and `allowEmpty` to show a selectable empty option. Existing `FSelectCustom` imports resolve to `FSelect`.
+### Release Notes
+
+#### ✨ (select-kit): Add select kit, related widgets, FDropdown improvements and more ([#67](https://github.com/dd/futility-ui/pull/67))
+
+### ⚠️ Breaking
+
+- `FDropdown`, `FTooltip`: prop `trigger` renamed to `openOn`
+
+### Select kit
+
+- New `select-kit`: building blocks for custom selects — `FSelectDropdown`, `FSelectOptions`, `FSelectOption`, `FSelectLabel`, `FSelectArrow`, `FSelectClear` and the `useSelectionModel` / `useListboxNavigation` composables
+- New `FSelectCustom` built on top of the kit
+- `FSelect` styles moved to the shared kit styles
+
+### FDropdown
+
+- Panel width can match the trigger (`matchTriggerWidth`)
+- Configurable closing on outside click
+- Panel is limited to the viewport
+
+### Other
+
+- `FInputAutocomplete`: `createLocalHandlers` helper for filtering local options
+- Build: CommonJS files now use the `.cjs` extension instead of `.cjs.js`
+- Storybook: fixed overlays and iframe theming, added light/dark previews
+- CI: npm publishing switched to trusted publishing (OIDC)
+
+---
+
+#### 🚀 Enhancement
+
+- ✨ (select-kit): Add select kit, related widgets, FDropdown improvements and more [#67](https://github.com/dd/futility-ui/pull/67) ([@dd](https://github.com/dd))
+
+#### 🐛 Bug Fix
+
+- 💚 (ci): Pin Playwright tests to Ubuntu 24.04 [#70](https://github.com/dd/futility-ui/pull/70) ([@dd](https://github.com/dd))
+- Dev [#69](https://github.com/dd/futility-ui/pull/69) ([@dd](https://github.com/dd))
+- Dev [#68](https://github.com/dd/futility-ui/pull/68) ([@dd](https://github.com/dd))
+
+#### Authors: 1
+
+- Dmitry Dobrynin ([@dd](https://github.com/dd))
+
+---
+
+# v0.7.2 (Sun Jul 26 2026)
+
+#### 🐛 Bug Fix
+
+- ✨ (FHeader): Add FHeader component [#66](https://github.com/dd/futility-ui/pull/66) ([@dd](https://github.com/dd))
+
+#### Authors: 1
+
+- Dmitry Dobrynin ([@dd](https://github.com/dd))
+
+---
 
 # v0.7.1 (Sat May 09 2026)
 
