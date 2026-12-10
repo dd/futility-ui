@@ -110,18 +110,20 @@ export const RadioButtonGroup = {
 
 export const States = makeAppearanceStories(FRadioButton, {
 	States: {
+		table: { class: 'sbfui-choice-states' },
 		rows: [
 			{ label: 'Unselected', initial: () => undefined, props: { value: 'option' } },
 			{ label: 'Selected', initial: () => 'option', props: { value: 'option' } },
 		],
 		columns: [
 			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Read only', props: { readonly: true } },
 			{ label: 'Disabled', props: { disabled: true } },
 		],
 		model: 'modelValue',
 		omit: ['name'],
 		story: { parameters: {
-			controls: { exclude: ['modelValue', 'disabled'] },
+			controls: { exclude: ['modelValue', 'readonly', 'disabled'] },
 			docs: { description: { story: 'Compare selected and unselected radio buttons. Use the group example to switch between options.' } },
 		} },
 	},

@@ -6,6 +6,7 @@
 	>
 		<select
 			v-model="formValue"
+			:inert="readonly"
 			class="fui-tsw-select"
 			tabindex="-1"
 			:disabled="disabled"
@@ -23,6 +24,9 @@
 				'fui-value-true': model === true,
 				'fui-value-false': model === false,
 			}"
+			role="checkbox"
+			:aria-checked="model == null ? 'mixed' : model"
+			:aria-readonly="readonly || undefined"
 			:aria-label="ariaLabel"
 			:disabled="disabled"
 			@click="switchValue"
@@ -48,6 +52,8 @@ const formValue = computed({
 });
 
 const props = defineProps({
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Disabled flag. */
 	disabled: Boolean,
 
@@ -65,7 +71,7 @@ const disabled = computed(() => props.disabled);
 
 /** Method to switch current value. */
 const switchValue = (e) => {
-	if (disabled.value) {
+	if (props.readonly || disabled.value) {
 		return ;
 	}
 

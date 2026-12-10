@@ -113,10 +113,16 @@ export default {
 export const Default = {};
 
 
-const STATES_DESCRIPTION = `Field-level \`disabled\` and \`required\` flags are driven by meta -
-no extra props needed on the widget.`;
+const STATES_DESCRIPTION = `Compare the read-only field with the other field configurations. It stays focusable and keeps its submitted value.`;
 
 const STATES_META = [
+	{
+		type: 'select_combo',
+		label: 'Read only',
+		requestHandler: mockRequestHandler,
+		requestCurrentHandler: mockRequestCurrentHandler,
+		fields: [{ fieldName: 'read_only', default: 2, readonly: true }],
+	},
 	{
 		type: 'select_combo',
 		label: 'City',

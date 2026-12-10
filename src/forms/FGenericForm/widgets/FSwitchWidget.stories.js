@@ -51,10 +51,14 @@ export default {
 export const Default = {};
 
 
-const STATES_DESCRIPTION = `The widget supports three visual states: default (binary boolean),
-disabled, and ternary (three-way true/false/null toggle via \`allowNull: true\` on the field).`;
+const STATES_DESCRIPTION = `Compare the read-only field with the other field configurations. It stays focusable and keeps its submitted value.`;
 
 const STATES_META = [
+	{
+		type: 'switch',
+		label: 'Read only',
+		fields: [{ fieldName: 'read_only', default: true, readonly: true }],
+	},
 	{
 		type: 'switch',
 		label: 'Notifications',

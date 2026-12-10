@@ -22,6 +22,8 @@ export const comboProps = {
 	required: Boolean,
 	/** Disables the field and excludes its value from form submission. */
 	disabled: Boolean,
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Applies the error styling to the field. */
 	error: Boolean,
 	/** Hint shown in the closed field while nothing is selected. */

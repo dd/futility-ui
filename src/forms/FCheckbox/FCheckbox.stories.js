@@ -103,18 +103,20 @@ export const CheckboxGroup = {
 
 export const States = makeAppearanceStories(FCheckbox, {
 	States: {
+		table: { class: 'sbfui-choice-states' },
 		rows: [
 			{ label: 'Unchecked', initial: () => false },
 			{ label: 'Checked', initial: () => true },
 		],
 		columns: [
 			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Read only', props: { readonly: true } },
 			{ label: 'Disabled', props: { disabled: true } },
 		],
 		model: 'modelValue',
 		story: { parameters: {
-			controls: { exclude: ['modelValue', 'disabled'] },
-			docs: { description: { story: 'Click the checkboxes under Enabled to toggle them. The matching examples under Disabled show both values without allowing changes.' } },
+			controls: { exclude: ['modelValue', 'readonly', 'disabled'] },
+			docs: { description: { story: 'Click the checkboxes under Enabled to toggle them. Read-only checkboxes keep their value and can receive focus.' } },
 		} },
 	},
 }).States;

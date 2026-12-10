@@ -20,6 +20,7 @@
 				<FRadioButton
 					v-model="value"
 					:name="name"
+					:readonly="readonly"
 					:value="choice.value"
 					:disabled="disabled || !!choice.disabled"
 					:required="required"
@@ -45,7 +46,7 @@ const props = defineProps({ ...WIDGET_PROPS });
 defineEmits(WIDGET_EMITS);
 
 const { fields, error } = useWidget(model, props);
-const { name, value, attrs, disabled, required, errorText } = useWidgetField(
+const { name, value, attrs, readonly, disabled, required, errorText } = useWidgetField(
 	model, props, computed(() => fields.value[0])
 );
 </script>

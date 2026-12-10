@@ -29,7 +29,7 @@ export function useSelectPopup({
 	};
 
 	const open = ({ keyboard = false } = {}) => {
-		if (props.disabled || isNative.value) return;
+		if (props.disabled || props.readonly || isNative.value) return;
 		beforeOpen?.();
 		keyboardActive.value = keyboard;
 		// Keyboard opening starts from the current value, like a native select
@@ -59,7 +59,7 @@ export function useSelectPopup({
 	};
 
 	const onTriggerKeydown = (event) => {
-		if (isOpen.value) return;
+		if (props.readonly || isOpen.value) return;
 
 		if (event.key === 'Enter' || event.key === ' ') {
 			// Prevents the native click: the button would otherwise open the list a second time
@@ -109,6 +109,10 @@ export function useSelectPopup({
 		});
 		if (action === 'noop' && closeOnEmptyConfirm) close({ restoreFocus: true });
 	};
+
+	watch([() => props.readonly, isOpen], ([readonly, opened]) => {
+		if (readonly && opened) close();
+	}, { immediate: true });
 
 	watch(isOpen, (value) => {
 		if (value) {

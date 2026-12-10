@@ -105,7 +105,7 @@ export const ChangeRequestHandler = {
 	}),
 };
 
-const appearance = makeComboAppearanceStories(FInputAutocomplete, () => '', () => 'Berlin', { readonly: true });
+const appearance = makeComboAppearanceStories(FInputAutocomplete, () => '', () => 'Berlin');
 export const States = appearance.States;
 export const Sizes = appearance.Sizes;
 export const Scheme = {

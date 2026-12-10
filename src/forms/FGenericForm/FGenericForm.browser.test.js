@@ -172,7 +172,7 @@ test('nullable switch submits its three positions', async t => {
 	for (const [value, entry] of [[null, ''], [true, 'true'], [false, 'false']]) {
 		assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll(el.name)), [entry]);
 		assert.equal(await page.evaluate(() => window.getValue().enabled), value);
-		await page.getByRole('button').click();
+		await page.getByRole('checkbox').click();
 	}
 });
 
@@ -199,3 +199,63 @@ test('generic form submits successful native controls', async t => {
 	await page.locator('[name=notes]').fill('Updated');
 	assert.deepEqual(await entries(), { title: 'Original', notes: 'Updated', flag: 'on', level: '1' });
 });
+
+
+// Locked choice fields retain keyboard focus, their checked state and their submitted value.
+for (const [type, allowNull, initial] of [
+	['checkbox', false, true], ['switch', false, false], ['switch', true, null], ['radio', false, 1],
+]) {
+	test(`readonly ${allowNull ? 'nullable ' : ''}${type} preserves selection on activation`, async t => {
+		const page = await fixture(t);
+		await page.evaluate(({ type, allowNull, initial }) => window.mountGenericForm([{
+			type, choices: [{ label: 'One', value: 1 }, { label: 'Two', value: 2 }],
+			fields: [{ fieldName: 'choice', default: initial, readonly: true, allowNull }],
+		}]), { type, allowNull, initial });
+		const control = page.locator('[aria-readonly=true]').first();
+		await control.click();
+		await control.press('Space');
+		await control.press('ArrowRight');
+		assert.ok(await control.evaluate(el => document.activeElement === el));
+		if (type === 'radio') await page.getByRole('radio').nth(1).click();
+		assert.equal(await page.evaluate(() => window.getValue().choice), initial);
+		const expected = type === 'radio' ? ['1'] : allowNull ? [''] : initial ? ['on'] : [];
+		assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice')), expected);
+	});
+}
+
+// The readonly picker retains its tab stop while blocking typing and both step buttons.
+test('readonly number picker keeps a focusable submitted number', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_picker', fields: [{ fieldName: 'quantity', readonly: true, default: 4 }],
+	}]));
+	const input = page.getByRole('spinbutton');
+	await input.focus();
+	await input.press('ArrowUp');
+	await input.press('5');
+	assert.equal(await input.evaluate(el => el.readOnly && el.tabIndex === 0), true);
+	assert.equal(await page.getByTitle('Increase').isDisabled(), true);
+	assert.equal(await page.getByTitle('Decrease').isDisabled(), true);
+	assert.equal(await input.evaluate(el => new FormData(el.form).get(el.name)), '4');
+});
+
+// All four select widgets stay closed, focusable and submittable through form metadata.
+for (const type of ['select', 'multiselect', 'select_combo', 'multiselect_combo']) {
+	test(`readonly ${type} preserves its value on touch and keyboard activation`, async t => {
+		const page = await fixture(t, { hasTouch: true, isMobile: true });
+		await page.evaluate(type => window.mountGenericForm([{
+			type, choices: [{ value: 3, label: 'Three' }],
+			requestHandler: () => { window.readonlyRequested = true; return { options: [], hasNext: false }; },
+			fields: [{ fieldName: 'choice', readonly: true, default: type.startsWith('multi') ? [3] : 3 }],
+		}]), type);
+		const control = page.getByRole('combobox');
+		await control.tap();
+		await control.press('ArrowDown');
+		await control.press('Space');
+		assert.equal(await control.getAttribute('aria-expanded'), 'false');
+		assert.ok(await control.evaluate(el => el === document.activeElement));
+		assert.equal(await page.getByRole('listbox').count(), 0);
+		assert.ok(!await page.evaluate(() => window.readonlyRequested));
+		assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice')), ['3']);
+	});
+}

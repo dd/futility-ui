@@ -1,6 +1,7 @@
 <template>
 	<textarea
 		v-model="model"
+		:readonly="readonly"
 		class="fui-textarea"
 		:class="[
 			`fui-textarea-size-${size}`,
@@ -19,6 +20,8 @@ const model = defineModel({
 	type: String,
 });
 defineProps({
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Predefined size of the textarea. */
 	size: {
 		type: String,

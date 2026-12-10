@@ -67,10 +67,15 @@ export default {
 export const Default = {};
 
 
-const STATES_DESCRIPTION = `Field-level \`disabled\` flag and the \`emptyOptionLabel\` placeholder
-are both driven by meta - no extra props needed on the widget.`;
+const STATES_DESCRIPTION = `Compare the read-only field with the other field configurations. It stays focusable and keeps its submitted value.`;
 
 const STATES_META = [
+	{
+		type: 'select',
+		label: 'Read only',
+		choices: PLAN_CHOICES,
+		fields: [{ fieldName: 'read_only', default: 'pro', readonly: true }],
+	},
 	{
 		type: 'select',
 		label: 'Plan',

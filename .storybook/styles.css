@@ -101,6 +101,28 @@ h1 {
 }
 
 
+/* Checkbox, radio and switch state matrices */
+.sbfui-choice-states {
+	th[scope="row"] {
+		min-width: 6rem;
+	}
+
+	th[scope="col"], tbody td {
+		min-width: 4.75rem;
+		text-align: center;
+	}
+
+	th[scope="col"] {
+		padding: 0.25rem 0.5rem;
+		white-space: nowrap;
+	}
+
+	tbody td > * {
+		vertical-align: middle;
+	}
+}
+
+
 /* JSON previews */
 .sbfui-pre {
 	@apply fui:text-xs fui:font-mono;

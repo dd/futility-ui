@@ -77,6 +77,9 @@ const preview = {
 					'Forms',
 					[
 						'*',
+						'FRadioButton',
+						'FCheckbox',
+						'FSwitch',
 						'Select',
 						[
 							'FSelect',

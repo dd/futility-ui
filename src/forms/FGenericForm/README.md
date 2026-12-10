@@ -92,7 +92,7 @@ For `tags`, use `allowCreate: false` to limit selection to the available options
 
 ### Form submission
 
-Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget uses its field name as the HTML control name. Disabled controls are omitted. Read-only text controls still submit their current text.
+Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget uses its field name as the HTML control name. Disabled controls are omitted. Set `fields[i].readonly` to keep a field focusable and preserve its current value in submissions. In a read-only number picker both step buttons are locked. Read-only selects keep the list closed, including on touch devices.
 
 | Widget | Entries in `FormData` |
 | --- | --- |
