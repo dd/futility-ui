@@ -245,7 +245,7 @@
 .fui-select-size-s {
 	.fui-select-select {
 		font-size: theme(text.sm);
-		padding: 7px 16px;
+		padding: 6.5px 16px;
 		padding-right: 41px;
 		line-height: 150%;
 	}

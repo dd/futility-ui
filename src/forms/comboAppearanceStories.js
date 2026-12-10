@@ -3,7 +3,7 @@ import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeApp
 import { SIZE_CHOICES } from '@/select-kit/constants.js';
 import { storyDescription } from '@/sb.stuff.js';
 
-const HEIGHTS = { s: '37px', m: '42px', xl: '52px' };
+const HEIGHTS = { s: '36px', m: '42px', xl: '52px' };
 const OMIT = ['query', 'open', 'style'];
 const parameters = (description, controlled) => ({
 	...storyDescription(description),

@@ -182,7 +182,7 @@ const SIZES_DESCRIPTION = `The \`size\` prop defines the component height and pa
 \`\`\`
 `;
 
-const SIZE_HEIGHTS = ['20px', '28px', '34px', '37px', '42px', '52px'];
+const SIZE_HEIGHTS = ['20px', '28px', '34px', '36px', '42px', '52px'];
 
 export const Sizes = makeAppearanceStories(FNumberPicker, {
 	Sizes: {

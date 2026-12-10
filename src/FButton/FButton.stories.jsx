@@ -254,7 +254,7 @@ export const Design = {
 };
 
 
-const SIZE_HEIGHTS = { '3xs': '20px', '2xs': '28px', xs: '34px', s: '37px', m: '42px', l: '48px', xl: '52px' };
+const SIZE_HEIGHTS = { '3xs': '20px', '2xs': '28px', xs: '34px', s: '36px', m: '42px', l: '48px', xl: '52px' };
 const SIZE_DESCRIPTION = `Predefined sizes for different contexts:
 
 \`\`\`html

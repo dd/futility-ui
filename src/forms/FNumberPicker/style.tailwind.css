@@ -327,7 +327,7 @@
 	}
 }
 
-/* height: 37px */
+/* height: 36px */
 .fui-np-size-s {
 	--fui-icon-size: 16px;
 	font-size: theme(text.sm);
@@ -339,8 +339,8 @@
 	}
 
 	.fui-np-input {
-		line-height: 35px;
-		min-width: 37px;
+		line-height: 34px;
+		min-width: 36px;
 	}
 }
 
