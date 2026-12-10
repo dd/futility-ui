@@ -1,7 +1,7 @@
 @theme {
 	--color-np-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-np-b: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-600));
-	--color-np-i-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-700));
+	--color-np-i-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
 	--color-np-btn-bg: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-600));
 	--color-np-btn-bg-h: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-500));
 	/* focus */
@@ -9,18 +9,21 @@
 	/* disabled */
 	--color-np-cd: light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
 	--color-np-bd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
-	--color-np-i-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
+	--color-np-i-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-900));
 	--color-np-btn-bgd: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
 	/* error */
 	--color-np-ce: light-dark(var(--fui-color-red-700), var(--fui-color-red-500));
 	--color-np-be: var(--fui-color-red-500);
+	--color-np-be-readonly: light-dark(var(--fui-color-red-400), var(--fui-color-red-muted));
+	--color-np-btn-ce-readonly: light-dark(var(--fui-color-red-400), var(--fui-color-red-muted));
 	--color-np-i-bge: light-dark(var(--fui-color-red-50), var(--fui-color-gray-800));
-	--color-np-btn-bge: light-dark(var(--fui-color-red-100), var(--fui-color-gray-700));
-	--color-np-btn-bge-h: light-dark(var(--fui-color-red-50), var(--fui-color-gray-600));
+	--color-np-btn-bge: light-dark(var(--fui-color-red-100), #492832);
+	--color-np-btn-bge-h: light-dark(var(--fui-color-red-50), #5c303c);
 	/* error + disabled */
 	--color-np-ced: light-dark(var(--fui-color-red-400), var(--fui-color-red-900));
 	--color-np-bed: light-dark(var(--fui-color-red-200), var(--fui-color-red-950));
 	--color-np-bged: light-dark(var(--fui-color-red-50), var(--fui-color-gray-900));
+	--color-np-btn-bged: light-dark(#fce8e8, #2a1923);
 }
 
 
@@ -169,6 +172,7 @@
 	.fui-np-decrease,
 	.fui-np-increase {
 		@apply fui:border-np-bd;
+		@apply fui:bg-np-i-bgd;
 	}
 
 	.fui-np-input {
@@ -182,11 +186,13 @@
 /* Error ****************************************/
 
 .fui-number-picker.has-error {
+	--np-error-border-color: var(--fui-color-np-be);
+
 	@apply fui:text-np-ce;
 
 	.fui-np-decrease,
 	.fui-np-increase {
-		@apply fui:border-np-be;
+		border-color: var(--np-error-border-color);
 		@apply fui:bg-np-btn-bge;
 
 		&:not(:disabled):hover {
@@ -199,44 +205,58 @@
 		}
 
 		&:disabled {
-			@apply fui:text-np-ced;
-			@apply fui:bg-np-bged;
+			@apply fui:text-np-ce;
 		}
 	}
 
-	.fui-np-decrease {
-		&:disabled {
+	&:not(.is-readonly) {
+		.fui-np-decrease:disabled,
+		.fui-np-increase:disabled {
+			@apply fui:text-np-ced;
+		}
+
+		.fui-np-decrease:disabled {
 			@apply fui:border-r-np-bed;
 		}
-	}
 
-	.fui-np-increase {
-		&:disabled {
+		.fui-np-increase:disabled {
 			@apply fui:border-l-np-bed;
 		}
 	}
 
+	&.is-readonly:not(.is-disabled) {
+		--np-error-border-color: var(--fui-color-np-be-readonly);
+
+		.fui-np-decrease:disabled,
+		.fui-np-increase:disabled {
+			@apply fui:text-np-btn-ce-readonly;
+			@apply fui:bg-np-btn-bged;
+		}
+	}
+
 	.fui-np-input {
-		@apply fui:border-np-be;
+		border-color: var(--np-error-border-color);
 		@apply fui:bg-np-i-bge;
+
+		&::placeholder {
+			color: light-dark(rgb(from currentColor r g b / 0.5), rgb(from var(--fui-color-red-muted) r g b / 0.8));
+		}
 	}
 
 	/* Error + Input focus → outline only (no inner border changes) */
 	&:has(.fui-np-input:focus) {
 		.fui-np-decrease {
-			@apply fui:border-l-np-be;
-			@apply fui:border-t-np-be;
-			@apply fui:border-b-np-be;
+			border-left-color: var(--np-error-border-color);
+			border-block-color: var(--np-error-border-color);
 		}
 
 		.fui-np-input {
-			@apply fui:border-np-be;
+			border-color: var(--np-error-border-color);
 		}
 
 		.fui-np-increase {
-			@apply fui:border-r-np-be;
-			@apply fui:border-t-np-be;
-			@apply fui:border-b-np-be;
+			border-right-color: var(--np-error-border-color);
+			border-block-color: var(--np-error-border-color);
 		}
 	}
 
@@ -249,15 +269,21 @@
 /* Error + Disabled *****************************/
 
 .fui-number-picker.has-error.is-disabled {
-	.fui-np-decrease,
-	.fui-np-increase {
+	.fui-np-decrease:disabled,
+	.fui-np-increase:disabled {
+		@apply fui:text-np-ced;
 		@apply fui:border-np-bed;
+		@apply fui:bg-np-btn-bged;
 	}
 
 	.fui-np-input {
 		@apply fui:text-np-ced;
 		@apply fui:border-np-bed;
 		@apply fui:bg-np-bged;
+
+		&::placeholder {
+			color: light-dark(rgb(from currentColor r g b / 0.5), var(--fui-color-red-950));
+		}
 	}
 }
 

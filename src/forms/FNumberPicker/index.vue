@@ -6,6 +6,7 @@
 			{
 				'has-error': error,
 				'is-disabled': disabled,
+				'is-readonly': readonly,
 			},
 		]"
 	>

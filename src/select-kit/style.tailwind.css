@@ -15,7 +15,7 @@
 
 	/* error */
 	--color-sk-ce: light-dark(var(--fui-color-red-700), var(--fui-color-red-500));
-	--color-sk-placeholder-error: light-dark(var(--fui-color-red-400), var(--fui-color-red-700));
+	--color-sk-placeholder-error: var(--fui-color-field-error-placeholder);
 	--color-sk-be: var(--fui-color-red-500);
 	--color-sk-bge: light-dark(var(--fui-color-red-50), var(--fui-color-gray-800));
 

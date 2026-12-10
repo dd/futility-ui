@@ -1,7 +1,7 @@
 @theme {
 	--color-input-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-input-b: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-600));
-	--color-input-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-700));
+	--color-input-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
 	--color-input-p: light-dark(var(--fui-color-gray-500), var(--fui-color-gray-400));
 	/* focus */
 	--color-input-bf: var(--fui-color-primary-600);
@@ -9,14 +9,14 @@
 	/* disabled */
 	--color-input-cd: light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
 	--color-input-bd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
-	--color-input-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
+	--color-input-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-900));
 	--color-input-pd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-600));
 
 	/* error */
 	--color-input-ce: light-dark(var(--fui-color-red-700), var(--fui-color-red-500));
 	--color-input-be: var(--fui-color-red-500);
 	--color-input-bge: light-dark(var(--fui-color-red-50), var(--fui-color-gray-800));
-	--color-input-pe: light-dark(var(--fui-color-red-400), var(--fui-color-red-800));
+	--color-input-pe: var(--fui-color-field-error-placeholder);
 
 	/* error + disabled */
 	--color-input-ced: light-dark(var(--fui-color-red-400), var(--fui-color-red-900));

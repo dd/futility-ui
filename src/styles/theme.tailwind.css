@@ -12,6 +12,7 @@
 	--color-primary-950: var(--fui-color-blue-950);
 	--color-primary-vivid: #005bff;
 	--color-red-muted: #893133;
+	--color-field-error-placeholder: light-dark(var(--fui-color-red-400), rgb(from var(--fui-color-red-muted) r g b / 0.8));
 
 	/* Text color */
 	--color-text: light-dark(
