@@ -1,3 +1,5 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import FLoader from '.';
 
 
@@ -51,24 +53,8 @@ export default {
 export const Default = {};
 
 
-export const Sizes = {
-	parameters: {
-		docs: {
-			description: {
-				story: 'Choose one of the built-in loader sizes:',
-			},
-		},
-	},
-	render: (args, { argTypes, updateArgs }) => ({
-		name: 'FLoaderSizesStory',
-		props: Object.keys(argTypes),
-		components: { FLoader },
-		setup() {
-			return { args };
-		},
-		template: `
-<div class="sbfui-loader_preview-table-wrapper" >
-	<table class="sbfui-preview-table sbfui-loader_preview-table" >
+const SIZES_TEMPLATE = `<div class="sbfui-loader_preview-table-wrapper" >
+	<PreviewTable class="sbfui-loader_preview-table">
 		<tbody>
 			<tr>
 				<td class="sbfui-pt-label" >sm: 25px</td>
@@ -81,17 +67,38 @@ export const Sizes = {
 				<td><FLoader v-bind="args" size="lg" /></td>
 			</tr>
 		</tbody>
-	</table>
-</div>
-`,
-	}),
-	argTypes: {
-		size: { control: { type: null }},
+	</PreviewTable>
+</div>`;
+
+
+export const Sizes = makeAppearanceStories(FLoader, {
+	Sizes: {
+		content: (args, { argTypes, updateArgs }) => ({
+			name: 'FLoaderSizesStory',
+			props: Object.keys(argTypes),
+			components: { FLoader, PreviewTable },
+			setup() {
+				return { args };
+			},
+			template: SIZES_TEMPLATE,
+		}),
+		story: {
+			parameters: {
+				docs: {
+					description: {
+						story: 'Choose one of the built-in loader sizes:',
+					},
+				},
+			},
+			argTypes: {
+				size: { control: { type: null }},
+			},
+			args: {
+				size: '<size>',
+			},
+		},
 	},
-	args: {
-		size: '<size>',
-	},
-};
+}).Sizes;
 
 export const WithoutTrack = {
 	parameters: {
@@ -135,17 +142,6 @@ If needed, you can define a custom size with the \`fui-loader-<custom_size>\` se
 };
 
 export const Scheme = {
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes, updateArgs }) => ({
-		name: 'FLoaderSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FLoader },
-		setup() {
-			return { args };
-		},
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-		<div class="sbpst-light" ><FLoader v-bind="args" /></div>
-		<div class="sbpst-dark" ><FLoader v-bind="args" /></div>
-</div>`,
-	}),
+	...makeAppearanceStories(FLoader).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

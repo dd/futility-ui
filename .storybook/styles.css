@@ -43,6 +43,20 @@ h1 {
 	min-height: 150px;
 	box-sizing: border-box;
 }
+/* In Docs the toolbar sets the scheme on each canvas. Floating panels teleport to body. */
+:where(:root:has(.docs-story.sbpst-dark)) :is(
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
+) {
+	color-scheme: only dark;
+}
+:where(:root:has(.docs-story.sbpst-light)) :is(
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
+) {
+	color-scheme: only light;
+}
+
 /* End Of Preview Scheme Toggler */
 
 
@@ -51,8 +65,19 @@ h1 {
 	display: inline;
 }
 
+.sbdocs-content kbd {
+	display: inline-block;
+	padding-inline: 0.35em;
+	border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+	font-size: 0.875em;
+	line-height: 1.4;
+}
 
-/* Previews */
+
+/* Preview tables */
 .sbfui-preview-table {
 	td {
 		@apply fui:p-2;
@@ -68,8 +93,50 @@ h1 {
 		font-weight: normal;
 		line-height: 150%;
 	}
+
+	.sbfui-pt-left {
+		text-align: left;
+		@apply fui:p-2;
+	}
 }
 
+
+/* Checkbox, radio and switch state matrices */
+.sbfui-choice-states {
+	th[scope="row"] {
+		min-width: 6rem;
+	}
+
+	th[scope="col"], tbody td {
+		min-width: 4.75rem;
+		text-align: center;
+	}
+
+	th[scope="col"] {
+		padding: 0.25rem 0.5rem;
+		white-space: nowrap;
+	}
+
+	tbody td > * {
+		vertical-align: middle;
+	}
+}
+
+
+/* JSON previews */
+.sbfui-pre {
+	@apply fui:text-xs fui:font-mono;
+	background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
+	color: light-dark(var(--fui-color-gray-700), var(--fui-color-gray-300));
+	padding: 10px 12px;
+	border-radius: 6px;
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+
+/* Preview layouts and labels */
 .sbfui-preview-flex-x {
 	display: flex;
 	flex-direction: row;
@@ -89,8 +156,6 @@ h1 {
 	align-content: center;
 	@apply fui:gap-4;
 }
-/* End Of Previews */
-
 
 .sbfui-label {
 	@apply fui:font-sans;
@@ -100,17 +165,6 @@ h1 {
 	letter-spacing: 0.06em;
 	@apply fui:text-text;
 }
-
-.sbfui-pre {
-	@apply fui:text-xs fui:font-mono;
-	@apply fui:bg-gray-100 fui:dark:bg-gray-800;
-	@apply fui:text-gray-700 fui:dark:text-gray-300;
-	padding: 10px 12px;
-	border-radius: 6px;
-	margin: 0;
-	white-space: pre;
-}
-
 
 /* Stories *************************************/
 
@@ -262,6 +316,61 @@ h1 {
 /* End of FFormRow */
 
 
+/* FTagInput */
+.sbfui-tag-input-states,
+.sbfui-tag-input-sizes,
+.sbfui-tag-input-scheme,
+.sbfui-tag-creation-table {
+	width: 100%;
+}
+
+.sbfui-tag-input-states {
+	table-layout: fixed;
+}
+
+.sbfui-tag-input-sizes {
+	max-width: 700px;
+	margin-inline: auto;
+}
+
+.sbfui-tag-input-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.sbfui-tag-input-form {
+	display: grid;
+	gap: 1rem;
+	width: min(100%, 26rem);
+}
+
+.sbfui-tag-input-form-actions {
+	display: flex;
+	gap: 0.75rem;
+	margin-block-start: 0.75rem;
+}
+
+.sbfui-tag-input-form-label {
+	margin-block-end: 0.25rem;
+	@apply fui:font-sans fui:text-xs fui:font-semibold fui:text-text;
+}
+
+.sbfui-tag-creation-table {
+	table-layout: fixed;
+	margin-block-start: 16px;
+
+	:is(th, td) {
+		vertical-align: top;
+	}
+
+	th[scope="row"] {
+		padding-block-start: 18px;
+	}
+}
+
+
 /* FGenericForm */
 .sbfui-fgenericform-label {
 	@apply fui:font-sans;
@@ -278,10 +387,19 @@ h1 {
 	flex-direction: row;
 	align-items: flex-start;
 	@apply fui:gap-10;
+
+	.is-wide {
+		width: 400px;
+	}
+
+	.is-narrow {
+		width: 260px;
+	}
 }
 
 .sbfui-fgenericform-sizes {
 	align-items: flex-start;
+	gap: 64px;
 }
 
 .sbfui-fgenericform-utils {
@@ -299,12 +417,14 @@ h1 {
 		@apply fui:text-text;
 		@apply fui:pt-4;
 		@apply fui:pb-1;
+
+		&.is-first {
+			padding-top: 0;
+		}
 	}
 }
-/* End of FGenericForm */
 
-
-/* Custom Widget story */
+/* Custom widget preview */
 .sbfui-color-swatch {
 	margin-top: 12px;
 	padding: 10px 14px;
@@ -313,11 +433,7 @@ h1 {
 	@apply fui:text-sm;
 	font-weight: 500;
 }
-/* End of Custom Widget story */
-
-
-/* Multi-field range widget demo */
-/* End of Multi-field range widget demo */
+/* End of FGenericForm */
 
 
 /* FHeader */
@@ -373,6 +489,21 @@ h1 {
 }
 
 /* Keep the teleported menu aligned with the narrow mobile story canvas. */
+html:has(.sbfui-fheader-mobile-preview) {
+	height: 100%;
+	background-color: rgb(34, 35, 37);
+
+	body,
+	#storybook-root {
+		height: 100%;
+	}
+
+	.sbfui-fheader-mobile-preview {
+		height: 100%;
+		background-color: light-dark(var(--pst-light-bg), var(--pst-dark-bg));
+	}
+}
+
 body:has(.sbfui-fheader-mobile-preview) > .fui-header-menu-layer {
 	right: auto;
 	left: 50%;
@@ -536,3 +667,8 @@ body:has(.sbfui-fheader-mobile-preview) > .fui-header-menu-layer {
 	}
 }
 /* End of FHeader */
+
+
+.sbfui-combo-paged {
+	max-height: min(240px, var(--fui-dropdown-available-height, 100vh));
+}

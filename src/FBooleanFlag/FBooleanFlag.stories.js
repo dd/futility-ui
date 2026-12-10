@@ -1,3 +1,5 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import FBooleanFlag from '.';
 
 
@@ -53,13 +55,13 @@ export const Variations = {
 	render: (args, { argTypes }) => ({
 		name: 'FBooleanFlagVariationsStory',
 		props: Object.keys(argTypes),
-		components: { FBooleanFlag },
+		components: { FBooleanFlag, PreviewTable },
 		setup() {
 			return { args };
 		},
 		template: `
 <div class="sbfui-loader_preview-table-wrapper" >
-	<table class="sbfui-preview-table" >
+	<PreviewTable>
 		<tbody>
 			<tr>
 				<td class="sbfui-pt-label" >ok</td>
@@ -70,7 +72,7 @@ export const Variations = {
 				<td><FBooleanFlag /></td>
 			</tr>
 		</tbody>
-	</table>
+	</PreviewTable>
 </div>
 `,
 	}),
@@ -80,17 +82,6 @@ export const Variations = {
 };
 
 export const Scheme = {
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes }) => ({
-		name: 'FBooleanFlagSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FBooleanFlag },
-		setup() {
-			return { args };
-		},
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-		<div class="sbpst-light" ><FBooleanFlag v-bind="args" /></div>
-		<div class="sbpst-dark" ><FBooleanFlag v-bind="args" /></div>
-</div>`,
-	}),
+	...makeAppearanceStories(FBooleanFlag).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

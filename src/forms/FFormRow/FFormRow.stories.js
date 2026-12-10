@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed } from 'vue';
 
 import Readme from './README.md?raw';
@@ -307,205 +308,150 @@ const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fformrow-size" >
 </div>`;
 
 
-export const Sizes = {
-	parameters: {
-		docs: {
-			description: { story: SIZES_DESCRIPTION },
+export const Sizes = makeAppearanceStories(FFormRow, {
+	Sizes: {
+		content: (args, { argTypes }) => ({
+			name: 'FFormRowSizesStory',
+			props: Object.keys(argTypes),
+			components: { FFormRow, FInput },
+			setup() {
+				const clearArgs = computed(() => {
+					const { 'label': _a, 'help': _b, 'id': _c, 'size': _d, ...filteredArgs } = args;
+					return filteredArgs;
+				});
+				return { args, clearArgs, SIZE_CHOICES };
+			},
+			template: SIZES_TEMPLATE,
+		}),
+		story: {
+			parameters: {
+				docs: {
+					description: { story: SIZES_DESCRIPTION },
+				},
+			},
+			argTypes: {
+				label: { control: { type: null }},
+				help: { control: { type: null }},
+				id: { control: { type: null }},
+				size: { control: { type: null }},
+			},
+			args: {
+				label: '<label>',
+				help: '<help>',
+				id: '<id>',
+				layout: 'two_columns',
+				size: '<size>',
+			},
 		},
 	},
-	render: (args, { argTypes }) => ({
-		name: 'FFormRowSizesStory',
-		props: Object.keys(argTypes),
-		components: { FFormRow, FInput },
-		setup() {
-			const clearArgs = computed(() => {
-				const { 'label': _a, 'help': _b, 'id': _c, 'size': _d, ...filteredArgs } = args;
-				return filteredArgs;
-			});
-			return { args, clearArgs, SIZE_CHOICES };
-		},
-		template: SIZES_TEMPLATE,
-	}),
-	argTypes: {
-		label: { control: { type: null }},
-		help: { control: { type: null }},
-		id: { control: { type: null }},
-		size: { control: { type: null }},
-	},
-	args: {
-		label: '<label>',
-		help: '<help>',
-		id: '<id>',
-		layout: 'two_columns',
-		size: '<size>',
-	},
-};
+}).Sizes;
 
 
-const SCHEME_TEMPLATE = `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FFormRow v-bind="clearArgs" id="scheme-input_def-1" >
-						<template #label >Default field</template>
-						<FInput
-							id="scheme-input_def-1"
-							:size="args.size"
-							placeholder="Placeholder"
-						/>
-						<template #help >
-							Helper text with a <a href="#" target=_blank >link</a>
-						</template>
-					</FFormRow>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FFormRow
-						v-bind="clearArgs"
-						id="scheme-input_error-1"
-						errorHighlight
-						errorText="Error text example"
-					>
-						<template #label >Field with Error</template>
-						<FInput
-							id="scheme-input_error-1"
-							:size="args.size"
-							placeholder="Placeholder"
-							error
-						/>
-						<template #help >
-							Helper text with a <a href="#" target=_blank >link</a>
-						</template>
-					</FFormRow>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FFormRow
-						v-bind="clearArgs"
-						id="scheme-input_disabled-1"
-						disabled
-					>
-						<template #label >Field with Error</template>
-						<FInput
-							id="scheme-input_disabled-1"
-							:size="args.size"
-							placeholder="Placeholder"
-							disabled
-						/>
-						<template #help >
-							Helper text with a <a href="#" target=_blank >link</a>
-						</template>
-					</FFormRow>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FFormRow v-bind="clearArgs" id="scheme-input_def-2" >
-						<template #label >Default field</template>
-						<FInput
-							id="scheme-input_def-2"
-							:size="args.size"
-							placeholder="Placeholder"
-						/>
-						<template #help >
-							Helper text with a <a href="#" target=_blank >link</a>
-						</template>
-					</FFormRow>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FFormRow
-						v-bind="clearArgs"
-						id="scheme-input_error-2"
-						errorHighlight
-						errorText="Error text example"
-					>
-						<template #label >Field with Error</template>
-						<FInput
-							id="scheme-input_error-2"
-							:size="args.size"
-							placeholder="Placeholder"
-							error
-						/>
-						<template #help >
-							Helper text with a <a href="#" target=_blank >link</a>
-						</template>
-					</FFormRow>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FFormRow
-						v-bind="clearArgs"
-						id="scheme-input_disabled-1"
-						disabled
-					>
-						<template #label >Field with Error</template>
-						<FInput
-							id="scheme-input_disabled-1"
-							:size="args.size"
-							placeholder="Placeholder"
-							disabled
-						/>
-						<template #help >
-							Helper text with a <a href="#" target=_blank >link</a>
-						</template>
-					</FFormRow>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`;
+const SCHEME_TEMPLATE = `
+<PreviewTable><tbody>
+	<tr>
+		<td>
+			<FFormRow v-bind="clearArgs" :id="'scheme-input_def-' + scheme" >
+				<template #label >Default field</template>
+				<FInput
+					:id="'scheme-input_def-' + scheme"
+					:size="args.size"
+					placeholder="Placeholder"
+				/>
+				<template #help >
+					Helper text with a <a href="#" target=_blank >link</a>
+				</template>
+			</FFormRow>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<FFormRow
+				v-bind="clearArgs"
+				:id="'scheme-input_error-' + scheme"
+				errorHighlight
+				errorText="Error text example"
+			>
+				<template #label >Field with Error</template>
+				<FInput
+					:id="'scheme-input_error-' + scheme"
+					:size="args.size"
+					placeholder="Placeholder"
+					error
+				/>
+				<template #help >
+					Helper text with a <a href="#" target=_blank >link</a>
+				</template>
+			</FFormRow>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<FFormRow
+				v-bind="clearArgs"
+				id="scheme-input_disabled-1"
+				disabled
+			>
+				<template #label >Field with Error</template>
+				<FInput
+					id="scheme-input_disabled-1"
+					:size="args.size"
+					placeholder="Placeholder"
+					disabled
+				/>
+				<template #help >
+					Helper text with a <a href="#" target=_blank >link</a>
+				</template>
+			</FFormRow>
+		</td>
+	</tr>
+</tbody></PreviewTable>
+`;
 
 
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: {
-		layout: 'fullscreen',
-	},
-	render: (args, { argTypes }) => ({
-		name: 'FFormRowSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FFormRow, FInput },
-		setup() {
-			const clearArgs = computed(() => {
-				const {
-					'label': _a,
-					'help': _b,
-					'id': _c,
-					'errorHighlight': _d,
-					'errorText': _e,
-					'disabled': _f,
-					...filteredArgs
-				} = args;
-				return filteredArgs;
-			});
-			return { args, clearArgs };
+	...makeAppearanceStories(FFormRow, {
+		Scheme: {
+			content: (args, { argTypes }) => ({
+				name: 'FFormRowSchemeStory',
+				props: Object.keys(argTypes),
+				components: { FFormRow, FInput },
+				setup() {
+					const clearArgs = computed(() => {
+						const {
+							'label': _a,
+							'help': _b,
+							'id': _c,
+							'errorHighlight': _d,
+							'errorText': _e,
+							'disabled': _f,
+							...filteredArgs
+						} = args;
+						return filteredArgs;
+					});
+					return { args, clearArgs };
+				},
+				template: SCHEME_TEMPLATE,
+			}),
+			story: {
+				argTypes: {
+					label: { control: { type: null }},
+					help: { control: { type: null }},
+					id: { control: { type: null }},
+					errorHighlight: { control: { type: null }},
+					errorText: { control: { type: null }},
+					disabled: { control: { type: null }},
+				},
+				args: {
+					label: '<label>',
+					help: '<help>',
+					id: '<id>',
+					errorHighlight: '<bool>',
+					errorText: '<error text>',
+					disabled: '<disabled>',
+				},
+			},
 		},
-		template: SCHEME_TEMPLATE,
-	}),
-	argTypes: {
-		label: { control: { type: null }},
-		help: { control: { type: null }},
-		id: { control: { type: null }},
-		errorHighlight: { control: { type: null }},
-		errorText: { control: { type: null }},
-		disabled: { control: { type: null }},
-	},
-	args: {
-		label: '<label>',
-		help: '<help>',
-		id: '<id>',
-		errorHighlight: '<bool>',
-		errorText: '<error text>',
-		disabled: '<disabled>',
-	},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

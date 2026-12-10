@@ -1,4 +1,4 @@
-import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer } from '../sb.stuff.js';
+import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetStatesStory } from '../sb.stuff.js';
 import FRadioButtonWidgetComponent from './FRadioButtonWidget.vue';
 import { getFormDefaults } from '../utils';
 import { DEFAULT_WIDGETS } from '../constants.js';
@@ -53,6 +53,12 @@ export const Default = {};
 const STATES_META = [
 	{
 		type: 'radio',
+		label: 'Read only',
+		choices: [{ value: 'free', label: 'Free' }, { value: 'pro', label: 'Pro' }],
+		fields: [{ fieldName: 'read_only', default: 'pro', readonly: true }],
+	},
+	{
+		type: 'radio',
 		label: 'Notifications',
 		helpText: 'How often would you like to be notified?',
 		choices: [
@@ -75,8 +81,7 @@ const STATES_META = [
 ];
 
 
-export const States = {
-	render: makeFGFWidgetManyRenderer(),
+export const States = makeFGFWidgetStatesStory({
 	argTypes: {
 		meta: { control: false },
 		modelValue: { control: false },
@@ -85,7 +90,7 @@ export const States = {
 		meta: STATES_META,
 		modelValue: getFormDefaults(STATES_META, DEFAULT_WIDGETS),
 	},
-};
+});
 
 
 const ERRORS_DESCRIPTION = `Pass a \`fieldErrors\` object keyed by \`fieldName\` to surface

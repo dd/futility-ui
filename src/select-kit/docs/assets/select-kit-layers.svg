@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="592" viewBox="0 0 880 592" role="img" aria-labelledby="title desc">
+<title id="title">Select kit: layers and responsibilities</title><desc id="desc">The public library component FSelect connects the logic and the visual components of the kit. The kit contains the control styles.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#203047}.title{font-size:20px;font-weight:700}.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#52647b}</style>
+<rect width="880" height="592" rx="16" fill="#f6f8fc"/>
+<text x="28" y="38" class="title">FSelect assembly</text>
+<rect x="28" y="58" width="824" height="108" rx="10" fill="#eee9ff" stroke="#aa93d4"/>
+<text x="48" y="87" class="label">FSelect · public library component</text>
+<text x="48" y="115" class="body">Gives the user props, events and slots</text>
+<text x="48" y="142" class="body">Connects events with selection, opening, closing and moving focus</text>
+<path d="M240 166 V198 M640 166 V198" stroke="#71839b" stroke-width="2"/>
+<rect x="28" y="198" width="398" height="218" rx="10" fill="#e8f3ff" stroke="#82add7"/>
+<text x="48" y="228" class="label">Kit logic</text>
+<text x="48" y="258" class="label">optionList.js</text>
+<text x="48" y="282" class="body">Groups and options → structure and flat list</text>
+<text x="48" y="310" class="label">useSelectionModel</text>
+<text x="48" y="334" class="body">Value: select, add, remove, toggle, clear</text>
+<text x="48" y="362" class="label">useListboxNavigation</text>
+<text x="48" y="386" class="body">Highlight, arrows, type-ahead</text>
+
+<rect x="450" y="198" width="402" height="366" rx="10" fill="#e5f5ed" stroke="#7fb69a"/>
+<text x="470" y="228" class="label">Kit visual components</text>
+<text x="470" y="258" class="label">FSelectLabel</text>
+<text x="470" y="282" class="body">Selected values or placeholder</text>
+<text x="470" y="308" class="label">FSelectArrow</text>
+<text x="470" y="332" class="body">Shows whether the list is open</text>
+<text x="470" y="358" class="label">FSelectDropdown</text>
+<text x="470" y="382" class="body">Connects the panel and the option list</text>
+<text x="470" y="408" class="label">FSelectOptions</text>
+<text x="470" y="432" class="body">Shows groups, options and the empty state</text>
+<text x="470" y="458" class="label">FSelectOption</text>
+<text x="470" y="482" class="body">Shows one option and its states</text>
+<text x="470" y="508" class="label">Control styles</text>
+<text x="470" y="532" class="body">Set the frame, sizes and styling</text>
+</svg>

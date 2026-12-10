@@ -1,22 +1,22 @@
 @theme {
 	--color-input-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-input-b: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-600));
-	--color-input-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-700));
+	--color-input-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
 	--color-input-p: light-dark(var(--fui-color-gray-500), var(--fui-color-gray-400));
 	/* focus */
 	--color-input-bf: var(--fui-color-primary-600);
-	--color-input-eb-f: light-dark(var(--fui-color-primary-200), var(--fui-color-gray-600));
+	--color-input-eb-f: var(--fui-color-focus-alter);
 	/* disabled */
 	--color-input-cd: light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
 	--color-input-bd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
-	--color-input-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
+	--color-input-bgd: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-900));
 	--color-input-pd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-600));
 
 	/* error */
 	--color-input-ce: light-dark(var(--fui-color-red-700), var(--fui-color-red-500));
 	--color-input-be: var(--fui-color-red-500);
 	--color-input-bge: light-dark(var(--fui-color-red-50), var(--fui-color-gray-800));
-	--color-input-pe: light-dark(var(--fui-color-red-400), var(--fui-color-red-700));
+	--color-input-pe: var(--fui-color-field-error-placeholder);
 
 	/* error + disabled */
 	--color-input-ced: light-dark(var(--fui-color-red-400), var(--fui-color-red-900));
@@ -220,6 +220,7 @@
 		color: inherit;
 
 		@apply fui:outline-focus-prepear;
+		outline-width: 2px;
 		transition-property: outline-color;
 		transition-duration: .1s;
 		will-change: outline-color;
@@ -245,6 +246,11 @@
 	}
 
 	/* Extra Button + Disabled */
+	.fui-input-clear_btn:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+
 	&:has(.fui-input-input:disabled) {
 		.fui-input-extra_btn {
 			display: none;
@@ -256,9 +262,9 @@
 /* Sizes ****************************************/
 /* lineheight: 1.5 */
 
-/* height-s: 37px */
+/* height-s: 36px */
 /* lineheight-s: 14px * lineheight = 21px */
-/* padding-y-s: (height-s - lineheight-s) / 2 - 1px = 7px */
+/* padding-y-s: (height-s - lineheight-s) / 2 - 1px = 6.5px */
 /* icon-size-s: 20px */
 /* button-offset-s: -6px */
 .fui-input-size-s {
@@ -268,17 +274,15 @@
 	line-height: 150%;
 
 	.fui-input-input {
-		padding-top: 7px;
-		padding-bottom: 7px;
+		padding-block: 6.5px;
 	}
 
 	.fui-input-extra_btn {
-		/* button-size-s: height-s - 1px * 2 = 35px */
-		/* button-padding: (button-size-s - icon-size-s) / 2 = 7.5px */
-		height: 35px;
-		/*widows: 35px;*/
-		padding: 7.5px;
-		margin: 0 -7.5px;
+		/* button-size-s: height-s - 1px * 2 = 34px */
+		/* button-padding: (button-size-s - icon-size-s) / 2 = 7px */
+		height: 34px;
+		padding: 7px;
+		margin: 0 -7px;
 
 		/* not sure this is correct, but it work */
 		/* 8px - button-offset-s / 2 */

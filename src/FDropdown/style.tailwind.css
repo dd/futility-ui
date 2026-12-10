@@ -2,6 +2,7 @@
 	--color-dd-i-h-bg: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-600));
 	--color-dd-i-h-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-dd-i-d: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-600));
+	--color-dd-c: light-dark(var(--fui-color-gray-900), var(--fui-color-white));
 	--color-dd-so-c: light-dark(var(--fui-color-gray-500), var(--fui-color-gray-400));
 	--color-dd-so-c-c: light-dark(var(--fui-color-primary-700), var(--fui-color-primary-500));
 	/*--color-iauto-dd-empty: var(--fui-color-gray-400);*/
@@ -15,6 +16,17 @@
 	z-index: 1000;
 	@apply fui:dropdown-wrapper;
 	overflow: auto;
+
+	/* Both variables are set by FDropdown from the floating-ui `size` middleware.
+	   Custom max-height should stay within the viewport:
+	   `max-height: min(320px, var(--fui-dropdown-available-height, 100vh));` */
+	max-height: var(--fui-dropdown-available-height, none);
+	@apply fui:text-dd-c;
+
+	&.is-match-trigger-width {
+		width: var(--fui-dropdown-trigger-width, max-content);
+		max-width: calc(100vw - 16px);
+	}
 }
 
 .fui-dd-appearance-select {
@@ -33,6 +45,12 @@
 	padding: var(--fui-spacing) 0;
 }
 
+/* Panel height is limited (max-height), so items keep their size and the panel scrolls */
+.fui-dd-appearance-select > *,
+.fui-dd-appearance-menu > * {
+	flex-shrink: 0;
+}
+
 
 /* DD items */
 
@@ -43,11 +61,11 @@
 
 	border: none;
 	background-color: transparent;
-	@apply fui:rounded-sm;
+	@apply fui:rounded-md;
 
 	@apply fui:text-sm;
+	line-height: 16px;
 	font-weight: normal;
-	line-height: 100%;
 	letter-spacing: 0.015em;
 	text-align: left;
 	text-overflow: ellipsis;
@@ -55,11 +73,15 @@
 	overflow: hidden;
 	@apply fui:text-dd-so-c;
 
-	@apply fui:outline-focus-prepear;
+	/*@apply fui:outline-focus-prepear;*/
+	outline-style: solid;
+	outline-width: 2px;
+	outline-offset: -2px;
+	outline-color: transparent;
 	cursor: pointer;
 
-	/* Focus */
-	&:not(:disabled,.is-disabled):hover {
+	/* Hover and focus */
+	&:not(:disabled,.is-disabled):is(:hover,.is-active,:focus-visible) {
 		@apply fui:bg-dd-i-h-bg;
 
 		&:not(:checked,.is-current) {
@@ -67,9 +89,8 @@
 		}
 	}
 
-	&[aria-selected="true"],
-	&:focus-visible {
-		@apply fui:outline-focus;
+	&:not(:disabled,.is-disabled):is(.is-active,:focus-visible) {
+		outline-color: var(--fui-color-focus-alter);
 	}
 
 	/* Current  */
@@ -82,7 +103,18 @@
 	&:disabled,
 	&.is-disabled {
 		@apply fui:text-dd-i-d;
-		cursor: default;
+		cursor: not-allowed;
+	}
+
+	&.multiline {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--fui-spacing) * 2);
+		width: 100%;
+		min-width: 0;
+		flex-shrink: 0;
+		overflow: visible;
+		white-space: normal;
 	}
 
 	&.compact {

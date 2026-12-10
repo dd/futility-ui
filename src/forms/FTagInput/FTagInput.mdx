@@ -1,0 +1,133 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagInput.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FTagInput
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Editing tags
+
+<Description of={Stories.FreeText} />
+
+<Canvas of={Stories.FreeText} />
+
+The `delimiters` prop defines which characters separate tags. By default, pasted text is split at commas and line breaks, even when both appear in the same paste. The field skips empty pieces and adds the tags in a single model update. When typing, a comma finishes the current tag.
+
+To change the delimiters, pass an array such as `:delimiters="[';']"`. Pass `:delimiters="[]"` to turn off splitting. You can still add a tag with <kbd>Enter</kbd>.
+
+<kbd>Tab</kbd> moves focus straight to the input, skipping the chips. In an empty input, <kbd>Backspace</kbd> selects the last chip. Use <kbd>←</kbd> and <kbd>→</kbd> to move between chips, then press <kbd>Backspace</kbd> or <kbd>Delete</kbd> to remove the selected chip. With a mouse, click the remove icon or the round chip itself.
+
+The clear button removes all tags and clears the current query. It can receive focus with <kbd>Tab</kbd> when there is something to clear. Use `clearable` to control its visibility.
+
+
+### Placeholder and focus
+
+Use `placeholder` to show a hint when no tags are selected. By default the empty field shows no hint.
+
+<Description of={Stories.Placeholder} />
+
+<Canvas of={Stories.Placeholder} />
+
+
+## Options
+
+### Search and creation
+
+`requestHandler(query, page, { signal })` loads options and returns `{ options, hasNext }`. For a local list, pass the result of `createLocalHandlers({ options, multiple: true })`. See [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) for local data and REST API examples.
+
+Typing resets the current choice in the list. Once the options load, pressing <kbd>Enter</kbd> without choosing an option with the arrow keys looks for an exact label match. Matching ignores case by default. Set `case-sensitive` to compare case after applying `normalizeText`. This prop affects exact matching only. The `requestHandler` still controls which options appear. If there is no exact match, `allowCreate` determines whether pressing <kbd>Enter</kbd> can create a tag.
+
+<Description of={Stories.WithSuggestions} />
+
+<Canvas of={Stories.WithSuggestions} />
+
+The create row shows an <kbd>Enter</kbd> hint when that key would create a tag. Change the label with `texts.createHint` or pass an empty string to hide it.
+
+`requestCurrentHandler(values, { signal })` resolves labels for selected values. Until a label is known, the chip displays the value itself.
+
+
+### Selection only
+
+With `allowCreate: false`, tags can only be added from the list of options.
+
+<Canvas of={Stories.SelectionOnly} />
+
+
+### Customization
+
+This example shows how a tag appears in the option list and in the field, and what gets stored in the model.
+
+- The `#option-label` slot shows the ID alongside the option label, for example `Jewel Beetle (jewel-beetle)`.
+- The `#create` slot renders the create row as `Add to collection: Blue Morpho`.
+- Type `Jewel Beetle` with two spaces between the words and press <kbd>Enter</kbd>. The field adds the existing `Jewel Beetle` tag. In this example, `normalizeText` collapses repeated spaces, and the request handler applies the same normalization to the query. By default, `normalizeText` trims leading and trailing spaces.
+- The `normalizeText` row in the `Input` / `Output` table updates as you type. For `cicada`, the input and output are identical. With two spaces in `Blue Morpho`, the output contains one. Creating `Blue Morpho` fills in two more rows. `createValue` produces `blue-morpho`, and `createOption` returns the data for the blue chip.
+
+<Description of={Stories.Customization} />
+
+<Canvas of={Stories.Customization} />
+
+For object-valued tags, `createValue(text)` can return an object, and `isValueEqual(a, b)` can compare those values by ID.
+
+
+## Appearance
+
+See [Chip](?path=/docs/forms-ftaginput-chip--docs) for chip appearance and customization examples.
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Tag limit
+
+`max` limits how many tags can be added. There is no limit by default. It applies to both newly created tags and options chosen from the list.
+
+<Description of={Stories.TagLimit} />
+
+<Canvas of={Stories.TagLimit} />
+
+
+## Text validation
+
+`validateText(text)` checks the text before creating a tag. Return a message or `false` to reject it. The field shows its error state and announces the reason to screen readers. To display the message in your form, handle the `invalid` event, which carries `{ text, reason }`.
+
+<Description of={Stories.Validation} />
+
+<Canvas of={Stories.Validation} />
+
+
+## Form submission
+
+With `required`, the form needs at least one tag before it can be submitted. `FormData.getAll(name)` returns one string per tag. Object values are serialized as JSON by default. Use `serializeValue(value)` to supply another format. A `readonly` field submits its current tags. A `disabled` field is omitted from submission.
+
+<Description of={Stories.Form} />
+
+<Canvas of={Stories.Form} />
+
+In [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete), use `type: 'tags'` and provide `choices` or request handlers if the field needs options.
+
+
+## API reference
+
+<Controls of={Stories.FreeText} />

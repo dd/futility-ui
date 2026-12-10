@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -210,3 +211,8 @@ export const makeFGFWidgetManyRenderer = (widgets, template) => {
 		template: template || MANY_RENDERER_TEMPLATE,
 	});
 };
+
+
+export const makeFGFWidgetStatesStory = story => makeAppearanceStories(FGenericForm, {
+	States: { story, content: makeFGFWidgetManyRenderer() },
+}).States;

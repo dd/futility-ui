@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="830" viewBox="0 0 880 830" role="img" aria-labelledby="title desc">
+<title id="title">FSelect template</title><desc id="desc">Dashed frames and arrows link the template areas with component names: the value with FSelectLabel, the open indicator with FSelectArrow, the panel with FSelectDropdown, the list with FSelectOptions and the row with FSelectOption.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#52647b" stroke-width="1.2"/></marker>
+</defs>
+<style>text{font-family:Arial,sans-serif;fill:#203047}.title{font-size:20px;font-weight:700}.label{font-size:17px;font-weight:700}.body{font-size:15px}.note{font-size:14px;fill:#52647b}.region{fill:none;stroke:#52647b;stroke-width:1.3;stroke-dasharray:5 4}.leader{fill:none;stroke:#52647b;stroke-width:1.3;marker-end:url(#arrow)}</style>
+<rect width="880" height="830" rx="16" fill="#f6f8fc"/>
+<text x="28" y="44" class="title">FSelect template</text>
+<text x="28" y="70" class="body">A button and an expanded panel with options</text>
+
+<rect x="28" y="92" width="824" height="210" rx="10" fill="#eee9ff" stroke="#aa93d4"/>
+<text x="48" y="120" class="label">Trigger</text>
+<rect x="48" y="148" width="365" height="60" rx="10" fill="#ffffff" stroke="#aa93d4"/>
+<text x="65" y="185" class="body">Design</text>
+<path d="M376 177 l7 7 7 -7" fill="none" stroke="#6e49a5" stroke-width="2"/>
+<rect x="60" y="158" width="264" height="40" rx="4" class="region"/>
+<rect x="369" y="164" width="28" height="28" rx="4" class="region"/>
+<path d="M192 158 V136 H480" class="leader"/>
+<text x="492" y="141" class="label">FSelectLabel</text>
+<text x="492" y="165" class="note">Value / placeholder · #value</text>
+<path d="M383 192 V225 H480" class="leader"/>
+<text x="492" y="230" class="label">FSelectArrow</text>
+<text x="48" y="244" class="note">Frame · .fui-select</text>
+<text x="48" y="268" class="note">Button · .fui-select-select</text>
+<path d="M231 302 V332" stroke="#71839b" stroke-width="2" stroke-dasharray="5 4"/>
+
+<rect x="28" y="332" width="824" height="320" rx="10" fill="#e5f5ed" stroke="#7fb69a"/>
+<text x="48" y="360" class="label">Panel</text>
+<rect x="48" y="386" width="365" height="242" rx="10" fill="#ffffff" stroke="#7fb69a"/>
+<rect x="42" y="380" width="377" height="254" rx="14" class="region"/>
+<rect x="60" y="398" width="341" height="218" rx="5" class="region"/>
+<text x="76" y="427" class="note">Product</text>
+<text x="76" y="468" class="body" style="fill:#6e49a5;font-weight:700">Design</text>
+<text x="76" y="512" class="body">Development</text>
+<text x="76" y="556" class="body" style="fill:#8491a1">Support</text>
+<rect x="68" y="485" width="325" height="42" rx="5" class="region"/>
+<path d="M230.5 380 V360 H480" class="leader"/>
+<text x="492" y="365" class="label">FSelectDropdown</text>
+<path d="M401 438 H480" class="leader"/>
+<text x="492" y="443" class="label">FSelectOptions</text>
+<path d="M393 506 H480" class="leader"/>
+<text x="492" y="511" class="label">FSelectOption</text>
+<text x="492" y="535" class="note">Row content · #option</text>
+<text x="492" y="595" class="note">Instead of a list with no options:</text>
+<text x="492" y="619" class="body">emptyText or the #empty slot</text>
+
+<text x="28" y="694" class="label">Data and state</text>
+<text x="28" y="722" class="body">FSelect: the model and the open state isOpen</text>
+<text x="28" y="750" class="body">useSelectionModel: operations on model and the computed selectedOptions</text>
+<text x="28" y="778" class="body">useListboxNavigation: highlightedIndex; the visual parts receive data through props</text>
+</svg>

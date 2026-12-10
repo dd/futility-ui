@@ -6,6 +6,15 @@
 old*
 *.tgz
 
+!.storybook
+!.gitignore
+!.editorconfig
+!.gitattributes
+!.gitlint
+!.github/
+!.pre-commit-config.yaml
+!.git-blame-ignore-revs
+!.mailmap
 
 dist
 storybook-static

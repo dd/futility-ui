@@ -1,0 +1,109 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectCombo.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FSelectCombo
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Search and selection
+
+### Local options
+
+Options are returned by `requestHandler`. For a local array you can use `createLocalHandlers`, as in the example below. Factories for local search and REST APIs are described on the [Request Handlers](?path=/docs/forms-select-request-handlers-overview--docs) page.
+
+<Description of={Stories.Local} />
+
+<Canvas of={Stories.Local} />
+
+The arrow keys move the highlight while focus stays in the input. Enter selects an option and closes the list. Escape closes the list, and Tab moves focus to the next element. The query is reset when the list closes.
+
+
+### Changing the search rule
+
+If the handler is replaced while the list is open, the component requests the first page again for the current text. The response of the previous request is ignored.
+
+<Description of={Stories.ChangeRequestHandler} />
+
+<Canvas of={Stories.ChangeRequestHandler} />
+
+
+### Selected first
+
+`requestCurrentHandler` can separately fetch the label of an already selected value. Until it responds, the field shows the value itself.
+
+With `selectedFirst`, the known selected option appears on top while the search string is empty. If the same option arrives in the results, the data of the top row is updated. An option first found while loading more stays on its own page until the panel is opened again.
+
+<Description of={Stories.SelectedFirst} />
+
+<Canvas of={Stories.SelectedFirst} />
+
+
+## Loading and pagination
+
+### Loading and empty results
+
+When the panel opens and when the search changes, the handler receives the first page and an `AbortSignal`. Returning `null` hides the list. If the handler returns an empty list, the panel shows the no-options message.
+
+<Description of={Stories.Loading} />
+
+<Canvas of={Stories.Loading} />
+
+
+### Loading more options
+
+With `hasNext: true`, the next page can be loaded by scrolling, with the down arrow on the last enabled row, or with the **Load more** button. New options are appended to the current results.
+
+<Description of={Stories.Paged} />
+
+<Canvas of={Stories.Paged} />
+
+
+### Retrying a failed request
+
+**Retry** repeats the request for the same page. After the first page fails, an error message is shown. If a later page fails, the rows loaded earlier remain available.
+
+<Description of={Stories.Retry} />
+
+<Canvas of={Stories.Retry} />
+
+<Description of={Stories.RetryNextPage} />
+
+<Canvas of={Stories.RetryNextPage} />
+
+
+## Appearance
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Forms
+
+Link an external label with the field through `id` and set `name` to submit the value with the form. With `required`, the form requires an option to be selected. In an optional field the cross, or choosing the current option again, resets the value to `null`. Objects are submitted as JSON by default. Pass `serializeValue(value)` for a custom format.
+
+
+## API reference
+
+<Controls of={Stories.Local} />

@@ -1,5 +1,6 @@
 # Contributing
 
+
 ## Development Setup
 
 Clone the repository and install dependencies:
@@ -29,6 +30,22 @@ pnpm run build-storybook
 ```
 
 
+## Tests
+
+- `pnpm test` runs both suites.
+- `pnpm test:unit` runs unit and Storybook configuration tests without a browser.
+- `pnpm test:browser` runs the browser tests using Google Chrome. If Chrome is missing, install it with `pnpm exec playwright install chrome`. The tests start their own local Vite servers.
+
+The scripts discover `*.test.js` under `src` and `.storybook`. Use the suffix `.browser.test.js` for tests that need a browser. CI runs both suites on pull requests.
+
+
+## Storybook Examples
+
+- Use `States` to compare meaningful component states at a glance. Put states in rows and use columns for the variants being compared, such as default and error styling. Only show `Read only` when the component supports it. Keep component-specific rows such as `Input disabled` for `FNumberPicker`.
+- Use `Sizes` to compare the supported sizes and `Scheme (Light/Dark)` to show the same example in both themes. Storybook places the applicable standard stories last, in the order `States`, `Sizes`, then `Scheme (Light/Dark)`.
+- Use the existing [appearance helpers](.storybook/internals/makeAppearanceStories.js) for shared tables and theme previews. Describe what to look at or try next to each example. Document props on the component so their descriptions appear in the generated API table.
+
+
 ## Styles
 
 The library supports multiple style outputs:
@@ -36,8 +53,7 @@ The library supports multiple style outputs:
 * `styles.base.css` – Base stylesheet containing only the core component styles from the library.
 * `styles.tailwind.css` – Extended stylesheet that includes both the component styles and all Tailwind CSS styles.
 
-To support this setup, styles from Vue `.vue` files are extracted into separate CSS files and
-centrally imported in `src/styles.css`.
+To support this setup, styles from Vue `.vue` files are extracted into separate CSS files and centrally imported in `src/styles.css`.
 
 
 ## Tailwind CSS Guidelines

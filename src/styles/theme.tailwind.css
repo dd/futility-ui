@@ -10,6 +10,9 @@
 	--color-primary-800: var(--fui-color-blue-800);
 	--color-primary-900: var(--fui-color-blue-900);
 	--color-primary-950: var(--fui-color-blue-950);
+	--color-primary-vivid: #005bff;
+	--color-red-muted: #893133;
+	--color-field-error-placeholder: light-dark(var(--fui-color-red-400), rgb(from var(--fui-color-red-muted) r g b / 0.8));
 
 	/* Text color */
 	--color-text: light-dark(
@@ -33,6 +36,10 @@
 	--color-focus: light-dark(
 		var(--fui-color-primary-200),
 		var(--fui-color-primary-900)
+	);
+	--color-focus-alter: light-dark(
+		var(--fui-color-primary-200),
+		var(--fui-color-primary-vivid)
 	);
 	--color-focus-error: light-dark(
 		var(--fui-color-red-200),

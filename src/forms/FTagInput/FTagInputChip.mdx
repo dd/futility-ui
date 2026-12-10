@@ -1,0 +1,76 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagInputChip.stories';
+
+<Meta of={Stories} />
+
+
+# FTagInput chip
+
+This internal component displays one tag in `FTagInput`. When it emits `remove`, the field updates the selected values and returns focus to the input.
+
+
+## Content
+
+<Description of={Stories.Content} />
+
+<Canvas of={Stories.Content} />
+
+A removable round chip acts as a button. Its accessible name includes the label even when the chip only shows an icon.
+
+
+## Avatars
+
+`avatar` displays an image beside the label. Set `iconOnly` to show just the image, as in the `Lana` chip. The example uses images from [Alohe Avatars](https://github.com/alohe/avatars).
+
+<Canvas of={Stories.Avatars} />
+
+
+## Shapes
+
+`auto` uses a circle for a single visible character or icon. `default` uses the standard shape, `pill` rounds the ends, and `compact` also reduces padding. A compact chip with longer text grows to fit its content.
+
+<Canvas of={Stories.Shapes} />
+
+
+## Colors
+
+`surface` gives the chip a white background in the light theme and a dark background in the dark theme. `gray` uses a gray background in both themes.
+
+<Canvas of={Stories.Colors} />
+
+
+## States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+## Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} />
+
+
+## In FTagInput
+
+- The `chipColor` and `chipShape` props style all chips. An option's `color` and `shape` override those defaults for its own chip. The default color is `surface`. Set `chip-color="gray"` for a gray background.
+- In an option, `icon` names an `FIcon` icon and `avatar` takes an image URL. With `iconOnly: true`, the chip displays just the icon or avatar. Use the `#chip-icon` slot for custom markup. It receives `{ option, index }`.
+- Field sizes `s` and `m` use small chips. Sizes `l`, `xl` and `2xl` use large chips.
+
+See [Customization](?path=/docs/forms-ftaginput--docs#customization) for an example of setting the color of a new tag with `createOption`.
+
+
+## Playground
+
+<Description of={Stories.Playground} />
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />

@@ -1,0 +1,258 @@
+@import "./chip.tailwind.css";
+
+
+@theme {
+	/* Success */
+	--color-tag-success-background: light-dark(var(--fui-color-green-50), var(--fui-color-gray-800));
+	--color-tag-success-border: light-dark(var(--fui-color-green-600), var(--fui-color-green-500));
+	--color-tag-success-focus: light-dark(var(--fui-color-green-200), var(--fui-color-green-900));
+	--color-tag-success-text: light-dark(var(--fui-color-green-800), var(--fui-color-green-500));
+	--color-tag-success-clear: light-dark(var(--fui-color-green-800), var(--fui-color-green-500));
+	--color-tag-success-placeholder: light-dark(var(--fui-color-green-500), oklab(0.52 -0.1 0.05));
+	/* Success + Disabled */
+	--color-tag-success-d-text: light-dark(var(--fui-color-green-400), var(--fui-color-green-900));
+	--color-tag-success-d-placeholder: light-dark(var(--fui-color-green-200), var(--fui-color-green-950));
+	--color-tag-success-d-border: light-dark(var(--fui-color-green-200), var(--fui-color-green-900));
+	--color-tag-success-d-background: light-dark(var(--fui-color-green-50), var(--fui-color-gray-900));
+
+	/* Error */
+	--color-tag-error-background: light-dark(var(--fui-color-red-50), var(--fui-color-gray-800));
+	--color-tag-error-text: light-dark(var(--fui-color-red-700), var(--fui-color-red-500));
+	--color-tag-error-clear: light-dark(var(--fui-color-red-800), var(--fui-color-red-300));
+	--color-tag-error-placeholder: light-dark(var(--fui-color-red-400), var(--fui-color-red-muted));
+	/* Error + Disabled */
+}
+
+
+/* Layout and focus */
+
+.fui-tag-input {
+
+	min-width: 0;
+	@apply fui:font-sans;
+	@apply fui:text-sm;
+	@apply fui:text-sk-c;
+}
+
+.fui-tag-input-control {
+	--tag-input-clear-size: calc(var(--tag-input-row-height) + 2 * var(--tag-input-padding));
+
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	box-sizing: border-box;
+	padding: var(--tag-input-padding);
+	border: 1px solid;
+	@apply fui:rounded-lg fui:border-sk-b fui:bg-sk-bg fui:outline-focus-prepear;
+	transition-property: outline-color, border-color;
+	transition-duration: var(--fui-transition-duration-default);
+
+	&:has(> .fui-tag-input-clear) {
+		padding-inline-end: calc(var(--tag-input-clear-size) + 4px);
+	}
+
+	&:has(.fui-tag-input-input:focus) {
+		@apply fui:border-sk-bf;
+		@apply fui:outline-focus;
+	}
+}
+
+.fui-tag-input-content {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+
+.fui-tag-input-input {
+	flex: 1 1 3ch;
+	min-width: 0;
+	min-height: var(--tag-input-row-height);
+	padding-inline: 4px;
+	background: transparent;
+	color: inherit;
+	outline: none;
+
+	&::placeholder {
+		@apply fui:text-sk-placeholder;
+	}
+}
+
+
+/* Sizes */
+
+.fui-tag-input-size-s {
+	--tag-input-padding: 6px;
+	--tag-input-row-height: 22px;
+}
+
+.fui-tag-input-size-m {
+	--tag-input-padding: 9px;
+	--tag-input-row-height: 22px;
+}
+
+.fui-tag-input-size-l {
+	--tag-input-padding: 10px;
+	--tag-input-row-height: 22px;
+}
+
+.fui-tag-input-size-xl {
+	--tag-input-padding: 12px;
+	--tag-input-row-height: 24px;
+}
+
+.fui-tag-input-size-2xl {
+	--tag-input-padding: 14px;
+	--tag-input-row-height: 26px;
+}
+
+
+/* Clear button */
+
+.fui-tag-input-control > .fui-tag-input-clear {
+	--tag-input-clear-outline-inset: calc((var(--tag-input-clear-size) - 26px) / 2);
+
+	inset-inline: auto 0;
+	width: var(--tag-input-clear-size);
+	height: var(--tag-input-clear-size);
+	border-radius: calc(var(--fui-radius-md) + var(--tag-input-clear-outline-inset));
+	outline-offset: calc(-1 * var(--tag-input-clear-outline-inset));
+	outline-width: 2px;
+
+	&:focus-visible {
+		outline-color: var(--fui-color-focus-alter);
+	}
+
+	.fui-icon {
+		width: 20px;
+		height: 20px;
+	}
+}
+
+
+/* Field states */
+
+.fui-tag-input.is-disabled {
+	@apply fui:text-sk-cd;
+
+	.fui-tag-input-input::placeholder {
+		@apply fui:text-sk-placeholder-disabled;
+	}
+
+	.fui-tag-input-control {
+		@apply fui:border-sk-bd;
+		@apply fui:bg-sk-bgd;
+	}
+}
+
+.fui-tag-input.has-success {
+	&:not(.is-disabled) {
+		.fui-tag-input-control {
+			@apply fui:border-tag-success-border;
+			@apply fui:bg-tag-success-background;
+
+			&:has(.fui-tag-input-input:focus) {
+				@apply fui:outline-tag-success-focus;
+			}
+		}
+
+		.fui-tag-input-input {
+			@apply fui:text-tag-success-text;
+
+			&::placeholder {
+				@apply fui:text-tag-success-placeholder fui:opacity-80;
+			}
+		}
+
+		.fui-tag-input-clear {
+			@apply fui:text-tag-success-clear;
+		}
+	}
+
+	&.is-disabled {
+		@apply fui:text-tag-success-d-text;
+
+		.fui-tag-input-input::placeholder {
+			@apply fui:text-tag-success-d-placeholder;
+		}
+
+		.fui-tag-input-control {
+			@apply fui:border-tag-success-d-border;
+			@apply fui:bg-tag-success-d-background;
+		}
+	}
+}
+
+.fui-tag-input.has-error {
+	&:not(.is-disabled) {
+		.fui-tag-input-control {
+			@apply fui:border-sk-be;
+			@apply fui:bg-tag-error-background;
+
+			&:has(.fui-tag-input-input:focus) {
+				@apply fui:outline-focus-error;
+			}
+		}
+
+		.fui-tag-input-input {
+			@apply fui:text-tag-error-text;
+
+			&::placeholder {
+				@apply fui:text-tag-error-placeholder fui:opacity-80;
+			}
+		}
+
+		.fui-tag-input-clear {
+			@apply fui:text-tag-error-text;
+		}
+	}
+
+	&.is-disabled {
+		@apply fui:text-sk-ced;
+
+		.fui-tag-input-input::placeholder {
+			@apply fui:text-sk-placeholder-error-disabled;
+		}
+
+		.fui-tag-input-control {
+			@apply fui:border-sk-bed;
+			@apply fui:bg-sk-bged;
+		}
+	}
+}
+
+
+/* Create option */
+
+.fui-tag-input-create {
+	flex: 1;
+	min-width: 0;
+	font-weight: 600;
+}
+
+.fui-tag-input-create-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	overflow-wrap: anywhere;
+
+	kbd {
+		flex: none;
+		padding-inline: 4px;
+		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+		white-space: nowrap;
+		@apply fui:rounded-sm fui:text-xs fui:font-medium;
+	}
+}
+
+
+/* Form value and screen reader messages */
+
+.fui-tag-input-form,
+.fui-tag-input-error,
+.fui-tag-input-announcement {
+	@apply fui:sr-only;
+}

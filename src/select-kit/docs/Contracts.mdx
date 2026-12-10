@@ -1,0 +1,97 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Internal/Select kit/Contracts" parameters={{ docs: { toc: true } }} />
+
+
+# Contracts
+
+This section describes the data exchanged between the parts of the select kit. The widget passes options, selected values and the panel state to the components. In return it receives events carrying data about user actions.
+
+The simplest example of how these parts work together is covered in the [FSelect assembly](?path=/docs/internal-select-kit-fselect--docs).
+
+
+## Option list
+
+One of the basic structures of the kit is the option list (`optionList`). A widget can receive a ready list through a public prop, convert simpler input data into options, or call a handler passed to it and build options from the server response. In all cases, to show them in the dropdown panel the widget passes the ready array to the `optionList` prop of `FSelectDropdown`. That component passes it to `FSelectOptions` for rendering.
+
+Each option contains a model value (`value`). The label (`label`) is optional. If the label is missing or empty, the row text is the option value in the standard Vue text representation, including the contents of objects. Options can be combined into groups of one level. A group has a common `label` heading and an `options` array. Groups and individual options can sit side by side in one list.
+
+```js
+const optionList = [
+	{ value: 'design', label: 'Design' },
+	{
+		key: 'engineering',
+		label: 'Engineering',
+		options: [
+			{ value: 'frontend', label: 'Frontend' },
+			{ value: 'backend', label: 'Backend', disabled: true },
+		],
+	},
+];
+```
+
+Selection and navigation need a sequence of individual options in the same order in which they are shown in the list. It can be obtained from the original array with the kit function `normalizeOptionList(optionList)`. The `options` field of its result contains all the original option objects in a row. In the example these are Design, Frontend and Backend. This is the array accepted by the `useSelectionModel` and `useListboxNavigation` composables. Preparing groups and rows for rendering is described in [FSelectOptions](?path=/docs/internal-select-kit-parts-fselectoptions--docs), and both results of the function in [normalizeOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#normalizeoptionlist).
+
+> **TypeScript note.** An option, a group and a list are described by the public types `SelectOption<TValue>`, `SelectOptionGroup<TValue>` and `SelectOptionList<TValue>`. They can be imported with `import type` from `futility-ui`. [Usage example](?path=/docs/forms-select-fselect--docs).
+
+
+## Selected values and options
+
+The widget passes its selection model and the flat options array to [useSelectionModel](?path=/docs/internal-select-kit-parts-useselectionmodel--docs). The model holds the `option.value` value for single selection or an array of such values for multiple selection. The composable writes changes to this model and computes two representations of the selection.
+
+| Data | Example for a selected Frontend | Who uses it |
+| --- | --- | --- |
+| `selectedValues` | `['frontend']` | `FSelectOptions` accepts an array of values to mark the selected rows |
+| `selectedOptions` | `[{ value: 'frontend', label: 'Frontend' }]` | `FSelectLabel` accepts an array of objects through the `options` prop to show their labels |
+
+In a single model, `null` and `undefined` mean an empty selection. If the value is already in the model but the matching option is not in the list yet, the value is kept in `selectedValues`. The object appears in `selectedOptions` when a match is found in the list. For example, in this case FSelect shows the text representation of the value and passes an empty array of selected values to the list. See [Options and value](?path=/docs/internal-select-kit-fselect--docs#options-and-value).
+
+> **Tip for object values.** If the model and the option can hold different objects for the same user, the function `(a, b) => a?.id === b?.id` compares them by ID. In the `isValueEqual` setting of the `useSelectionModel` composable it helps find the option for the label, and in the prop of the same name of `FSelectOptions` it helps mark the row of the same user. By default both parts compare values with `Object.is`.
+
+
+## Highlight and row state
+
+The widget gets the index of the highlighted option (`highlightedIndex`) from [useListboxNavigation](?path=/docs/internal-select-kit-parts-uselistboxnavigation--docs) and passes it through `FSelectDropdown` to `FSelectOptions`. The index is zero-based in the flat options array. In the example above `1` points to Frontend and `2` to the disabled Backend. When moving through the list, navigation skips disabled options. The value `-1` removes the highlight.
+
+For each row, `FSelectOptions` passes [FSelectOption](?path=/docs/internal-select-kit-parts-fselectoption--docs) the original option, its flat index, the group and three separate flags. `selected` shows whether the option value is part of the selection, `active` whether its index matches the highlight, and `disabled` whether the option can be selected (`true` forbids selection). That is why Design can stay selected while the keyboard highlight is on Frontend.
+
+By default the list and navigation take unavailability from `option.disabled`. If a widget needs its own rule, it passes a single `isOptionDisabled(option)` function to `useListboxNavigation` and `FSelectDropdown`. The panel passes it to `FSelectOptions` for row styling and the click check.
+
+> **Tip for row keys.** A stable key lets Vue recognize the same row after the list updates. `FSelectOptions` distinguishes the number `1` from the string `'1'`, and distinguishes object keys by reference. If the same values arrive as new objects when the list updates, set the key by a stable identifier, for example `getOptionKey = option => option.value.id`. Keys of neighboring rows must be unique.
+
+`isValueEqual` matches an option with the model value. `getOptionKey` determines which row keeps its identity when the list updates. `serializeValue` in `FSelect` converts a value to a string for HTML form submission.
+
+
+## Panel state and events
+
+The widget passes one boolean `open` to [FSelectDropdown](?path=/docs/internal-select-kit-parts-fselectdropdown--docs) and `FSelectArrow`. For the panel it means whether the list is open, for the arrow which position to show the indicator in. The panel reports a change of its open state to the widget through `update:open`.
+
+The widget receives the following signals from the list through `FSelectDropdown`:
+
+| Signal | What data the widget receives |
+| --- | --- |
+| `select(option, index)` | The original option that was clicked and its index in the flat array |
+| `keydown(event)` | The keyboard event received by the list |
+| `pointer-interaction(event)` | The pointer event received by a row |
+| `update:highlightedIndex(-1)` | A request to remove the highlight on pointer interaction or when the index went out of the list bounds |
+
+On keyboard selection, `useListboxNavigation` passes the same `(option, index)` pair to the `onSelect` handler. The widget decides how to change the model, whether to close the panel and where to move focus.
+
+
+## Slot data
+
+A widget can set its own markup for the content through the slots of the kit components. Slot arguments describe the part of the list the component is currently rendering.
+
+| Who provides the slot | Slot | Available data |
+| --- | --- | --- |
+| `FSelectOption` through `FSelectOptions` | `option` | The original `option` object with all its fields, the flags `selected`, `active`, `disabled` and the group `group` (`null` for a standalone option) |
+| `FSelectOptions` | `group-label` | The group object and its position in the input `optionList`, passed as `{ group, index }` |
+| `FSelectOptions` | `empty` | No arguments, for the content of an empty list |
+| `FSelectLabel` | `default` | No arguments, for the label content |
+
+A component from the `optionComponent` prop receives the same data as the `option` slot. If both are set, the slot is used. Which slots to offer the user is up to the widget. See the [FSelect slots](?path=/docs/internal-select-kit-fselect--docs#slots-and-attributes).
+
+
+## Shared prop definitions
+
+The kit components declare their props locally. For example, `FSelectDropdown` accepts `optionList`, `selectedValues` and `highlightedIndex` and passes them under the same names to `FSelectOptions`. The format of this data is shared by both components. The allowed control sizes are defined separately in `SIZE_CHOICES` in `select-kit/constants.js`.

@@ -40,8 +40,15 @@ const preview = {
 			lightBackground: 'var(--pst-light-bg)',
 		},
 		options: {
-			storySort: {
-				order: [
+			storySort: (a, b) => {
+				if (a.title === b.title) {
+					const appearanceStories = ['States', 'Sizes', 'Scheme (Light/Dark)'];
+					const rank = entry => entry.type === 'docs' ? -2 : appearanceStories.indexOf(entry.name);
+					return rank(a) - rank(b);
+				}
+
+				// Keep the existing navigation order when comparing different component titles.
+				let order = [
 					'Introduction',
 					'Contributing',
 					'*',
@@ -70,11 +77,66 @@ const preview = {
 					'Forms',
 					[
 						'*',
+						'FRadioButton',
+						'FCheckbox',
+						'FSwitch',
+						'Select',
+						[
+							'FSelect',
+							'FMultiSelect',
+							'FSelectCombo',
+							'FMultiSelectCombo',
+							'Request Handlers',
+							['Overview', 'Local', 'REST'],
+						],
+						'FTagInput',
+						[
+							'*',
+							'Chip',
+						],
 						'FControlLabel',
 						'FFormRow',
 						'FGenericForm',
 					],
-				],
+					'Internal',
+					[
+						'Select kit',
+						[
+							'Overview',
+							'Contracts',
+							'Parts',
+							[
+								'Reference',
+								'FSelectLabel',
+								'FSelectArrow',
+								'FSelectClear',
+								'FSelectOption',
+								'FSelectOptions',
+								'FSelectDropdown',
+								'*',
+							],
+							'FSelect',
+							'*',
+						],
+						'*',
+					],
+				];
+				const titles = [a.title, b.title].map(title => title.trim().split(/\s*\/\s*/));
+				for (let depth = 0; depth < Math.max(titles[0].length, titles[1].length); depth++) {
+					const [left, right] = titles.map(title => title[depth]);
+					if (left === undefined || right === undefined) return left === undefined ? -1 : 1;
+
+					const wildcard = order.indexOf('*');
+					const position = name => {
+						const index = order.indexOf(name);
+						return index >= 0 ? index : wildcard >= 0 ? wildcard : order.length;
+					};
+					if (left !== right) return position(left) - position(right);
+
+					const children = order[position(left) + 1];
+					order = Array.isArray(children) ? children : [];
+				}
+				return 0;
 			},
 		},
 		docs: {

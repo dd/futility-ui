@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -119,13 +120,15 @@ const SIZES_TEMP = `<div style="min-width: 400px; display: grid; gap: 24px" >
 </div>`;
 
 
-export const Sizes = {
-	render: () => ({
-		name: 'FTabsContainerSizesStory',
-		components: { FTabsContainer, FTab },
-		template: SIZES_TEMP,
-	}),
-};
+export const Sizes = makeAppearanceStories(FTabsContainer, {
+	Sizes: {
+		content: () => ({
+			name: 'FTabsContainerSizesStory',
+			components: { FTabsContainer, FTab },
+			template: SIZES_TEMP,
+		}),
+	},
+}).Sizes;
 
 
 const CUSTOM_SLUG_TEMP = `<div style="min-width: 400px" >
@@ -215,7 +218,17 @@ export const Dynamic = {
 const CUSTOM_TAB_TEMP = `<div style="min-width: 400px" >
 	<FTabsContainer v-bind="args" >
 		<template #tab-inbox="{ tab }">
-			{{ tab.name }} <span style="background: #ef4444; color: white; border-radius: 9999px; padding: 1px 6px; font-size: 11px; margin-left: 4px">3</span>
+			{{ tab.name }}
+			<span
+				style="
+					background: #ef4444;
+					color: white;
+					border-radius: 9999px;
+					padding: 2px 6px;
+					font-size: 11px;
+					margin-left: 4px;
+				"
+			>3</span>
 		</template>
 
 		<FTab name="Inbox" slug="inbox">

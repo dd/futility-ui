@@ -1,4 +1,4 @@
-import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer } from '../sb.stuff.js';
+import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetStatesStory } from '../sb.stuff.js';
 import { DEFAULT_WIDGETS } from '../constants.js';
 import FNumberPickerWidgetComponent from './FNumberPickerWidget.vue';
 import { getFormDefaults } from '../utils';
@@ -51,10 +51,14 @@ export default {
 export const Default = {};
 
 
-const STATES_DESCRIPTION = `The widget supports several visual and functional states:
-default, disabled, with min/max constraints, and with input editing disabled.`;
+const STATES_DESCRIPTION = `Compare the read-only field with the other field configurations. It stays focusable and keeps its submitted value.`;
 
 const STATES_META = [
+	{
+		type: 'number_picker',
+		label: 'Read only',
+		fields: [{ fieldName: 'read_only', default: 5, readonly: true }],
+	},
 	{
 		type: 'number_picker',
 		label: 'Default',
@@ -86,11 +90,10 @@ const STATES_META = [
 ];
 
 
-export const States = {
+export const States = makeFGFWidgetStatesStory({
 	parameters: {
 		docs: { description: { story: STATES_DESCRIPTION }},
 	},
-	render: makeFGFWidgetManyRenderer(),
 	argTypes: {
 		meta: { control: false },
 		modelValue: { control: false },
@@ -99,7 +102,7 @@ export const States = {
 		meta: STATES_META,
 		modelValue: getFormDefaults(STATES_META, DEFAULT_WIDGETS),
 	},
-};
+});
 
 
 const ERRORS_DESCRIPTION = `Pass a \`fieldErrors\` object keyed by \`fieldName\` to surface

@@ -26,7 +26,7 @@ function FixFIconSpriteImport() {
 	const RAW_ID = './__spritemap';
 	const VIRTUAL_ID = '\0virtual:__spritemap';
 
-	// Массив замен: [что заменить, на что заменить]
+	// Array of replacements: [what to replace, what to replace it with]
 	const replacements = [
 		['./assets/sprite.svg', '../assets/sprite.svg'],
 		['FIcon/assets/sprite.svg', 'assets/sprite.svg'],
@@ -216,6 +216,10 @@ export default defineConfig({
 				...findBundleEntries(resolve('src')),
 				'forms/FInput/ClearButton': resolve(__dirname, 'src/forms/FInput/ClearButton.vue'),
 				'forms/FInput/ShowPasswordButton': resolve(__dirname, 'src/forms/FInput/ShowPasswordButton.vue'),
+				'forms/select/requestHandlers/index': resolve(
+					__dirname,
+					'src/forms/select/requestHandlers/index.js',
+				),
 				'forms/FGenericForm/useWidget': resolve(__dirname, 'src/forms/FGenericForm/useWidget.js'),
 				'FModal/useFModal': resolve(__dirname, 'src/FModal/useFModal.js'),
 				'FHeader/FHeaderNav': resolve(__dirname, 'src/FHeader/FHeaderNav.vue'),
@@ -225,7 +229,11 @@ export default defineConfig({
 				'styles/base.css': resolve(__dirname, 'src/styles/base.tailwind.css'),
 				'styles/components.css': resolve(__dirname, 'src/styles/components.tailwind.css'),
 			},
-			fileName: (format, entryName) =>`${entryName}.${format}.js`,
+			// Under `type: module`, CommonJS entries need a real `.cjs` extension
+			// to be loaded correctly by Node.
+			fileName: (format, entryName) => format === 'cjs'
+				? `${entryName}.cjs`
+				: `${entryName}.${format}.js`,
 			formats: [ 'es', 'cjs' ],
 		},
 		rollupOptions: {
@@ -264,6 +272,7 @@ export default defineConfig({
 		extensions: [ '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json', '.vue', '.mdx' ],
 		alias: {
 			'@': fileURLToPath(new URL('./src', import.meta.url)),
+			'@storybook-internals': fileURLToPath(new URL('./.storybook/internals', import.meta.url)),
 		},
 	},
 });

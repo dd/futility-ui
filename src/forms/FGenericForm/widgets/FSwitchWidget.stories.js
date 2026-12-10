@@ -1,4 +1,4 @@
-import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer } from '../sb.stuff.js';
+import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer, makeFGFWidgetStatesStory } from '../sb.stuff.js';
 import { DEFAULT_WIDGETS } from '../constants.js';
 import FSwitchWidgetComponent from './FSwitchWidget.vue';
 import { getFormDefaults } from '../utils';
@@ -51,10 +51,14 @@ export default {
 export const Default = {};
 
 
-const STATES_DESCRIPTION = `The widget supports three visual states: default (binary boolean),
-disabled, and ternary (three-way true/false/null toggle via \`allowNull: true\` on the field).`;
+const STATES_DESCRIPTION = `Compare the read-only field with the other field configurations. It stays focusable and keeps its submitted value.`;
 
 const STATES_META = [
+	{
+		type: 'switch',
+		label: 'Read only',
+		fields: [{ fieldName: 'read_only', default: true, readonly: true }],
+	},
 	{
 		type: 'switch',
 		label: 'Notifications',
@@ -76,11 +80,10 @@ const STATES_META = [
 ];
 
 
-export const States = {
+export const States = makeFGFWidgetStatesStory({
 	parameters: {
 		docs: { description: { story: STATES_DESCRIPTION }},
 	},
-	render: makeFGFWidgetManyRenderer(),
 	argTypes: {
 		meta: { control: false },
 		modelValue: { control: false },
@@ -89,7 +92,7 @@ export const States = {
 		meta: STATES_META,
 		modelValue: getFormDefaults(STATES_META, DEFAULT_WIDGETS),
 	},
-};
+});
 
 
 const ERRORS_DESCRIPTION = `Pass a \`fieldErrors\` object keyed by \`fieldName\` to surface

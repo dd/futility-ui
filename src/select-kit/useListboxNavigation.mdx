@@ -1,0 +1,52 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './useListboxNavigation.stories';
+
+<Meta of={Stories} />
+
+
+# useListboxNavigation
+
+Stores the highlighted option and computes its position in the list. The highlight shows which option `Enter` or `Space` will pass to the widget's selection handler. DOM focus stays on the list.
+
+```js
+const {
+	highlightedIndex,    // computed: index in the flat list, -1 for none
+	highlightedOption,   // computed: the option itself or null
+	move,                // move(1) / move(-1): next / previous enabled option, wrapping around
+	first, last,         // first / last enabled option
+	highlight,           // highlight(index): highlight an index (a disabled one → -1)
+	highlightValue,      // highlightValue(value, isValueEqual): highlight by value
+	reset,               // remove the highlight
+	typeahead,           // typeahead('d'): jump by letters
+	handleKeydown,       // list key handling, see below
+} = useListboxNavigation(flatOptions, {
+	isOptionDisabled: (option) => Boolean(option?.disabled),   // default
+	getOptionText: (option) => String(option?.label ?? ''),    // for type-ahead
+	getOptionKey: (option) => option.value,                   // default
+});
+```
+
+- `flatOptions` is an array, `ref` or `computed` with a **flat** list of options (`normalizeOptionList(...).options`).
+- Disabled options are skipped.
+- When options are reordered, the highlight follows the same option. When objects are replaced, navigation looks the option up by its unique key. For recreated object values, set `getOptionKey` to a stable ID. Removing the option, an ambiguous key or a switch to the disabled state removes the highlight.
+- `reset()` removes the highlight and clears the accumulated letters. The widget calls it when the list closes so that the next opening starts the search anew.
+- **Type-ahead** jumps to an option by the beginning of its `label`, as in the native `<select>`: "mar" highlights "Marketing". It is part of navigation, not filtering: the list contents do not change. Letters accumulate until a 500 ms pause between key presses. The first letter searches from the next option, the second and later ones from the current one ("d" → Design, "de" stays on Design). Repeating the same letter cycles through the options starting with it.
+
+`handleKeydown(event, handlers)` handles the keys shared by all lists and returns what it did:
+
+| Key | Action | Returns |
+| --- | --- | --- |
+| `↓` / `↑` | `handlers.onOpen?.()`, then `move(±1)` | `'next'` / `'previous'` |
+| `Home` / `End` | `first()` / `last()` | `'first'` / `'last'` |
+| `Enter` / `Space` | `handlers.onSelect?.(option, index)` if there is a highlight; otherwise nothing, but `preventDefault` anyway, so the form is not submitted and the page does not scroll | `'select'` / `'noop'` |
+| `Escape` | `handlers.onEscape()` if passed; otherwise `null` | `'escape'` |
+| printable character | `typeahead(key)` | `'typeahead'` |
+
+`handleKeydown` does not move DOM focus. For an unhandled key it returns `null`; the widget handles `Tab` itself.
+
+
+## Keyboard navigation
+
+Move to the list with the Tab key and press ↓ twice. The highlight moves from Design to Support, skipping the disabled Development. The current index is shown below the list.
+
+<Canvas of={Stories.Keyboard} />

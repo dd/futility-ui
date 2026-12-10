@@ -1,7 +1,6 @@
 # FGenericForm
 
-`FGenericForm` renders a form from a metadata array, reducing the amount of repetitive template
-code needed for standard forms.
+`FGenericForm` renders a form from a metadata array, reducing the amount of repetitive template code needed for standard forms.
 
 > **Requires [@vueuse/core](https://vueuse.org/)** - used for responsive layout detection.
 
@@ -9,10 +8,9 @@ Some widgets from `DEFAULT_WIDGETS` have their own dependencies:
 
 | Widget type | Extra dependency |
 |---|---|
-| `autocomplete` | [`@floating-ui/vue`](https://floating-ui.com/docs/vue), [`@vueuse/core`](https://vueuse.org/) |
+| `select`, `multiselect`, `select_combo`, `multiselect_combo`, `input_autocomplete`, `tags` | [`@floating-ui/vue`](https://floating-ui.com/docs/vue), [`@vueuse/core`](https://vueuse.org/) |
 
 ```sh
-# if you use the autocomplete widget
 pnpm add @floating-ui/vue @vueuse/core
 ```
 
@@ -69,5 +67,50 @@ At minimum, each item in `meta` should define:
 
 This means `allowNull` affects the starting value of a field only when no explicit `default` is provided.
 
-Some widgets also accept additional fields. For example, select-like widgets need an option list.
-Check each widget's individual story for the full list of supported field parameters.
+
+### Selects and autocomplete
+
+| `meta.type` | Component | Form value | Options |
+| --- | --- | --- | --- |
+| `select` | `FSelect` | One option value | `meta.choices` |
+| `multiselect` | `FMultiSelect` | Array of option values | `meta.choices` |
+| `select_combo` | `FSelectCombo` | One option value | `meta.requestHandler` |
+| `multiselect_combo` | `FMultiSelectCombo` | Array of option values | `meta.requestHandler` |
+| `input_autocomplete` | `FInputAutocomplete` | Editable text | `meta.requestHandler` |
+| `tags` | `FTagInput` | Array of tag values | Optional `meta.choices` or `meta.requestHandler` |
+
+Both Combo widgets accept `requestCurrentHandler` to resolve labels for existing values, `placeholderLabel` for the closed field, `placeholderFilter` for the search input, and `selectedFirst` to pin the selection. The handler receives one value for `select_combo` and an array for `multiselect_combo`. Both multiselects accept `formatCount`. Use the [request handler factories](?path=/docs/forms-select-request-handlers-overview--docs) for local or remote options.
+
+For `input_autocomplete`, set `placeholder` and optionally provide `getSuggestionText(option)` to control the text inserted after a choice. For Combo widgets and text autocomplete, `meta.optionLabel` can provide a component for the contents of each result row.
+
+Use `fields[0].attrs` to pass extra component props or listeners, such as `dropdownClass`, `onUpdate:option` for `FSelectCombo`, `onUpdate:options` for `FMultiSelectCombo`, or `onSelect` for `FInputAutocomplete`.
+
+With `DEFAULT_WIDGETS`, `getFormDefaults` uses `null` for scalar selections, `[]` for multiple selections, and `''` for text autocomplete unless `allowNull` is set. `getDiff` compares multiple selections by value and order.
+
+For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. See [FTagInput](?path=/docs/forms-ftaginput--docs) for creation, validation and keyboard behavior.
+
+
+### Form submission
+
+Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget uses its field name as the HTML control name. Disabled controls are omitted. Set `fields[i].readonly` to keep a field focusable and preserve its current value in submissions. In a read-only number picker both step buttons are locked. Read-only selects keep the list closed, including on touch devices.
+
+| Widget | Entries in `FormData` |
+| --- | --- |
+| `FInput`, `FTextarea`, `FInputAutocomplete` | The current input string, including `""` after clearing. Autocomplete also submits manually entered text. |
+| `FNumberPicker` | The number as text, including `"0"`. With `disableInput`, the buttons still update the submitted value. |
+| `FCheckbox`, binary `FSwitch` | The checked control's value (normally `"on"`). An unchecked control contributes no entry. |
+| Nullable `FSwitch` | `"true"`, `"false"` or `""` for the three model values `true`, `false` and `null`. |
+| `FRadioButton` | The checked option's value. A group without a selection contributes no entry. |
+| `FSelect`, `FSelectCombo` | One serialized selection. An optional empty Combo submits `""`. An optional empty static select submits its serialized `emptyOptionValue` (normally `""`). |
+| `FMultiSelect`, `FMultiSelectCombo`, `FTagInput` | One entry per selected value under the same name. Read them with `formData.getAll(name)`. An empty array contributes no entries. Uncommitted tag input is excluded. |
+
+Selects and tags serialize each selected value for HTML. By default, `null` and `undefined` become `""`, objects become JSON, and other values use `String(value)`. For example, both `[null]` and `[""]` submit one empty entry. Supply `fields[0].attrs.serializeValue` when the receiving endpoint needs a different encoding.
+
+For a JSON request, use the form model directly. For a partial update, compare it with the original server data using `getDiff` from `futility-ui/forms/FGenericForm/utils`:
+
+```js
+const changes = getDiff(meta, formData.value, originalData, DEFAULT_WIDGETS);
+const body = JSON.stringify(changes);
+```
+
+If the user turns off a switch, clears a nullable selection and removes all tags, the resulting body can be `{"enabled":false,"department":null,"tags":[]}`. An unchanged field is omitted. Keep those explicit empty values when preparing the request. Apply endpoint-specific conversions in the submit handler.

@@ -1,0 +1,58 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../useSelectionModel.stories';
+
+<Meta of={Stories} />
+
+
+# useSelectionModel
+
+Value operations without markup or the DOM. Receives an existing writable model (`ref`, `defineModel` or a writable `computed`) and does not create a copy of it. Direct assignment to the model and the composable's methods use the same state.
+
+```js
+const {
+	selectedValues, selectedOptions, isSelected,
+	select, add, remove, toggle, clear,
+} = useSelectionModel(model, {
+	optionList: flatOptions,
+	multiple: false,
+	isValueEqual: (a, b) => props.isValueEqual(a, b),
+});
+```
+
+`optionList` is a flat array, ref or getter; `multiple` is a boolean, ref or getter, `false` by default. Values are compared with `Object.is` by default. To replace the comparison function reactively, pass a wrapper as in the example.
+
+| Result | Purpose |
+| --- | --- |
+| `selectedValues` | Computed array of model values; by default a single `null` / `undefined` gives `[]`. In multiple mode an array is expected; any other value is read as an empty selection |
+| `selectedOptions` | Computed array of the found options in model value order. Missing options are skipped, but their values are not removed from the model |
+| `isSelected(option)` | Checks whether the option value is present, using `isValueEqual` |
+| `select(option)` | Replaces the selection with one option: a scalar in single mode, a one-value array in multiple mode |
+| `add(option)` | Appends the value to the end without duplicating it |
+| `remove(option)` | Removes all values equal to the option value |
+| `toggle(option)` | Removes a selected option or adds an unselected one |
+| `clear()` | Assigns `null` in single mode or `[]` in multiple mode |
+
+`add`, `remove` and `toggle` are for multiple selection only; with `multiple=false` they throw a `TypeError`. The operations replace the model array and do not mutate it in place. Changing `multiple` does not convert the model by itself.
+
+Before calling an operation, the widget checks whether the action is available, including `disabled`. The widget handlers are responsible for opening the panel and moving focus.
+
+
+## Empty values
+
+The `isEmptyValue(value)` setting decides whether a single value counts as no selection. By default it is `value == null`. A widget can pass its own function, for example `() => false`, if `null` is the value of a valid option. Then `selectedValues` contains `[null]`, and `selectedOptions` looks up the matching option as usual.
+
+This setting does not change `clear()`: it still writes `null` or `[]`. To clear to a different value, the widget assigns it to the model directly. `isEmptyValue` is not used in multiple mode: no selection is represented by an empty array.
+
+
+## Single selection
+
+Click Design, then Support. `select(option)` replaces the model value, and `selectedValues` shows it in an array. "Clear" returns the model to `null`.
+
+<Canvas of={Stories.Single} />
+
+
+## Multiple selection
+
+Click Support, then Design. `toggle(option)` adds values in selection order. Clicking again removes the option, and "Clear" writes an empty array.
+
+<Canvas of={Stories.Multiple} />

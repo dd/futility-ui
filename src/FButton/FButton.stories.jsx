@@ -1,3 +1,6 @@
+import { h } from 'vue';
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import React from 'react';
 import { Title, Primary, Controls, Stories, Markdown, Subtitle, Description } from '@storybook/addon-docs/blocks';
 
@@ -170,7 +173,7 @@ export const Types = {
 	render: (args, { argTypes }) => ({
 		name: 'FButtonTypesStory',
 		props: Object.keys(argTypes),
-		components: { FButton, FIcon },
+		components: { FButton, FIcon, PreviewTable },
 		setup() {
 			const LABELS = [
 				'Button text',
@@ -181,14 +184,14 @@ export const Types = {
 			];
 			return { args, COMPONENT_TYPES, LABELS };
 		},
-		template: `<table class="sbfui-preview-table" ><tbody>
+		template: `<PreviewTable><tbody>
 	<tr v-for="type, i in COMPONENT_TYPES" :key="type" >
 		<td class="sbfui-pt-label" >{{ type }}</td>
 		<td>
 			<FButton v-bind="args" :type="type" >{{ LABELS[i] }}</FButton>
 		</td>
 	</tr>
-</tbody></table>`,
+</tbody></PreviewTable>`,
 	}),
 	argTypes: {
 		type: { control: { type: null }},
@@ -219,7 +222,7 @@ export const Design = {
 	render: (args, { argTypes }) => ({
 		name: 'FButtonDesignStory',
 		props: Object.keys(argTypes),
-		components: { FButton, FIcon },
+		components: { FButton, FIcon, PreviewTable },
 		setup() {
 			const LABELS = [
 				'Normal',
@@ -229,14 +232,14 @@ export const Design = {
 			];
 			return { args, LABELS, DESIGN_CHOICES };
 		},
-		template: `<table class="sbfui-preview-table" ><tbody>
+		template: `<PreviewTable><tbody>
 	<tr v-for="design, i in DESIGN_CHOICES" :key="design" >
 		<td class="sbfui-pt-label" >{{ design }}</td>
 		<td>
 			<FButton v-bind="args" :design="design" >{{ LABELS[i] }}</FButton>
 		</td>
 	</tr>
-</tbody></table>`,
+</tbody></PreviewTable>`,
 	}),
 	argTypes: {
 		design: { control: { type: null }},
@@ -251,58 +254,39 @@ export const Design = {
 };
 
 
-export const Sizes = {
-	parameters: {
-		docs: {
-			description: {
-				story: `Predefined sizes for different contexts:
+const SIZE_HEIGHTS = { '3xs': '20px', '2xs': '28px', xs: '34px', s: '36px', m: '42px', l: '48px', xl: '52px' };
+const SIZE_DESCRIPTION = `Predefined sizes for different contexts:
 
 \`\`\`html
 <FButton size="<size>" >Button text</FButton>
 \`\`\`
-`,
+`;
+
+export const Sizes = makeAppearanceStories(FButton, {
+	Sizes: {
+		sizes: SIZE_CHOICES.map(size => ({ size, height: SIZE_HEIGHTS[size] })),
+		examples: [
+			{ props: { icon: undefined }, content: ({ args }) => args.default },
+			{ cellAttrs: { align: 'center' }, content: ({ args }) => h(FIcon, { name: args.iconName }) },
+		],
+		story: {
+			parameters: { docs: { description: { story: SIZE_DESCRIPTION }}},
+			argTypes: {
+				size: { control: { type: null }},
+				default: { control: { type: null }},
+				icon: {
+					options: ICON_STYLE_CHOICES,
+				},
+			},
+			args: {
+				icon: ICON_STYLE_CHOICES[0],
+				size: '<size>',
+				default: 'Button text',
+				iconName: 'plus',
 			},
 		},
 	},
-	render: (args, { argTypes }) => ({
-		name: 'FButtonSizesStory',
-		props: Object.keys(argTypes),
-		components: { FButton, FIcon },
-		setup() {
-			const LABELS = [
-				'20px',
-				'28px',
-				'34px',
-				'37px',
-				'42px',
-				'48px',
-				'52px',
-			];
-			return { args, LABELS, SIZE_CHOICES };
-		},
-		template: `<table class="sbfui-preview-table" ><tbody>
-	<tr v-for="size, i in SIZE_CHOICES" :key="size[0]" >
-		<td class="sbfui-pt-label" >{{ LABELS[i] }}</td>
-		<td class="sbfui-pt-label" >{{ size }}</td>
-		<td><FButton v-bind="args" :size="size" :icon="undefined" >{{ args.default }}</FButton></td>
-		<td align="center" ><FButton v-bind="args" :size="size" ><FIcon :name="args.iconName" /></FButton></td>
-	</tr>
-</tbody></table>`,
-	}),
-	argTypes: {
-		size: { control: { type: null }},
-		default: { control: { type: null }},
-		icon: {
-			options: ICON_STYLE_CHOICES,
-		},
-	},
-	args: {
-		icon: ICON_STYLE_CHOICES[0],
-		size: '<size>',
-		default: 'Button text',
-		iconName: 'plus',
-	},
-};
+}).Sizes;
 
 
 const ICON_DESCRIPTION = `Use the \`icon\` prop to render an icon-only button.
@@ -323,16 +307,16 @@ export const Icon = {
 	render: (args, { argTypes }) => ({
 		name: 'FButtonIconStory',
 		props: Object.keys(argTypes),
-		components: { FButton, FIcon },
+		components: { FButton, FIcon, PreviewTable },
 		setup() {
 			return { args, ICON_STYLE_CHOICES };
 		},
-		template: `<table class="sbfui-preview-table" ><tbody>
+		template: `<PreviewTable><tbody>
 	<tr v-for="istyle in ICON_STYLE_CHOICES" :key="istyle" >
 		<td class="sbfui-pt-label" >{{ istyle }}</td>
 		<td><FButton v-bind="args" :icon="istyle" ><FIcon :name="args.iconName" /></FButton></td>
 	</tr>
-</tbody></table>`,
+</tbody></PreviewTable>`,
 	}),
 	argTypes: {
 		icon: { control: { type: null }},
@@ -385,14 +369,14 @@ export const Busy = {
 	render: (args, { argTypes }) => ({
 		name: 'FButtonBusyStory',
 		props: Object.keys(argTypes),
-		components: { FButton, FIcon },
+		components: { FButton, FIcon, PreviewTable },
 		setup() { return { args }},
-		template: `<table class="sbfui-preview-table" ><tbody>
+		template: `<PreviewTable><tbody>
 	<tr>
 		<td><FButton v-bind="args" :icon="undefined" >{{ args.default }}</FButton></td>
 		<td><FButton v-bind="args" ><FIcon :name="args.iconName" /></FButton></td>
 	</tr>
-</tbody></table>`,
+</tbody></PreviewTable>`,
 	}),
 	argTypes: {
 		icon: {
@@ -425,11 +409,11 @@ export const Colors = {
 	render: (args, { argTypes }) => ({
 		name: 'FButtonColorsStory',
 		props: Object.keys(argTypes),
-		components: { FButton, FIcon },
+		components: { FButton, FIcon, PreviewTable },
 		setup() {
 			return { args, COLOR_CHOICES };
 		},
-		template: `<table class="sbfui-preview-table" ><tbody>
+		template: `<PreviewTable><tbody>
 	<tr v-for="color in COLOR_CHOICES" :key="color" >
 		<td class="sbfui-pt-label" >{{ color }}</td>
 		<td>
@@ -439,7 +423,7 @@ export const Colors = {
 			</FButton>
 		</td>
 	</tr>
-</tbody></table>`,
+</tbody></PreviewTable>`,
 	}),
 	argTypes: {
 		color: { control: { type: null }},
@@ -452,51 +436,43 @@ export const Colors = {
 };
 
 
+const SCHEME_TEMPLATE = `<PreviewTable><tbody>
+	<tr v-for="color in COLOR_CHOICES" :key="color" >
+		<td v-for="design in DESIGN_CHOICES" :key="design" >
+			<FButton v-bind="args" :color="color" :design="design" >
+				<FIcon v-if="args.icon" :name="args.iconName" />
+				<template v-else >{{ args.default }}</template>
+			</FButton>
+		</td>
+	</tr>
+</tbody></PreviewTable>`;
+
+
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes }) => ({
-		name: 'FButtonSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FButton, FIcon },
-		setup() {
-			return { args, COLOR_CHOICES, DESIGN_CHOICES };
+	...makeAppearanceStories(FButton, {
+		Scheme: {
+			content: (args, { argTypes }) => ({
+				name: 'FButtonSchemeStory',
+				props: Object.keys(argTypes),
+				components: { FButton, FIcon },
+				setup() {
+					return { args, COLOR_CHOICES, DESIGN_CHOICES };
+				},
+				template: SCHEME_TEMPLATE,
+			}),
+			story: {
+				argTypes: {
+					color: { control: { type: null }},
+					design: { control: { type: null }},
+				},
+				args: {
+					default: 'Button text',
+					color: '<color>',
+					design: '<design>',
+					iconName: ICON_LIST_SOLID[0],
+				},
+			},
 		},
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr v-for="color in COLOR_CHOICES" :key="color" >
-				<td v-for="design in DESIGN_CHOICES" :key="design" >
-					<FButton v-bind="args" :color="color" :design="design" >
-						<FIcon v-if="args.icon" :name="args.iconName" />
-						<template v-else >{{ args.default }}</template>
-					</FButton>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr v-for="color in COLOR_CHOICES" :key="color" >
-				<td v-for="design in DESIGN_CHOICES" :key="design" >
-					<FButton v-bind="args" :color="color" :design="design" >
-						<FIcon v-if="args.icon" :name="args.iconName" />
-						<template v-else >{{ args.default }}</template>
-					</FButton>
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`,
-	}),
-	argTypes: {
-		color: { control: { type: null }},
-		design: { control: { type: null }},
-	},
-	args: {
-		default: 'Button text',
-		color: '<color>',
-		design: '<design>',
-		iconName: ICON_LIST_SOLID[0],
-	},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

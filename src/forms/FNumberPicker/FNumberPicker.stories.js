@@ -1,3 +1,4 @@
+import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
@@ -148,74 +149,30 @@ export default {
 export const Default = {};
 
 
-const STATES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
-	<tr>
-		<td></td>
-		<td style="text-align:center;" class="sbfui-pt-label" >default</td>
-		<td style="text-align:center;" class="sbfui-pt-label" >error</td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >default</td>
-		<td><FNumberPicker v-model="v1" /></td>
-		<td><FNumberPicker v-model="v2" error /></td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >with&nbsp;value</td>
-		<td><FNumberPicker v-model="v3" /></td>
-		<td><FNumberPicker v-model="v4" error /></td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >disabled</td>
-		<td><FNumberPicker v-model="v5" disabled /></td>
-		<td><FNumberPicker v-model="v6" error disabled /></td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >disabled<br />+&nbsp;value</td>
-		<td><FNumberPicker v-model="v7" disabled /></td>
-		<td><FNumberPicker v-model="v8" error disabled /></td>
-	</tr>
-	<tr>
-		<td class="sbfui-pt-label" >input&nbsp;disabled</td>
-		<td><FNumberPicker v-model="v9" disableInput /></td>
-		<td><FNumberPicker v-model="v10" error disableInput /></td>
-	</tr>
-</tbody></table>`;
-
-
-export const States = {
-	argTypes: {
-		modelValue: { control: { type: null }},
-		disabled: { control: { type: null }},
-		error: { control: { type: null }},
-		disableInput: { control: { type: null }},
-	},
-	render: (args) => {
-		return {
-			name: 'FNumberPickerStatesStory',
-			components: { FNumberPicker },
-			setup() {
-				const v1 = ref(0);
-				const v2 = ref(0);
-				const v3 = ref(42);
-				const v4 = ref(42);
-				const v5 = ref(0);
-				const v6 = ref(0);
-				const v7 = ref(42);
-				const v8 = ref(42);
-				const v9 = ref(7);
-				const v10 = ref(7);
-				return { v1, v2, v3, v4, v5, v6, v7, v8, v9, v10 };
+export const States = makeAppearanceStories(FNumberPicker, {
+	States: {
+		...fieldStates({
+			empty: () => 0,
+			filled: () => 42,
+			readonly: true,
+			extraRows: [{ label: 'Input disabled', initial: () => 7, props: { disableInput: true } }],
+		}),
+		model: 'modelValue',
+		inheritArgs: false,
+		story: {
+			parameters: {
+				docs: { description: { story: 'Read only also locks the step buttons. Input disabled blocks direct editing and keeps the step buttons available. Disabled turns off the entire control.' } },
 			},
-			template: STATES_TEMPLATE,
-		};
+			argTypes: {
+				modelValue: { control: { type: null } },
+				disabled: { control: { type: null } },
+				error: { control: { type: null } },
+				disableInput: { control: { type: null } },
+			},
+			args: { modelValue: '<value>', disabled: '<disabled>', error: '<error>', disableInput: '<disableInput>' },
+		},
 	},
-	args: {
-		modelValue: '<value>',
-		disabled: '<disabled>',
-		error: '<error>',
-		disableInput: '<disableInput>',
-	},
-};
+}).States;
 
 
 const SIZES_DESCRIPTION = `The \`size\` prop defines the component height and padding:
@@ -225,50 +182,20 @@ const SIZES_DESCRIPTION = `The \`size\` prop defines the component height and pa
 \`\`\`
 `;
 
-const SIZES_TEMPLATE = `<table class="sbfui-preview-table" ><tbody>
-	<tr v-for="size, i in SIZE_CHOICES" :key="size" >
-		<td class="sbfui-pt-label" >{{ LABELS[i] }}</td>
-		<td class="sbfui-pt-label" >{{ size }}</td>
-		<td>
-			<FNumberPicker v-bind="args" :size="size" />
-		</td>
-	</tr>
-</tbody></table>`;
+const SIZE_HEIGHTS = ['20px', '28px', '34px', '36px', '42px', '52px'];
 
-
-export const Sizes = {
-	parameters: {
-		docs: {
-			description: { story: SIZES_DESCRIPTION },
+export const Sizes = makeAppearanceStories(FNumberPicker, {
+	Sizes: {
+		sizes: SIZE_CHOICES.map((size, index) => ({ size, height: SIZE_HEIGHTS[index] })),
+		model: 'modelValue',
+		linkModel: true,
+		story: {
+			parameters: { docs: { description: { story: SIZES_DESCRIPTION } } },
+			argTypes: { size: { control: { type: null } } },
+			args: { size: '<size>' },
 		},
 	},
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
-		return {
-			name: 'FNumberPickerSizesStory',
-			components: { FNumberPicker },
-			setup() {
-				const LABELS = [ '20px', '28px', '34px', '37px', '42px', '52px' ];
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result['size'];
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
-				return { args: newArgs, LABELS, SIZE_CHOICES };
-			},
-			template: SIZES_TEMPLATE,
-		};
-	},
-	argTypes: {
-		size: { control: { type: null }},
-	},
-	args: {
-		size: '<size>',
-	},
-};
+}).Sizes;
 
 
 const MIN_MAX_DESCRIPTION = `Use the \`min\` and \`max\` props to constrain the value range.
@@ -305,53 +232,17 @@ export const MinMax = {
 };
 
 
-const SCHEME_TEMPLATE = `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td><FNumberPicker v-model="v1" /></td>
-			</tr>
-			<tr>
-				<td><FNumberPicker v-model="v2" disabled /></td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td><FNumberPicker v-model="v3" /></td>
-			</tr>
-			<tr>
-				<td><FNumberPicker v-model="v4" disabled /></td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`;
-
-
 export const Scheme = {
-	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: () => {
-		return {
-			name: 'FNumberPickerSchemeStory',
-			components: { FNumberPicker },
-			setup() {
-				const v1 = ref(5);
-				const v2 = ref(5);
-				const v3 = ref(5);
-				const v4 = ref(5);
-				return { v1, v2, v3, v4 };
+	...makeAppearanceStories(FNumberPicker, {
+		Scheme: {
+			rows: [[{ initial: () => 5 }], [{ initial: () => 5, props: { disabled: true } }]],
+			model: 'modelValue',
+			inheritArgs: false,
+			story: {
+				argTypes: { modelValue: { control: { type: null } }, disabled: { control: { type: null } } },
+				args: { modelValue: '<value>', disabled: '<disabled>' },
 			},
-			template: SCHEME_TEMPLATE,
-		};
-	},
-	argTypes: {
-		modelValue: { control: { type: null }},
-		disabled: { control: { type: null }},
-	},
-	args: {
-		modelValue: '<value>',
-		disabled: '<disabled>',
-	},
+		},
+	}).Scheme,
+	name: 'Scheme (Light/Dark)',
 };

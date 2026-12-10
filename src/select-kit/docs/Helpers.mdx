@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Internal/Select kit/Parts/Helpers" parameters={{ docs: { toc: true } }} />
+
+
+# Helpers
+
+Utilities for working with options and groups live in `optionList.js`.
+
+
+## normalizeOptionList
+
+`normalizeOptionList(optionList, getGroupKey = defaultGetGroupKey)` returns a flat `options` array for selection and navigation and an `items` structure for rendering rows and groups. Both contain references to the original options.
+
+```js
+normalizeOptionList([
+	{ value: 'a', label: 'A' },
+	{ key: 'g', label: 'Group', options: [ { value: 'b', label: 'B' } ] },
+	{ key: 'empty', label: 'Empty', options: [] },
+]);
+// → {
+//     options: [ A, B ],                         flat list for navigation
+//     items: [                                   rendering order
+//       { type: 'option', option: A, index: 0, group: null, groupIndex: -1 },
+//       { type: 'group', group, groupIndex: 1, key: 'g',
+//         options: [ { option: B, index: 1, group, groupIndex: 1 } ] },
+//     ],                                         the empty group is dropped
+//   }
+```
+
+
+## flattenOptionList
+
+`flattenOptionList(optionList)` returns a flat array of the original options in order of appearance. The result matches `normalizeOptionList(optionList).options`.
+
+
+## isOptionGroup
+
+`isOptionGroup(item)` returns `true` if the `item.options` field contains an array, including an empty one.
+
+
+## defaultGetGroupKey
+
+`defaultGetGroupKey(group, index)` computes a group key using the rule `group.key ?? group.label ?? index`. Here `index` is the position of the group in the original list.
+
+
+## defaultGetOptionKey
+
+`defaultGetOptionKey(option)` returns `option.value`, including `null` for an explicit empty option. The list and navigation use this key by default.
+
+
+## getOptionText
+
+`getOptionText(option)` returns the option label. If `label` is missing or empty, the function renders `value` through Vue's `toDisplayString`. It is used by the list row, the selected value label and type-ahead.
+
+
+## isSelectValueEqual
+
+`isSelectValueEqual(a, b)` compares values using the rules of the native Vue select. For example, `1` and `'1'` are considered equal, and plain objects are compared by content. `FSelect` uses this function by default.

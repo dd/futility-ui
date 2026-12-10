@@ -11,7 +11,8 @@ export default {
 	title: 'FHeader',
 	component: FHeader,
 	parameters: {
-		layout: 'centered',
+		layout: 'fullscreen',
+		docs: { story: { inline: false, iframeHeight: 360 } },
 	},
 	argTypes: {
 		breakpoint: {
@@ -196,6 +197,7 @@ const appearanceHeader = (appearance) => `<FHeader v-bind="args" appearance="${a
 
 
 export const Appearance = {
+	parameters: { layout: 'centered' },
 	render: (args) => ({
 		components: {
 			FHeader,

@@ -1,0 +1,181 @@
+/* Base and sizes */
+
+.fui-tag-input-chip {
+	--tag-chip-height: 22px;
+	--tag-chip-compact-height: 20px;
+	--tag-chip-padding-inline: 10px;
+	--tag-chip-avatar-size: 16px;
+
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	min-height: var(--tag-chip-height);
+	gap: 4px;
+	padding: 2px var(--tag-chip-padding-inline);
+	@apply fui:rounded-md;
+	@apply fui:font-sans;
+	@apply fui:text-xs;
+	line-height: 18px;
+	@apply fui:font-medium;
+}
+
+.fui-tag-input-chip-size-l {
+	--tag-chip-height: 26px;
+	--tag-chip-compact-height: 24px;
+	--tag-chip-padding-inline: 12px;
+	--tag-chip-avatar-size: 18px;
+
+	@apply fui:text-sm;
+	line-height: 22px;
+}
+
+
+/* Shapes */
+
+.fui-tag-input-chip {
+	&.is-pill,
+	&.is-compact {
+		@apply fui:rounded-full;
+	}
+
+	&.is-compact {
+		min-height: var(--tag-chip-compact-height);
+		min-width: var(--tag-chip-compact-height);
+		padding: 0 4px;
+	}
+
+	&.is-round {
+		justify-content: center;
+		width: var(--tag-chip-compact-height);
+		height: var(--tag-chip-compact-height);
+		padding: 0;
+	}
+}
+
+
+/* Content */
+
+.fui-tag-input-chip {
+	&.is-icon-only .fui-tag-input-chip-label {
+		@apply fui:sr-only;
+	}
+}
+
+.fui-tag-input-chip-avatar,
+.fui-tag-input-chip > .fui-icon {
+	flex: none;
+	width: var(--tag-chip-avatar-size);
+	height: var(--tag-chip-avatar-size);
+}
+
+.fui-tag-input-chip-avatar {
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.fui-tag-input-chip-label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+
+/* Removal, focus and states */
+
+.fui-tag-input-chip {
+	&:not(.is-compact):has(> button) {
+		padding-inline-end: calc(var(--tag-chip-padding-inline) - 6px);
+	}
+
+	&.is-disabled {
+		opacity: 0.6;
+	}
+
+	&.is-active {
+		outline: 1px solid var(--fui-color-sk-bf);
+	}
+
+	> button {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 18px;
+		height: 18px;
+		cursor: pointer;
+		border-radius: 5px;
+
+		&:focus-visible {
+			outline: 3px solid var(--fui-color-focus);
+			outline-offset: -2px;
+		}
+
+		.fui-icon {
+			width: 12px;
+			height: 12px;
+		}
+	}
+}
+
+button.fui-tag-input-chip {
+	cursor: pointer;
+
+	&:focus-visible {
+		@apply fui:outline-focus-prepear;
+		outline-color: var(--fui-color-focus);
+	}
+
+	&:hover {
+		box-shadow: inset 0 0 0 1px currentColor;
+	}
+}
+
+
+/* Colors */
+
+.fui-tag-input-chip {
+	color: light-dark(var(--fui-color-gray-800), var(--fui-color-gray-200));
+	background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
+}
+
+.fui-tag-input-chip[data-color="surface"] {
+	background-color: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
+}
+
+.fui-tag-input-chip[data-color="red"] {
+	color: light-dark(var(--fui-color-red-800), var(--fui-color-red-200));
+	background-color: light-dark(var(--fui-color-red-100), var(--fui-color-red-900));
+}
+
+.fui-tag-input-chip[data-color="yellow"] {
+	color: light-dark(var(--fui-color-yellow-800), var(--fui-color-yellow-200));
+	background-color: light-dark(var(--fui-color-yellow-100), var(--fui-color-yellow-900));
+}
+
+.fui-tag-input-chip[data-color="green"] {
+	color: light-dark(var(--fui-color-green-800), var(--fui-color-green-200));
+	background-color: light-dark(var(--fui-color-green-100), var(--fui-color-green-900));
+}
+
+.fui-tag-input-chip[data-color="blue"] {
+	color: light-dark(var(--fui-color-blue-800), var(--fui-color-blue-200));
+	background-color: light-dark(
+		var(--fui-color-blue-100),
+		color-mix(in oklab, var(--fui-color-blue-900) 45%, var(--fui-color-gray-800))
+	);
+}
+
+.fui-tag-input-chip[data-color="indigo"] {
+	color: light-dark(var(--fui-color-indigo-800), var(--fui-color-indigo-200));
+	background-color: light-dark(var(--fui-color-indigo-100), var(--fui-color-indigo-900));
+}
+
+.fui-tag-input-chip[data-color="purple"] {
+	color: light-dark(var(--fui-color-purple-800), var(--fui-color-purple-200));
+	background-color: light-dark(var(--fui-color-purple-100), var(--fui-color-purple-900));
+}
+
+.fui-tag-input-chip[data-color="pink"] {
+	color: light-dark(var(--fui-color-pink-800), var(--fui-color-pink-200));
+	background-color: light-dark(var(--fui-color-pink-100), var(--fui-color-pink-900));
+}

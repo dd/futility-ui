@@ -1,4 +1,4 @@
-import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer } from '../sb.stuff.js';
+import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer, makeFGFWidgetManyRenderer, makeFGFWidgetStatesStory } from '../sb.stuff.js';
 import { DEFAULT_WIDGETS } from '../constants.js';
 import FCheckboxWidgetComponent from './FCheckboxWidget.vue';
 import { getFormDefaults } from '../utils';
@@ -48,10 +48,14 @@ export default {
 export const Default = {};
 
 
-const STATES_DESCRIPTION = `Field-level \`disabled\` flag comes from the field meta and is
-forwarded to the checkbox automatically.`;
+const STATES_DESCRIPTION = `Compare the read-only field with the other field configurations. It stays focusable and keeps its submitted value.`;
 
 const STATES_META = [
+	{
+		type: 'checkbox',
+		label: 'Read only',
+		fields: [{ fieldName: 'read_only', default: true, readonly: true }],
+	},
 	{
 		type: 'checkbox',
 		label: 'Email notifications',
@@ -67,11 +71,10 @@ const STATES_META = [
 ];
 
 
-export const States = {
+export const States = makeFGFWidgetStatesStory({
 	parameters: {
 		docs: { description: { story: STATES_DESCRIPTION }},
 	},
-	render: makeFGFWidgetManyRenderer(),
 	argTypes: {
 		meta: { control: false },
 		modelValue: { control: false },
@@ -80,7 +83,7 @@ export const States = {
 		meta: STATES_META,
 		modelValue: getFormDefaults(STATES_META, DEFAULT_WIDGETS),
 	},
-};
+});
 
 
 const ERRORS_DESCRIPTION = `Pass a \`fieldErrors\` object keyed by \`fieldName\` to surface

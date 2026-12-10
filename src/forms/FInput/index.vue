@@ -3,6 +3,7 @@
 		:is="componentInstance"
 		v-model="model"
 		:type="type"
+		:readonly="readonly"
 		:class="[
 			`fui-input-size-${size}`,
 			{
@@ -49,6 +50,9 @@ const props = defineProps({
 
 	/** Whether to display the input in an error state. */
 	error: Boolean,
+
+	/** Prevents editing and clearing while keeping the value available to the form. */
+	readonly: Boolean,
 });
 
 const slots = useSlots();
@@ -56,9 +60,10 @@ const startSlotIsEmpty = useSlotUtils(slots.start).slotIsEmpty;
 const endSlotIsEmpty = useSlotUtils(slots.end).slotIsEmpty;
 
 const clearValue = () => {
-	model.value = '';
+	if (!props.readonly) model.value = '';
 };
 provide('clearValue', clearValue);
+provide('inputReadonly', computed(() => props.readonly));
 
 const componentInstance = computed(() => {
 	if (props.type === 'password') {

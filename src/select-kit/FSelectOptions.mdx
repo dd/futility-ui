@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectOptions.stories';
+
+<Meta of={Stories} />
+
+
+# FSelectOptions
+
+The select option list. Responsible for the list structure: the empty list, option grouping, row states, ARIA attributes and scrolling to the highlight. It does not store the selection and does not handle navigation keys.
+
+
+## API
+
+<Controls of={Stories.Default} />
+
+Pass `aria-label` or `aria-labelledby` to give the list an accessible name. Without them the list name is "Options". Loading and empty list messages are rendered in a separate `role="status"` region next to the list.
+
+
+## Default
+
+Three enabled options with no selection and no highlight.
+
+<Canvas of={Stories.Default} />
+
+
+## Selection and focus
+
+Design is selected (`selectedValues`), Frontend is highlighted (`highlightedIndex`), Backend is disabled (`disabled`). The selected row and the highlighted row can be the same.
+
+The widget can move focus to the list by calling `focus()`. When `highlightedIndex` changes, the list updates `aria-activedescendant` and, where possible, scrolls the highlighted row to the center.
+
+<Canvas of={Stories.SelectionAndFocus} />
+
+
+## Grouped options
+
+Design stands alone, while Frontend and Backend belong to the Engineering group.
+
+<Canvas of={Stories.Grouped} />
+
+
+## Compact density
+
+The same three options as in Default, with reduced row padding (`density="compact"`).
+
+<Canvas of={Stories.Compact} />
+
+
+## Multiple selection
+
+The indicators mark the two selected rows, Design and Frontend.
+
+<Canvas of={Stories.Multiple} />
+
+
+## Empty list
+
+With an empty list the text "No options" is shown.
+
+<Canvas of={Stories.Empty} />
+
+
+## Loading
+
+The status "Loading…" is shown below the already loaded options.
+
+<Canvas of={Stories.Loading} />

@@ -1,0 +1,148 @@
+import { Canvas, Controls, Description, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelect.stories';
+import Readme from './README.md?raw';
+
+<Meta of={Stories} />
+
+
+# FSelect
+
+<Markdown>{Readme.replace(/^# .+\n?/, '')}</Markdown>
+
+
+## Selection
+
+### Basic selection
+
+Open the list and choose a department. The selected value is written to `v-model` and the panel closes. The arrow keys move the highlight, Enter confirms the choice, and Escape returns focus to the button.
+
+<Canvas of={Stories.Default} />
+
+
+### Placeholder
+
+While the field is empty it shows a hint. Open the list to see the available options.
+
+<Canvas of={Stories.Placeholder} />
+
+
+### Groups
+
+`optionList` can mix individual options `{ value, label, disabled? }` and groups `{ key?, label, options }`. In the example, the options under the headings remain part of the common list for keyboard navigation.
+
+<Canvas of={Stories.Grouped} />
+
+The public types `SelectOption<T>`, `SelectOptionGroup<T>` and `SelectOptionList<T>` are available from `futility-ui`. Checking with `satisfies` preserves the types of extra fields that can be used when rendering.
+
+```ts
+import type { SelectOptionList } from 'futility-ui';
+
+const departments = [
+	{ value: 1, label: 'Design', icon: 'brush' },
+	{ label: 'Engineering', options: [{ value: 2, label: 'Frontend' }] },
+] satisfies SelectOptionList<number>;
+```
+
+
+### Type-ahead
+
+<Description of={Stories.TypeAhead} />
+
+<Canvas of={Stories.TypeAhead} />
+
+
+### Value comparison
+
+By default the number `1` matches the string `'1'`, arrays and plain objects are compared by content, and dates by time. Circular objects need their own comparison function. Pass `isValueEqual(a, b)`, for example to compare objects by ID.
+
+<Description of={Stories.ObjectValues} />
+
+<Canvas of={Stories.ObjectValues} />
+
+
+### Values missing from the list
+
+If the model already holds a value, the component keeps it even when the option is unavailable or has not appeared in the list yet. While the label is unknown, the field shows the value itself.
+
+<Description of={Stories.PendingOption} />
+
+<Canvas of={Stories.PendingOption} />
+
+
+## Appearance
+
+### States
+
+<Description of={Stories.States} />
+
+<Canvas of={Stories.States} />
+
+
+### Sizes
+
+<Description of={Stories.Sizes} />
+
+<Canvas of={Stories.Sizes} />
+
+
+### Light and dark schemes
+
+<Description of={Stories.Scheme} />
+
+<Canvas of={Stories.Scheme} />
+
+
+## Customization
+
+### Option content
+
+Pass `optionComponent` or use the `option` slot to style list rows. For a custom label of the selected value, use the `value` slot.
+
+On devices whose primary pointer is `coarse`, the system list with text labels opens by default. Pass `:native-on-mobile="false"` if your custom styling should work on such devices too.
+
+<Description of={Stories.CustomOption} />
+
+<Canvas of={Stories.CustomOption} />
+
+
+## Forms
+
+### Clearing a selection
+
+In an optional field the cross writes `emptyOptionValue`. By default it is `null`.
+
+<Description of={Stories.ClearValue} />
+
+<Canvas of={Stories.ClearValue} />
+
+
+### Explicit empty option
+
+With `allowEmpty`, a separate item with the value `emptyOptionValue` appears in the list. Choosing it is valid even with `required`. If the model already holds this value, the item is shown as selected right away. The values `null`, `undefined` and values equal to `emptyOptionValue` are reserved and excluded from regular options.
+
+<Description of={Stories.EmptyOption} />
+
+<Canvas of={Stories.EmptyOption} />
+
+
+### Validation and submission
+
+With `required`, an option must be selected and the clear button is hidden. A value already set from outside passes the required check and is submitted even if its option has become unavailable or disappeared from the list.
+
+<Description of={Stories.FormValidation} />
+
+<Canvas of={Stories.FormValidation} />
+
+An optional field without a selection submits the serialized `emptyOptionValue`. By default `null` and `undefined` become an empty string, objects are submitted as JSON, and other values as strings. Pass `serializeValue(value)` for a custom format.
+
+
+## Migration from the native select
+
+To customize the hint of an empty field, pass `placeholder`. If the list needs a separate empty item, turn on `allowEmpty` and set `emptyOptionLabel`. Such an item is valid even in a required field.
+
+Use `v-model` or the `update:modelValue` event to handle the selection in both modes. On desktop `id` refers to the button, while `name` and `form` refer to the field that submits the value. The name `FSelectCustom` remains an alias of `FSelect`.
+
+
+## API reference
+
+<Controls of={Stories.Default} />

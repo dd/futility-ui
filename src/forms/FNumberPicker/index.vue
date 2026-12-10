@@ -6,6 +6,7 @@
 			{
 				'has-error': error,
 				'is-disabled': disabled,
+				'is-readonly': readonly,
 			},
 		]"
 	>
@@ -14,7 +15,7 @@
 			class="fui-np-btn fui-np-decrease"
 			:title="texts.decrease"
 			:tabindex="focusableButtons ? undefined : -1"
-			:disabled="disabled || (disabledDecrease && !allowExtremeClicks)"
+			:disabled="disabled || readonly || (disabledDecrease && !allowExtremeClicks)"
 			@click="decrease"
 		>
 			<FIcon name="minus" class="fui-np-icon" />
@@ -22,12 +23,13 @@
 
 		<input
 			v-model="model"
+			:readonly="readonly || disableInput"
 			type="number"
 			class="fui-np-input"
 			:class="{
 				'fui-np-input-pseudo_active': disableInput,
 			}"
-			:disabled="disabled || disableInput"
+			:disabled="disabled"
 			v-bind="inputAttrs"
 		>
 
@@ -36,7 +38,7 @@
 			class="fui-np-btn fui-np-increase"
 			:title="texts.increase"
 			:tabindex="focusableButtons ? undefined : -1"
-			:disabled="disabled || (disabledIncrease && !allowExtremeClicks)"
+			:disabled="disabled || readonly || (disabledIncrease && !allowExtremeClicks)"
 			@click="increase"
 		>
 			<FIcon name="plus" class="fui-np-icon" />
@@ -63,6 +65,8 @@ const model = defineModel({
 	default: 0,
 });
 const props = defineProps({
+	/** Keeps the field focusable and prevents changes to its value. */
+	readonly: Boolean,
 	/** Min value. */
 	min: {
 		type: Number,
@@ -148,6 +152,6 @@ const disabledIncrease = computed(() => {
 const attrs = useAttrs();
 const inputAttrs = computed(() => {
 	const { class: __omit, ..._attrs } = attrs; // eslint-disable-line no-unused-vars
-	return _attrs;
+	return props.disableInput && !props.readonly ? { ..._attrs, tabindex: -1 } : _attrs;
 });
 </script>

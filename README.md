@@ -9,9 +9,7 @@
 	</a>
 </p>
 
-Futility UI is a Vue 3 component library inspired by the [Flowbite](https://flowbite.com/) design
-language. It focuses on practical, ready-to-use UI building blocks with a consistent visual style
-and straightforward integration.
+Futility UI is a Vue 3 component library inspired by the [Flowbite](https://flowbite.com/) design language. It focuses on practical, ready-to-use UI building blocks with a consistent visual style and straightforward integration.
 
 [Live Demo](https://dd.github.io/futility-ui/)
 
@@ -75,8 +73,7 @@ Or import only the components you need:
 import { FButton, FInput } from 'futility-ui';
 ```
 
-For more details about stylesheet selection and integration options, see the
-[Usage page](https://dd.github.io/futility-ui/?path=/docs/usage--docs) in the documentation.
+For more details about stylesheet selection and integration options, see the [Usage page](https://dd.github.io/futility-ui/?path=/docs/usage--docs) in the documentation.
 
 
 ## Roadmap
@@ -91,23 +88,23 @@ For more details about stylesheet selection and integration options, see the
 * [x] Widgets group (A component that visually merges widgets without spacing, such as an input
 field immediately followed by a button.)
 * [x] Radio button
-* [x] Input Autocomplete (with loading options)
-	- [ ] Ability to group options when needed
-* [x] Select
-	- [ ] Custom dropdown for desktop screen and native for mobile [???]
+* [x] `FSelect` for single selection with a custom dropdown
+* [x] `FMultiSelect` for multiple selection
+* [x] `FSelectCombo` and `FMultiSelectCombo` for searching and selecting local or remote options
+* [x] `FInputAutocomplete` for free-text input with suggestions
 * [x] Tooltip
 * [x] Form row (A component that renders a form row with a label, widget, help text, and error text.)
 * [x] Control label (A component that adds a label for widgets such as checkbox, radio button, etc.)
 * [x] Generic Form
+	- [x] Add searchable selects and text autocomplete. [Widget metadata](src/forms/FGenericForm/README.md#selects-and-autocomplete)
 	- [ ] utils for make meta from DRF metadata
 * [x] Dropdown
 * [x] Textarea
 * [x] Modal
 * [x] Tabs
 * [x] Number picker
-* [x] Header pannel **`<- you are here`**
-* [ ] MultiSelect
-* [ ] Tag Select
+* [x] Header panel **`<- you are here`**
+* [x] `FTagInput` for editing and creating tags
 * [ ] Tree Editor
 * [ ] FileSelect
 * [ ] FileSelectArea
@@ -128,9 +125,6 @@ field immediately followed by a button.)
 
 * [x] Integrate Tailwind configuration and theming (seems implemented, but needs verification)
 * [ ] Tag panel
-* [ ] Multi-select autocomplete
-* [ ] Select with custom dropdown (search, loading, etc...)
-* [ ] Select Autocomplete (likely not needed if Input Autocomplete exists)
 * [ ] Custom DatePicker [???]
 * [ ] Custom TimePicker [???]
 * [ ] Custom MultiSelect with filters
@@ -144,17 +138,11 @@ field immediately followed by a button.)
 
 ## Oh great, another UI library.
 
-You might be wondering: why the heck do we need yet another UI library? The short answer is:
-just because.
+You might be wondering: why the heck do we need yet another UI library? The short answer is: just because.
 
-This library isn\`t necessarily better than others. It has a much smaller community, it evolves
-more slowly, and it doesn\`t really have any unique killer feature. It exists simply because none of
-the existing options fully work for me. Either there aren\`t enough components, or they\`re
-incredibly complicated, or not truly native to Vue, or they\`re paid, or… they just look ugly. So,
-I decided to build my own.
+This library isn\`t necessarily better than others. It has a much smaller community, it evolves more slowly, and it doesn\`t really have any unique killer feature. It exists simply because none of the existing options fully work for me. Either there aren\`t enough components, or they\`re incredibly complicated, or not truly native to Vue, or they\`re paid, or… they just look ugly. So, I decided to build my own.
 
-This library grew out of components I use at work. And my colleagues are probably asking themselves:
-why bother extracting the UI into a separate repo? Here are a few reasons:
+This library grew out of components I use at work. And my colleagues are probably asking themselves: why bother extracting the UI into a separate repo? Here are a few reasons:
 
 - I don\`t like monorepos.
 

@@ -39,6 +39,7 @@
 
 <script setup>
 import { ref, computed, watch, onUnmounted, useId } from 'vue';
+import { useMutationObserver } from '@vueuse/core';
 import {
 	useFloating,
 	flip,
@@ -47,7 +48,7 @@ import {
 	autoUpdate,
 } from '@floating-ui/vue';
 
-import { PLACEMENT_CHOICES, TRIGGER_CHOICES } from './constants';
+import { PLACEMENT_CHOICES, OPEN_ON_CHOICES } from './constants';
 
 
 defineOptions({ name: 'FTooltip', inheritAttrs: false });
@@ -56,10 +57,10 @@ defineOptions({ name: 'FTooltip', inheritAttrs: false });
  * v-model:open - open/closed state of the tooltip.
  *
  * Works bidirectionally:
- * - triggers (hover, click, focus) update the parent value
+ * - `openOn` interactions (hover, click, focus) update the parent value
  * - parent can close/open programmatically by setting the value
  *
- * With `trigger="manual"` the tooltip is controlled exclusively via v-model:open.
+ * With `open-on="manual"` the tooltip is controlled exclusively via v-model:open.
  */
 const isOpen = defineModel('open', { type: Boolean, default: false });
 
@@ -93,17 +94,24 @@ const props = defineProps({
 	},
 
 	/**
-	 * What triggers the tooltip.
+	 * What opens the tooltip.
 	 * - `hover` - mouseenter/mouseleave + focus/blur
 	 * - `click` - toggles on click
 	 * - `hover&click` - shows on hover, click pins it open so it stays visible after the cursor leaves
 	 * - `focus` - focus/blur only
 	 * - `manual` - controlled exclusively via v-model:open
 	 */
-	trigger: {
+	openOn: {
 		type: String,
 		default: 'hover',
-		validator: (trigger) => TRIGGER_CHOICES.includes(trigger),
+		validator: (openOn) => OPEN_ON_CHOICES.includes(openOn),
+	},
+
+	/** @deprecated Renamed to `openOn`. */
+	trigger: {
+		type: String,
+		default: undefined,
+		validator: (trigger) => OPEN_ON_CHOICES.includes(trigger),
 	},
 
 	/** Make tooltip not interactive. */
@@ -135,13 +143,33 @@ const props = defineProps({
 
 const emit = defineEmits([ 'show', 'hide' ]);
 
+// TODO: remove `trigger` together with the deprecation warning
+const openOn = computed(() => props.trigger ?? props.openOn);
+
+let warnedAboutTrigger = false;
+
+watch(() => props.trigger, (trigger) => {
+	if (trigger === undefined || warnedAboutTrigger) return;
+
+	warnedAboutTrigger = true;
+	console.warn(
+		'[futility-ui] FTooltip `trigger` prop is deprecated, use `open-on` instead.',
+	);
+}, { immediate: true });
+
 // DOM refs
 const triggerWrapperRef = ref(null);
 const floatingRef = ref(null);
 const arrowRef = ref(null);
 
-// The actual trigger element (first child of the transparent wrapper)
-const triggerEl = computed(() => props.dirrectiveElement ?? triggerWrapperRef.value?.firstElementChild ?? null);
+// Slot updates can replace the trigger without replacing the wrapper.
+const slotTrigger = ref(null);
+const updateSlotTrigger = () => {
+	slotTrigger.value = triggerWrapperRef.value?.firstElementChild ?? null;
+};
+watch(triggerWrapperRef, updateSlotTrigger, { flush: 'post' });
+useMutationObserver(triggerWrapperRef, updateSlotTrigger, { childList: true });
+const triggerEl = computed(() => props.dirrectiveElement ?? slotTrigger.value);
 
 // Unique ID for aria-describedby
 const tooltipId = useId();
@@ -229,23 +257,23 @@ const pinToggle = () => {
 const setupTriggers = (el) => {
 	if (!el) return;
 
-	if (props.trigger === 'hover') {
+	if (openOn.value === 'hover') {
 		el.addEventListener('mouseenter', scheduleShow);
 		el.addEventListener('mouseleave', scheduleHide);
 		el.addEventListener('focus', scheduleShow);
 		el.addEventListener('blur', scheduleHide);
 
-	} else if (props.trigger === 'click') {
+	} else if (openOn.value === 'click') {
 		el.addEventListener('click', toggle);
 
-	} else if (props.trigger === 'hover&click') {
+	} else if (openOn.value === 'hover&click') {
 		el.addEventListener('mouseenter', scheduleShow);
 		el.addEventListener('mouseleave', scheduleHide);
 		el.addEventListener('focus', scheduleShow);
 		el.addEventListener('blur', scheduleHide);
 		el.addEventListener('click', pinToggle);
 
-	} else if (props.trigger === 'focus') {
+	} else if (openOn.value === 'focus') {
 		el.addEventListener('focus', scheduleShow);
 		el.addEventListener('blur', scheduleHide);
 	}
@@ -267,7 +295,7 @@ watch(
 	(newEl, oldEl) => {
 		cleanupTriggers(oldEl);
 
-		if (props.trigger !== 'manual') {
+		if (openOn.value !== 'manual') {
 			setupTriggers(newEl);
 		}
 	},
@@ -275,27 +303,34 @@ watch(
 );
 
 watch(
-	() => props.trigger,
-	(newTrigger, oldTrigger) => {
-		if (oldTrigger !== 'manual') cleanupTriggers(triggerEl.value);
-		if (newTrigger !== 'manual') setupTriggers(triggerEl.value);
+	openOn,
+	(newOpenOn, oldOpenOn) => {
+		if (oldOpenOn !== 'manual') cleanupTriggers(triggerEl.value);
+		if (newOpenOn !== 'manual') setupTriggers(triggerEl.value);
 	},
 );
 
 
-// aria-describedby - set on the reference element while tooltip is open
-watch(
-	isOpen,
-	(open) => {
-		const el = triggerEl.value;
-		if (!el) return;
+const getDescriptionIds = el => el.getAttribute('aria-describedby')?.match(/[^\t\n\f\r ]+/g) ?? [];
 
-		if (open) {
-			el.setAttribute('aria-describedby', tooltipId);
-		} else {
-			el.removeAttribute('aria-describedby');
-		}
-	}
+watch(
+	[isOpen, triggerEl],
+	([open, el], _, onCleanup) => {
+		if (!open || !el) return;
+
+		const ids = getDescriptionIds(el);
+		if (ids.includes(tooltipId)) return;
+		el.setAttribute('aria-describedby', [...ids, tooltipId].join(' '));
+
+		onCleanup(() => {
+			const current = getDescriptionIds(el);
+			if (!current.includes(tooltipId)) return;
+			const remaining = current.filter(id => id !== tooltipId);
+			if (remaining.length) el.setAttribute('aria-describedby', remaining.join(' '));
+			else el.removeAttribute('aria-describedby');
+		});
+	},
+	{ immediate: true, flush: 'post' },
 );
 
 onUnmounted(() => {

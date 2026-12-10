@@ -1,3 +1,4 @@
+import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { useArgs } from 'storybook/preview-api';
 
 import FCheckbox from '.';
@@ -100,63 +101,42 @@ export const CheckboxGroup = {
 	},
 };
 
+export const States = makeAppearanceStories(FCheckbox, {
+	States: {
+		table: { class: 'sbfui-choice-states' },
+		rows: [
+			{ label: 'Unchecked', initial: () => false },
+			{ label: 'Checked', initial: () => true },
+		],
+		columns: [
+			{ label: 'Enabled', props: { disabled: false } },
+			{ label: 'Read only', props: { readonly: true } },
+			{ label: 'Disabled', props: { disabled: true } },
+		],
+		model: 'modelValue',
+		story: { parameters: {
+			controls: { exclude: ['modelValue', 'readonly', 'disabled'] },
+			docs: { description: { story: 'Click the checkboxes under Enabled to toggle them. Read-only checkboxes keep their value and can receive focus.' } },
+		} },
+	},
+}).States;
+
+
 export const Scheme = {
+	...makeAppearanceStories(FCheckbox, {
+		Scheme: {
+			rows: [false, true].map(disabled => [false, true].map(modelValue => ({ props: { disabled, modelValue } }))),
+			story: {
+				argTypes: {
+					modelValue: { control: { type: null }},
+					disabled: { control: { type: null }},
+				},
+				args: {
+					modelValue: '<value>',
+					disabled: '<disabled>',
+				},
+			},
+		},
+	}).Scheme,
 	name: 'Scheme (Light/Dark)',
-	parameters: { layout: 'fullscreen' },
-	render: (args, { argTypes }) => ({
-		name: 'FCheckboxSchemeStory',
-		props: Object.keys(argTypes),
-		components: { FCheckbox },
-		setup() { return { args }; },
-		template: `<div class="sbpst-scheme_preview sbpst-row" >
-	<div class="sbpst-light" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="false" :disabled="false" />
-				</td>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="true" :disabled="false" />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="false" disabled />
-				</td>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="true" disabled />
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-	<div class="sbpst-dark" >
-		<table class="sbfui-preview-table" ><tbody>
-			<tr>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="false" :disabled="false" />
-				</td>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="true" :disabled="false" />
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="false" disabled />
-				</td>
-				<td>
-					<FCheckbox v-bind="args" :modelValue="true" disabled />
-				</td>
-			</tr>
-		</tbody></table>
-	</div>
-</div>`,
-	}),
-	argTypes: {
-		modelValue: { control: { type: null }},
-		disabled: { control: { type: null }},
-	},
-	args: {
-		modelValue: '<value>',
-		disabled: '<disabled>',
-	},
 };

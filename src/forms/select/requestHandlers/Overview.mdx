@@ -1,0 +1,12 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Forms/Select/Request Handlers/Overview" />
+
+# Request handlers
+
+Both factories are imported from `futility-ui/forms/select/requestHandlers`. The search handler returns `{ options, hasNext }`, and the current value handler restores the label of the selected value.
+
+- [Local](?path=/docs/forms-select-request-handlers-local--docs) shows searching an array, the default filter and replacing the filtering rule.
+- [REST](?path=/docs/forms-select-request-handlers-rest--docs) shows requests to a REST API with a simulated Django REST Framework response. You can plug in your own fetch-compatible client through `fetcher`.
+
+`requestHandler` works for both single and multiple search. For local multiple selection, pass `multiple: true` to `createLocalHandlers`. For REST, pass a batch label handler if the API supports looking up several values at once.

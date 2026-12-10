@@ -1,0 +1,261 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createBrowserFixture } from '../../../scripts/browserFixture.js';
+
+const fixture = createBrowserFixture('/src/forms/FGenericForm/FGenericForm.browser.fixture.js', 'mountGenericForm');
+
+// The built-in select widget preserves a legacy empty option and its model value.
+test('generic form select supports an explicit empty option', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSelectWidget(false, 'none'));
+	const trigger = page.getByRole('button', { name: 'Plan' });
+	assert.match(await trigger.textContent(), /Choose a plan/);
+
+	await trigger.click();
+	await page.getByRole('option', { name: 'Pro', exact: true }).click();
+	assert.equal(await page.evaluate(() => window.getValue().choice), 'pro');
+
+	await trigger.click();
+	await page.getByRole('option', { name: 'Choose a plan', exact: true }).click();
+	assert.equal(await page.evaluate(() => window.getValue().choice), 'none');
+});
+
+
+// A required field with the legacy null placeholder must require a real choice.
+test('generic form select keeps its required placeholder invalid', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSelectWidget(true, null));
+	const trigger = page.getByLabel('Plan');
+	await trigger.waitFor();
+	assert.equal(await page.locator('select').evaluate(select => select.checkValidity()), false);
+	await trigger.click();
+	assert.deepEqual(await page.getByRole('option').allTextContents(), ['Pro']);
+	await page.getByRole('option', { name: 'Pro', exact: true }).click();
+	assert.equal(await page.locator('select').evaluate(select => select.checkValidity()), true);
+});
+
+
+// Static multiselect writes an array to the form and submits repeated entries.
+test('generic form multiselect saves multiple choices', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'multiselect',
+		label: 'Regions',
+		choices: [{ value: 'eu', label: 'Europe' }, { value: 'as', label: 'Asia' }],
+		fields: [{ fieldName: 'regions', required: true }],
+	}]));
+	await page.getByLabel('Regions').click();
+	await page.getByRole('option', { name: 'Europe', exact: true }).click();
+	await page.getByRole('option', { name: 'Asia', exact: true }).click();
+
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { regions: ['eu', 'as'] });
+	assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('regions')), ['eu', 'as']);
+});
+
+
+// A searchable select resolves an initial label and saves a numeric ID.
+test('generic form select combo stores the selected ID', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSearchWidget('select_combo', 1));
+	await page.getByText('Lisbon', { exact: true }).waitFor();
+	const input = page.getByLabel('City');
+	assert.equal(await input.getAttribute('data-widget'), 'select_combo');
+	await input.fill('Ber');
+	await page.getByRole('option', { name: 'Berlin city', exact: true }).click();
+
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: 0 });
+	assert.deepEqual(await page.evaluate(() => window.getChosenOption()), { value: 0, label: 'Berlin' });
+	assert.equal(await page.evaluate(() => new FormData(document.querySelector('form')).get('city')), '0');
+});
+
+
+// Batch resolution keeps the initial label visible before another value is selected.
+test('generic form multiselect combo resolves preselected IDs and appends the next ID', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountSearchWidget('multiselect_combo', [1]));
+	await page.getByText('Lisbon', { exact: true }).waitFor();
+	await page.getByLabel('City').fill('Ber');
+	await page.getByRole('option', { name: 'Berlin city', exact: false }).click();
+
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: [1, 0] });
+	assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('city')), ['1', '0']);
+});
+
+
+// Text autocomplete writes typed text and the configured suggestion text to the form.
+test('generic form input autocomplete stores text without selecting an ID', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'input_autocomplete',
+		label: 'City',
+		requestHandler: text => ({
+			options: 'Berlin'.toLowerCase().includes(text.toLowerCase()) ? [{ value: 0, label: 'Berlin' }] : [],
+			hasNext: false,
+		}),
+		getSuggestionText: option => option.label.toUpperCase(),
+		fields: [{ fieldName: 'city', required: true }],
+	}]));
+	const input = page.getByLabel('City');
+	await input.fill('Custom city');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: 'Custom city' });
+	assert.equal(await page.evaluate(() => new FormData(document.querySelector('form')).get('city')), 'Custom city');
+
+	await input.fill('Ber');
+	await page.getByRole('option', { name: 'Berlin', exact: true }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { city: 'BERLIN' });
+});
+
+
+// The generic form uses local choices and stores values in its array field.
+test('generic form tags accepts local suggestions', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tags',
+		label: 'Labels',
+		choices: [{ value: 'vue', label: 'Vue' }],
+		allowCreate: false,
+		fields: [{ fieldName: 'labels' }],
+	}]));
+	await page.getByLabel('Labels').fill('vue');
+	await page.getByRole('option', { name: 'Vue', exact: true }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { labels: ['vue'] });
+});
+
+
+// Form widget metadata controls whether Enter accepts a differently cased label.
+test('generic form tags forwards case-sensitive matching', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tags',
+		label: 'Labels',
+		choices: [{ value: 'vue', label: 'Vue' }],
+		allowCreate: false,
+		caseSensitive: true,
+		fields: [{ fieldName: 'labels' }],
+	}]));
+	const input = page.getByRole('combobox', { name: 'Labels' });
+	await input.fill('vue');
+	await page.getByRole('option', { name: 'Vue', exact: true }).waitFor();
+	await input.press('Enter');
+	await page.getByRole('alert').getByText('Choose an option from the list.').waitFor();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { labels: [] });
+});
+
+
+// Button-only editing keeps the number in native submissions, including zero.
+test('number picker submits button changes while direct input is locked', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_picker', disableInput: true, fields: [{ fieldName: 'quantity', default: 0 }],
+	}]));
+	const input = page.getByRole('spinbutton');
+	const entries = () => input.evaluate(el => new FormData(el.form).getAll(el.name));
+	assert.equal(await input.evaluate(el => el.readOnly), true);
+	assert.deepEqual(await entries(), ['0']);
+	await page.getByTitle('Increase').click();
+	assert.deepEqual(await entries(), ['1']);
+	assert.equal(await page.evaluate(() => window.getValue().quantity), 1);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_picker', fields: [{ fieldName: 'quantity', default: 1, disabled: true }],
+	}]));
+	assert.deepEqual(await entries(), []);
+});
+
+
+// The three switch positions have distinct HTML strings and typed model values.
+test('nullable switch submits its three positions', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'switch', fields: [{ fieldName: 'enabled', allowNull: true }],
+	}]));
+	const select = page.locator('select[name="enabled"]');
+	for (const [value, entry] of [[null, ''], [true, 'true'], [false, 'false']]) {
+		assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll(el.name)), [entry]);
+		assert.equal(await page.evaluate(() => window.getValue().enabled), value);
+		await page.getByRole('checkbox').click();
+	}
+});
+
+
+// Native controls keep empty text, skip disabled fields and submit only checked choices.
+test('generic form submits successful native controls', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([
+		{ type: 'text', fields: [{ fieldName: 'title', default: 'Original', readonly: true }] },
+		{ type: 'textarea', fields: [{ fieldName: 'notes' }] },
+		{ type: 'text', fields: [{ fieldName: 'ignored', disabled: true }] },
+		{ type: 'checkbox', fields: [{ fieldName: 'flag' }] },
+		{ type: 'switch', fields: [{ fieldName: 'active', default: true }] },
+		{ type: 'radio', choices: [{ label: 'One', value: 1 }], fields: [{ fieldName: 'level' }] },
+	]));
+	for (const name of ['title', 'notes', 'ignored', 'flag', 'active', 'level']) {
+		await page.locator(`[name="${name}"]`).waitFor({ state: 'attached' });
+	}
+	const entries = () => page.evaluate(() => Object.fromEntries(new FormData(document.querySelector('form'))));
+	assert.deepEqual(await entries(), { title: 'Original', notes: '', active: 'on' });
+	await page.locator('[name=flag]').check();
+	await page.locator('[name=active]').uncheck();
+	await page.locator('[name=level]').check();
+	await page.locator('[name=notes]').fill('Updated');
+	assert.deepEqual(await entries(), { title: 'Original', notes: 'Updated', flag: 'on', level: '1' });
+});
+
+
+// Locked choice fields retain keyboard focus, their checked state and their submitted value.
+for (const [type, allowNull, initial] of [
+	['checkbox', false, true], ['switch', false, false], ['switch', true, null], ['radio', false, 1],
+]) {
+	test(`readonly ${allowNull ? 'nullable ' : ''}${type} preserves selection on activation`, async t => {
+		const page = await fixture(t);
+		await page.evaluate(({ type, allowNull, initial }) => window.mountGenericForm([{
+			type, choices: [{ label: 'One', value: 1 }, { label: 'Two', value: 2 }],
+			fields: [{ fieldName: 'choice', default: initial, readonly: true, allowNull }],
+		}]), { type, allowNull, initial });
+		const control = page.locator('[aria-readonly=true]').first();
+		await control.click();
+		await control.press('Space');
+		await control.press('ArrowRight');
+		assert.ok(await control.evaluate(el => document.activeElement === el));
+		if (type === 'radio') await page.getByRole('radio').nth(1).click();
+		assert.equal(await page.evaluate(() => window.getValue().choice), initial);
+		const expected = type === 'radio' ? ['1'] : allowNull ? [''] : initial ? ['on'] : [];
+		assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice')), expected);
+	});
+}
+
+// The readonly picker retains its tab stop while blocking typing and both step buttons.
+test('readonly number picker keeps a focusable submitted number', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_picker', fields: [{ fieldName: 'quantity', readonly: true, default: 4 }],
+	}]));
+	const input = page.getByRole('spinbutton');
+	await input.focus();
+	await input.press('ArrowUp');
+	await input.press('5');
+	assert.equal(await input.evaluate(el => el.readOnly && el.tabIndex === 0), true);
+	assert.equal(await page.getByTitle('Increase').isDisabled(), true);
+	assert.equal(await page.getByTitle('Decrease').isDisabled(), true);
+	assert.equal(await input.evaluate(el => new FormData(el.form).get(el.name)), '4');
+});
+
+// All four select widgets stay closed, focusable and submittable through form metadata.
+for (const type of ['select', 'multiselect', 'select_combo', 'multiselect_combo']) {
+	test(`readonly ${type} preserves its value on touch and keyboard activation`, async t => {
+		const page = await fixture(t, { hasTouch: true, isMobile: true });
+		await page.evaluate(type => window.mountGenericForm([{
+			type, choices: [{ value: 3, label: 'Three' }],
+			requestHandler: () => { window.readonlyRequested = true; return { options: [], hasNext: false }; },
+			fields: [{ fieldName: 'choice', readonly: true, default: type.startsWith('multi') ? [3] : 3 }],
+		}]), type);
+		const control = page.getByRole('combobox');
+		await control.tap();
+		await control.press('ArrowDown');
+		await control.press('Space');
+		assert.equal(await control.getAttribute('aria-expanded'), 'false');
+		assert.ok(await control.evaluate(el => el === document.activeElement));
+		assert.equal(await page.getByRole('listbox').count(), 0);
+		assert.ok(!await page.evaluate(() => window.readonlyRequested));
+		assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice')), ['3']);
+	});
+}

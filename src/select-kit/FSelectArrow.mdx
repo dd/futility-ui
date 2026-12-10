@@ -1,0 +1,23 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './FSelectArrow.stories';
+
+<Meta of={Stories} />
+
+
+# FSelectArrow
+
+A decorative open indicator. The arrow rotation is set by the `.is-open` class. The component stores no state and does not handle clicks; `aria-hidden="true"` excludes it from screen reader output.
+
+It is placed inside `.fui-select` next to the button. Shared styles set the arrow position and size. When the component is present, the former CSS arrow of the frame is hidden; for the native branch without the component it is kept.
+
+
+## Props
+
+<Controls of={Stories.Default} />
+
+
+## Open state
+
+The arrow initially shows the closed state. Toggle `open` in the Controls of this story to see the indicator rotate.
+
+<Canvas of={Stories.Default} />
