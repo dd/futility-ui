@@ -137,3 +137,20 @@ test('multi-combo selectedFirst only reorders changed selections on reopening', 
 	await page.getByRole('option', { name: 'Berlin', exact: true }).waitFor();
 	assert.deepEqual(await rows.allTextContents(), ['✓Bern', '✓Berlin']);
 });
+
+
+// HTML serialization preserves the number of selections even for null and other falsy values.
+test('multi-combo serializes empty and falsy selections without changing the model', async t => {
+	const page = await fixture(t);
+	const entries = () => page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice'));
+	for (const [values, expected] of [[[], []], [[null], ['']], [[''], ['']], [[0, false], ['0', 'false']]]) {
+		await page.evaluate(next => window.setValue(next), values);
+		assert.deepEqual(await entries(), expected);
+		assert.deepEqual(await page.evaluate(() => window.getValue()), values);
+	}
+	await page.evaluate(async () => {
+		await window.setProps({ serializeValue: value => JSON.stringify(value) });
+		await window.setValue([null, '']);
+	});
+	assert.deepEqual(await entries(), ['null', '""']);
+});

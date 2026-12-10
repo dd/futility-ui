@@ -122,7 +122,7 @@ import FTagInputChip from './FTagInputChip.vue';
 import FSelectClear from '@/select-kit/FSelectClear.vue';
 import FSelectDropdown from '@/select-kit/FSelectDropdown.vue';
 import FOptionLoadStatus from '@/select-kit/FOptionLoadStatus.vue';
-import { flattenOptionList, getOptionText, isSelectValueEqual, mergeOptionPages } from '@/select-kit/optionList.js';
+import { flattenOptionList, getOptionText, isSelectValueEqual, mergeOptionPages, serializeOptionValue } from '@/select-kit/optionList.js';
 import { useOptionSource } from '@/select-kit/useOptionSource.js';
 import { useResolvedOptions } from '@/select-kit/useResolvedOptions.js';
 import { useSearchListbox } from '@/select-kit/useSearchListbox.js';
@@ -186,7 +186,7 @@ const props = defineProps({
 	/** Доступное имя и подсказка кнопки очистки. */
 	clearLabel: { type: String, default: 'Clear tags' },
 	/** Преобразует значение тега в строку для отправки формы. */
-	serializeValue: { type: Function, default: value => value == null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value) },
+	serializeValue: { type: Function, default: serializeOptionValue },
 	/** Задаёт тексты для пустого списка, загрузки, ошибок и кнопок. `createHint` подписывает клавишу создания тега. */
 	texts: { type: Object, default: () => ({}) },
 	/** CSS-классы выпадающего списка. */

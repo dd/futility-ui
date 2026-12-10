@@ -129,6 +129,7 @@ import {
 	getOptionText,
 	isOptionGroup,
 	normalizeOptionList,
+	serializeOptionValue,
 } from '@/select-kit/optionList.js';
 import { useSelectionModel } from '@/select-kit/useSelectionModel.js';
 import { useSelectPopup } from '@/select-kit/useSelectPopup.js';
@@ -239,10 +240,7 @@ const props = defineProps({
 	/** Converts a value to a string for the HTML form. */
 	serializeValue: {
 		type: Function,
-		default: (value) => {
-			if (value == null) return '';
-			return typeof value === 'object' ? JSON.stringify(value) : String(value);
-		},
+		default: serializeOptionValue,
 	},
 
 	/** Additional CSS classes for the dropdown panel. */

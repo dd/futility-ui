@@ -140,3 +140,62 @@ test('generic form tags forwards case-sensitive matching', async t => {
 	await page.getByRole('alert').getByText('Choose an option from the list.').waitFor();
 	assert.deepEqual(await page.evaluate(() => window.getValue()), { labels: [] });
 });
+
+
+// Button-only editing keeps the number in native submissions, including zero.
+test('number picker submits button changes while direct input is locked', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_picker', disableInput: true, fields: [{ fieldName: 'quantity', default: 0 }],
+	}]));
+	const input = page.getByRole('spinbutton');
+	const entries = () => input.evaluate(el => new FormData(el.form).getAll(el.name));
+	assert.equal(await input.evaluate(el => el.readOnly), true);
+	assert.deepEqual(await entries(), ['0']);
+	await page.getByTitle('Increase').click();
+	assert.deepEqual(await entries(), ['1']);
+	assert.equal(await page.evaluate(() => window.getValue().quantity), 1);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_picker', fields: [{ fieldName: 'quantity', default: 1, disabled: true }],
+	}]));
+	assert.deepEqual(await entries(), []);
+});
+
+
+// The three switch positions have distinct HTML strings and typed model values.
+test('nullable switch submits its three positions', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'switch', fields: [{ fieldName: 'enabled', allowNull: true }],
+	}]));
+	const select = page.locator('select[name="enabled"]');
+	for (const [value, entry] of [[null, ''], [true, 'true'], [false, 'false']]) {
+		assert.deepEqual(await select.evaluate(el => new FormData(el.form).getAll(el.name)), [entry]);
+		assert.equal(await page.evaluate(() => window.getValue().enabled), value);
+		await page.getByRole('button').click();
+	}
+});
+
+
+// Native controls keep empty text, skip disabled fields and submit only checked choices.
+test('generic form submits successful native controls', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([
+		{ type: 'text', fields: [{ fieldName: 'title', default: 'Original', readonly: true }] },
+		{ type: 'textarea', fields: [{ fieldName: 'notes' }] },
+		{ type: 'text', fields: [{ fieldName: 'ignored', disabled: true }] },
+		{ type: 'checkbox', fields: [{ fieldName: 'flag' }] },
+		{ type: 'switch', fields: [{ fieldName: 'active', default: true }] },
+		{ type: 'radio', choices: [{ label: 'One', value: 1 }], fields: [{ fieldName: 'level' }] },
+	]));
+	for (const name of ['title', 'notes', 'ignored', 'flag', 'active', 'level']) {
+		await page.locator(`[name="${name}"]`).waitFor({ state: 'attached' });
+	}
+	const entries = () => page.evaluate(() => Object.fromEntries(new FormData(document.querySelector('form'))));
+	assert.deepEqual(await entries(), { title: 'Original', notes: '', active: 'on' });
+	await page.locator('[name=flag]').check();
+	await page.locator('[name=active]').uncheck();
+	await page.locator('[name=level]').check();
+	await page.locator('[name=notes]').fill('Updated');
+	assert.deepEqual(await entries(), { title: 'Original', notes: 'Updated', flag: 'on', level: '1' });
+});

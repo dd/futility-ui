@@ -27,7 +27,7 @@
 			:class="{
 				'fui-np-input-pseudo_active': disableInput,
 			}"
-			:disabled="disabled || disableInput"
+			:disabled="disabled"
 			v-bind="inputAttrs"
 		>
 
@@ -148,6 +148,6 @@ const disabledIncrease = computed(() => {
 const attrs = useAttrs();
 const inputAttrs = computed(() => {
 	const { class: __omit, ..._attrs } = attrs; // eslint-disable-line no-unused-vars
-	return _attrs;
+	return props.disableInput ? { ..._attrs, readonly: true, tabindex: -1 } : _attrs;
 });
 </script>

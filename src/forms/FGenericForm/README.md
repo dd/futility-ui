@@ -88,3 +88,29 @@ Use `fields[0].attrs` to pass extra component props or listeners, such as `dropd
 With `DEFAULT_WIDGETS`, `getFormDefaults` uses `null` for scalar selections, `[]` for multiple selections, and `''` for text autocomplete unless `allowNull` is set. `getDiff` compares multiple selections by value and order.
 
 For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. See [FTagInput](?path=/docs/forms-ftaginput--docs) for creation, validation and keyboard behavior.
+
+
+### Form submission
+
+Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget uses its field name as the HTML control name. Disabled controls are omitted. Read-only text controls still submit their current text.
+
+| Widget | Entries in `FormData` |
+| --- | --- |
+| `FInput`, `FTextarea`, `FInputAutocomplete` | The current input string, including `""` after clearing. Autocomplete also submits manually entered text. |
+| `FNumberPicker` | The number as text, including `"0"`. With `disableInput`, the buttons still update the submitted value. |
+| `FCheckbox`, binary `FSwitch` | The checked control's value (normally `"on"`). An unchecked control contributes no entry. |
+| Nullable `FSwitch` | `"true"`, `"false"` or `""` for the three model values `true`, `false` and `null`. |
+| `FRadioButton` | The checked option's value. A group without a selection contributes no entry. |
+| `FSelect`, `FSelectCombo` | One serialized selection. An optional empty Combo submits `""`. An optional empty static select submits its serialized `emptyOptionValue` (normally `""`). |
+| `FMultiSelect`, `FMultiSelectCombo`, `FTagInput` | One entry per selected value under the same name. Read them with `formData.getAll(name)`. An empty array contributes no entries. Uncommitted tag input is excluded. |
+
+Selects and tags serialize each selected value for HTML. By default, `null` and `undefined` become `""`, objects become JSON, and other values use `String(value)`. For example, both `[null]` and `[""]` submit one empty entry. Supply `fields[0].attrs.serializeValue` when the receiving endpoint needs a different encoding.
+
+For a JSON request, use the form model directly. For a partial update, compare it with the original server data using `getDiff` from `futility-ui/forms/FGenericForm/utils`:
+
+```js
+const changes = getDiff(meta, formData.value, originalData, DEFAULT_WIDGETS);
+const body = JSON.stringify(changes);
+```
+
+If the user turns off a switch, clears a nullable selection and removes all tags, the resulting body can be `{"enabled":false,"department":null,"tags":[]}`. An unchanged field is omitted. Keep those explicit empty values when preparing the request. Apply endpoint-specific conversions in the submit handler.

@@ -5,13 +5,13 @@
 		:title="title"
 	>
 		<select
-			v-model="model"
+			v-model="formValue"
 			class="fui-tsw-select"
 			tabindex="-1"
 			:disabled="disabled"
 			v-bind="inputAttrs"
 		>
-			<option :value="null" >---</option>
+			<option value="" >---</option>
 			<option :value="true" >True</option>
 			<option :value="false" >False</option>
 		</select>
@@ -41,6 +41,11 @@ defineOptions({
 
 defineEmits([ 'update:modelValue' ]);
 const model = defineModel({ type: [ Boolean, null ]});
+
+const formValue = computed({
+	get: () => model.value ?? '',
+	set: value => { model.value = value === '' ? null : value; },
+});
 
 const props = defineProps({
 	/** Disabled flag. */
