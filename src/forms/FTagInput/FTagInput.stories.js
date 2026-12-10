@@ -197,7 +197,7 @@ export const Validation = {
 		validateText: text => text.length < 12 || 'Тег должен содержать не больше 11 символов.',
 		onInvalid: action('invalid'),
 	},
-	parameters: { docs: { description: { story: 'Попробуйте добавить `Madagascar Moth`, затем `Moth`. В **Actions** отдельной story видно, какой текст отклонён и почему.' } } },
+	parameters: { docs: { description: { story: 'Попробуйте добавить `Madagascar Moth`, затем `Moth`. В **Actions** сториса [Validation](?path=/story/forms-ftaginput--validation) видно, какой текст отклонён и почему.' } } },
 };
 
 const SAMPLE_TAGS = ['Cicada', 'Firefly', 'Ladybug'];
@@ -271,15 +271,22 @@ export const Form = {
 	parameters: { docs: { description: { story: 'Нажмите **Submit** с пустым полем. Затем добавьте тег и отправьте форму повторно, чтобы увидеть отправленное значение. **Reset** возвращает исходное значение поля.' } } },
 	args: { modelValue: [], name: 'tags', required: true, placeholder: 'Add insects' },
 	render: args => ({
-		components: { FTagInput },
+		components: { FTagInput, PreviewData },
 		setup: () => ({ args, values: ref([...args.modelValue]), submitted: ref(null), getValues: form => new FormData(form).getAll(args.name) }),
 		template: `
-			<form @submit.prevent="submitted = getValues($event.target)">
-				<FTagInput v-bind="args" v-model="values" />
-				<button type="submit">Submit</button>
-				<button type="reset">Reset</button>
-				<output>{{ submitted }}</output>
-			</form>
+			<div class="sbfui-tag-input-form">
+				<form @submit.prevent="submitted = getValues($event.currentTarget)">
+					<FTagInput v-bind="args" v-model="values" />
+					<div class="sbfui-tag-input-form-actions">
+						<button type="submit">Submit</button>
+						<button type="reset">Reset</button>
+					</div>
+				</form>
+				<div role="status">
+					<p class="sbfui-tag-input-form-label">Submitted values</p>
+					<PreviewData :value="submitted ?? undefined" empty-text="No submission yet" />
+				</div>
+			</div>
 		`,
 	}),
 };
