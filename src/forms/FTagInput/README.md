@@ -1,6 +1,6 @@
 # FTagInput
 
-Поле для редактирования тегов. Выбранные теги отображаются чипами, а `v-model` хранит массив значений в порядке добавления. Новый тег по умолчанию сохраняется как строка. При выборе варианта из списка в модель попадает его `value`, например ID.
+A field for editing tags. Selected tags appear as chips, and `v-model` stores an array of values in the order they were added. New tags are stored as strings by default. When you choose an option from the list, the model stores its `value`, such as an ID.
 
 ```vue
 <script setup>
@@ -11,7 +11,7 @@ const tags = ref(['Cicada']);
 </script>
 
 <template>
-	<label for="insects">Насекомые</label>
+	<label for="insects">Insects</label>
 	<FTagInput v-model="tags" id="insects" name="insects" :max="5" />
 </template>
 ```

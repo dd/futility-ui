@@ -50,48 +50,48 @@ export default {
 		size: { ...groupedProps.size, options: SIZE_CHOICES, control: 'select' },
 		chipColor: { ...groupedProps.chipColor, options: CHIP_COLORS, control: 'select' },
 		chipShape: { ...groupedProps.chipShape, options: CHIP_SHAPES, control: 'select' },
-		class: { description: 'CSS-классы внешнего контейнера.', table: { category: 'attributes' } },
-		style: { description: 'Стили внешнего контейнера.', table: { category: 'attributes' } },
-		'aria-label': { description: 'Доступное имя поля ввода и списка вариантов.', table: { category: 'attributes' } },
+		class: { description: 'CSS classes for the outer container.', table: { category: 'attributes' } },
+		style: { description: 'Styles for the outer container.', table: { category: 'attributes' } },
+		'aria-label': { description: 'Accessible name for the input and option list.', table: { category: 'attributes' } },
 		'chip-icon': {
 			name: '#chip-icon',
-			description: 'Заменяет изображение или иконку чипа.',
+			description: 'Replaces the chip avatar or icon.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ option, index }' } },
 		},
 		'option-label': {
 			name: '#option-label',
-			description: 'Заменяет содержимое варианта в списке.',
+			description: 'Replaces the contents of an option in the list.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ option, selected, active, disabled, group }' } },
 		},
 		create: {
 			name: '#create',
-			description: 'Заменяет содержимое строки создания тега.',
+			description: 'Replaces the contents of the create row.',
 			control: false,
 			table: { category: 'slots', type: { summary: '{ text }' } },
 		},
 		invalid: {
 			control: false,
-			description: 'Передаёт исходный текст и причину отклонения тега.',
+			description: 'Reports the input text and the reason a tag was rejected.',
 			table: { category: 'events', type: { summary: '({ text, reason })' } },
 		},
 		'update:modelValue': {
 			action: 'update:modelValue',
 			control: false,
-			description: 'Передаёт массив после добавления, удаления, очистки или сброса формы.',
+			description: 'Emits the updated array after adding, removing, clearing, or resetting tags.',
 			table: { category: 'events', type: { summary: '(values: unknown[])' } },
 		},
 		focus: {
 			name: 'focus()',
 			control: false,
-			description: 'Переводит фокус в поле ввода.',
+			description: 'Moves focus to the input.',
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 		close: {
 			name: 'close()',
 			control: false,
-			description: 'Закрывает список и сбрасывает выбор чипа для удаления.',
+			description: 'Closes the list and clears the chip selected for removal.',
 			table: { category: 'expose', type: { summary: '() => void' } },
 		},
 	},
@@ -102,19 +102,19 @@ export default {
 export const FreeText = {
 	args: tagHandlers,
 	parameters: {
-		docs: { description: { story: 'Введите `Jewel`, выберите `Jewel Beetle` стрелками <kbd>↑</kbd> и <kbd>↓</kbd> и подтвердите выбор клавишей <kbd>Enter</kbd>. Затем введите `Blue Morpho` и нажмите <kbd>Enter</kbd>, чтобы создать новый тег.' } },
+		docs: { description: { story: 'Type `Jewel`, choose `Jewel Beetle` with <kbd>↑</kbd> or <kbd>↓</kbd>, and press <kbd>Enter</kbd>. Then type `Blue Morpho` and press <kbd>Enter</kbd> to create a new tag.' } },
 	},
 };
 
 export const Placeholder = {
 	args: { modelValue: [], placeholder: 'Add insects' },
-	parameters: { docs: { description: { story: 'Нажмите <kbd>Tab</kbd>, чтобы увидеть рамку фокуса, и добавьте тег. Плейсхолдер вернётся после очистки.' } } },
+	parameters: { docs: { description: { story: 'Press <kbd>Tab</kbd> to see the focus outline, then add a tag. The placeholder returns when you clear the field.' } } },
 };
 
 export const WithSuggestions = {
 	name: 'Options and creation',
 	args: { modelValue: ['cicada'], ...tagHandlers },
-	parameters: { docs: { description: { story: 'Введите `ladybug` и нажмите <kbd>Enter</kbd>, чтобы выбрать `Ladybug`.' } } },
+	parameters: { docs: { description: { story: 'Type `ladybug` and press <kbd>Enter</kbd> to select `Ladybug`.' } } },
 };
 
 export const SelectionOnly = {
@@ -130,7 +130,7 @@ export const Customization = {
 		...tagHandlers,
 		requestHandler: query => tagHandlers.requestHandler(normalizeTagText(query)),
 	},
-	parameters: { docs: { description: { story: 'Введите `Blue Morpho` с двумя пробелами между словами и выберите **Add to collection**. В этой story все теги, созданные вручную, отображаются синим.' } } },
+	parameters: { docs: { description: { story: 'Type `Blue Morpho` with two spaces between the words and choose **Add to collection**. Every tag you create in this story appears as a blue chip.' } } },
 	render: args => ({
 		components: { FTagInput, PreviewData, PreviewTable },
 		setup() {
@@ -186,7 +186,7 @@ export const TagLimit = {
 		max: 2,
 		onInvalid: action('invalid'),
 	},
-	parameters: { docs: { description: { story: 'Попробуйте добавить `Ladybug`, когда в поле уже два тега. Затем удалите один тег и попробуйте снова. При превышении лимита в **Actions** видно `invalid` с причиной `max`.' } } },
+	parameters: { docs: { description: { story: 'Try adding `Ladybug` when the field already contains two tags. Remove one tag and try again. When you exceed the limit, **Actions** shows an `invalid` event with reason `max`.' } } },
 };
 
 export const Validation = {
@@ -194,10 +194,10 @@ export const Validation = {
 	args: {
 		modelValue: [],
 		placeholder: 'Add insects',
-		validateText: text => text.length < 12 || 'Тег должен содержать не больше 11 символов.',
+		validateText: text => text.length < 12 || 'A tag must contain at most 11 characters.',
 		onInvalid: action('invalid'),
 	},
-	parameters: { docs: { description: { story: 'Попробуйте добавить `Madagascar Moth`, затем `Moth`. В **Actions** сториса [Validation](?path=/story/forms-ftaginput--validation) видно, какой текст отклонён и почему.' } } },
+	parameters: { docs: { description: { story: 'Try adding `Madagascar Moth`, then `Moth`. In the [Text validation story](?path=/story/forms-ftaginput--validation), open **Actions** to see which text was rejected and why.' } } },
 };
 
 const SAMPLE_TAGS = ['Cicada', 'Firefly', 'Ladybug'];
@@ -221,7 +221,7 @@ const appearance = makeAppearanceStories(FTagInput, {
 			parameters: {
 				layout: 'padded',
 				controls: { exclude: ['modelValue', 'style', 'disabled', 'readonly', 'success', 'error'] },
-				docs: { description: { story: 'Сравните обычное поле с состояниями успеха и ошибки. В строке Read only поле доступно для фокуса, а теги нельзя изменить. Отключённое поле пропускается при переходе по Tab.' } },
+				docs: { description: { story: 'Compare the default, success, and error styles. The read-only field can receive focus and keeps its tags. Pressing <kbd>Tab</kbd> skips a disabled field.' } },
 			},
 		},
 	},
@@ -236,7 +236,7 @@ const appearance = makeAppearanceStories(FTagInput, {
 			parameters: {
 				layout: 'padded',
 				controls: { exclude: ['modelValue', 'style', 'size'] },
-				docs: { description: { story: 'Слева указана высота поля в одну строку. При переносе чипов поле становится выше.' } },
+				docs: { description: { story: 'The height on the left is for a single row. The field grows when chips wrap onto another row.' } },
 			},
 		},
 	},
@@ -254,7 +254,7 @@ const appearance = makeAppearanceStories(FTagInput, {
 			args: { modelValue: ['cicada'], ...tagHandlers },
 			parameters: {
 				controls: { exclude: ['modelValue', 'style', 'disabled'] },
-				docs: { description: { story: 'Откройте список вариантов в верхнем поле каждой колонки, чтобы сравнить панели.' } },
+				docs: { description: { story: 'Open the list in the top field of each column to compare the dropdowns.' } },
 			},
 		},
 	},
@@ -268,7 +268,7 @@ export const Scheme = {
 };
 
 export const Form = {
-	parameters: { docs: { description: { story: 'Нажмите **Submit** с пустым полем. Затем добавьте тег и отправьте форму повторно, чтобы увидеть отправленное значение. **Reset** возвращает исходное значение поля.' } } },
+	parameters: { docs: { description: { story: 'Click **Submit** with an empty field. Then add a tag and submit again to see the submitted value. **Reset** restores the initial value.' } } },
 	args: { modelValue: [], name: 'tags', required: true, placeholder: 'Add insects' },
 	render: args => ({
 		components: { FTagInput, PreviewData },

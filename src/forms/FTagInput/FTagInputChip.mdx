@@ -6,7 +6,7 @@ import * as Stories from './FTagInputChip.stories';
 
 # FTagInput chip
 
-Внутренний компонент, который отображает один тег в поле `FTagInput`. После события `remove` поле обновляет выбранные значения и возвращает фокус в инпут.
+This internal component displays one tag in `FTagInput`. When it emits `remove`, the field updates the selected values and returns focus to the input.
 
 
 ## Content
@@ -15,26 +15,26 @@ import * as Stories from './FTagInputChip.stories';
 
 <Canvas of={Stories.Content} />
 
-Удаляемый круглый чип целиком работает как кнопка. Подпись входит в её доступное имя, даже если в чипе видна только иконка.
+A removable round chip acts as a button. Its accessible name includes the label even when the chip only shows an icon.
 
 
 ## Avatars
 
-`avatar` задаёт изображение рядом с подписью, а `iconOnly` оставляет только изображение, как в чипе `Lana`. В примере используются изображения из [Alohe Avatars](https://github.com/alohe/avatars).
+`avatar` displays an image beside the label. Set `iconOnly` to show just the image, as in the `Lana` chip. The example uses images from [Alohe Avatars](https://github.com/alohe/avatars).
 
 <Canvas of={Stories.Avatars} />
 
 
 ## Shapes
 
-`auto` выбирает круг для одного видимого символа или одной иконки. `default` задаёт обычную форму, `pill` полностью скругляет края, а `compact` ещё уменьшает отступы. Компактный чип с более длинным текстом расширяется по содержимому.
+`auto` uses a circle for a single visible character or icon. `default` uses the standard shape, `pill` rounds the ends, and `compact` also reduces padding. A compact chip with longer text grows to fit its content.
 
 <Canvas of={Stories.Shapes} />
 
 
 ## Colors
 
-У цвета `surface` белая подложка в светлой теме и тёмная в тёмной. Цвет `gray` даёт обычную серую подложку в обеих темах.
+`surface` gives the chip a white background in the light theme and a dark background in the dark theme. `gray` uses a gray background in both themes.
 
 <Canvas of={Stories.Colors} />
 
@@ -60,11 +60,11 @@ import * as Stories from './FTagInputChip.stories';
 
 ## In FTagInput
 
-- Пропсы `chipColor` и `chipShape` задают оформление всех чипов. Поля `color` и `shape` в данных варианта переопределяют его для отдельного тега. По умолчанию поле использует `surface`. Для серой подложки задайте `chip-color="gray"`.
-- В данных варианта `icon` задаёт имя иконки `FIcon`, а `avatar` принимает URL изображения. С `iconOnly: true` чип показывает только иконку или аватар. Для своей разметки используйте слот `#chip-icon`, который получает `{ option, index }`.
-- Размеры поля `s` и `m` используют малые чипы, размеры `l` и `xl` используют большие.
+- The `chipColor` and `chipShape` props style all chips. An option's `color` and `shape` override those defaults for its own chip. The default color is `surface`. Set `chip-color="gray"` for a gray background.
+- In an option, `icon` names an `FIcon` icon and `avatar` takes an image URL. With `iconOnly: true`, the chip displays just the icon or avatar. Use the `#chip-icon` slot for custom markup. It receives `{ option, index }`.
+- Field sizes `s` and `m` use small chips. Sizes `l`, `xl` and `2xl` use large chips.
 
-В [Customization](?path=/docs/forms-ftaginput--docs#customization) можно посмотреть, как задать цвет новому тегу через `createOption`.
+See [Customization](?path=/docs/forms-ftaginput--docs#customization) for an example of setting the color of a new tag with `createOption`.
 
 
 ## Playground

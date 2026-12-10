@@ -16,12 +16,12 @@ export default {
 		shape: { options: CHIP_SHAPES, control: 'select' },
 		color: { options: CHIP_COLORS, control: 'select' },
 		icon: {
-			description: 'Имя встроенной иконки. Слот `#icon` заменяет её разметку.',
+			description: 'Name of a built-in icon. Use the `#icon` slot to replace its markup.',
 		},
 		remove: {
 			action: 'remove',
 			control: false,
-			description: 'Запрос на удаление тега по клику или с клавиатуры.',
+			description: 'Requests tag removal when activated with a mouse or keyboard.',
 			table: { category: 'events' },
 		},
 	},
@@ -45,7 +45,7 @@ export const Content = {
 		{ label: '3' },
 	]),
 	parameters: {
-		docs: { description: { story: 'Текст, текст с иконкой, одна иконка и число.' } },
+		docs: { description: { story: 'Compare a text label, a label with an icon, an icon on its own, and a number.' } },
 	},
 };
 
@@ -73,7 +73,7 @@ const appearance = makeAppearanceStories(FTagInputChip, {
 			args: { label: 'Reference', icon: 'bookmark_outline' },
 			parameters: {
 				controls: { exclude: ['size'] },
-				docs: { description: { story: 'Слева указана высота чипа в одну строку.' } },
+				docs: { description: { story: 'The single-line chip height is shown on the left.' } },
 			},
 		},
 	},
@@ -88,7 +88,7 @@ const appearance = makeAppearanceStories(FTagInputChip, {
 			args: { color: 'blue' },
 			parameters: {
 				controls: { exclude: ['active', 'disabled', 'removable'] },
-				docs: { description: { story: 'В этом примере чипы показаны отдельно. Нажмите <kbd>Tab</kbd>, чтобы увидеть обводку кнопки удаления. В поле FTagInput удаление с клавиатуры выполняется из поля ввода.' } },
+				docs: { description: { story: 'These chips are shown on their own. Press <kbd>Tab</kbd> to see the remove button focus outline. In FTagInput, keyboard removal starts from the input.' } },
 			},
 		},
 	},
@@ -114,6 +114,6 @@ export const Scheme = {
 export const Playground = {
 	args: { label: 'Reference', icon: 'bookmark_outline', color: 'indigo', removable: true },
 	parameters: {
-		docs: { description: { story: 'Меняйте свойства одного чипа. Нажатие кнопки удаления отправляет событие `remove` в **Actions**.' } },
+		docs: { description: { story: 'Adjust the props of a single chip. Activating the remove button emits `remove` in **Actions**.' } },
 	},
 };
