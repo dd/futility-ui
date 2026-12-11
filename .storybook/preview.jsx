@@ -1,25 +1,15 @@
 import React from 'react';
 import { setup } from '@storybook/vue3-vite';
-import Toast, { TYPE } from 'vue-toastification';
 import { createVfm, ModalsContainer } from 'vue-final-modal';
 import { Title, Primary, Controls, Stories, Description, Subtitle } from '@storybook/addon-docs/blocks';
 
+import { installStorybookToast } from './internals/toast.js';
 import './styles.css';
 
 
 setup((app) => {
 	app.use(createVfm());
-	app.use(Toast, {
-		position: 'bottom-left',
-		newestOnTop: false,
-		maxToasts: 10,
-		toastClassName: 'dashboard-toast',
-		toastDefaults: {
-			[TYPE.ERROR]: {
-				timeout: 15000,
-			},
-		},
-	});
+	app.use(installStorybookToast);
 });
 
 

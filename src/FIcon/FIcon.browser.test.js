@@ -30,6 +30,24 @@ for (const story of ['Diversity', 'Scheme']) {
 }
 
 
+// Two story canvases on the same page produce one notification per click.
+test('FIcon shows a single notification when multiple stories are mounted', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => {
+		navigator.clipboard.writeText = async () => {};
+		const secondCanvas = document.createElement('div');
+		document.body.append(secondCanvas);
+		window.mountIconStory('Diversity');
+		window.mountIconStory('Scheme', secondCanvas);
+	});
+
+	await page.locator('#app .fui-icon-archive_solid').click();
+	const toasts = page.getByText('Copied', { exact: true });
+	await toasts.first().waitFor();
+	assert.equal(await toasts.count(), 1);
+});
+
+
 // A rejected clipboard write displays an error without reporting success.
 test('Diversity reports a rejected clipboard write', async t => {
 	const page = await fixture(t);
