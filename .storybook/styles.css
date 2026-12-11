@@ -357,6 +357,23 @@ h1 {
 	@apply fui:font-sans fui:text-xs fui:font-semibold fui:text-text;
 }
 
+.sbfui-tag-create-dialog {
+	margin: auto;
+	padding: 1rem;
+	width: min(24rem, 90vw);
+	border: 1px solid;
+	@apply fui:rounded-lg fui:border-sk-b fui:bg-sk-bg fui:text-sk-c;
+
+	form {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	&::backdrop {
+		background: rgb(0 0 0 / 0.5);
+	}
+}
+
 .sbfui-tag-creation-table {
 	table-layout: fixed;
 	margin-block-start: 16px;

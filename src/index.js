@@ -1,4 +1,5 @@
 import FIcon from './FIcon';
+import FMpTree from './FMpTree';
 import FLoader from './FLoader';
 import FButton from './FButton';
 import FButtonText from './FButtonText';
@@ -41,6 +42,7 @@ const FSelectCustom = FSelect;
 
 export {
 	FIcon,
+	FMpTree,
 	FLoader,
 	FButton,
 	FButtonText,
@@ -84,6 +86,7 @@ export const version = __VERSION__;
 
 const components = {
 	FIcon,
+	FMpTree,
 	FLoader,
 	FButton,
 	FButtonText,

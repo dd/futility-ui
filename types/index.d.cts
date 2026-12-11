@@ -25,6 +25,7 @@ export declare const FMLayoutDefault: Component;
 export declare const FMLayoutDialog: Component;
 export declare const FMLayoutForm: Component;
 export declare const FModal: Component;
+export declare const FMpTree: Component;
 export declare const FMultiSelect: Component;
 export declare const FMultiSelectCombo: Component;
 export declare const FNumberPicker: Component;
@@ -46,3 +47,5 @@ export declare const useFModalDialog: any;
 export declare const useTranslatedNavigation: any;
 export declare const vTooltip: any;
 export declare const version: any;
+
+export type { MpTreeId, MpTreePosition, MpTreeItem, MpTreeRow, MpTreeDestination, MpTreeMove, MpTreeExternalDrop, MpTreeDrop, MpTreeDrag, MpTreeRowContext, MpTreeDragHandleBindings, MpTreeApi, MpTreeProps } from './mpTreeTypes.cjs';

@@ -294,7 +294,11 @@
     "./styles/components.tailwind.css": "./dist/styles/components.tailwind.css",
     "./styles/base.css": "./dist/styles/base.css",
     "./styles/base.tailwind.css": "./dist/styles/base.tailwind.css",
-    "./assets/sprite.svg": "./dist/assets/sprite.svg"
+    "./assets/sprite.svg": "./dist/assets/sprite.svg",
+    "./FMpTree": {
+      "require": "./dist/FMpTree/index.cjs",
+      "import": "./dist/FMpTree/index.es.js"
+    }
   },
   "sideEffects": false,
   "files": [
