@@ -6,6 +6,7 @@ import vue from '@vitejs/plugin-vue';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = fileURLToPath(new URL('../src/', import.meta.url));
+const storybookInternals = fileURLToPath(new URL('../.storybook/internals/', import.meta.url));
 const spriteId = '\0test-sprite';
 
 /** Run a browser fixture on a local Vite server with a fresh context for each test. */
@@ -18,7 +19,7 @@ export function createBrowserFixture(entry, ready, { markup = '<div id="app"></d
 			root,
 			configFile: false,
 			logLevel: 'error',
-			resolve: { extensions: ['.js', '.vue', '.json'], alias: { '@': source } },
+			resolve: { extensions: ['.js', '.vue', '.json'], alias: { '@': source, '@storybook-internals': storybookInternals } },
 			plugins: [vue(), {
 				name: 'browser-test-fixture',
 				resolveId: id => id === './__spritemap' ? spriteId : undefined,

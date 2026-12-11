@@ -1,10 +1,50 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
-import { useClipboard } from '@vueuse/core';
 import { useToast } from 'vue-toastification';
 
 import Readme from './README.md?raw';
 import FIcon from '.';
 import { ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER } from './constants';
+
+
+function copyWithSelection(icon) {
+	const previousFocus = document.activeElement;
+	const field = document.createElement('textarea');
+	field.value = icon;
+	field.readOnly = true;
+	field.style.position = 'fixed';
+	field.style.opacity = '0';
+	document.body.append(field);
+
+	try {
+		field.focus({ preventScroll: true });
+		field.select();
+		if (!document.execCommand?.('copy')) throw new Error('Copy command failed');
+	} finally {
+		field.remove();
+		previousFocus?.focus({ preventScroll: true });
+	}
+}
+
+
+function useIconCopyHandler() {
+	const toaster = useToast();
+
+	return async (icon) => {
+		try {
+			const clipboard = navigator.clipboard;
+			if (clipboard?.writeText) {
+				await clipboard.writeText(icon);
+			} else {
+				copyWithSelection(icon);
+			}
+		} catch {
+			toaster.error('Could not copy icon name');
+			return;
+		}
+
+		toaster.success('Copied', { timeout: 3000 });
+	};
+}
 
 
 export default {
@@ -47,16 +87,7 @@ export const Diversity = {
 		props: Object.keys(argTypes),
 		components: { FIcon },
 		setup() {
-			const toaster = useToast();
-			const copyHandler = (data) => {
-				const { copy, isSupported } = useClipboard({ source: data });
-				if (isSupported) {
-					copy();
-					toaster.success('Copied', { timeout: 3000 });
-				} else {
-					toaster.error('Copying is not supported');
-				}
-			};
+			const copyHandler = useIconCopyHandler();
 			return { ...args, copyHandler, ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER };
 		},
 		template: `
@@ -131,16 +162,7 @@ export const Scheme = {
 				props: Object.keys(argTypes),
 				components: { FIcon },
 				setup() {
-					const toaster = useToast();
-					const copyHandler = (data) => {
-						const { copy, isSupported } = useClipboard({ source: data });
-						if (isSupported) {
-							copy();
-							toaster.success('Copied', { timeout: 3000 });
-						} else {
-							toaster.error('Copying is not supported');
-						}
-					};
+					const copyHandler = useIconCopyHandler();
 					return { ...args, copyHandler, ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER };
 				},
 				template: SCHEME_TEMPLATE,
