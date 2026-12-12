@@ -8,7 +8,8 @@ import FMLayoutDefault from './FMLayoutDefault';
 
 
 export default {
-	title: 'FModal/Layouts/FMLayoutDefault',
+	title: 'Overlays/FModal/Layouts/FMLayoutDefault',
+	id: 'fmodal-layouts-fmlayoutdefault',
 	component: FMLayoutDefault,
 	tags: [ 'autodocs' ],
 	parameters: {
@@ -16,7 +17,32 @@ export default {
 		docs: {
 			description: {
 				component: `Default layout for general-purpose modals. It provides a standard panel with an optional title/header, content area, footer actions, and a close button.
-Use it when the modal content does not need form semantics or a compact confirmation dialog layout.`,
+Use it when the modal content does not need form semantics or a compact confirmation dialog layout.
+
+### Basic usage
+
+Follow the [FModal setup](?path=/docs/fmodal--docs) to configure the modal plugin.
+
+\`\`\`vue
+<script setup>
+import { ref } from 'vue';
+import FModal from 'futility-ui/FModal';
+import FMLayoutDefault from 'futility-ui/FModal/layouts/FMLayoutDefault';
+
+const isOpen = ref(false);
+</script>
+
+<template>
+	<button type="button" @click="isOpen = true">Open modal</button>
+	<FModal v-model="isOpen">
+		<template #default="{ close }">
+			<FMLayoutDefault title="Settings" @close="close">
+				Your changes are saved automatically.
+			</FMLayoutDefault>
+		</template>
+	</FModal>
+</template>
+\`\`\``,
 			},
 		},
 	},

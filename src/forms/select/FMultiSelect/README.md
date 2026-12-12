@@ -2,6 +2,9 @@
 
 Multiple selection from a flat or grouped list. `v-model` holds an array of values in selection order.
 
+
+## Basic usage
+
 ```vue
 <script setup>
 import { ref } from 'vue';

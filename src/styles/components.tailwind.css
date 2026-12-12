@@ -32,3 +32,5 @@
 @import "../forms/FSwitch/style.tailwind.css" layer(components);
 @import "../forms/FNumberPicker/style.tailwind.css" layer(components);
 @import "../forms/FTextarea/style.tailwind.css" layer(components);
+
+@import "../FMpTree/style.tailwind.css" layer(components);

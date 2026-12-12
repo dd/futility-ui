@@ -19,12 +19,6 @@ import FHeader from './FHeader';
 import FHeaderNav from './FHeader/FHeaderNav.vue';
 import FHeaderBurger from './FHeader/FHeaderBurger.vue';
 import { useTranslatedNavigation } from './FHeader/useTranslatedNavigation';
-import FModal from './FModal';
-import { useFModal } from './FModal/useFModal';
-import { useFModalDialog } from './FModal/useFModalDialog';
-import FMLayoutDefault from './FModal/layouts/FMLayoutDefault';
-import FMLayoutForm from './FModal/layouts/FMLayoutForm';
-import FMLayoutDialog from './FModal/layouts/FMLayoutDialog';
 import FTooltip from './FTooltip';
 import { vTooltip } from './FTooltip/directive';
 import FTextarea from './forms/FTextarea';
@@ -63,12 +57,6 @@ export {
 	FHeaderNav,
 	FHeaderBurger,
 	useTranslatedNavigation,
-	FModal,
-	useFModal,
-	useFModalDialog,
-	FMLayoutDefault,
-	FMLayoutForm,
-	FMLayoutDialog,
 	FTooltip,
 	vTooltip,
 	FNumberPicker,
@@ -105,10 +93,6 @@ const components = {
 	FHeader,
 	FHeaderNav,
 	FHeaderBurger,
-	FModal,
-	FMLayoutDefault,
-	FMLayoutForm,
-	FMLayoutDialog,
 	FTooltip,
 	FNumberPicker,
 	FGenericForm,
@@ -118,6 +102,7 @@ const components = {
 	FBooleanFlag,
 };
 
+/** Register the components provided by the root entry. */
 export const install = (app) => {
 	Object.keys(components).forEach((key) => {
 		app.component(key, components[key]);

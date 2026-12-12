@@ -7,7 +7,8 @@ import { useFModalDialog } from '../useFModalDialog';
 
 
 export default {
-	title: 'FModal/Layouts/FMLayoutDialog/useFModalDialog',
+	title: 'Overlays/FModal/Layouts/FMLayoutDialog/useFModalDialog',
+	id: 'fmodal-layouts-fmlayoutdialog-usefmodaldialog',
 	parameters: {
 		layout: 'centered',
 		docs: { story: { inline: false, iframeHeight: 360 } },

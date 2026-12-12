@@ -8,15 +8,16 @@
 Import the component:
 
 ```js
+import { ref } from 'vue';
 import { FNumberPicker } from 'futility-ui';
-// or
-import FNumberPicker from 'futility-ui/forms/FNumberPicker';
+
+const quantity = ref(1);
 ```
 
 Use it in your template:
 
 ```html
-<FNumberPicker v-model="quantity" :min="0" :max="99" />
+<FNumberPicker v-model="quantity" aria-label="Quantity" :min="0" :max="99" />
 ```
 
 That's it!

@@ -87,7 +87,7 @@ Use `fields[0].attrs` to pass extra component props or listeners, such as `dropd
 
 With `DEFAULT_WIDGETS`, `getFormDefaults` uses `null` for scalar selections, `[]` for multiple selections, and `''` for text autocomplete unless `allowNull` is set. `getDiff` compares multiple selections by value and order.
 
-For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. See [FTagInput](?path=/docs/forms-ftaginput--docs) for creation, validation and keyboard behavior.
+For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. Pass `meta.createTagHandler` to create a tag through a separate form or an API. See [FTagInput](?path=/docs/forms-ftaginput--docs#create-with-a-form) for the handler contract and example.
 
 
 ### Form submission

@@ -8,19 +8,15 @@ A layout component for grouping related controls, such as buttons and inputs, in
 Import the component:
 
 ```js
-import { FStack } from 'futility-ui';
-// or
-import FStack from 'futility-ui/FStack';
+import { FButton, FInput, FStack } from 'futility-ui';
 ```
 
 Use it in your template:
 
 ```html
 <FStack>
-	<FButton>Generate</FButton>
-	<FInput placeholder="API key" />
-	<FButton icon="square" color="white" ><FIcon name="clipboard_outline" /></FButton>
-	<FButton color="gray-200" >Revoke</FButton>
+	<FInput aria-label="Search" placeholder="Search" />
+	<FButton>Search</FButton>
 </FStack>
 ```
 

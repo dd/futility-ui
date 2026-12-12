@@ -1,0 +1,339 @@
+@theme {
+	--spacing-tree-indent: 30px;
+	--leading-tree-label: 22px;
+	--spacing-tree-padding-block: 4px;
+	--spacing-tree-padding-inline: 6px;
+	--spacing-tree-arrow-width: 4px;
+	--color-tree-accent: var(--fui-color-primary-600);
+	--color-tree-line: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-600));
+}
+
+@theme inline {
+	--color-tree-text: light-dark(var(--fui-color-gray-900), var(--fui-color-gray-100));
+	--color-tree-drop-target: color-mix(in srgb, var(--fui-color-tree-accent) 8%, transparent);
+	--inset-shadow-tree-drop-before: inset 0 2px var(--fui-color-tree-accent);
+	--inset-shadow-tree-drop-after: inset 0 -2px var(--fui-color-tree-accent);
+	--color-tree-hover: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
+	--color-tree-drag-text: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-500));
+	--color-tree-empty-mark: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-300));
+}
+
+.fui-mptree {
+	--tree-junction: var(--fui-tree-line-offset, calc(var(--fui-spacing-tree-indent) / 2));
+	@apply fui:box-border;
+	width: var(--tree-drag-width, fit-content);
+	@apply fui:max-w-full;
+	@apply fui:text-tree-text;
+	font: inherit;
+}
+
+
+/* Rows and controls */
+
+.fui-mpt-row-wrapper {
+	@apply fui:relative;
+	@apply fui:flex;
+	@apply fui:items-center;
+
+	&:focus-visible { outline: none; }
+}
+
+.fui-mptree-toggle,
+.fui-mptree-handle {
+	@apply fui:inline-flex;
+	@apply fui:items-center;
+	@apply fui:justify-center;
+	@apply fui:flex-none;
+	@apply fui:p-0;
+	@apply fui:border-0;
+	@apply fui:rounded;
+	@apply fui:bg-transparent;
+	@apply fui:text-inherit;
+	@apply fui:cursor-pointer;
+	@apply fui:outline-focus-secondary-prepear;
+	font: inherit;
+
+	&:focus-visible { @apply fui:outline-focus-secondary; }
+	&:disabled {
+		opacity: 0.35;
+		@apply fui:cursor-default;
+	}
+}
+
+/* Align the caret with the junction even on multiline rows. */
+.fui-mptree-toggle {
+	@apply fui:w-tree-indent;
+	@apply fui:self-start;
+	min-height: min(1.5rem, calc(var(--tree-junction) * 2));
+	margin-block-start: max(0px, calc(var(--tree-junction) - 0.75rem));
+}
+
+.fui-mptree-toggle .fui-icon {
+	width: 0.875rem;
+	height: 0.875rem;
+}
+
+.fui-mptree-caret-collapsed { transform: rotate(-90deg); }
+
+.fui-mptree-handle {
+	width: 1.5rem;
+	min-height: 1.5rem;
+	margin-inline: auto 0.25rem;
+	@apply fui:text-text;
+}
+
+
+/* Connectors and insertion guide */
+
+.fui-mpt-row-line,
+.fui-mptree .drag-target_depth {
+	@apply fui:w-tree-indent;
+	@apply fui:flex-none;
+}
+
+.fui-mpt-row-line {
+	@apply fui:relative;
+	@apply fui:self-stretch;
+	@apply fui:select-none;
+}
+
+.fui-mpt-row-line::before,
+.fui-mpt-row-line::after,
+.fui-mpt-row-line_extra::before,
+.fui-mpt-row-line_extra::after {
+	content: "";
+	@apply fui:absolute;
+	@apply fui:pointer-events-none;
+	left: 50%;
+	transition: background-color 0.05s;
+}
+
+.fui-mpt-row-line::before {
+	top: 0;
+	height: clamp(0px, var(--tree-junction), 100%);
+	@apply fui:w-px;
+}
+
+.fui-mpt-row-line::after,
+.fui-mpt-row-line_extra::before {
+	top: clamp(0px, var(--tree-junction), 100%);
+}
+
+.fui-mpt-row-line::after {
+	bottom: 0;
+	@apply fui:w-px;
+}
+
+.fui-mpt-row-line_extra::before {
+	@apply fui:h-px;
+	@apply fui:w-1/2;
+}
+
+.fui-mpt-row-line:is(.line-pass, .line-pass_and_here, .line-end)::before,
+.fui-mpt-row-line:is(.line-pass, .line-pass_and_here)::after,
+.fui-mpt-row-line:is(.line-pass_and_here, .line-end) .fui-mpt-row-line_extra::before {
+	@apply fui:bg-tree-line;
+}
+
+.fui-mpt-row-line:is(.line-pass-present, .line-to-present, .line-to-here-present)::before,
+.fui-mpt-row-line:is(.line-pass-present, .line-to-present, .line-to-here-present, .line-from-present)::after {
+	left: calc(50% - 1px);
+	@apply fui:w-tree-arrow-width;
+	@apply fui:bg-tree-accent;
+}
+
+.fui-mpt-row-line.line-from-present .fui-mpt-row-line_extra::before,
+.fui-mpt-row-line:is(.line-to-present, .line-to-here-present) .fui-mpt-row-line_extra::after {
+	left: calc(50% - 1px);
+	@apply fui:h-tree-arrow-width;
+	@apply fui:bg-tree-accent;
+}
+
+.fui-mpt-row-line.line-from-present .fui-mpt-row-line_extra::before {
+	top: calc(var(--tree-junction) - 1px);
+	width: calc(50% + var(--fui-spacing-tree-arrow-width));
+}
+
+.fui-mpt-row-line:is(.line-to-present, .line-to-here-present) .fui-mpt-row-line_extra::after {
+	bottom: 0;
+	@apply fui:w-1/2;
+}
+
+.fui-mpt-row-arrow {
+	@apply fui:absolute;
+	@apply fui:pointer-events-none;
+	bottom: calc(var(--fui-spacing-tree-arrow-width) * -1);
+	left: calc(100% - 1px);
+	border-block: calc(var(--fui-spacing-tree-arrow-width) * 1.5) solid transparent;
+	border-left: calc(var(--fui-spacing-tree-arrow-width) * 2) solid;
+	@apply fui:border-l-tree-accent;
+}
+
+.fui-mptree .drag-target_depth-wrapper {
+	@apply fui:absolute;
+	@apply fui:inset-0;
+	@apply fui:flex;
+}
+
+.fui-mptree .drag-target_depth:last-child {
+	@apply fui:min-w-tree-indent;
+	@apply fui:grow;
+}
+
+.fui-mptree-drag-image {
+	@apply fui:absolute;
+	@apply fui:w-full;
+	@apply fui:pointer-events-none;
+	top: -9999px;
+	left: -9999px;
+}
+
+
+/* Hover, focus and drag states */
+
+.fui-mptree-handle[draggable="true"],
+.fui-mptree-row-body[draggable="true"] { cursor: grab; }
+.fui-mpt-row-wrapper.is-dragging > :is(.fui-mptree-row-body, .fui-mptree-handle)[draggable="true"],
+:is(.fui-mptree-row-body, .fui-mptree-handle)[draggable="true"]:active { cursor: grabbing; }
+
+@media (hover: hover) {
+	.fui-mpt-row-wrapper:not(:hover, :focus-within, .is-dragging) .fui-mptree-handle { opacity: 0; }
+}
+.fui-mpt-row-item {
+	@apply fui:min-w-0;
+	@apply fui:py-tree-padding-block;
+	@apply fui:px-tree-padding-inline;
+	@apply fui:text-left;
+	@apply fui:truncate;
+}
+.fui-mptree-content:has(> .fui-mptree-label) {
+	@apply fui:leading-tree-label;
+}
+.fui-mptree-toggle + .fui-mptree-content {
+	padding-inline-start: 0;
+}
+.fui-mptree-row-body {
+	@apply fui:relative;
+	@apply fui:isolate;
+	@apply fui:flex;
+	@apply fui:items-center;
+	@apply fui:self-stretch;
+	@apply fui:min-w-0;
+}
+.fui-mptree-row-body::after {
+	@apply fui:absolute;
+	@apply fui:pointer-events-none;
+	@apply fui:rounded-md;
+	inset: 1px 0;
+	z-index: -1;
+	@apply fui:outline-focus-secondary-prepear;
+}
+.fui-mptree-row-body:not(:has(> .fui-mptree-toggle))::after {
+	inset-inline: -4px;
+}
+@media (hover: hover) {
+	.fui-mpt-wrapper:not([aria-disabled="true"], .drag-started)
+	> .fui-mpt-row-wrapper:not(.is-drop-inside)
+	> .fui-mptree-row-body:hover:has(> .fui-mptree-content > .fui-mptree-label)::after {
+		content: "";
+		@apply fui:bg-tree-hover;
+	}
+}
+.fui-mpt-row-wrapper:focus-visible:not(.dragged) > .fui-mptree-row-body::after {
+	content: "";
+	@apply fui:outline-focus-secondary;
+}
+.fui-mpt-wrapper.drag-started .fui-mptree-row-body { flex-grow: 1; }
+.fui-mpt-wrapper .dragged .fui-mptree-row-body {
+	max-width: 150px;
+	@apply fui:text-tree-drag-text;
+}
+.fui-mpt-wrapper .dragged .fui-mptree-row-body::after {
+	content: "";
+	outline-style: dotted;
+	@apply fui:outline-gray-300;
+}
+.fui-mpt-wrapper .dragged .fui-mptree-content {
+	@apply fui:grow;
+	@apply fui:text-clip;
+}
+.fui-mpt-row-wrapper.is-drop-before {
+	@apply fui:inset-shadow-tree-drop-before;
+}
+.fui-mpt-row-wrapper.is-drop-after {
+	@apply fui:inset-shadow-tree-drop-after;
+}
+.fui-mptree .is-drop-inside {
+	@apply fui:bg-tree-drop-target;
+}
+.fui-mptree-grip {
+	@apply fui:inline-block;
+	@apply fui:w-2;
+	@apply fui:h-3;
+	background: radial-gradient(circle at center, currentColor 1px, transparent 1.25px) 0 0 / 4px 4px;
+}
+
+
+/* Empty, invalid and saving states */
+
+.fui-mptree-footer {
+	padding: 6px;
+	font-size: 0.875rem;
+}
+.fui-mptree-empty {
+	@apply fui:inline-flex;
+	@apply fui:flex-col;
+	@apply fui:items-center;
+	@apply fui:gap-2;
+}
+.fui-mptree-empty-mark {
+	@apply fui:relative;
+	@apply fui:flex-none;
+	width: 58px;
+	height: 61px;
+	@apply fui:text-tree-empty-mark;
+}
+.fui-mptree-empty-mark::before,
+.fui-mptree-empty-mark::after {
+	content: "";
+	@apply fui:absolute;
+}
+.fui-mptree-empty-mark::before {
+	inset: 17px auto auto 10px;
+	@apply fui:box-border;
+	width: 12px;
+	height: 38px;
+	border-left: 2px solid;
+	border-bottom: 2px solid;
+	background: linear-gradient(currentColor, currentColor) left 12px / 100% 2px no-repeat;
+}
+.fui-mptree-empty-mark::after {
+	inset: 0 auto auto 0;
+	width: 34px;
+	height: 15px;
+	@apply fui:rounded;
+	@apply fui:bg-current;
+	box-shadow: 24px 23px currentColor, 24px 46px currentColor;
+}
+.fui-mptree-error {
+	@apply fui:p-2;
+	@apply fui:rounded-lg;
+	@apply fui:text-error;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+	font-size: 0.875rem;
+}
+.fui-mptree-busy {
+	@apply fui:flex;
+	@apply fui:items-center;
+	@apply fui:justify-between;
+	@apply fui:gap-2;
+}
+.fui-mptree-busy .fui-loader {
+	@apply fui:flex-none;
+	@apply fui:text-inherit;
+	width: 1em;
+	height: 1em;
+}
+.fui-mptree-status {
+	@apply fui:sr-only;
+}

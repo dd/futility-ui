@@ -27,7 +27,8 @@ That's it!
 `;
 
 export default {
-	title: 'FLoader',
+	title: 'Basics/FLoader',
+	id: 'floader',
 	component: FLoader,
 	tags: [ 'autodocs' ],
 	parameters: {

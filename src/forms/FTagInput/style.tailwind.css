@@ -122,7 +122,7 @@
 	outline-width: 2px;
 
 	&:focus-visible {
-		outline-color: var(--fui-color-focus-alter);
+		@apply fui:outline-focus-secondary;
 	}
 
 	.fui-icon {

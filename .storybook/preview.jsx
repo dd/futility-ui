@@ -1,25 +1,15 @@
 import React from 'react';
 import { setup } from '@storybook/vue3-vite';
-import Toast, { TYPE } from 'vue-toastification';
 import { createVfm, ModalsContainer } from 'vue-final-modal';
 import { Title, Primary, Controls, Stories, Description, Subtitle } from '@storybook/addon-docs/blocks';
 
+import { installStorybookToast } from './internals/toast.js';
 import './styles.css';
 
 
 setup((app) => {
 	app.use(createVfm());
-	app.use(Toast, {
-		position: 'bottom-left',
-		newestOnTop: false,
-		maxToasts: 10,
-		toastClassName: 'dashboard-toast',
-		toastDefaults: {
-			[TYPE.ERROR]: {
-				timeout: 15000,
-			},
-		},
-	});
+	app.use(installStorybookToast);
 });
 
 
@@ -47,33 +37,31 @@ const preview = {
 					return rank(a) - rank(b);
 				}
 
-				// Keep the existing navigation order when comparing different component titles.
+				// Order sections and keep related pages together inside each component.
 				let order = [
-					'Introduction',
-					'Contributing',
-					'*',
-					'FHeader',
+					'Getting Started',
+					['Introduction', 'Usage', 'Contributing'],
+					'Foundations',
+					['Typography', 'FIcon'],
+					'Basics',
+					['FButton', 'FButtonText', 'FLoader'],
+					'Layout & Navigation',
 					[
-						'FHeaderNav',
-						'Mobile Menu',
+						'FStack',
+						'FHeader',
+						['FHeaderNav', 'Mobile menu'],
+						'FTabs',
+						['FTabsContainer', 'FTab'],
 					],
-					'FModal',
+					'Overlays',
 					[
-						'Docs',
-						'Default',
-						'useFModal',
-						'Layouts',
-						[
-							'FMLayoutDefault',
-							'FMLayoutForm',
-							'FMLayoutDialog',
-						],
+						'FDropdown',
+						'FModal',
+						['Layouts', ['FMLayoutDefault', 'FMLayoutForm', 'FMLayoutDialog']],
+						'FTooltip',
 					],
-					'FTabs',
-					[
-						'FTabContainer',
-						'FTab',
-					],
+					'Data',
+					['FBooleanFlag', 'FMpTree'],
 					'Forms',
 					[
 						'*',

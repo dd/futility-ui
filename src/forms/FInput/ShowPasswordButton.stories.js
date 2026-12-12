@@ -10,14 +10,18 @@ You can place it into a slot of an [FInput](?path=/docs/forms-finput--docs) fiel
 \`type="password"\`.
 
 \`\`\`js
-import FInputShowPasswordButton from 'futility-ui/forms/FInput/ShowPasswordButton'
+import { ref } from 'vue';
+import { FInput } from 'futility-ui';
+import FInputShowPasswordButton from 'futility-ui/forms/FInput/ShowPasswordButton';
+
+const password = ref('');
 \`\`\`
 
 Example:
 
 \`\`\`html
-<FInput type="password" >
-	<template #end ><FInputShowPasswordButton /></template>
+<FInput v-model="password" type="password" aria-label="Password">
+	<template #end><FInputShowPasswordButton /></template>
 </FInput>
 \`\`\`
 

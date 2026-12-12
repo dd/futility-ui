@@ -13,35 +13,24 @@ The adaptive navigation and the fullscreen menu have their own focused documenta
 
 ## Basic usage
 
-```js
-import { FHeader, FHeaderNav, FHeaderBurger } from 'futility-ui';
-// Or import from individual entry points:
-import FHeader from 'futility-ui/FHeader';
-import FHeaderNav from 'futility-ui/FHeader/FHeaderNav';
-import FHeaderBurger from 'futility-ui/FHeader/FHeaderBurger';
-```
+```vue
+<script setup>
+import { FHeader, FHeaderBurger, FHeaderNav } from 'futility-ui';
 
-```html
-<FHeader :breakpoint="768">
-	<template #left><a href="/">Brand</a></template>
+const items = [
+	{ label: 'Documentation', url: '/docs' },
+	{ label: 'About', url: '/about' },
+];
+</script>
 
-	<template #center>
-		<FHeaderNav :items="navItems" @item-click="onNav" />
-	</template>
-
-	<template #right="{ isMobile }">
-		<LangSwitcher v-if="!isMobile" />
-		<FHeaderBurger />
-	</template>
-
-	<template #menu>
-		<FHeaderNav :items="navItems" @item-click="onNav" />
-	</template>
-
-	<template #menu-bottom>
-		<LangSwitcher />
-	</template>
-</FHeader>
+<template>
+	<FHeader :breakpoint="768">
+		<template #left><a href="/">Brand</a></template>
+		<template #center><FHeaderNav :items="items" /></template>
+		<template #right><FHeaderBurger /></template>
+		<template #menu><FHeaderNav :items="items" /></template>
+	</FHeader>
+</template>
 ```
 
 The core mechanics:

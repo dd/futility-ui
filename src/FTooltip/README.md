@@ -5,7 +5,7 @@
 > **Requires [@floating-ui/vue](https://floating-ui.com/docs/vue)**
 
 
-### Component (simple)
+## Basic usage
 
 ```js
 import { FTooltip } from 'futility-ui';
@@ -15,7 +15,7 @@ import FTooltip from 'futility-ui/FTooltip';
 
 ```html
 <FTooltip text="Hello world">
-	<FButton>Hover me</FButton>
+	<button type="button">Hover me</button>
 </FTooltip>
 ```
 
@@ -24,7 +24,7 @@ import FTooltip from 'futility-ui/FTooltip';
 
 ```html
 <FTooltip theme="dropdown" open-on="click" >
-	<FButton>Open menu</FButton>
+	<button type="button">Open panel</button>
 	<template #content>
 		<div>Any <strong>rich</strong> content here</div>
 	</template>
