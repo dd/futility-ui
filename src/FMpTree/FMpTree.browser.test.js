@@ -197,17 +197,31 @@ test('diagnostic rows update parents, depth and index after moving a branch', as
 	const field = name => boots.locator('dl > div').filter({ has: page.locator('dt', { hasText: new RegExp(`^${name}$`) }) }).locator('dd');
 	const groups = await boots.locator('dt').evaluateAll(labels => Object.values(Object.groupBy(labels, label => label.getBoundingClientRect().top))
 		.map(group => group.map(label => label.textContent)));
-	assert.deepEqual(groups, [['index', 'source path', 'depth'], ['previous', 'next'], ['parents', 'children', 'descendants'], ['state']]);
+	assert.deepEqual(groups, [['index'], ['source path', 'depth'], ['parents', 'children', 'descendants'], ['previous', 'next'], ['state']]);
 	assert.equal(await field('index').textContent(), '02');
-	assert.equal(await field('parents').textContent(), 'a, b');
+	assert.equal(await field('depth').textContent(), '03');
+	assert.equal(await field('parents').textContent(), '#a, #b');
 	assert.equal(await field('source path').textContent(), '000100010001');
 	const line = boots.locator('.fui-mpt-row-line').first();
 	assert.equal((await line.boundingBox()).height, (await boots.boundingBox()).height);
 	await page.evaluate(() => { window.tree().startDrag('b'); window.tree().commitDrop(null); });
-	assert.equal(await field('parents').textContent(), 'b');
-	assert.equal(await field('depth').textContent(), '2');
+	assert.equal(await field('parents').textContent(), '#b');
+	assert.equal(await field('depth').textContent(), '02');
 	assert.equal(await field('index').textContent(), '05');
 	assert.equal(await field('source path').textContent(), '000100010001');
+});
+
+// Diagnostic references distinguish node IDs (including zero) from counts and missing links.
+test('formats diagnostic child and sibling references with a hash prefix', async t => {
+	const page = await mount(t, { diagnostics: true, items: [
+		{ id: 1, depth: 1, label: 'Root', path: '0001' },
+		{ id: 0, depth: 2, label: 'First' },
+		{ id: 6, depth: 2, label: 'Second' },
+		{ id: 9, depth: 1, label: 'Next' },
+	] });
+	const values = name => page.getByRole('treeitem', { name, exact: true }).locator('dd').allTextContents();
+	assert.deepEqual(await values('Root'), ['00', '0001', '01', '-', '#0, #6', '2', '-', '#9', 'expanded']);
+	assert.deepEqual(await values('Second'), ['02', '-', '02', '#1', '-', '0', '#0', '-', 'leaf']);
 });
 
 // Turning off collapsing expands existing hidden branches, blocks API/keyboard collapse and clears saved state.
@@ -273,7 +287,7 @@ test('anchors branch junctions near the top independently of custom row height',
 	const page = await mount(t, { items: branchingItems, diagnostics: true });
 	const boots = page.getByRole('treeitem', { name: 'Boots', exact: true });
 	const geometry = () => boots.locator('.line-end').evaluate(element => ({
-		height: element.getBoundingClientRect().height,
+		height: parseFloat(getComputedStyle(element).height),
 		stem: parseFloat(getComputedStyle(element, '::before').height),
 		junction: parseFloat(getComputedStyle(element.firstElementChild, '::before').top),
 		inlineOffset: parseFloat(getComputedStyle(element, '::before').left),
@@ -328,6 +342,68 @@ test('shows a move into a collapsed branch and restores collapse on cancel', asy
 	await page.evaluate(() => window.tree().endDrag());
 	assert.equal(await clothing.getAttribute('aria-expanded'), 'false');
 	assert.equal(await coats.count(), 0);
+});
+
+// A relative drop can target a child hidden behind more than one collapsed ancestor.
+test('reveals the full destination path during a preview only', async t => {
+	const page = await mount(t, { items: branchingItems });
+	await page.evaluate(() => {
+		const tree = window.tree();
+		tree.collapseAll();
+		tree.startDrag('f');
+		tree.previewDrop('c', 'before');
+	});
+	const labels = () => page.getByRole('treeitem').allTextContents();
+	assert.deepEqual(await labels(), ['Catalog', 'Shoes', 'Archive', 'Boots', 'Clothing']);
+	await page.evaluate(() => window.tree().endDrag());
+	assert.deepEqual(await labels(), ['Catalog', 'Archive']);
+});
+
+// Vue may reinsert a keyed row when its owner applies a keyboard move.
+test('keeps keyboard focus on the moved row for successive moves', async t => {
+	const page = await mount(t, { dragHandle: false, apply: true, items: [
+		{ id: 1, depth: 1, label: 'First' },
+		{ id: 2, depth: 1, label: 'Second' },
+		{ id: 3, depth: 1, label: 'Third' },
+	] });
+	const last = page.getByRole('treeitem', { name: 'Third' });
+	await last.focus();
+	await page.keyboard.press('Alt+ArrowUp');
+	assert.equal(await last.evaluate(row => row === document.activeElement), true);
+	await page.keyboard.press('Alt+ArrowUp');
+	assert.deepEqual(await page.evaluate(() => window.getItems().map(item => item.id)), [3, 1, 2]);
+});
+
+// Each connector represents one depth, starting at root even on deeply nested rows.
+test('offers distinct depth columns over the connector lines', async t => {
+	const page = await mount(t, { items: branchingItems });
+	const boots = page.getByRole('treeitem', { name: 'Boots' });
+	assert.deepEqual(await boots.locator('.fui-mpt-row-line').evaluateAll(lines => lines.map(line => line.dataset.dropDepth)), ['1', '2']);
+});
+
+// A collapsed tail must not hide the endpoint of the native drag guide.
+test('ends the insertion guide on the last visible descendant', async t => {
+	const items = [branchingItems.at(-1), ...branchingItems.slice(0, -1)];
+	const page = await mount(t, { items });
+	await page.evaluate(() => window.tree().toggle('d'));
+	const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
+	await page.getByRole('button', { name: 'Move Archive' }).dispatchEvent('dragstart', { dataTransfer });
+	await page.getByRole('treeitem', { name: 'Catalog' }).dispatchEvent('dragenter', { dataTransfer, clientX: 50, clientY: 40 });
+	const tip = page.locator('.line-to-here-present .fui-mpt-row-arrow');
+	assert.equal(await tip.count(), 1);
+	assert.equal(await tip.evaluate(node => node.closest('[role="treeitem"]').getAttribute('aria-label')), 'Clothing');
+});
+
+// The pointer can still choose another depth, but a rejected move has no insertion arrow.
+test('hides the insertion guide when canDrop rejects the placement', async t => {
+	const items = [branchingItems.at(-1), ...branchingItems.slice(0, -1)];
+	const page = await mount(t, { items });
+	await page.evaluate(() => window.setAllowed(false));
+	const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
+	await page.getByRole('button', { name: 'Move Archive' }).dispatchEvent('dragstart', { dataTransfer });
+	await page.getByRole('treeitem', { name: 'Catalog' }).dispatchEvent('dragenter', { dataTransfer, clientX: 50, clientY: 40 });
+	assert.equal(await page.locator('.line-pass-present, .line-to-here-present').count(), 0);
+	assert.equal(await page.evaluate(() => window.tree().drag.destination), null);
 });
 
 // Full-row mode supports native dragging and keyboard moves while leaving nested buttons clickable.
@@ -565,7 +641,10 @@ test('can disable keyboard moves without disabling the row', async t => {
 	await page.keyboard.press('ArrowLeft');
 	await page.keyboard.up('Alt');
 	assert.deepEqual(await page.evaluate(() => window.moves), []);
+	assert.equal(await shoes.getAttribute('aria-expanded'), 'true');
 	await shoes.focus();
+	await page.keyboard.press('ArrowLeft');
+	assert.equal(await shoes.getAttribute('aria-expanded'), 'false');
 	await page.keyboard.press('ArrowDown');
 	assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Clothing');
 	const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
@@ -602,10 +681,35 @@ test('copies the visible tree structure as plain text', async t => {
 	const last = await labels.last().boundingBox();
 	await page.mouse.move(first.x + 1, first.y + first.height / 2);
 	await page.mouse.down();
+	assert.equal(await page.locator('.fui-mptree-drag-image').count(), 0);
 	await page.mouse.move(last.x + last.width - 1, last.y + last.height / 2, { steps: 10 });
 	await page.mouse.up();
 	await page.keyboard.press('ControlOrMeta+c');
 	assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'Catalog\n├Shoes\n│└Boots\n└Clothing\nArchive');
+});
+
+// A press released outside the row without dragging must discard the offscreen preview.
+test('discards the prepared image on mouseup outside the tree', async t => {
+	const page = await mount(t, { dragHandle: false });
+	await page.getByText('Shoes', { exact: true }).dispatchEvent('mousedown', { button: 0 });
+	const image = page.locator('.fui-mptree-drag-image');
+	assert.equal(await image.count(), 1);
+	await page.locator('#outside').dispatchEvent('mouseup');
+	assert.equal(await image.count(), 0);
+});
+
+// Reordering updates explicit sibling positions in the flat, accessible tree.
+test('reports sibling positions during a move and after cancellation', async t => {
+	const page = await mount(t, { items: branchingItems });
+	const positions = () => page.getByRole('treeitem').evaluateAll(rows => rows.map(row =>
+		[row.getAttribute('aria-label'), Number(row.getAttribute('aria-posinset')), Number(row.getAttribute('aria-setsize'))]));
+	const initial = await positions();
+	await page.evaluate(() => { window.tree().startDrag('f'); window.tree().previewDrop('b', 'before'); });
+	assert.deepEqual(await positions(), [
+		['Catalog', 1, 1], ['Archive', 1, 3], ['Shoes', 2, 3], ['Boots', 1, 1], ['Clothing', 3, 3], ['Coats', 1, 1],
+	]);
+	await page.evaluate(() => window.tree().endDrag());
+	assert.deepEqual(await positions(), initial);
 });
 
 // A partial selection keeps its text boundaries and the rows' original indentation.
@@ -650,6 +754,7 @@ test('starts pointer drags on the item and skips the connector', async t => {
 	assert.equal(await line.evaluate(element => getComputedStyle(element).cursor), 'auto');
 	await line.dragTo(target);
 	assert.deepEqual(await page.evaluate(() => window.moves), []);
+	assert.equal(await page.evaluate(() => window.getSelection().toString()), '');
 	await shoes.locator('.fui-mptree-label').dragTo(target);
 	assert.deepEqual(await page.evaluate(() => window.moves), [{ source: 'b', target: 'd', position: 'after' }]);
 });

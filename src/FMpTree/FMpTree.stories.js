@@ -1,21 +1,23 @@
 import { markRaw, onBeforeUnmount, ref, watch } from 'vue';
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewData from '@storybook-internals/PreviewData.vue';
+import FButtonText from '../FButtonText';
 import FMpTree from './index.vue';
 import DiagnosticRow from './DiagnosticRow.vue';
 
 const solarSystemItems = () => [
-	{ id: 1, path: '0001', depth: 1, label: 'Солнечная система' },
-	{ id: 2, path: '00010001', depth: 2, label: 'Земля' },
-	{ id: 3, path: '000100010001', depth: 3, label: 'Луна' },
-	{ id: 4, path: '00010002', depth: 2, label: 'Марс' },
-	{ id: 5, path: '000100020001', depth: 3, label: 'Фобос' },
-	{ id: 6, path: '000100020002', depth: 3, label: 'Деймос' },
-	{ id: 7, path: '00010003', depth: 2, label: 'Юпитер' },
-	{ id: 8, path: '000100030001', depth: 3, label: 'Ио' },
-	{ id: 9, path: '000100030002', depth: 3, label: 'Европа' },
-	{ id: 10, path: '00010004', depth: 2, label: 'Сатурн' },
-	{ id: 11, path: '000100040001', depth: 3, label: 'Титан' },
-	{ id: 12, path: '000100040002', depth: 3, label: 'Энцелад' },
+	{ id: 1, path: '0001', depth: 1, label: 'Solar System' },
+	{ id: 2, path: '00010001', depth: 2, label: 'Earth' },
+	{ id: 3, path: '000100010001', depth: 3, label: 'Moon' },
+	{ id: 4, path: '00010002', depth: 2, label: 'Mars' },
+	{ id: 5, path: '000100020001', depth: 3, label: 'Phobos' },
+	{ id: 6, path: '000100020002', depth: 3, label: 'Deimos' },
+	{ id: 7, path: '00010003', depth: 2, label: 'Jupiter' },
+	{ id: 8, path: '000100030001', depth: 3, label: 'Io' },
+	{ id: 9, path: '000100030002', depth: 3, label: 'Europa' },
+	{ id: 10, path: '00010004', depth: 2, label: 'Saturn' },
+	{ id: 11, path: '000100040001', depth: 3, label: 'Titan' },
+	{ id: 12, path: '000100040002', depth: 3, label: 'Enceladus' },
 ];
 
 export default {
@@ -27,37 +29,37 @@ export default {
 		template: '<div style="width: fit-content; max-width: 100%; margin-inline: auto"><story /></div>',
 	})],
 	argTypes: {
-		items: { control: 'object', table: { category: 'props', subcategory: 'Данные дерева' } },
-		idParam: { table: { category: 'props', subcategory: 'Данные дерева' } },
-		pathParam: { table: { category: 'props', subcategory: 'Данные дерева' } },
-		depthParam: { table: { category: 'props', subcategory: 'Данные дерева' } },
-		labelParam: { table: { category: 'props', subcategory: 'Данные дерева' } },
-		ariaLabel: { table: { category: 'props', subcategory: 'Доступность' } },
-		rowComponent: { control: false, table: { category: 'props', subcategory: 'Содержимое строки' } },
-		collapsible: { table: { category: 'props', subcategory: 'Сворачивание' } },
-		showToggle: { table: { category: 'props', subcategory: 'Сворачивание' } },
-		disabled: { table: { category: 'props', subcategory: 'Взаимодействие' } },
-		busy: { table: { category: 'props', subcategory: 'Взаимодействие' } },
-		dragHandle: { control: 'select', options: [false, true, 'custom'], table: { category: 'props', subcategory: 'Взаимодействие' } },
-		keyboardMove: { control: 'object', table: { category: 'props', subcategory: 'Взаимодействие' } },
-		canDrag: { control: false, table: { category: 'props', subcategory: 'Взаимодействие', type: { summary: '(row: MpTreeRow) => boolean' } } },
-		canDrop: { control: false, table: { category: 'props', subcategory: 'Взаимодействие', type: { summary: '(context: MpTreeDrop) => boolean' } } },
-		style: { description: 'Стили CSS, включая плотность строк, отступ соединения и цвет линий.', control: 'text', table: { category: 'attributes' } },
-		row: { name: '#row', description: 'Кастомное содержимое строки.', control: false, table: { category: 'slots', type: { summary: '{ row, item, expanded, canToggle, dragging, dropPosition, toggle, dragBindings }' } } },
-		'drag-handle': { name: '#drag-handle', description: 'Разметка отдельной ручки переноса. Привяжите bindings к кнопке.', control: false, table: { category: 'slots' } },
-		'tmp-row': { name: '#tmp-row', description: 'Содержимое строки в изображении ветки рядом с курсором.', control: false, table: { category: 'slots' } },
-		empty: { name: '#empty', description: 'Содержимое пустого состояния дерева.', control: false, table: { category: 'slots' } },
-		invalid: { name: '#invalid', description: 'Содержимое сообщения об ошибке входных данных. Слот получает message с причиной ошибки.', control: false, table: { category: 'slots' } },
-		move: { description: 'Запрос на перенос ветки внутри дерева. Приложение управляет items.', control: false, table: { category: 'events', type: { summary: '(request: MpTreeMove)' } } },
-		'external-drop': { description: 'Передаёт внешние данные для разрешённой цели. Список узлов остаётся прежним.', control: false, table: { category: 'events', type: { summary: '(request: MpTreeExternalDrop)' } } },
-		'drag-change': { description: 'Передаёт текущую сессию перетаскивания или null после завершения или отмены.', control: false, table: { category: 'events', type: { summary: '(session: MpTreeDrag | null)' } } },
+		items: { control: 'object', table: { category: 'props', subcategory: 'Tree data' } },
+		idParam: { table: { category: 'props', subcategory: 'Tree data' } },
+		pathParam: { table: { category: 'props', subcategory: 'Tree data' } },
+		depthParam: { table: { category: 'props', subcategory: 'Tree data' } },
+		labelParam: { table: { category: 'props', subcategory: 'Tree data' } },
+		ariaLabel: { table: { category: 'props', subcategory: 'Accessibility' } },
+		rowComponent: { control: false, table: { category: 'props', subcategory: 'Row content' } },
+		collapsible: { table: { category: 'props', subcategory: 'Collapsing' } },
+		showToggle: { table: { category: 'props', subcategory: 'Collapsing' } },
+		disabled: { table: { category: 'props', subcategory: 'Interaction' } },
+		busy: { table: { category: 'props', subcategory: 'Interaction' } },
+		dragHandle: { control: 'select', options: [false, true, 'custom'], table: { category: 'props', subcategory: 'Interaction' } },
+		keyboardMove: { control: 'object', table: { category: 'props', subcategory: 'Interaction' } },
+		canDrag: { control: false, table: { category: 'props', subcategory: 'Interaction', type: { summary: '(row: MpTreeRow) => boolean' } } },
+		canDrop: { control: false, table: { category: 'props', subcategory: 'Interaction', type: { summary: '(context: MpTreeDrop) => boolean' } } },
+		style: { description: 'CSS overrides for spacing, connector position and colors.', control: 'text', table: { category: 'attributes' } },
+		row: { name: '#row', description: 'Custom row content.', control: false, table: { category: 'slots', type: { summary: '{ row, item, expanded, canToggle, dragging, dropPosition, toggle, dragBindings }' } } },
+		'drag-handle': { name: '#drag-handle', description: 'Separate drag handle. Apply v-bind="bindings" to the button.', control: false, table: { category: 'slots', type: { summary: '{ row, bindings }' } } },
+		'tmp-row': { name: '#tmp-row', description: 'Row content for the drag image next to the pointer.', control: false, table: { category: 'slots', type: { summary: '{ row, item }' } } },
+		empty: { name: '#empty', description: 'Content to display when the tree is empty.', control: false, table: { category: 'slots' } },
+		invalid: { name: '#invalid', description: 'Custom error content. The message property describes the invalid input.', control: false, table: { category: 'slots' } },
+		move: { description: 'Requests a branch move. The application decides how to update items.', control: false, table: { category: 'events', type: { summary: '(request: MpTreeMove)' } } },
+		'external-drop': { description: 'Delivers the original payload for an allowed destination. The node list stays unchanged.', control: false, table: { category: 'events', type: { summary: '(request: MpTreeExternalDrop)' } } },
+		'drag-change': { description: 'Emits the current drag session, then null when it ends or is canceled.', control: false, table: { category: 'events', type: { summary: '(session: MpTreeDrag | null)' } } },
 	},
-	args: { disabled: false, collapsible: false, showToggle: true, ariaLabel: 'Солнечная система' },
+	args: { disabled: false, collapsible: false, showToggle: true, ariaLabel: 'Solar System' },
 };
 
 export const Default = {
 	args: { items: solarSystemItems() },
-	parameters: { docs: { description: { story: 'Попробуйте перетащить Луну на другой уровень или поменять местами две планеты. Пример сразу применяет предложенный порядок. Чтобы попробовать другую структуру, измените items в Controls.' } } },
+	parameters: { docs: { description: { story: 'Drag the Moon to a different level or swap two planets. This example applies each move immediately. Edit items in Controls to try another hierarchy.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup() {
@@ -72,87 +74,88 @@ export const Default = {
 export const KeyboardMove = {
 	...Default,
 	args: { keyboardMove: ['Alt', 'Shift'] },
-	parameters: { docs: { description: { story: 'Переведите фокус на строку и используйте Alt + Shift + стрелки, чтобы переместить ветку.' } } },
+	parameters: { docs: { description: { story: 'Focus a row and press Alt + Shift with an arrow key to move its branch.' } } },
 };
 
 export const Copyable = {
 	...Default,
 	args: { dragHandle: true, items: solarSystemItems() },
-	parameters: { docs: { description: { story: 'Выделите мышью несколько подписей и скопируйте их. В текстовом редакторе будут видны линии дерева.' } } },
+	parameters: { docs: { description: { story: 'Select several labels and copy them into a text editor to see the branch connectors.' } } },
 };
 
 export const TreeData = {
 	...Default,
 	args: {
-		ariaLabel: 'Паслёновые',
+		ariaLabel: 'Nightshade family',
 		items: [
-			{ id: 1, path: '0001', depth: 1, numchild: 2, label: 'Паслёновые' },
-			{ id: 2, path: '00010001', depth: 2, numchild: 2, label: 'Паслён' },
-			{ id: 3, path: '000100010001', depth: 3, numchild: 0, label: 'Картофель' },
-			{ id: 4, path: '000100010002', depth: 3, numchild: 0, label: 'Томат' },
-			{ id: 5, path: '00010002', depth: 2, numchild: 1, label: 'Перец' },
-			{ id: 6, path: '000100020001', depth: 3, numchild: 0, label: 'Перец однолетний' },
+			{ id: 1, path: '0001', depth: 1, numchild: 2, label: 'Nightshade family' },
+			{ id: 2, path: '00010001', depth: 2, numchild: 2, label: 'Solanum' },
+			{ id: 3, path: '000100010001', depth: 3, numchild: 0, label: 'Potato' },
+			{ id: 4, path: '000100010002', depth: 3, numchild: 0, label: 'Tomato' },
+			{ id: 5, path: '00010002', depth: 2, numchild: 1, label: 'Capsicum' },
+			{ id: 6, path: '000100020001', depth: 3, numchild: 0, label: 'Bell pepper' },
 		],
 	},
-	parameters: { docs: { description: { story: 'Пример ответа API для дерева с материализованными путями. Семейство, роды и виды занимают три уровня дерева.' } } },
+	parameters: { docs: { description: { story: 'This sample API response uses materialized paths for three levels of the nightshade family, from family to genus to species.' } } },
 };
 
 const CountedRow = markRaw({
 	props: ['item', 'row', 'dragging'],
 	template: `<span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-		<strong>{{ item.label }}</strong><small>{{ row.children.length }} дочерних узлов</small>
+		<strong>{{ item.label }}</strong><small>{{ row.children.length }} {{ row.children.length === 1 ? 'child' : 'children' }}</small>
 	</span>`,
 });
 
 export const CustomComponent = {
 	...Default,
 	args: { rowComponent: CountedRow },
-	parameters: { docs: { description: { story: 'Кастомная строка показывает название узла и число её непосредственных детей. Переместите ветку и посмотрите, как меняются счётчики.' } } },
+	parameters: { docs: { description: { story: 'Move a branch and watch the number of direct children change in each custom row.' } } },
 };
 
 export const CustomSlot = {
-	parameters: { docs: { description: { story: 'Отредактируйте название прямо в строке. В этом примере меняется локальный объект. В приложении такое действие может открыть форму и сохранить изменение через API.' } } },
+	args: { dragHandle: true },
+	parameters: { docs: { description: { story: 'Edit a label in place. The input updates a local object. Drag the handle to move a branch without interfering with text selection.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup() { return { args, items: ref(solarSystemItems()) }; },
 		template: `<FMpTree v-bind="args" :items="items" @move="items = $event.items">
-			<template #row="{ item }"><input v-model="item.label" :aria-label="'Переименовать узел ' + item.id" /></template>
+			<template #row="{ item }"><input v-model="item.label" :aria-label="'Rename node ' + item.id" /></template>
 		</FMpTree>`,
 	}),
 };
 
 export const ExternalBooks = {
-	parameters: { docs: { description: { story: 'Перетащите книгу на середину строки полки. Название полки появится на карточке книги. Архив заблокирован, а сброс между строками и под деревом отклоняется.' } } },
+	parameters: { docs: { description: { story: 'Drag a book to the middle of a shelf row. The book card shows the assigned shelf. Archive is locked. Dropping between shelves has no effect.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup() {
 			const tree = ref();
 			const items = ref([
-				{ id: 1, label: 'Библиотека', depth: 1 },
-				{ id: 2, label: 'Художественная литература', depth: 2 },
-				{ id: 3, label: 'Приключения', depth: 3 },
-				{ id: 4, label: 'Сказки', depth: 3 },
-				{ id: 5, label: 'Научно-популярная литература', depth: 2 },
-				{ id: 6, label: 'Архив', depth: 2 },
+				{ id: 1, label: 'Library', depth: 1 },
+				{ id: 2, label: 'Fiction', depth: 2 },
+				{ id: 3, label: 'Adventure', depth: 3 },
+				{ id: 4, label: 'Fairy tales', depth: 3 },
+				{ id: 5, label: 'Nonfiction', depth: 2 },
+				{ id: 6, label: 'Archive', depth: 2 },
 			]);
 			const assignments = ref({});
-			const books = [{ id: 101, label: 'Остров сокровищ' }, { id: 102, label: 'Маленький принц' }];
+			const books = [{ id: 101, label: 'Treasure Island' }, { id: 102, label: 'The Little Prince' }];
 			const canDrop = context => context.kind === 'internal'
-				? context.target?.id !== 6
+				? context.target?.id !== 6 && context.parent?.id !== 6
 				: context.payload.type === 'book' && context.position === 'inside' && context.target !== null && context.target.id !== 6;
 			const assign = ({ payload, target }) => { assignments.value[payload.book.id] = target.item.label; };
 			return { args, tree, items, books, assignments, canDrop, assign };
 		},
 		template: `<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: start">
-			<div style="flex: 2; min-width: min(300px, 100%)"><h3>Полки</h3>
-				<FMpTree ref="tree" v-bind="args" aria-label="Полки библиотеки" :items="items" :can-drop="canDrop" :can-drag="row => row.id !== 6"
+			<div style="flex: 2; min-width: min(300px, 100%)"><h3>Shelves</h3>
+				<FMpTree ref="tree" v-bind="args" aria-label="Library shelves" :items="items" :can-drop="canDrop" :can-drag="row => row.id !== 6"
 					@move="items = $event.items" @external-drop="assign" />
 			</div>
-			<div style="flex: 1; min-width: min(240px, 100%)"><h3>Книги</h3>
+			<div style="flex: 1; min-width: min(240px, 100%)"><h3>Books</h3>
 				<div v-for="book in books" :key="book.id" draggable="true"
 					style="padding: 16px; margin-bottom: 12px; border: 1px solid #9ca3af; border-radius: 8px; cursor: grab"
 					@dragstart="tree.beginExternalDrag({ type: 'book', book }, $event)" @dragend="tree.endDrag()">
-					<strong>{{ book.label }}</strong><p>{{ assignments[book.id] || 'Перетащите книгу на полку' }}</p>
+					<strong>{{ book.label }}</strong><p>{{ assignments[book.id] || 'Drag this book to a shelf' }}</p>
 				</div>
 			</div>
 		</div>`,
@@ -161,7 +164,7 @@ export const ExternalBooks = {
 
 export const Saving = {
 	args: { busy: false, collapsible: true },
-	parameters: { docs: { description: { story: 'Переместите ветку. Пока пример имитирует ответ сервера, перенос заблокирован, а ветки можно сворачивать.' } } },
+	parameters: { docs: { description: { story: 'Move a branch to simulate saving. You can still expand and collapse branches while the request is pending.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup() {
@@ -184,66 +187,105 @@ export const Saving = {
 
 export const InvalidData = {
 	...Default,
-	args: { items: [{ id: 1, depth: 1, label: 'Земля' }, { id: 1, depth: 2, label: 'Луна' }] },
-	parameters: { docs: { description: { story: 'У двух узлов совпали ID. Измените ID второго узла в Controls, чтобы снова отобразить дерево.' } } },
+	args: { items: [{ id: 1, depth: 1, label: 'Earth' }, { id: 1, depth: 2, label: 'Moon' }] },
+	parameters: { docs: { description: { story: 'Two nodes share an ID. Change the second ID in Controls to restore the tree.' } } },
 };
 
 export const Empty = {
 	args: { items: [] },
-	parameters: { docs: { description: { story: 'Пустое дерево отображает сообщение No items.' } } },
+	parameters: { docs: { description: { story: 'An empty list shows a small tree diagram above the No items label.' } } },
 };
 export const Disabled = {
 	...Default,
 	args: { disabled: true },
-	parameters: { docs: { description: { story: 'Встроенная навигация, сворачивание и перенос выключены. Подписи и линии дерева видны.' } } },
+	parameters: { docs: { description: { story: 'Labels and connectors remain visible when navigation, collapsing and transfers are disabled.' } } },
 };
 
 
 export const Compact = {
 	...Default,
 	args: { style: '--fui-spacing-tree-padding-block: 2px; --fui-leading-tree-label: 20px; --fui-spacing-tree-indent: 1.25rem; font-size: 13px' },
-	parameters: { docs: { description: { story: 'Переменные CSS уменьшают минимальную высоту строки и отступ вложенности. Пример также уменьшает размер шрифта. Линии остаются видны на всех уровнях.' } } },
+	parameters: { docs: { description: { story: 'Reduce line height, padding and indentation with CSS variables. This example also uses a smaller font.' } } },
 };
 
 const workshopItems = () => [
-	{ id: 1, path: '0001', depth: 1, label: 'Мастерская' },
-	{ id: 2, path: '00010001', depth: 2, label: 'Чертежи' },
-	{ id: 3, path: '000100010001', depth: 3, label: 'Мебель' },
-	{ id: 4, path: '0001000100010001', depth: 4, label: 'Стол' },
-	{ id: 5, path: '0001000100010002', depth: 4, label: 'Стеллаж' },
-	{ id: 6, path: '00010002', depth: 2, label: 'Материалы' },
-	{ id: 7, path: '000100020001', depth: 3, label: 'Фанера' },
-	{ id: 8, path: '000100020002', depth: 3, label: 'Крепёж' },
-	{ id: 9, path: '0002', depth: 1, label: 'Архив' },
-	{ id: 10, path: '00020001', depth: 2, label: 'Эскизы' },
+	{ id: 1, path: '0001', depth: 1, label: 'Workshop' },
+	{ id: 2, path: '00010001', depth: 2, label: 'Plans' },
+	{ id: 3, path: '000100010001', depth: 3, label: 'Furniture' },
+	{ id: 4, path: '0001000100010001', depth: 4, label: 'Table' },
+	{ id: 5, path: '0001000100010002', depth: 4, label: 'Bookcase' },
+	{ id: 6, path: '00010002', depth: 2, label: 'Materials' },
+	{ id: 7, path: '000100020001', depth: 3, label: 'Plywood' },
+	{ id: 8, path: '000100020002', depth: 3, label: 'Fasteners' },
+	{ id: 9, path: '0002', depth: 1, label: 'Archive' },
+	{ id: 10, path: '00020001', depth: 2, label: 'Sketches' },
+];
+
+const diagnosticItems = () => [
+	...workshopItems(),
+	{ id: 11, path: '000200010001', depth: 3, label: 'Chair' },
+	{ id: 12, path: '000200010002', depth: 3, label: 'Bench' },
+	{ id: 13, path: '000200010003', depth: 3, label: 'Desk' },
+	{ id: 14, path: '0003', depth: 1, label: 'Tools' },
+	{ id: 15, path: '00030001', depth: 2, label: 'Measuring' },
+	{ id: 16, path: '000300010001', depth: 3, label: 'Ruler' },
+	{ id: 17, path: '00030002', depth: 2, label: 'Hand tools' },
+	{ id: 18, path: '000300020001', depth: 3, label: 'Hammer' },
+	{ id: 19, path: '000300020002', depth: 3, label: 'Chisel' },
+	{ id: 20, path: '000300020003', depth: 3, label: 'Saw' },
+	{ id: 21, path: '000300020004', depth: 3, label: 'Plane' },
+	{ id: 22, path: '00030003', depth: 2, label: 'Power tools' },
+	{ id: 23, path: '000300030001', depth: 3, label: 'Sander' },
+	{ id: 24, path: '000300030002', depth: 3, label: 'Drills' },
+	{ id: 25, path: '0003000300020001', depth: 4, label: 'Cordless' },
+	{ id: 26, path: '00030003000200010001', depth: 5, label: 'Compact drill' },
+	{ id: 27, path: '0003000300020002', depth: 4, label: 'Corded' },
+	{ id: 28, path: '0004', depth: 1, label: 'Unsorted' },
 ];
 
 function renderDiagnostics(args, diagnosticPreview) {
 	return {
-		components: { FMpTree },
+		components: { FMpTree, FButtonText, PreviewData },
 		setup() {
-			const items = ref(workshopItems());
-			const lastMove = ref(null);
+			const initialItems = diagnosticPreview ? diagnosticItems : workshopItems;
+			const items = ref(initialItems());
+			const lastMove = ref();
 			const move = request => {
-				lastMove.value = { source: request.source.id, target: request.target?.id ?? null, position: request.position, parent: request.parent?.id ?? null, toIndex: request.toIndex, depth: request.depth };
+				lastMove.value = {
+					source: request.source.id,
+					target: request.target?.id ?? null,
+					position: request.position,
+					parent: request.parent?.id ?? null,
+					toIndex: request.toIndex,
+					depth: request.depth,
+				};
 				items.value = request.items;
 			};
-			const reset = () => { items.value = workshopItems(); lastMove.value = null; };
+			const reset = () => {
+				items.value = initialItems();
+				lastMove.value = undefined;
+			};
 			return { args, items, lastMove, move, reset, diagnosticPreview, diagnosticRow: markRaw(DiagnosticRow) };
 		},
-		template: `<div style="max-width: 960px">
-			<p>Move branches to inspect their derived structure. Source paths stay unchanged until the server refreshes them.</p>
-			<button type="button" @click="reset">Reset tree</button>
-			<pre aria-live="polite">{{ lastMove ? JSON.stringify(lastMove, null, 2) : 'No move yet' }}</pre>
-			<FMpTree v-bind="args" :items="items" aria-label="Структура мастерской" :row-component="diagnosticRow" @move="move">
-				<template v-if="diagnosticPreview" #tmp-row="{ row }">row #{{ row.id }}</template>
-			</FMpTree>
+		template: `<div class="sbfui-preview-columns sbfui-mptree-diagnostics">
+			<div class="sbfui-mptree-structure">
+				<p class="sbfui-label">Tree structure</p>
+				<FMpTree v-bind="args" :items="items" aria-label="Workshop structure" :row-component="diagnosticRow" @move="move">
+					<template v-if="diagnosticPreview" #tmp-row="{ row }">row #{{ row.id }}</template>
+				</FMpTree>
+			</div>
+			<div class="sbfui-mptree-result">
+				<p class="sbfui-label">Last move</p>
+				<p class="sbfui-preview-caption">Move request (node IDs)</p>
+				<PreviewData :value="lastMove" empty-text="No move yet" aria-live="polite" />
+				<FButtonText @click="reset">Reset tree</FButtonText>
+			</div>
 		</div>`,
 	};
 }
 
 export const Diagnostics = {
-	parameters: { docs: { description: { story: 'Кастомная строка показывает ID, индекс, глубину, связи, число потомков и состояние переноса. Переместите ветку, чтобы увидеть обновлённые метаданные и последний запрос. Исходный path сохраняется. Кнопка Reset tree восстанавливает исходный список.' } } },
+	parameters: { docs: { description: { story: 'Move a branch across five levels and compare its index, depth and relatives with the last move request. Node references start with #. Source paths stay unchanged. Reset tree restores the original order and clears the request.' } } },
 	render: args => renderDiagnostics(args, true),
 };
 
@@ -251,21 +293,22 @@ export const Diagnostics = {
 export const Collapsible = {
 	...Default,
 	args: { collapsible: true },
-	parameters: { docs: { description: { story: 'Нажмите на стрелку слева от названия ветки, чтобы скрыть её потомков.' } } },
+	parameters: { docs: { description: { story: 'Click the caret beside a branch to hide or show its descendants.' } } },
 };
 
 export const CollapseLevels = {
 	args: { collapsible: true },
+	parameters: { docs: { description: { story: 'Choose how many levels to show, then expand one branch at a time or restore the full tree.' } } },
 	render: args => ({
 		components: { FMpTree },
-		setup: () => ({ args, tree: ref(), items: solarSystemItems() }),
+		setup: () => ({ args, tree: ref(), items: ref(solarSystemItems()) }),
 		template: `<div>
 			<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem">
-				<button type="button" @click="tree.collapseAll()">Только корни</button>
-				<button type="button" @click="tree.collapseAll(2)">До второго уровня</button>
-				<button type="button" @click="tree.expandAll()">Раскрыть всё</button>
+				<button type="button" @click="tree.collapseAll()">Roots only</button>
+				<button type="button" @click="tree.collapseAll(2)">Show two levels</button>
+				<button type="button" @click="tree.expandAll()">Expand all</button>
 			</div>
-			<FMpTree ref="tree" v-bind="args" :items="items" />
+			<FMpTree ref="tree" v-bind="args" :items="items" @move="items = $event.items" />
 		</div>`,
 	}),
 };
@@ -284,14 +327,14 @@ const ToggleRow = markRaw({
 export const CustomToggle = {
 	...Default,
 	args: { collapsible: true, showToggle: false, rowComponent: ToggleRow },
-	parameters: { docs: { description: { story: 'Кнопки Hide и Show расположены внутри строки. Стандартные стрелки скрыты. Кнопки используют expanded, canToggle и toggle из контекста строки.' } } },
+	parameters: { docs: { description: { story: 'Use the Hide and Show buttons inside each row. They use expanded, canToggle and toggle from the row context.' } } },
 };
 
 
 export const LineOffset = {
 	render: args => renderDiagnostics(args, false),
 	args: { style: '--fui-spacing-tree-indent: 2rem; --fui-tree-line-offset: 1.25rem' },
-	parameters: { docs: { description: { story: 'У высоких диагностических строк шаг вложенности равен 2rem, а отступ соединения сверху — 1.25rem. Точка соединения остаётся у верха строки.' } } },
+	parameters: { docs: { description: { story: 'Tall rows use a 2rem indent and a junction 1.25rem from the top. The junction stays near the first line of text.' } } },
 };
 
 
@@ -303,17 +346,17 @@ const appearance = makeAppearanceStories(FMpTree, {
 			template: `
 				<div style="width: fit-content; max-width: 100%; margin-inline: auto; padding: 24px; box-sizing: border-box">
 				<h3 style="margin-bottom: 12px">{{ scheme === 'light' ? 'Light' : 'Dark' }}</h3>
-				<FMpTree v-bind="args" :items="items[scheme]" :aria-label="'Солнечная система — ' + scheme"
+				<FMpTree v-bind="args" :items="items[scheme]" :aria-label="'Solar System - ' + scheme"
 					@move="items[scheme] = $event.items" />
 				<h4 style="margin-top: 24px">Disabled</h4>
-				<FMpTree v-bind="args" :items="disabledItems" disabled :aria-label="'Дерево без взаимодействия — ' + scheme" />
+				<FMpTree v-bind="args" :items="disabledItems" disabled :aria-label="'Disabled tree - ' + scheme" />
 				</div>
 			`,
 		}),
 		story: {
 			parameters: {
 				controls: { exclude: ['items', 'disabled', 'ariaLabel'] },
-				docs: { description: { story: 'Сравните линии, подписи, рамки фокуса и индикаторы сброса в светлой и тёмной темах. У каждого дерева свой порядок и состояние веток. Потяните за ручку или переведите фокус на строку клавишей Tab. Ниже показаны отключённые деревья.' } },
+				docs: { description: { story: 'Compare connectors, focus outlines and drop indicators in both themes. Drag a handle or press Tab to focus the tree. Each tree updates independently. The second row shows disabled trees.' } },
 			},
 		},
 	},
@@ -327,7 +370,7 @@ export const Scheme = {
 
 export const CustomDragHandle = {
 	args: { dragHandle: true },
-	parameters: { docs: { description: { story: 'Ручка из шести точек задана через слот drag-handle и использует обработчики дерева.' } } },
+	parameters: { docs: { description: { story: 'This six-dot button uses the drag-handle slot and the built-in event handlers.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup: () => ({ args, items: ref(solarSystemItems()) }),
@@ -343,8 +386,8 @@ export const CustomDragHandle = {
 
 
 export const Surface = {
-	args: { ariaLabel: 'Структура мастерской' },
-	parameters: { docs: { description: { story: 'Дерево на цветной подложке. Потяните за строку, чтобы увидеть, как перестраиваются ветки.' } } },
+	args: { ariaLabel: 'Workshop structure' },
+	parameters: { docs: { description: { story: 'Drag a row on a tinted surface to see the live preview and branch connectors.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup: () => ({ args, items: ref(workshopItems()) }),

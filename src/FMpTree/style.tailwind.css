@@ -9,8 +9,7 @@
 }
 
 @theme inline {
-	--color-tree-text: light-dark(#111827, #f3f4f6);
-	--color-tree-handle: light-dark(#6b7280, #9ca3af);
+	--color-tree-text: light-dark(var(--fui-color-gray-900), var(--fui-color-gray-100));
 	--color-tree-drop-target: color-mix(in srgb, var(--fui-color-tree-accent) 8%, transparent);
 	--inset-shadow-tree-drop-before: inset 0 2px var(--fui-color-tree-accent);
 	--inset-shadow-tree-drop-after: inset 0 -2px var(--fui-color-tree-accent);
@@ -21,220 +20,191 @@
 
 .fui-mptree {
 	--tree-junction: var(--fui-tree-line-offset, calc(var(--fui-spacing-tree-indent) / 2));
-	box-sizing: border-box;
+	@apply fui:box-border;
 	width: var(--tree-drag-width, fit-content);
-	max-width: 100%;
+	@apply fui:max-w-full;
 	@apply fui:text-tree-text;
 	font: inherit;
 }
 
+
+/* Rows and controls */
+
 .fui-mpt-row-wrapper {
-	display: flex;
-	align-items: center;
-	position: relative;
-	gap: 0;
-	padding: 0;
-	box-sizing: border-box;
+	@apply fui:relative;
+	@apply fui:flex;
+	@apply fui:items-center;
+
 	&:focus-visible { outline: none; }
 }
 
-.fui-mptree-toggle, .fui-mptree-handle {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	flex: 0 0 1rem;
-	width: 1rem;
-	min-height: 1.5rem;
-	padding: 0;
-	border: 0;
-	border-radius: 0.25rem;
-	background: transparent;
-	color: inherit;
-	font: inherit;
-	cursor: pointer;
-
+.fui-mptree-toggle,
+.fui-mptree-handle {
+	@apply fui:inline-flex;
+	@apply fui:items-center;
+	@apply fui:justify-center;
+	@apply fui:flex-none;
+	@apply fui:p-0;
+	@apply fui:border-0;
+	@apply fui:rounded;
+	@apply fui:bg-transparent;
+	@apply fui:text-inherit;
+	@apply fui:cursor-pointer;
 	@apply fui:outline-focus-secondary-prepear;
-	&:focus-visible { @apply fui:outline-focus-secondary; }
-	&:disabled { opacity: 0.35; cursor: default; }
-}
-.fui-mptree-toggle .fui-icon { width: 0.875rem; height: 0.875rem; }
-.fui-mptree-caret-collapsed { transform: rotate(-90deg); }
+	font: inherit;
 
-/* Keep the expansion control beside the junction even for multiline row content. */
+	&:focus-visible { @apply fui:outline-focus-secondary; }
+	&:disabled {
+		opacity: 0.35;
+		@apply fui:cursor-default;
+	}
+}
+
+/* Align the caret with the junction even on multiline rows. */
 .fui-mptree-toggle {
-	@apply fui:basis-tree-indent;
 	@apply fui:w-tree-indent;
-	align-self: flex-start;
+	@apply fui:self-start;
 	min-height: min(1.5rem, calc(var(--tree-junction) * 2));
 	margin-block-start: max(0px, calc(var(--tree-junction) - 0.75rem));
 }
-.fui-mpt-row-wrapper {
-  position: relative;
-  display: flex;
-  flex-wrap: nowrap;
+
+.fui-mptree-toggle .fui-icon {
+	width: 0.875rem;
+	height: 0.875rem;
 }
-.fui-mpt-row-wrapper.dragged-top {
-  position: relative;
+
+.fui-mptree-caret-collapsed { transform: rotate(-90deg); }
+
+.fui-mptree-handle {
+	width: 1.5rem;
+	min-height: 1.5rem;
+	margin-inline: auto 0.25rem;
+	@apply fui:text-text;
+}
+
+
+/* Connectors and insertion guide */
+
+.fui-mpt-row-line,
+.fui-mptree .drag-target_depth {
+	@apply fui:w-tree-indent;
+	@apply fui:flex-none;
 }
 
 .fui-mpt-row-line {
-  position: relative;
-  @apply fui:w-tree-indent;
-  flex-shrink: 0;
-  flex-grow: 0;
+	@apply fui:relative;
+	@apply fui:self-stretch;
+	@apply fui:select-none;
 }
-.fui-mpt-row-line::after, .fui-mpt-row-line::before,
-.fui-mpt-row-line .fui-mpt-row-line_extra::after,
-.fui-mpt-row-line .fui-mpt-row-line_extra::before {
-  content: "";
-  position: absolute;
-  transition: background-color 0.05s;
-  background-color: transparent;
-  pointer-events: none;
+
+.fui-mpt-row-line::before,
+.fui-mpt-row-line::after,
+.fui-mpt-row-line_extra::before,
+.fui-mpt-row-line_extra::after {
+	content: "";
+	@apply fui:absolute;
+	@apply fui:pointer-events-none;
+	left: 50%;
+	transition: background-color 0.05s;
 }
-.fui-mpt-row-line .fui-mpt-row-arrow {
-  position: absolute;
-  bottom: calc(var(--fui-spacing-tree-arrow-width) * -1);
-  left: calc(100% - 1px);
-  display: block;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-top: calc(var(--fui-spacing-tree-arrow-width) * 3 / 2) solid transparent;
-  border-bottom: calc(var(--fui-spacing-tree-arrow-width) * 3 / 2) solid transparent;
-  border-left: calc(var(--fui-spacing-tree-arrow-width) * 2) solid transparent;
-  border-right: 0;
-}
+
 .fui-mpt-row-line::before {
-  left: 50%;
-  top: 0;
-  height: clamp(0px, var(--tree-junction), 100%);
-  width: 1px;
+	top: 0;
+	height: clamp(0px, var(--tree-junction), 100%);
+	@apply fui:w-px;
 }
+
+.fui-mpt-row-line::after,
+.fui-mpt-row-line_extra::before {
+	top: clamp(0px, var(--tree-junction), 100%);
+}
+
 .fui-mpt-row-line::after {
-  left: 50%;
-  top: clamp(0px, var(--tree-junction), 100%);
-  bottom: 0;
-  width: 1px;
+	bottom: 0;
+	@apply fui:w-px;
 }
-.fui-mpt-row-line .fui-mpt-row-line_extra::before {
-  left: 50%;
-  top: clamp(0px, var(--tree-junction), 100%);
-  height: 1px;
-  width: 50%;
+
+.fui-mpt-row-line_extra::before {
+	@apply fui:h-px;
+	@apply fui:w-1/2;
 }
-.fui-mpt-row-line .fui-mpt-row-line_extra::after {
-  left: calc(50% - 1px);
-  bottom: 0;
-  @apply fui:h-tree-arrow-width;
-  width: 50%;
+
+.fui-mpt-row-line:is(.line-pass, .line-pass_and_here, .line-end)::before,
+.fui-mpt-row-line:is(.line-pass, .line-pass_and_here)::after,
+.fui-mpt-row-line:is(.line-pass_and_here, .line-end) .fui-mpt-row-line_extra::before {
+	@apply fui:bg-tree-line;
 }
-.fui-mpt-row-line.line-pass::before, .fui-mpt-row-line.line-pass::after {
-  @apply fui:bg-tree-line;
+
+.fui-mpt-row-line:is(.line-pass-present, .line-to-present, .line-to-here-present)::before,
+.fui-mpt-row-line:is(.line-pass-present, .line-to-present, .line-to-here-present, .line-from-present)::after {
+	left: calc(50% - 1px);
+	@apply fui:w-tree-arrow-width;
+	@apply fui:bg-tree-accent;
 }
-.fui-mpt-row-line.line-pass_and_here::before, .fui-mpt-row-line.line-pass_and_here::after,
-.fui-mpt-row-line.line-pass_and_here .fui-mpt-row-line_extra::before {
-  @apply fui:bg-tree-line;
+
+.fui-mpt-row-line.line-from-present .fui-mpt-row-line_extra::before,
+.fui-mpt-row-line:is(.line-to-present, .line-to-here-present) .fui-mpt-row-line_extra::after {
+	left: calc(50% - 1px);
+	@apply fui:h-tree-arrow-width;
+	@apply fui:bg-tree-accent;
 }
-.fui-mpt-row-line.line-end::before,
-.fui-mpt-row-line.line-end .fui-mpt-row-line_extra::before {
-  @apply fui:bg-tree-line;
-}
-.fui-mpt-row-line.line-from-present::after {
-  left: calc(50% - 1px);
-  @apply fui:w-tree-arrow-width;
-  @apply fui:bg-tree-accent;
-}
+
 .fui-mpt-row-line.line-from-present .fui-mpt-row-line_extra::before {
-  left: calc(50% - 1px);
-  top: calc(var(--tree-junction) - 1px);
-  @apply fui:h-tree-arrow-width;
-  width: calc(50% + var(--fui-spacing-tree-arrow-width));
-  @apply fui:bg-tree-accent;
+	top: calc(var(--tree-junction) - 1px);
+	width: calc(50% + var(--fui-spacing-tree-arrow-width));
 }
-.fui-mpt-row-line.line-pass-present::before, .fui-mpt-row-line.line-pass-present::after {
-  left: calc(50% - 1px);
-  @apply fui:w-tree-arrow-width;
-  @apply fui:bg-tree-accent;
+
+.fui-mpt-row-line:is(.line-to-present, .line-to-here-present) .fui-mpt-row-line_extra::after {
+	bottom: 0;
+	@apply fui:w-1/2;
 }
-.fui-mpt-row-line.line-to-here-present::before, .fui-mpt-row-line.line-to-here-present::after {
-  left: calc(50% - 1px);
-  @apply fui:w-tree-arrow-width;
-  @apply fui:bg-tree-accent;
-}
-.fui-mpt-row-line.line-to-here-present .fui-mpt-row-line_extra::after {
-  @apply fui:bg-tree-accent;
-}
-.fui-mpt-row-line.line-to-here-present .fui-mpt-row-arrow {
-  @apply fui:border-l-tree-accent;
-}
-.fui-mpt-row-line.line-to-present::before, .fui-mpt-row-line.line-to-present::after {
-  left: calc(50% - 1px);
-  @apply fui:w-tree-arrow-width;
-  @apply fui:bg-tree-accent;
-}
-.fui-mpt-row-line.line-to-present .fui-mpt-row-line_extra::after {
-  @apply fui:bg-tree-accent;
-}
-.fui-mpt-row-line.line-to-present .fui-mpt-row-arrow {
-  @apply fui:border-l-tree-accent;
+
+.fui-mpt-row-arrow {
+	@apply fui:absolute;
+	@apply fui:pointer-events-none;
+	bottom: calc(var(--fui-spacing-tree-arrow-width) * -1);
+	left: calc(100% - 1px);
+	border-block: calc(var(--fui-spacing-tree-arrow-width) * 1.5) solid transparent;
+	border-left: calc(var(--fui-spacing-tree-arrow-width) * 2) solid;
+	@apply fui:border-l-tree-accent;
 }
 
 .fui-mptree .drag-target_depth-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  align-items: stretch;
-  width: 100%;
+	@apply fui:absolute;
+	@apply fui:inset-0;
+	@apply fui:flex;
 }
 
-.fui-mptree .drag-target_depth {
-  @apply fui:w-tree-indent;
-  flex-shrink: 0;
-  flex-grow: 0;
-}
 .fui-mptree .drag-target_depth:last-child {
-  @apply fui:min-w-tree-indent;
-  flex-grow: 1;
+	@apply fui:min-w-tree-indent;
+	@apply fui:grow;
 }
 
-.fui-mptree .draggedTmp {
-  opacity: 1;
-  position: absolute;
-  top: -9999px;
-  left: -9999px;
-  width: 100%;
+.fui-mptree-drag-image {
+	@apply fui:absolute;
+	@apply fui:w-full;
+	@apply fui:pointer-events-none;
+	top: -9999px;
+	left: -9999px;
 }
-.fui-mptree-handle {
-	flex-basis: 1.5rem;
-	width: 1.5rem;
-	margin-inline: auto 0.25rem;
-	@apply fui:text-tree-handle;
-}
+
+
+/* Hover, focus and drag states */
+
 .fui-mptree-handle[draggable="true"],
 .fui-mptree-row-body[draggable="true"] { cursor: grab; }
 .fui-mpt-row-wrapper.is-dragging > :is(.fui-mptree-row-body, .fui-mptree-handle)[draggable="true"],
 :is(.fui-mptree-row-body, .fui-mptree-handle)[draggable="true"]:active { cursor: grabbing; }
 
-.fui-mpt-row-line { align-self: stretch; }
-.fui-mptree .draggedTmp { pointer-events: none; }
 @media (hover: hover) {
 	.fui-mpt-row-wrapper:not(:hover, :focus-within, .is-dragging) .fui-mptree-handle { opacity: 0; }
 }
 .fui-mpt-row-item {
-	min-width: 0;
-	flex: 0 1 auto;
+	@apply fui:min-w-0;
 	@apply fui:py-tree-padding-block;
 	@apply fui:px-tree-padding-inline;
-	text-align: left;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	@apply fui:text-left;
+	@apply fui:truncate;
 }
 .fui-mptree-content:has(> .fui-mptree-label) {
 	@apply fui:leading-tree-label;
@@ -243,19 +213,19 @@
 	padding-inline-start: 0;
 }
 .fui-mptree-row-body {
-	position: relative;
-	isolation: isolate;
-	display: flex;
-	align-items: center;
-	align-self: stretch;
-	min-width: 0;
+	@apply fui:relative;
+	@apply fui:isolate;
+	@apply fui:flex;
+	@apply fui:items-center;
+	@apply fui:self-stretch;
+	@apply fui:min-w-0;
 }
 .fui-mptree-row-body::after {
-	position: absolute;
+	@apply fui:absolute;
+	@apply fui:pointer-events-none;
+	@apply fui:rounded-md;
 	inset: 1px 0;
-	pointer-events: none;
 	z-index: -1;
-	border-radius: 0.375rem;
 	@apply fui:outline-focus-secondary-prepear;
 }
 .fui-mptree-row-body:not(:has(> .fui-mptree-toggle))::after {
@@ -275,7 +245,6 @@
 }
 .fui-mpt-wrapper.drag-started .fui-mptree-row-body { flex-grow: 1; }
 .fui-mpt-wrapper .dragged .fui-mptree-row-body {
-	flex-grow: 1;
 	max-width: 150px;
 	@apply fui:text-tree-drag-text;
 }
@@ -285,72 +254,8 @@
 	@apply fui:outline-gray-300;
 }
 .fui-mpt-wrapper .dragged .fui-mptree-content {
-	flex-grow: 1;
-	text-overflow: clip;
-}
-.fui-mptree-grip {
-	display: inline-block;
-	width: 8px;
-	height: 12px;
-	background: radial-gradient(circle at center, currentColor 1px, transparent 1.25px) 0 0 / 4px 4px;
-}
-.fui-mptree-footer {
-	padding: 6px;
-	font-size: 0.875rem;
-}
-.fui-mptree-empty {
-	display: inline-flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.5rem;
-}
-.fui-mptree-empty-mark {
-	position: relative;
-	flex: none;
-	width: 58px;
-	height: 61px;
-	@apply fui:text-tree-empty-mark;
-}
-.fui-mptree-empty-mark::before,
-.fui-mptree-empty-mark::after {
-	content: "";
-	position: absolute;
-}
-.fui-mptree-empty-mark::before {
-	inset: 17px auto auto 10px;
-	box-sizing: border-box;
-	width: 12px;
-	height: 38px;
-	border-left: 2px solid;
-	border-bottom: 2px solid;
-	background: linear-gradient(currentColor, currentColor) left 12px / 100% 2px no-repeat;
-}
-.fui-mptree-empty-mark::after {
-	inset: 0 auto auto 0;
-	width: 34px;
-	height: 15px;
-	border-radius: 4px;
-	background: currentColor;
-	box-shadow: 24px 23px currentColor, 24px 46px currentColor;
-}
-.fui-mptree-error {
-	padding: 0.5rem;
-	@apply fui:rounded-lg;
-	@apply fui:text-error;
-	background: color-mix(in srgb, currentColor 6%, transparent);
-	font-size: 0.875rem;
-}
-.fui-mptree-busy {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem;
-}
-.fui-mptree-busy .fui-loader {
-	flex: none;
-	width: 1em;
-	height: 1em;
-	color: inherit;
+	@apply fui:grow;
+	@apply fui:text-clip;
 }
 .fui-mpt-row-wrapper.is-drop-before {
 	@apply fui:inset-shadow-tree-drop-before;
@@ -361,11 +266,74 @@
 .fui-mptree .is-drop-inside {
 	@apply fui:bg-tree-drop-target;
 }
+.fui-mptree-grip {
+	@apply fui:inline-block;
+	@apply fui:w-2;
+	@apply fui:h-3;
+	background: radial-gradient(circle at center, currentColor 1px, transparent 1.25px) 0 0 / 4px 4px;
+}
+
+
+/* Empty, invalid and saving states */
+
+.fui-mptree-footer {
+	padding: 6px;
+	font-size: 0.875rem;
+}
+.fui-mptree-empty {
+	@apply fui:inline-flex;
+	@apply fui:flex-col;
+	@apply fui:items-center;
+	@apply fui:gap-2;
+}
+.fui-mptree-empty-mark {
+	@apply fui:relative;
+	@apply fui:flex-none;
+	width: 58px;
+	height: 61px;
+	@apply fui:text-tree-empty-mark;
+}
+.fui-mptree-empty-mark::before,
+.fui-mptree-empty-mark::after {
+	content: "";
+	@apply fui:absolute;
+}
+.fui-mptree-empty-mark::before {
+	inset: 17px auto auto 10px;
+	@apply fui:box-border;
+	width: 12px;
+	height: 38px;
+	border-left: 2px solid;
+	border-bottom: 2px solid;
+	background: linear-gradient(currentColor, currentColor) left 12px / 100% 2px no-repeat;
+}
+.fui-mptree-empty-mark::after {
+	inset: 0 auto auto 0;
+	width: 34px;
+	height: 15px;
+	@apply fui:rounded;
+	@apply fui:bg-current;
+	box-shadow: 24px 23px currentColor, 24px 46px currentColor;
+}
+.fui-mptree-error {
+	@apply fui:p-2;
+	@apply fui:rounded-lg;
+	@apply fui:text-error;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+	font-size: 0.875rem;
+}
+.fui-mptree-busy {
+	@apply fui:flex;
+	@apply fui:items-center;
+	@apply fui:justify-between;
+	@apply fui:gap-2;
+}
+.fui-mptree-busy .fui-loader {
+	@apply fui:flex-none;
+	@apply fui:text-inherit;
+	width: 1em;
+	height: 1em;
+}
 .fui-mptree-status {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
+	@apply fui:sr-only;
 }

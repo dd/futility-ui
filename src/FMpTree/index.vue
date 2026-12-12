@@ -8,7 +8,15 @@
 				<div>{{ treeError.message }}</div>
 			</slot>
 		</div>
-		<div v-else class="fui-mpt-wrapper" :class="{ 'drag-started': drag?.kind === 'internal' || keyboardMoveSource !== null }" role="tree" :aria-label="ariaLabel" :aria-disabled="disabled || undefined" :aria-busy="busy || undefined">
+		<div
+			v-else
+			class="fui-mpt-wrapper"
+			:class="{ 'drag-started': drag?.kind === 'internal' || keyboardMoveSource !== null }"
+			role="tree"
+			:aria-label="ariaLabel"
+			:aria-disabled="disabled || undefined"
+			:aria-busy="busy || undefined"
+		>
 			<div
 				v-for="row in visibleRows"
 				:key="row.id"
@@ -16,13 +24,21 @@
 				role="treeitem"
 				:aria-label="String(row.item[labelParam] ?? row.id)"
 				:aria-level="row.depth"
-				:aria-posinset="siblings(row).indexOf(row) + 1"
+				:aria-posinset="siblingPositions.get(row)"
 				:aria-setsize="siblings(row).length"
 				:aria-expanded="collapsible && row.children.length ? isExpanded(row) : undefined"
 				:tabindex="activeId === row.id ? 0 : -1"
 				class="fui-mpt-row-wrapper"
-				:class="{ 'is-keyboard-move': isKeyboardMoveRow(row), 'dragged': isDragPlaceholder(row), 'dragged-top': isDragging(row) && row.id === drag.sourceId, 'is-dragging': isDragging(row), 'is-drop-inside': isExternalTarget(row, 'inside'), 'is-drop-before': isExternalTarget(row, 'before'), 'is-drop-after': isExternalTarget(row, 'after'), 'is-move-preview': isMovePreview(row) }"
-				@mousedown.capture="rememberRowDragOrigin($event, row)" @mouseup="preparedId = null"
+				:class="{
+					'is-keyboard-move': isKeyboardMoveRow(row),
+					'dragged': isDragPlaceholder(row),
+					'is-dragging': isDragging(row),
+					'is-drop-inside': isExternalTarget(row, 'inside'),
+					'is-drop-before': isExternalTarget(row, 'before'),
+					'is-drop-after': isExternalTarget(row, 'after'),
+					'is-move-preview': isMovePreview(row),
+				}"
+				@mousedown.capture="rememberRowDragOrigin($event, row)"
 				@focus="focusedId = row.id"
 				@keydown="onKeydown($event, row)"
 				@dragenter.stop="onDragOver($event, row)"
@@ -30,42 +46,14 @@
 				@drop.stop="onDrop($event, row)"
 			>
 				<span
-					v-for="parentRow in row.parents.slice(1)"
-					:key="`${row.id}-p${parentRow.id}`"
-
-					:class="[
-						'fui-mpt-row-line',
-						{
-							'line-pass': parentRow.next,
-							'line-pass-present': getIsLinePassPresentParent(row.index, parentRow.depth),
-							'line-to-here-present': getIsLineToPresentHereParent(row.index, parentRow.depth),
-							'line-to-present': getIsLineToPresentParent(row.index, parentRow.depth),
-						},
-					]"
-					:data-drop-depth="parentRow.depth" aria-hidden="true"
+					v-for="column in row.depth - 1"
+					:key="column"
+					class="fui-mpt-row-line"
+					:class="[lineClass(row, column), guideClass(row.index, column)]"
+					:data-drop-depth="column" aria-hidden="true"
 				>
-					<span class="fui-mpt-row-line_extra" />
-					<span class="fui-mpt-row-arrow" />
-				</span>
-
-				<span
-					v-if="row.depth !== 1"
-
-					:class="[
-						'fui-mpt-row-line',
-						{
-							'line-pass_and_here': row.next,
-							'line-end': !row.next,
-							'line-from-present': getIsLinefromPresentPrev(row.index),
-							'line-pass-present': getIsLinePassPresentPrev(row.index, row.depth),
-							'line-to-here-present': getIsLineToPresentHerePrev(row.index, row.depth),
-							'line-to-present': getIsLineToPresentPrev(row.index, row.depth),
-						},
-					]"
-					:data-drop-depth="row.depth - 1" aria-hidden="true"
-				>
-					<span class="fui-mpt-row-line_extra" />
-					<span class="fui-mpt-row-arrow" />
+					<span v-if="column === row.depth - 1 || guide?.column === column" class="fui-mpt-row-line_extra" />
+					<span v-if="guide?.end === row.index && guide.column === column" class="fui-mpt-row-arrow" />
 				</span>
 
 				<div
@@ -91,48 +79,20 @@
 				<slot v-if="dragHandle === true" name="drag-handle" :row="row" :bindings="dragHandleBindings(row)">
 					<button type="button" class="fui-mptree-handle" v-bind="dragHandleBindings(row)"><span class="fui-mptree-grip" aria-hidden="true" /></button>
 				</slot>
-				<div
-					v-if="nativePreview && row.index === dragCurrentPosition"
-
-					class="drag-target_depth-wrapper"
-				>
-					<span
-						v-for="depth of getAvailableDepth(row.index)"
-						:key="`depth-${depth}`"
-
-						class="drag-target_depth"
-						:data-drop-depth="depth"
-					>
-					</span>
+				<div v-if="nativePreview && row.index === dragCurrentPosition" class="drag-target_depth-wrapper" aria-hidden="true">
+					<span v-for="depth in availableDepth" :key="depth" class="drag-target_depth" :data-drop-depth="depth" />
 				</div>
 			</div>
 		</div>
-		<div v-if="dragList.length" aria-hidden="true" inert ref="draggedTmp" class="fui-mpt-wrapper draggedTmp fui-mptree-drag-image" >
-			<div
-				v-for="row in dragList"
-				:key="`tmp-${row.id}`"
-
-				class="fui-mpt-row-wrapper"
-			>
+		<div v-if="dragList.length" ref="draggedTmp" class="fui-mpt-wrapper fui-mptree-drag-image" aria-hidden="true" inert>
+			<div v-for="row in dragList" :key="row.id" class="fui-mpt-row-wrapper">
 				<span
-					v-for="parentRow in row.parents.slice(dragList[0].depth)"
-					:key="`tmp-${row.id}-${parentRow.id}`"
-
+					v-for="column in row.depth - dragList[0].depth"
+					:key="column"
 					class="fui-mpt-row-line"
-					:class="{
-						'line-pass': parentRow.next,
-					}"
-				/>
-				<span
-					v-if="row.depth !== dragList[0].depth"
-
-					class="fui-mpt-row-line"
-					:class="{
-						'line-pass_and_here': row.next,
-						'line-end': !row.next,
-					}"
+					:class="lineClass(row, column + dragList[0].depth - 1)"
 				>
-					<span class="fui-mpt-row-line_extra" />
+					<span v-if="column === row.depth - dragList[0].depth" class="fui-mpt-row-line_extra" />
 				</span>
 
 				<div class="fui-mptree-content fui-mpt-row-item">
@@ -159,7 +119,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import FIcon from '../FIcon/index.vue';
 import FLoader from '../FLoader/index.vue';
 import { InvalidTreeError, Tree, buildRows, planMove, resolveDrop } from './tree.js';
@@ -168,40 +128,40 @@ const modifierKeys = { Alt: 'altKey', Control: 'ctrlKey', Meta: 'metaKey', Shift
 
 defineOptions({ name: 'FMpTree' });
 const props = defineProps({
-	/** Полный плоский список в порядке обхода дерева. Глубина корней равна 1. Приложение применяет запросы на перенос. */
+	/** All nodes in preorder, with roots at depth 1. Apply the proposed order in your move handler. */
 	items: { type: Array, default: () => [] },
-	/** Поле с уникальным строковым или конечным числовым ID. */
+	/** Field containing a unique string or finite numeric ID. */
 	idParam: { type: String, default: 'id' },
-	/** Поле с исходным путём узла, доступным в метаданных строки. Путь вычисляется на сервере. */
+	/** Field containing the original materialized path. The server owns this value. */
 	pathParam: { type: String, default: 'path' },
-	/** Поле с целочисленной глубиной узла. У корней глубина равна 1. */
+	/** Field containing the integer depth. Roots start at 1. */
 	depthParam: { type: String, default: 'depth' },
-	/** Поле для подписи по умолчанию и доступного имени строки. Если поле отсутствует, используется ID. */
+	/** Field used for the default label and accessible name. Falls back to the node ID. */
 	labelParam: { type: String, default: 'label' },
-	/** Доступное имя дерева. */
+	/** Accessible name of the tree. */
 	ariaLabel: { type: String, default: 'Tree editor' },
-	/** Компонент для содержимого строки. Слот row имеет приоритет. */
+	/** Component for rendering each row. The row slot takes precedence. */
 	rowComponent: { type: [Object, Function], default: null },
-	/** Блокирует встроенную навигацию, сворачивание и перенос. */
+	/** Disable built-in navigation, expansion, branch moves and external drops. */
 	disabled: Boolean,
-	/** Показывает индикатор сохранения и блокирует перенос веток и внешний сброс. Навигация и сворачивание остаются доступны. */
+	/** Show a saving indicator and block transfers. Navigation and expansion remain available. */
 	busy: Boolean,
-	/** Включает сворачивание веток. При отключении все ветки раскрываются, а состояние сворачивания сбрасывается. */
+	/** Allow branches to collapse. Turning this off expands all branches and clears their collapsed state. */
 	collapsible: Boolean,
-	/** Показывает встроенные кнопки при включённом collapsible. Кастомные кнопки и клавиатура работают и при скрытых кнопках. */
+	/** Show the built-in carets when collapsible is enabled. Keyboard and custom controls also work without carets. */
 	showToggle: { type: Boolean, default: true },
-	/** При false перенос начинается с содержимого строки, при true используется отдельная ручка. В режиме custom привяжите dragBindings к элементу внутри строки. */
+	/** Drag the item directly (false), use a separate handle (true), or bind dragBindings inside the row ("custom"). */
 	dragHandle: { type: [Boolean, String], default: false, validator: value => typeof value === 'boolean' || value === 'custom' },
-	/** Включает перенос через Alt и стрелки. Передайте false для отключения или массив модификаторов для своего сочетания. */
+	/** Use Alt and the arrow keys to move branches. Pass false to disable this or an array of required modifiers. */
 	keyboardMove: {
 		type: [Boolean, Array],
 		default: true,
 		validator: value => typeof value === 'boolean' || Array.isArray(value) &&
 			value.length > 0 && value.every(key => ['Alt', 'Control', 'Meta', 'Shift'].includes(key)),
 	},
-	/** Синхронная проверка источника. Верните true, чтобы разрешить перенос всей ветки. */
+	/** Return true to allow moving the entire branch. This check runs synchronously. */
 	canDrag: { type: Function, default: () => true },
-	/** Синхронная проверка цели при предпросмотре и сбросе ветки или внешних данных. */
+	/** Return true to allow a destination. Checked synchronously on preview and again on drop for both internal and external transfers. */
 	canDrop: { type: Function, default: () => true },
 });
 const emit = defineEmits(['move', 'external-drop', 'drag-change']);
@@ -228,132 +188,88 @@ let blockedDragBody;
 const draggedTmp = ref(null);
 const preparedId = ref(null);
 const dragList = computed(() => {
-	const source = rows.value.find(row => row.id === (drag.value?.sourceId ?? preparedId.value));
+	if (preparedId.value === null) return [];
+	const source = rows.value.find(row => row.id === preparedId.value);
 	return source ? rows.value.slice(source.index, source.end).filter(row => row.parents.every(isExpanded)) : [];
 });
 let lastDragPoint;
 const destination = computed(() => drag.value?.destination);
 const movePreview = computed(() => destination.value?.kind === 'internal' ? destination.value : null);
-const previewParentId = computed(() => movePreview.value?.position === 'inside' ? movePreview.value.target?.id : undefined);
+const previewAncestors = computed(() => {
+	const parent = movePreview.value?.parent;
+	return new Set(parent ? [...parent.parents, parent].map(row => row.id) : []);
+});
 const actualTree = ref(null);
 const nativePreview = ref(false);
 const dragCurrentPosition = ref(null);
-const dragNewPosition = ref(null);
-const dragNewDepth = ref(null);
 const dragCount = ref(0);
 const displayRows = computed(() => actualTree.value?.items ?? rows.value);
-/** A sign that the new position is larger than the current one. */
-const isNewPositionGTCurrent = computed(() => dragCurrentPosition.value < dragNewPosition.value);
+const availableDepth = computed(() => (displayRows.value[dragCurrentPosition.value - 1]?.depth ?? 0) + 1);
 
-/** The position to which you want to show the movement. */
-const presentNewPosition = computed(() => dragNewPosition.value + dragCount.value - 1);
+function lineClass(row, column) {
+	if (column === row.depth - 1) return row.next ? 'line-pass_and_here' : 'line-end';
+	return row.parents[column].next ? 'line-pass' : null;
+}
 
-/** Returns flag - new position is root or not. */
-const isDragNewPositionRoot = computed(() => dragNewDepth.value === 1);
+// A shallow placeholder can split a sibling's subtree. Point to the actual
+// insertion boundary, ending on a visible row even when the tail is collapsed.
+const guide = computed(() => {
+	const move = movePreview.value;
+	const start = dragCurrentPosition.value;
+	if (!nativePreview.value || !move || move.toIndex <= start) return null;
+	const last = displayRows.value[move.toIndex + move.branch.length - 1];
+	const end = last.parents.find(parent => !isExpanded(parent))?.index ?? last.index;
+	if (end < start + move.branch.length) return null;
+	return { start, end, column: Math.max(1, move.depth - 1), root: move.depth === 1 };
+});
 
-const getIsLinePassPresentParent = (index, parentDepth) => {
-	return isNewPositionGTCurrent.value
-		&& index > dragCurrentPosition.value
-		&& index < presentNewPosition.value
-		&& (
-			parentDepth === dragNewDepth.value
-			|| (
-				parentDepth === dragNewDepth.value + 1
-				&& isDragNewPositionRoot.value
-			)
-		)
-	;
-};
+function guideClass(index, column) {
+	const line = guide.value;
+	if (!line || column !== line.column || index < line.start || index > line.end) return null;
+	if (index === line.start) return 'line-from-present';
+	if (index === line.end) return line.root ? 'line-to-here-present' : 'line-to-present';
+	return 'line-pass-present';
+}
 
-/**
- * Returns a flag whether to display the highlighted path to present here as root (for parent block)
- */
-const getIsLineToPresentHereParent = (index, parentDepth) => {
-	return isNewPositionGTCurrent.value
-		&& index === presentNewPosition.value
-		&& parentDepth === dragNewDepth.value + 1
-		&& isDragNewPositionRoot.value
-	;
-};
-
-/**
- * Returns a flag whether to display the highlighted path to present here (for parent block)
- */
-const getIsLineToPresentParent = (index, parentDepth) => {
-	return isNewPositionGTCurrent.value
-		&& index === presentNewPosition.value
-		&& parentDepth === dragNewDepth.value
-		&& !isDragNewPositionRoot.value
-	;
-};
-
-const getIsLinefromPresentPrev = (index) => {
-	return isNewPositionGTCurrent.value && index === dragCurrentPosition.value;
-};
-
-/**
- * Returns a flag whether to display the highlighted path passing by (for prev block)
- */
-const getIsLinePassPresentPrev = (index, rowDepth) => {
-	return isNewPositionGTCurrent.value
-		&& index > dragCurrentPosition.value
-		&& index <= presentNewPosition.value
-		&& rowDepth === dragNewDepth.value + 1
-		&& isDragNewPositionRoot.value
-	;
-};
-
-/**
- * Returns a flag whether to display the highlighted path to present here as root (for prev block)
- */
-const getIsLineToPresentHerePrev = (index, rowDepth) => {
-	return isNewPositionGTCurrent.value
-		&& index === presentNewPosition.value
-		&& rowDepth === 2
-		&& isDragNewPositionRoot.value
-	;
-};
-
-/**
- * Returns a flag whether to display the highlighted path to present (for prev block)
- */
-const getIsLineToPresentPrev = (index, rowDepth) => {
-	return isNewPositionGTCurrent.value
-		&& index === presentNewPosition.value
-		&& rowDepth === dragNewDepth.value
-		&& !isDragNewPositionRoot.value
-	;
-};
-
-/** Return available depth placement count */
-const getAvailableDepth = (index) => {
-	if (index === 0) {
-		return 1;
-	}
-
-	return displayRows.value[index - 1].depth + 1;
-};
-
-const visibleRows = computed(() => displayRows.value.filter(row => row.parents.every(isExpanded)));
+const visibleRows = computed(() => props.collapsible
+	? displayRows.value.filter(row => row.parents.every(isExpanded))
+	: displayRows.value);
 const activeId = computed(() => visibleRows.value.some(row => row.id === focusedId.value) ? focusedId.value : visibleRows.value[0]?.id);
 const roots = computed(() => displayRows.value.filter(row => !row.parent));
+// Previous siblings precede the row in preorder, including in a live preview.
+const siblingPositions = computed(() => {
+	const positions = new Map();
+	for (const row of visibleRows.value) positions.set(row, (positions.get(row.prevent) ?? 0) + 1);
+	return positions;
+});
 const siblings = row => row.parent?.children ?? roots.value;
 const transferBlocked = computed(() => props.disabled || props.busy || treeError.value !== null);
 const isDraggable = row => !transferBlocked.value && props.canDrag(row) === true;
 const keyboardMoveSource = computed(() => {
+	if (keyboardMoveId.value === null) return null;
 	const row = rows.value.find(row => row.id === keyboardMoveId.value);
 	return row && keyboardModifiers.value.length && !drag.value && isDraggable(row) ? row.id : null;
 });
-const isKeyboardMoveRow = row => row.id === keyboardMoveSource.value || row.parents.some(parent => parent.id === keyboardMoveSource.value);
-const isDragging = row => drag.value?.kind === 'internal' && (row.id === drag.value.sourceId || row.parents.some(parent => parent.id === drag.value.sourceId));
+const inBranch = (row, id) => row.id === id || row.parents.some(parent => parent.id === id);
+const isKeyboardMoveRow = row => keyboardMoveSource.value !== null && inBranch(row, keyboardMoveSource.value);
+const isDragging = row => drag.value?.kind === 'internal' && inBranch(row, drag.value.sourceId);
 const isDragPlaceholder = row => isDragging(row) || isKeyboardMoveRow(row);
 const isMovePreview = row => movePreview.value !== null && isDragging(row);
 const isExternalTarget = (row, position) => destination.value?.kind === 'external' && destination.value.target?.id === row.id && destination.value.position === position;
 function isExpanded(row) {
-	return !props.collapsible || row.id === previewParentId.value || !collapsed.value.has(row.id);
+	return !props.collapsible || previewAncestors.value.has(row.id) || !collapsed.value.has(row.id);
 }
 const canToggle = row => props.collapsible && !props.disabled && row.children.length > 0;
-const rowContext = row => ({ row, item: row.item, dragBindings: dragHandleBindings(row), expanded: isExpanded(row), canToggle: canToggle(row), dragging: isDragging(row), dropPosition: drag.value?.destination?.target?.id === row.id ? drag.value.destination.position : null, toggle: () => toggle(row.id) });
+const rowContext = row => ({
+	row,
+	item: row.item,
+	dragBindings: dragHandleBindings(row),
+	expanded: isExpanded(row),
+	canToggle: canToggle(row),
+	dragging: isDragging(row),
+	dropPosition: destination.value?.target?.id === row.id ? destination.value.position : null,
+	toggle: () => toggle(row.id),
+});
 const setRowElement = (id, element) => element ? elements.set(id, element) : elements.delete(id);
 
 function copyRows(event) {
@@ -422,6 +338,7 @@ function focusRow(row) {
 function onKeydown(event, row) {
 	if (event.target !== event.currentTarget || props.disabled) return;
 	if (!props.dragHandle && onMoveKeydown(event, row)) return;
+	if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 	const index = visibleRows.value.indexOf(row);
 	switch (event.key) {
 		case 'ArrowDown': focusRow(visibleRows.value[index + 1]); break;
@@ -461,11 +378,18 @@ function onMoveKeydown(event, row) {
 	if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return false;
 	event.preventDefault();
 	event.stopPropagation();
-	const group = siblings(row);
-	const index = group.indexOf(row);
-	const target = event.key === 'ArrowDown' ? group[index + 1] : event.key === 'ArrowLeft' ? row.parent : group[index - 1];
+	const target = event.key === 'ArrowDown' ? row.next : event.key === 'ArrowLeft' ? row.parent : row.prevent;
 	const position = event.key === 'ArrowUp' ? 'before' : event.key === 'ArrowRight' ? 'inside' : 'after';
-	if (target && startDrag(row.id)) commitDrop(target.id, position);
+	if (target && startDrag(row.id) && commitDrop(target.id, position)) {
+		// Reordering a keyed DOM node can blur it. Respect any focus set by the owner.
+		const control = event.currentTarget;
+		nextTick(() => {
+			const doc = control.ownerDocument;
+			if (!root.value || doc.activeElement !== doc.body) return;
+			if (control.isConnected && !control.disabled) control.focus();
+			else focusRow(visibleRows.value.find(item => item.id === target.id));
+		});
+	}
 	return true;
 }
 
@@ -499,14 +423,23 @@ function dragHandleBindings(row) {
 	};
 }
 
-function rememberRowDragOrigin(event, row) {
-	const body = event.target.closest?.('.fui-mptree-row-body');
-	const fromBody = body?.parentElement === event.currentTarget;
-	preparedId.value = (props.dragHandle || fromBody) && isDraggable(row) ? row.id : null;
+function clearPreparedDrag() {
+	preparedId.value = null;
 	blockedDragBody = null;
-	if (props.dragHandle || !fromBody) return;
-	const interactive = event.target.closest?.('button, a[href], input, select, textarea, label, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [draggable="true"]');
-	if (interactive && interactive !== body && body.contains(interactive)) blockedDragBody = body;
+	if (typeof document !== 'undefined') document.removeEventListener('mouseup', clearPreparedDrag, true);
+}
+
+function rememberRowDragOrigin(event, row) {
+	clearPreparedDrag();
+	const source = event.target.closest?.('[draggable="true"]');
+	if (event.button !== 0 || !source || !event.currentTarget.contains(source) || !isDraggable(row)) return;
+	if (!props.dragHandle) {
+		if (!source.classList.contains('fui-mptree-row-body')) return;
+		const interactive = event.target.closest?.('button, a[href], input, select, textarea, label, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"]');
+		if (interactive && source.contains(interactive)) blockedDragBody = source;
+	}
+	if (!blockedDragBody) preparedId.value = row.id;
+	document.addEventListener('mouseup', clearPreparedDrag, true);
 }
 
 function onRowDragStart(event, row) {
@@ -529,25 +462,23 @@ function endDrag() {
 	dragWidth.value = null;
 	actualTree.value = null;
 	nativePreview.value = false;
-	preparedId.value = null;
+	clearPreparedDrag();
 	dragCurrentPosition.value = null;
-	dragNewPosition.value = null;
-	dragNewDepth.value = null;
 	dragCount.value = 0;
 	if (typeof document !== 'undefined') {
 		document.removeEventListener('dragend', endDrag);
-		document.removeEventListener('drop', onDocumentDrop);
+		document.removeEventListener('drop', endDrag);
 		document.removeEventListener('keydown', onDocumentKeydown);
 	}
 	if (drag.value) updateDrag(null);
 }
-function onDocumentDrop() { endDrag(); }
 function onDocumentKeydown(event) { if (event.key === 'Escape') endDrag(); }
 function beginDrag(value, event) {
 	endDrag();
 	// Keep depth columns under the pointer while the phantom changes the tree's intrinsic width.
 	if (value.kind === 'internal' && event?.dataTransfer && root.value) {
 		dragWidth.value = `${root.value.offsetWidth}px`;
+		preparedId.value = value.sourceId;
 	}
 	updateDrag(value);
 	if (event?.dataTransfer) {
@@ -556,7 +487,7 @@ function beginDrag(value, event) {
 	}
 	if (typeof document !== 'undefined') {
 		document.addEventListener('dragend', endDrag);
-		document.addEventListener('drop', onDocumentDrop);
+		document.addEventListener('drop', endDrag);
 		document.addEventListener('keydown', onDocumentKeydown);
 	}
 	return true;
@@ -608,7 +539,6 @@ function previewDrop(targetId, position = 'inside', event) {
 	if (drag.value?.kind === 'internal') {
 		actualTree.value = new Tree(props.items, props);
 		nativePreview.value = false;
-		dragNewPosition.value = null;
 		dragCurrentPosition.value = actualTree.value.items.find(row => row.id === drag.value.sourceId).index;
 		if (context) {
 			actualTree.value.move(dragCurrentPosition.value, context.toIndex, context.depth, dragCount.value);
@@ -634,8 +564,8 @@ function pointerPosition(event) {
 	const ratio = (event.clientY - box.top) / box.height;
 	return ratio < 0.25 ? 'before' : ratio > 0.75 ? 'after' : 'inside';
 }
-// The original dragEnter moves the phantom to the pointer's flat index. Its
-// legal preorder position can lie beyond an entire sibling subtree.
+
+// The placeholder follows the pointer. The drop may land after a sibling's entire subtree.
 function dragEnter(index, requestedDepth, event) {
 	const tree = actualTree.value;
 	const position = Math.min(tree.items.length - dragCount.value, index);
@@ -645,8 +575,6 @@ function dragEnter(index, requestedDepth, event) {
 	if (nativePreview.value && position === from && depth === tree.items[from].depth) return;
 	tree.move(from, position, depth, dragCount.value);
 	dragCurrentPosition.value = position;
-	dragNewPosition.value = tree.getRealPosition(position);
-	dragNewDepth.value = depth;
 	nativePreview.value = true;
 	const row = tree.items[position];
 	const target = row.prevent ?? row.next ?? row.parent;
@@ -699,7 +627,7 @@ function onDragLeave(event) {
 watch(() => props.collapsible, value => {
 	if (!value) collapsed.value = new Set();
 }, { flush: 'sync' });
-watch(() => props.keyboardMove, clearKeyboardMove, { deep: true });
+watch(() => [props.keyboardMove, props.dragHandle, props.busy, props.disabled], clearKeyboardMove, { deep: true });
 
 // A server refresh invalidates a drag based on the previous tree snapshot.
 watch(() => [props.items, props.idParam, props.pathParam, props.depthParam, props.disabled, props.busy], endDrag, { deep: true, flush: 'sync' });

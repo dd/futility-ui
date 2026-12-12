@@ -1,21 +1,22 @@
 # FMpTree
 
-Редактор дерева с материализованными путями (Materialized Path). Данные передаются плоским списком узлов. Сразу за родительским узлом идут его потомки, а глубина корневых узлов равна `1`. Можно перемещать целые ветки, настраивать содержимое строк и перетаскивать внешние объекты на узлы. Линии показывают структуру даже в компактном списке.
+Use `FMpTree` to edit a hierarchy stored as a flat list of nodes with materialized paths. Move a branch with all its descendants, customize rows or drop objects from an external list onto existing nodes.
 
-Приложение управляет `items`. При переносе компонент отправляет событие `move` с предложенным списком. Подставьте его сразу или сохраните операцию на сервере и загрузите дерево заново. Значения `path` сохраняются как есть.
+Your application owns `items`. The `move` event proposes a new order and depths. Apply the proposal immediately or save the move and reload the tree from the server. The component preserves the original `path` values.
 
 ```vue
 <script setup>
 import { ref } from 'vue';
 import { FMpTree } from 'futility-ui';
+import 'futility-ui/styles/components.css';
 
 const nodes = ref([
-	{ id: 1, path: '0001', depth: 1, label: 'Солнечная система' },
-	{ id: 2, path: '00010001', depth: 2, label: 'Земля' },
-	{ id: 3, path: '000100010001', depth: 3, label: 'Луна' },
-	{ id: 4, path: '00010002', depth: 2, label: 'Марс' },
-	{ id: 5, path: '000100020001', depth: 3, label: 'Фобос' },
-	{ id: 6, path: '000100020002', depth: 3, label: 'Деймос' },
+	{ id: 1, path: '0001', depth: 1, label: 'Solar System' },
+	{ id: 2, path: '00010001', depth: 2, label: 'Earth' },
+	{ id: 3, path: '000100010001', depth: 3, label: 'Moon' },
+	{ id: 4, path: '00010002', depth: 2, label: 'Mars' },
+	{ id: 5, path: '000100020001', depth: 3, label: 'Phobos' },
+	{ id: 6, path: '000100020002', depth: 3, label: 'Deimos' },
 ]);
 </script>
 

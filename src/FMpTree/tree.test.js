@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { InvalidTreeError, buildRows, planMove, resolveDrop } from './tree.js';
+import { InvalidTreeError, Tree, buildRows, planMove, resolveDrop } from './tree.js';
 
 const items = () => [
 	{ id: 'a', depth: 1, path: '0001' },
@@ -51,6 +51,33 @@ test('moves before and after a whole subtree in either direction', () => {
 	assert.deepEqual(planMove(rows, 'e', resolveDrop(rows, 'b', 'after')).items.map(item => [item.id, item.depth]), [['a', 1], ['b', 2], ['c', 3], ['e', 2], ['d', 2]]);
 	assert.deepEqual(planMove(rows, 'b', resolveDrop(rows, 'd', 'after')).items.map(item => item.id), ['a', 'd', 'b', 'c', 'e']);
 	assert.deepEqual(planMove(rows, 'e', resolveDrop(rows, 'a', 'before')).items.map(item => item.id), ['e', 'a', 'b', 'c', 'd']);
+});
+
+// A live preview may temporarily split a sibling's subtree before changing depth again.
+test('keeps sibling and parent links consistent across consecutive preview moves', () => {
+	const tree = new Tree(items());
+	const [a, b, c, d, e] = tree.items;
+	tree.move(4, 2, 2, 1);
+	assert.deepEqual(tree.items.map(row => row.id), ['a', 'b', 'e', 'c', 'd']);
+	assert.equal(c.parent, b);
+	assert.equal(e.prevent, b);
+	assert.equal(e.next, d);
+	assert.deepEqual(a.children.map(row => row.id), ['b', 'e', 'd']);
+	tree.move(2, 2, 3, 1);
+	assert.equal(e.parent, b);
+	assert.equal(e.prevent, null);
+	assert.equal(c.prevent, e);
+	assert.equal(d.prevent, b);
+	tree.move(1, 2, 1, 3);
+	assert.deepEqual(tree.items.map(row => [row.id, row.index, row.depth]), [
+		['a', 0, 1], ['d', 1, 2], ['b', 2, 1], ['e', 3, 2], ['c', 4, 2],
+	]);
+	assert.equal(b.prevent, a);
+	assert.equal(a.next, b);
+	assert.equal(d.prevent, null);
+	assert.equal(c.parents.length, 1);
+	assert.equal(c.parent, b);
+	assert.equal(b.end, 5);
 });
 
 // Root drops promote a branch and update every descendant's depth.

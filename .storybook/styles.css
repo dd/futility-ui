@@ -157,13 +157,38 @@ h1 {
 	@apply fui:gap-4;
 }
 
-.sbfui-label {
+.sbfui-label,
+.sbfui-fgenericform-label,
+.sbfui-preview-caption,
+.sbfui-fgf-utils-label-second {
 	@apply fui:font-sans;
 	@apply fui:text-xs;
 	font-weight: 600;
-	text-transform: uppercase;
 	letter-spacing: 0.06em;
 	@apply fui:text-text;
+}
+
+.sbfui-label,
+.sbfui-fgenericform-label {
+	text-transform: uppercase;
+}
+
+.sbfui-preview-columns,
+.sbfui-fgenericform-utils {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	@apply fui:gap-10;
+}
+
+.sbfui-preview-columns .sbfui-label,
+.sbfui-fgenericform-label {
+	@apply fui:pb-4;
+}
+
+.sbfui-preview-caption,
+.sbfui-fgf-utils-label-second {
+	@apply fui:pb-1;
 }
 
 /* Stories *************************************/
@@ -388,17 +413,40 @@ h1 {
 }
 
 
-/* FGenericForm */
-.sbfui-fgenericform-label {
-	@apply fui:font-sans;
-	@apply fui:text-xs;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
-	@apply fui:text-text;
-	@apply fui:pb-4;
+/* FMpTree */
+.sbfui-mptree-diagnostics {
+	width: min(55rem, 100vw - 2rem);
+	max-width: 100%;
 }
 
+.sbfui-mptree-structure {
+	flex: 1 1 28rem;
+	min-width: 0;
+	overflow-x: auto;
+	@apply fui:px-1;
+
+	@media (max-width: 47rem) {
+		max-height: 60vh;
+	}
+
+	.fui-mptree {
+		max-width: none;
+	}
+}
+
+.sbfui-mptree-result {
+	position: sticky;
+	top: 1rem;
+	width: 15rem;
+	max-width: 100%;
+	@apply fui:text-sm;
+
+	.sbfui-pre {
+		@apply fui:mb-3;
+	}
+}
+
+/* FGenericForm */
 .sbfui-fgenericform-layouts {
 	display: flex;
 	flex-direction: row;
@@ -419,26 +467,8 @@ h1 {
 	gap: 64px;
 }
 
-.sbfui-fgenericform-utils {
-	display: flex;
-	flex-direction: row;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	@apply fui:gap-10;
-
-	.sbfui-fgf-utils-label-second {
-		@apply fui:font-sans;
-		@apply fui:text-xs;
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		@apply fui:text-text;
-		@apply fui:pt-4;
-		@apply fui:pb-1;
-
-		&.is-first {
-			padding-top: 0;
-		}
-	}
+.sbfui-fgf-utils-label-second:not(.is-first) {
+	@apply fui:pt-4;
 }
 
 /* Custom widget preview */

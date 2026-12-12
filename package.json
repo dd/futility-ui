@@ -296,8 +296,14 @@
     "./styles/base.tailwind.css": "./dist/styles/base.tailwind.css",
     "./assets/sprite.svg": "./dist/assets/sprite.svg",
     "./FMpTree": {
-      "require": "./dist/FMpTree/index.cjs",
-      "import": "./dist/FMpTree/index.es.js"
+      "require": {
+        "types": "./types/FMpTree.d.cts",
+        "default": "./dist/FMpTree/index.cjs"
+      },
+      "import": {
+        "types": "./types/FMpTree.d.ts",
+        "default": "./dist/FMpTree/index.es.js"
+      }
     }
   },
   "sideEffects": false,

@@ -64,139 +64,44 @@ export class Tree {
 	}
 
 	/**
-	 * Method to move branch.
-	 *
-	 * @param {integer} fromIndex - index of first moved item (from 0)
-	 * @param {integer} toIndex   - target index (from 0 in current list)
-	 * @param {integer} toDepth   - target depth (from 1)
-	 * @param {integer} count     - count of moved items
+	 * Move the preview branch to an index in the list with that branch removed.
+	 * Its placeholder can split another subtree, so preserve all other parent links.
 	 */
 	move(fromIndex, toIndex, toDepth, count) {
-		const movedRow = this.items[fromIndex];
-		const fromDepth = movedRow.depth;
+		const row = this.items[fromIndex];
+		if (fromIndex === toIndex && row.depth === toDepth) return;
 
-		if (fromIndex === toIndex && fromDepth === toDepth) {
-			// pass if dragged on dragged elements
-			return;
+		const items = [...this.items];
+		const branch = items.splice(fromIndex, count);
+		if (row.parent) {
+			const siblings = row.parent.children;
+			siblings.splice(siblings.indexOf(row), 1);
+		}
+		if (row.prevent) row.prevent.next = row.next;
+		if (row.next) row.next.prevent = row.prevent;
+
+		// The preceding row's path gives both the new ancestors and the previous sibling.
+		const previous = items[toIndex - 1];
+		const path = previous ? [...previous.parents, previous] : [];
+		row.parents = path.slice(0, toDepth - 1);
+		row.prevent = path[toDepth - 1] ?? null;
+		row.next = row.prevent ? row.prevent.next : items[toIndex]?.depth === toDepth ? items[toIndex] : null;
+		if (row.prevent) row.prevent.next = row;
+		if (row.next) row.next.prevent = row;
+		if (row.parent) {
+			const siblings = row.parent.children;
+			siblings.splice(siblings.indexOf(row.prevent) + 1, 0, row);
 		}
 
-		const newTree = [ ...this.items ];
-
-
-		// MOVE //
-		// move by index
-		if (fromIndex !== toIndex) {
-			const branch = newTree.splice(fromIndex, count);
-			newTree.splice(toIndex, 0, ...branch);
+		row.depth = toDepth;
+		for (const child of branch.slice(1)) {
+			const parent = child.parent;
+			child.parents = [...parent.parents, parent];
+			child.depth = parent.depth + 1;
 		}
-
-		// move depth
-		for (let index = 0; index < count; index += 1) {
-			newTree[toIndex + index].depth = newTree[toIndex + index].depth - fromDepth + toDepth;
-		}
-		// END OF MOVE //
-
-
-		// REMOVE FROM OLD PLACE //
-		// remove from parent
-		if (movedRow.parent) {
-			const index = movedRow.parent.childs.indexOf(movedRow);
-			movedRow.parent.childs = [
-				...movedRow.parent.childs.slice(0, index),
-				...movedRow.parent.childs.slice(index + 1),
-			];
-		}
-
-		// remove from neighbors
-		if (movedRow.next && movedRow.prevent) {
-			movedRow.next.prevent = movedRow.prevent;
-			movedRow.prevent.next = movedRow.next;
-		} else if (movedRow.next) {
-			movedRow.next.prevent = null;
-		} else if (movedRow.prevent) {
-			movedRow.prevent.next = null;
-		}
-		// END OF REMOVE FROM OLD PLACE //
-
-
-		// INSERT TO NEW PLACE //
-		// insert to parent
-		if (toDepth !== 1) {
-			if (toDepth > newTree[toIndex - 1].depth) {
-				movedRow.parents = [ ...newTree[toIndex - 1].parents, newTree[toIndex - 1] ];
-			} else {
-				movedRow.parents = newTree[toIndex - 1].parents.slice(0, toDepth - 1);
-			}
-
-		} else {
-			movedRow.parents = [];
-		}
-
-		// update parents in childs
-		for (let index = 1; index < count; index += 1) {
-			newTree[toIndex + index].parents = [
-				...newTree[toIndex + index].parent.parents,
-				newTree[toIndex + index].parent,
-			];
-		}
-
-		// insert to neighbors
-		movedRow.prevent = null;
-		movedRow.next = null;
-
-		// search through prevent
-		if (toIndex > 0) {
-			for (let index = toIndex - 1; index >= 0; index -= 1) {
-				const preventRow = newTree[index];
-
-				if (movedRow.parent === preventRow.parent && movedRow.depth === preventRow.depth) {
-					movedRow.prevent = preventRow;
-					if (preventRow.next) {
-						// to disable iteration for search next
-						movedRow.next = preventRow.next;
-						preventRow.next.prevent = movedRow;
-					}
-					preventRow.next = movedRow;
-					break;
-				} else if (preventRow.depth < movedRow.depth) {
-					break;
-				}
-			}
-		}
-
-		// search through next
-		if (toIndex < newTree.length - count && !movedRow.next) {
-			for (let index = toIndex + count; index < newTree.length; index += 1) {
-				if (movedRow.parent === newTree[index].parent && movedRow.depth === newTree[index].depth) {
-					movedRow.next = newTree[index];
-					newTree[index].prevent = movedRow;
-					break;
-				}
-			}
-		}
-		// END OF INSERT TO NEW PLACE //
-
-		if (movedRow.parent) {
-			const siblings = movedRow.parent.childs;
-			siblings.splice(movedRow.prevent ? siblings.indexOf(movedRow.prevent) + 1 : 0, 0, movedRow);
-		}
-		newTree.forEach((row, index) => { row.index = index; });
-		this.items = newTree;
-	}
-
-	/**
-	 * Return real position for row.
-	 *
-	 * When moving, the row can be transferred to a position in which in reality it cannot exist.
-	 * This method will return the position (index) in which it should be after the end of the move.
-	 *
-	 * @param {number} row index
-	 */
-	getRealPosition(index) {
-		const row = this.items[index];
-		const previous = row.prevent;
-		if (!previous) return index;
-		return previous.index + previous.allChildCount + 1;
+		items.splice(toIndex, 0, ...branch);
+		items.forEach((item, index) => { item.index = index; });
+		this.items = items;
 	}
 }
 
@@ -224,11 +129,12 @@ export function planMove(rows, sourceId, destination, depthParam = 'depth') {
 	const source = rows.find(row => row.id === sourceId);
 	if (!source || !destination) return null;
 	const { index, depth, target } = destination;
-	if (target && target.index >= source.index && target.index < source.end) return null;
-	const count = source.end - source.index;
-	const toIndex = index >= source.end ? index - count : index;
+	const end = source.end;
+	if (target && target.index >= source.index && target.index < end) return null;
+	const count = end - source.index;
+	const toIndex = index >= end ? index - count : index;
 	if (toIndex === source.index && depth === source.depth) return null;
-	const branch = rows.slice(source.index, source.end);
+	const branch = rows.slice(source.index, end);
 	const items = rows.map(row => row.item);
 	items.splice(source.index, count);
 	items.splice(toIndex, 0, ...branch.map(row => ({ ...row.item, [depthParam]: row.depth + depth - source.depth })));

@@ -9,22 +9,26 @@ import Readme from './README.md?raw';
 
 <Markdown>{Readme.replace(/^# .+\n?/, '').split('```')[0].trim()}</Markdown>
 
+<Description of={Stories.Default} />
+
 <Canvas of={Stories.Default} />
 
 
-## Данные дерева
+## Tree data
 
-Передайте в `items` плоский список узлов. Сначала идёт родитель, сразу за ним все его потомки. Если данные приходят по страницам, соберите полное дерево перед отображением. По умолчанию `items` равен пустому массиву.
+Pass the complete list to `items` in preorder. Each parent comes immediately before its descendants. If the API paginates results, load all pages first. The default is an empty array.
 
-| Поле узла по умолчанию | Обязательно | Проп для другого имени | Назначение |
+| Default field | Required | Field name prop | Meaning |
 | --- | --- | --- | --- |
-| `id` | Да | `idParam` | Уникальная строка или конечное число. |
-| `depth` | Да | `depthParam` | Целая глубина узла. У корней она равна `1`, у ребёнка на единицу больше, чем у родителя. |
-| `path` | Нет | `pathParam` | Материализованный путь из ответа API. Доступен как `row.path`. |
-| `label` | Нет | `labelParam` | Подпись по умолчанию и доступное имя. При `null` или `undefined` используется ID. |
-| `numchild` | Нет | | Серверный счётчик дочерних узлов. Дерево вычисляет связи по порядку и глубине. |
+| `id` | Yes | `idParam` | Unique string or finite number. |
+| `depth` | Yes | `depthParam` | Integer starting at `1` for roots. Each child is one level deeper than its parent. |
+| `path` | No | `pathParam` | Materialized path from the API, available as `row.path`. |
+| `label` | No | `labelParam` | Default label and accessible name. A missing or null label falls back to the ID. |
+| `numchild` | No | | Child count from the server. The tree derives relationships from order and depth. |
 
-Поля `path`, `numchild` и другие дополнительные данные сохраняются в исходном объекте `item` и доступны в слоте `row`. Если бэкенд использует пути и счётчики, после сохранения переноса загрузите значения, пересчитанные сервером. Импортируйте `FMpTree` из `futility-ui` или `futility-ui/FMpTree` и подключите стили компонентов библиотеки.
+All fields, including `path` and `numchild`, remain available on `item` in the row slot. Reload server-calculated values after saving a move.
+
+Import `{ FMpTree }` from `futility-ui` or use the default export of `futility-ui/FMpTree`. Include the library's component styles once in your application.
 
 <Description of={Stories.TreeData} />
 
@@ -32,59 +36,69 @@ import Readme from './README.md?raw';
 
 ```vue
 <script setup>
+import { ref } from 'vue';
 import { FMpTree } from 'futility-ui';
+import 'futility-ui/styles/components.css';
 
-const nodes = [
-	{ id: 1, path: '0001', depth: 1, numchild: 2, label: 'Паслёновые' },
-	{ id: 2, path: '00010001', depth: 2, numchild: 2, label: 'Паслён' },
-	{ id: 3, path: '000100010001', depth: 3, numchild: 0, label: 'Картофель' },
-	{ id: 4, path: '000100010002', depth: 3, numchild: 0, label: 'Томат' },
-	{ id: 5, path: '00010002', depth: 2, numchild: 1, label: 'Перец' },
-	{ id: 6, path: '000100020001', depth: 3, numchild: 0, label: 'Перец однолетний' },
-];
+const nodes = ref([
+	{ id: 1, path: '0001', depth: 1, numchild: 2, label: 'Nightshade family' },
+	{ id: 2, path: '00010001', depth: 2, numchild: 2, label: 'Solanum' },
+	{ id: 3, path: '000100010001', depth: 3, numchild: 0, label: 'Potato' },
+	{ id: 4, path: '000100010002', depth: 3, numchild: 0, label: 'Tomato' },
+	{ id: 5, path: '00010002', depth: 2, numchild: 1, label: 'Capsicum' },
+	{ id: 6, path: '000100020001', depth: 3, numchild: 0, label: 'Bell pepper' },
+]);
 </script>
 
 <template>
-	<FMpTree :items="nodes" />
+	<FMpTree :items="nodes" @move="nodes = $event.items" />
 </template>
 ```
 
 
-### Ошибка в данных
+### Invalid data
 
-Если `items` содержит невалидный узел, повторяющийся ID или скачок глубины, дерево показывает сообщение **Invalid tree data** с причиной и номером проблемной строки. Перенос веток и сброс внешних объектов в этом состоянии недоступны. Когда приложение передаст корректные данные, дерево отобразится снова. Слот `#invalid="{ message }"` позволяет изменить текст сообщения или добавить действие.
+An invalid node, duplicate ID or depth jump displays **Invalid tree data** with the reason and row number. Transfers are blocked until the application supplies valid data. Use `#invalid="{ message }"` to customize the message or add a recovery action.
 
 <Canvas of={Stories.InvalidData} />
 
 
-## Копирование дерева
+## Copying the tree
 
-С отдельной ручкой переноса (`drag-handle`) подписи можно выделять обычным движением мыши. Выделите несколько строк и нажмите <kbd>Ctrl</kbd> + <kbd>C</kbd> или <kbd>⌘</kbd> + <kbd>C</kbd> на Mac. В буфер обмена попадёт выделенный текст с символами `├`, `└` и `│`, которые сохраняют вложенность. Свёрнутые потомки пропускаются.
+Enable a separate handle with `drag-handle` to select text with the mouse. Select multiple labels and press <kbd>Ctrl</kbd> + <kbd>C</kbd> or <kbd>⌘</kbd> + <kbd>C</kbd> on Mac. The clipboard contains plain text with branch connectors. Hidden descendants are omitted.
 
 <Canvas of={Stories.Copyable} />
 
 ```text
-Паслёновые
-├Паслён
-│├Картофель
-│└Томат
-└Перец
- └Перец однолетний
+Solar System
+├Earth
+│└Moon
+├Mars
+│├Phobos
+│└Deimos
+├Jupiter
+│├Io
+│└Europa
+└Saturn
+ ├Titan
+ └Enceladus
 ```
 
 
-## Перемещение веток
+## Moving branches
 
-По умолчанию перенос начинается с содержимого строки. Вместе с ней перемещаются все потомки, включая скрытых. Линии слева служат зонами выбора глубины при уже начатом переносе. Движение по вертикали выбирает строку, движение по горизонтали над пунктирной строкой выбирает глубину. Первый столбец соответствует корню. Если на выбранной глубине ветка окажется после потомков соседнего узла, длинная стрелка показывает фактическое место вставки.
+Drag an item to move the whole branch, including its hidden descendants. Move vertically to choose a row. Move horizontally over the dotted placeholder to choose the depth. The first column is the root level. You can drag over the connectors to change depth but cannot start a drag there.
 
-Сброс на себя, на потомка или на прежнее место отклоняется. Предпросмотр и отмена сохраняют `items` без изменений. [Событие `move`](#данные-событий) передаёт предложенный порядок и глубины.
+When the placeholder crosses a sibling's subtree, a long arrow points to the actual insertion point after its last visible descendant. A preview temporarily opens any collapsed ancestors of the destination. Canceling restores the previous view.
 
-Ветку можно переместить и с клавиатуры. По умолчанию для этого используются <kbd>Alt</kbd> и стрелки. Сочетания и их настройка описаны в разделе [«Перемещение с клавиатуры»](#перемещение-с-клавиатуры).
+The tree rejects drops onto the source, its descendants or its original position. Previewing and canceling leave `items` untouched. The [move event](#event-payloads) proposes the new order and depths.
+
+Use <kbd>Alt</kbd> with the arrow keys to move the focused branch. See [keyboard moves](#keyboard-moves) for shortcuts and configuration.
 
 
-### Своя ручка переноса
+### Drag handles
 
-Добавьте `drag-handle`, чтобы перетаскивать ветку за отдельную ручку. Это удобно, когда в строке есть поля ввода. Для своей разметки используйте слот `drag-handle`. Он получает `row` и `bindings`. Привяжите `bindings` к кнопке, чтобы получить доступное имя, состояния и обработчики дерева.
+Use `drag-handle` for rows with inputs or selectable text. To replace the separate handle, use the `drag-handle` slot. It receives `row` and `bindings`. Apply `v-bind="bindings"` to a button to give it an accessible name, disabled state and event handlers.
 
 ```vue
 <FMpTree :items="nodes" drag-handle @move="saveMove">
@@ -96,21 +110,21 @@ const nodes = [
 
 <Canvas of={Stories.CustomDragHandle} />
 
-Если кнопка должна находиться внутри содержимого строки, используйте `drag-handle="custom"`. Компонент строки и слот `row` получают `dragBindings`.
+To put the handle inside the row, set `drag-handle="custom"`. Both the row component and the `row` slot receive `dragBindings`.
 
 ```vue
 <FMpTree :items="nodes" drag-handle="custom" @move="saveMove">
 	<template #row="{ item, dragBindings }">
 		<span>{{ item.label }}</span>
-		<button type="button" v-bind="dragBindings">Переместить</button>
+		<button type="button" v-bind="dragBindings">Move</button>
 	</template>
 </FMpTree>
 ```
 
 
-### Сохранение на сервере
+### Saving to a server
 
-Компонент ждёт, пока приложение обновит `items`. На время запроса передайте `busy`. В нижней строке дерева появится индикатор сохранения, а перенос веток и сброс из внешнего списка будут заблокированы. Ветки можно открывать и закрывать. В примере `api` обозначает клиент API вашего приложения.
+The tree waits for the application to update `items`. Set `busy` while saving to display a progress indicator below the rows and pause branch moves and external drops. Users can still navigate and collapse branches. Here, `api` is your application's API client.
 
 <Canvas of={Stories.Saving} />
 
@@ -132,34 +146,34 @@ async function saveMove({ source, target, position }) {
 <FMpTree :items="nodes" :busy="saving" @move="saveMove" />
 ```
 
-Сопоставьте `before`, `inside` и `after` с операциями бэкенда. Если сохранение завершится ошибкой, оставьте прежний `items` и покажите ошибку в приложении. После успешного сохранения загрузите пересчитанные сервером пути и счётчики.
+Map `before`, `inside` and `after` to your backend operations. If saving fails, keep the previous list and display the error in your application. On success, reload the server's paths and counts.
 
 
-## Сворачивание веток
+## Collapsing branches
 
-По умолчанию все ветки раскрыты. Установите `collapsible`, чтобы включить сворачивание. Параметр `showToggle` по умолчанию равен `true` и показывает кнопки сворачивания, когда эта возможность включена.
+All branches are open by default. Enable `collapsible` to allow collapsing. The built-in caret appears on branches with children when `showToggle` is `true`, its default value.
 
 <Canvas of={Stories.Collapsible} />
 
-Установите `:collapsible="false"`, чтобы все ветки оставались видимыми. Стандартные стрелки и место под ними исчезнут, `toggle` перестанет действовать, а состояние свёрнутых веток сбросится. При повторном включении все ветки будут раскрыты. Стрелки влево и вправо продолжат переводить фокус на родителя и ребёнка.
+Setting `:collapsible="false"` expands every branch and clears the saved state. The built-in buttons disappear and `toggle` has no effect. The left and right arrow keys still navigate between parents and children.
 
 
-### Сворачивание через API
+### Controlling visible levels
 
-Включите `collapsible` и получите ссылку на компонент через `ref`. Вызов `tree.collapseAll()` оставляет видимыми корневые узлы, `tree.collapseAll(2)` показывает корни и их непосредственных детей, а `tree.expandAll()` раскрывает всё дерево. Уровни считаются от `1`.
+Enable `collapsible` and obtain a template ref to the tree. Call `tree.collapseAll()` to show only roots, `tree.collapseAll(2)` to show roots and their immediate children, or `tree.expandAll()` to open every branch. Levels start at `1`.
 
 <Canvas of={Stories.CollapseLevels} />
 
 
-### Свои кнопки сворачивания
+### Custom toggles
 
-Включите `collapsible` и задайте `:show-toggle="false"`, чтобы убрать стандартные стрелки и место под ними. Состояние веток, клавиатурное управление и метод `toggle(id)` сохраняются.
+With `collapsible` enabled, set `:show-toggle="false"` to hide the built-in carets and reclaim their space. Expansion state, keyboard controls and `toggle(id)` remain available.
 
 <Description of={Stories.CustomToggle} />
 
 <Canvas of={Stories.CustomToggle} />
 
-В примере используется `rowComponent`. Тот же контекст доступен в слоте `row`.
+This example uses `rowComponent`. The `row` slot receives the same context.
 
 ```vue
 <FMpTree :items="nodes" collapsible :show-toggle="false">
@@ -167,51 +181,52 @@ async function saveMove({ source, target, position }) {
 		<span>{{ item.label }}</span>
 		<button v-if="row.children.length" type="button"
 			:disabled="!canToggle" :aria-expanded="expanded" @click="toggle">
-			{{ expanded ? 'Свернуть ветку' : 'Раскрыть ветку' }}
+			{{ expanded ? 'Collapse branch' : 'Expand branch' }}
 		</button>
 	</template>
 </FMpTree>
 ```
 
 
-## Настройка строк
+## Custom rows
 
-Передайте `rowComponent`, чтобы переиспользовать компонент строки, или задайте содержимое через слот `row`. Если заданы оба варианта, приоритет у слота. Дерево отвечает за линии структуры, отступы, клавиатурную навигацию, ручки переноса и зоны сброса.
+Pass a reusable component to `rowComponent` or provide a `row` slot. The slot takes precedence. The tree handles indentation, connectors, keyboard navigation, drag handles and drop targets.
 
-В превью под курсором отображается содержимое переносимых строк. Слот `tmp-row` получает `row` и `item` и позволяет задать отдельное представление для этого превью.
+The drag image uses the same content as the rows. Override it with the `tmp-row` slot, which receives `row` and `item` for each visible node in the branch.
 
-| Поле контекста | Назначение |
+| Context field | Meaning |
 | --- | --- |
-| `row` | Вычисленные [метаданные строки](#метаданные-строки). |
-| `item` | Исходный объект из `items`. |
-| `expanded` | Раскрыта ли ветка. Всегда `true`, если сворачивание отключено. |
-| `canToggle` | Можно ли свернуть строку. Требуются дочерние узлы, включённое сворачивание и доступное для взаимодействия дерево. |
-| `toggle()` | Раскрывает или сворачивает ветку, если `canToggle` равно `true`. |
-| `dragBindings` | Атрибуты и обработчики для кнопки переноса внутри кастомной строки. |
-| `dragging` | Входит ли строка в перетаскиваемую ветку. |
-| `dropPosition` | Допустимая позиция сброса на этой строке при предпросмотре или `null`. |
+| `row` | Derived [row metadata](#row-metadata). |
+| `item` | Original object from `items`. |
+| `expanded` | Whether the branch is open. Always `true` when collapsing is disabled. |
+| `canToggle` | Whether the row has children, collapsing is enabled and the tree is interactive. |
+| `toggle()` | Opens or closes the branch when `canToggle` is true. |
+| `dragBindings` | Attributes and handlers for a drag handle inside the row. |
+| `dragging` | Whether the row belongs to the branch being dragged. |
+| `dropPosition` | Allowed drop position on this row during a preview, or `null`. |
 
-### Компонент строки
+
+### Row component
 
 <Description of={Stories.CustomComponent} />
 
 <Canvas of={Stories.CustomComponent} />
 
 
-### Слот и действия строки
+### Row slot and actions
 
 <Description of={Stories.CustomSlot} />
 
 <Canvas of={Stories.CustomSlot} />
 
-Создание, переименование и удаление узлов выполняет приложение. Действия в строках могут открывать формы, сохранять изменения и обновлять `items`. Кастомным контролам передавайте состояние `disabled` отдельно.
+Your application handles creating, renaming and deleting nodes. Row actions can open forms, save edits and update `items`. Disable custom controls separately when the tree is disabled.
 
 
-## Перетаскивание из внешнего списка
+## Dragging from an external list
 
-В обработчике нативного события `dragstart` вызовите `beginExternalDrag(payload, event)`. Дерево принимает произвольные данные от зарегистрированного источника, а приложение определяет действие при сбросе. У каждого дерева своя сессия перетаскивания.
+Call `beginExternalDrag(payload, event)` in the source's native `dragstart` handler. Each tree manages its own session. Your application decides how to use the payload after a drop.
 
-Дерево определяет `position` по месту сброса. Верхняя четверть строки даёт `before`, середина даёт `inside`, нижняя четверть даёт `after`.
+For external objects, the top quarter of a row means `before`, the middle half means `inside` and the bottom quarter means `after`.
 
 <Description of={Stories.ExternalBooks} />
 
@@ -229,14 +244,14 @@ async function saveMove({ source, target, position }) {
 </template>
 ```
 
-Объявите `tree` через `ref()` в `setup`. Обработчик `assignBook` получает [данные события `external-drop`](#данные-событий) и может привязать книгу `payload.book.id` к полке `target.id`. Дерево отображает полки, а приложение хранит привязку книг отдельно.
+Declare `tree` with `ref()` in setup. The `assignBook` handler receives the [external-drop payload](#event-payloads) and can associate `payload.book.id` with the shelf at `target.id`. The tree displays shelves. The application stores book assignments separately.
 
 
-### Ограничения на перенос
+### Restricting moves and drops
 
-`canDrag(row)` и `canDrop(context)` проверяют операцию синхронно. Верните `true`, чтобы разрешить её. Эти функции должны работать без побочных эффектов. `canDrag` ограничивает источники, а `canDrop` проверяет цели при переносе веток и внешних объектов. `canDrop` вызывается при предпросмотре и повторно при сбросе, в том числе при программном вызове.
+`canDrag(row)` checks the source branch. `canDrop(context)` checks the destination during preview and again on drop, including programmatic calls and external drops. Both callbacks default to allowing the operation. Return `true` synchronously to allow it and keep the checks free of side effects.
 
-В этом примере перенос веток разрешён, а книги можно сбрасывать только внутрь существующих полок. Если полок пока нет, сначала создайте полку в приложении.
+This example allows branch moves and accepts books only inside existing shelves. If there are no shelves, create one in the application first.
 
 ```js
 const canDrop = context => context.kind === 'internal' || (
@@ -246,48 +261,49 @@ const canDrop = context => context.kind === 'internal' || (
 );
 ```
 
-Контекст позволяет ограничивать тип данных, категории, позиции и глубину. Асинхронную проверку и сохранение выполняйте в обработчиках событий. Чтобы отклонить запрос, оставьте данные приложения без изменений.
+Use the context to restrict payloads, destination types, positions or depths. Perform asynchronous validation and persistence in the event handlers. To reject a move request, leave the application data unchanged.
 
-Встроенное перетаскивание рассчитано на настольные браузеры. Для сенсорных жестов используйте [публичные методы](#публичные-методы), чтобы начать перенос, показать предпросмотр, подтвердить или отменить операцию.
+Native dragging targets desktop browsers. To support touch gestures, use the [public methods](#public-methods) to start, preview, commit or cancel a transfer.
 
 
-## Внешний вид
+## Appearance
 
-По умолчанию дерево занимает ширину по содержимому с учётом отступов вложенности и помещается в родительский контейнер. Чтобы растянуть его на всю доступную ширину, задайте `style="width: 100%"`.
+By default, the tree is as wide as its content and indentation, up to the width of its container. Set `style="width: 100%"` to fill the available space.
 
 <Description of={Stories.Surface} />
 
 <Canvas of={Stories.Surface} />
 
-### Компактные строки
 
-Стандартная строка занимает 30 px. Если строкам нужна минимальная высота, задайте `min-height` для `.fui-mpt-row-wrapper`.
+### Compact rows
+
+A default row is 30 px tall. Custom content determines its own height. Set `min-height` on `.fui-mpt-row-wrapper` if you need a lower bound.
 
 <Description of={Stories.Compact} />
 
 <Canvas of={Stories.Compact} />
 
 
-### Линии дерева и отступ соединения
+### Connectors and spacing
 
-Линии соединяют соседние узлы и заканчиваются у последнего ребёнка. Через потомков линия продолжается, только если у предка есть следующий сосед. Линии подстраиваются под высоту кастомных строк и обновляются при переносе или сворачивании веток.
+A vertical connector ends at the last child. It continues past descendants only when their ancestor has another sibling below it. Connectors adapt to custom row heights and update when branches move or collapse.
 
 <Description of={Stories.LineOffset} />
 
 <Canvas of={Stories.LineOffset} />
 
-| Переменная CSS | По умолчанию | Назначение |
+| CSS custom property | Default | Purpose |
 | --- | --- | --- |
-| `--fui-spacing-tree-indent` | `30px` | Ширина одного уровня вложенности. |
-| `--fui-leading-tree-label` | `22px` | Высота строки стандартной подписи. |
-| `--fui-spacing-tree-padding-block` | `4px` | Верхний и нижний отступы содержимого. |
-| `--fui-spacing-tree-padding-inline` | `6px` | Боковые отступы содержимого. |
-| `--fui-spacing-tree-arrow-width` | `4px` | Толщина линии предпросмотра переноса. |
-| `--fui-tree-line-offset` | Половина отступа вложенности | Расстояние от верха строки до соединения, независимо от высоты строки. Используйте длину CSS, например `16px`. |
-| `--fui-color-tree-line` | Серый цвет текущей темы | Цвет линий дерева. |
-| `--fui-color-tree-accent` | Primary 600 | Цвет указателя и подсветки цели переноса. |
+| `--fui-spacing-tree-indent` | `30px` | Width of one indentation level. |
+| `--fui-leading-tree-label` | `22px` | Line height of a default label. |
+| `--fui-spacing-tree-padding-block` | `4px` | Vertical padding around row content. |
+| `--fui-spacing-tree-padding-inline` | `6px` | Horizontal padding around row content. |
+| `--fui-spacing-tree-arrow-width` | `4px` | Stroke width of the insertion arrow. |
+| `--fui-tree-line-offset` | Half the indent | Distance from the top of the row to the junction. Use a CSS length such as `16px`. |
+| `--fui-color-tree-line` | Gray 200 in light mode, gray 600 in dark mode | Connector color. |
+| `--fui-color-tree-accent` | Primary 600 | Insertion arrow and drop target color. |
 
-Вертикальная линия последнего ребёнка заканчивается у точки соединения. Продолжения линий предков занимают всю высоту строки. Стандартные стрелки сворачивания выравниваются по точке соединения.
+The built-in caret aligns with the junction. For multiline rows, set the offset independently of indentation to align both with the first line of text.
 
 ```vue
 <FMpTree :items="nodes"
@@ -295,100 +311,101 @@ const canDrop = context => context.kind === 'internal' || (
 ```
 
 
-### Пустое и отключённое дерево
+### Empty and disabled trees
 
-При пустом списке отображается схема дерева над подписью `No items`. Через слот `empty` можно заменить это состояние, например кнопкой создания первого узла.
+An empty list displays a diagram above the label `No items`. Replace this content with the `empty` slot, for example to offer a button that creates the first node.
 
 <Canvas of={Stories.Empty} />
 
-`disabled` блокирует встроенную навигацию, сворачивание, перенос веток и внешний сброс. Состояние веток сохраняется. Контролы кастомных строк отключаются отдельно.
+Set `disabled` to block built-in navigation, collapsing, moves and external drops. The tree retains its expansion state. Disable custom controls separately.
 
 <Canvas of={Stories.Disabled} />
 
 
-### Светлая и тёмная темы
+### Light and dark themes
 
 <Description of={Stories.Scheme} />
 
 <Canvas of={Stories.Scheme} />
 
 
-## Управление клавиатурой
+## Keyboard controls
 
-Задайте доступное имя дерева через `ariaLabel`. Клавиша <kbd>Tab</kbd> переводит фокус на активную строку, ручки переноса и кастомные действия. Навигация по дереву работает, когда фокус находится на самой строке. Кастомные контролы обрабатывают свои клавиши самостоятельно.
+Give the tree an accessible name with `ariaLabel`. Press <kbd>Tab</kbd> to focus the active row, handles and custom actions. Tree navigation works when the row itself has focus. Custom controls handle their own keys.
 
-| Фокус | Клавиши | Действие |
+| Focus | Keys | Action |
 | --- | --- | --- |
-| Строка дерева | <kbd>↑</kbd> / <kbd>↓</kbd> | Перейти к предыдущей или следующей видимой строке. |
-| Строка дерева | <kbd>Home</kbd> / <kbd>End</kbd> | Перейти к первой или последней видимой строке. |
-| Строка дерева | <kbd>→</kbd> | Раскрыть ветку или перейти к первому ребёнку. |
-| Строка дерева | <kbd>←</kbd> | Свернуть ветку или перейти к родителю. |
-| Во время переноса | <kbd>Esc</kbd> | Отменить перенос и убрать предпросмотр. |
+| Row | <kbd>↑</kbd> / <kbd>↓</kbd> | Focus the previous or next visible row. |
+| Row | <kbd>Home</kbd> / <kbd>End</kbd> | Focus the first or last visible row. |
+| Row | <kbd>→</kbd> | Expand the branch or focus its first child. |
+| Row | <kbd>←</kbd> | Collapse the branch or focus its parent. |
+| During a move | <kbd>Esc</kbd> | Cancel the move and clear the preview. |
 
-### Перемещение с клавиатуры
 
-Переведите фокус на ручку переноса или на саму строку при `dragHandle: false`. По умолчанию удерживайте <kbd>Alt</kbd> (<kbd>Option</kbd> на Mac), чтобы увидеть пунктирные контуры ветки и её видимых потомков, как при переносе мышью. Подписи и стрелки сворачивания становятся светло-серыми. При нажатии стрелки действуют те же проверки `canDrag` и `canDrop`.
+### Keyboard moves
 
-| Сочетание | Действие |
+Focus the drag handle, or the row itself when `dragHandle` is `false`. Hold <kbd>Alt</kbd> (<kbd>Option</kbd> on Mac) to see the dotted outlines, muted labels and carets of the branch and its visible descendants. The same `canDrag` and `canDrop` checks apply to keyboard and pointer moves.
+
+| Shortcut | Action |
 | --- | --- |
-| <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Переместить ветку перед предыдущим или после следующего соседа. |
-| <kbd>Alt</kbd> + <kbd>←</kbd> | Переместить ветку после родителя на его уровень. |
-| <kbd>Alt</kbd> + <kbd>→</kbd> | Вложить ветку в предыдущий соседний узел. |
+| <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Move before the previous sibling or after the next sibling. |
+| <kbd>Alt</kbd> + <kbd>←</kbd> | Promote the branch to its parent's level, immediately after the parent. |
+| <kbd>Alt</kbd> + <kbd>→</kbd> | Move the branch inside the previous sibling as its last child. |
 
-> **Примечание для Storybook.** Сочетание <kbd>Alt</kbd> + <kbd>↑</kbd> или <kbd>↓</kbd> переключает компоненты, а <kbd>Alt</kbd> + <kbd>←</kbd> или <kbd>→</kbd> переключает сторисы. В примере ниже для переноса используется <kbd>Alt</kbd> + <kbd>Shift</kbd> + стрелки.
+> **Storybook shortcuts.** Storybook also uses <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> to switch components and <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> to switch stories. The example below uses <kbd>Alt</kbd> + <kbd>Shift</kbd> with the arrow keys.
 
 <Canvas of={Stories.KeyboardMove} />
 
-Передайте `:keyboard-move="false"`, чтобы отключить клавиатурный перенос. Для своего сочетания передайте массив модификаторов, например `:keyboard-move="['Alt', 'Shift']"`. Поддерживаются `Alt`, `Control`, `Meta` и `Shift`. Для переноса нужно удерживать все указанные модификаторы вместе со стрелкой. Обычная навигация и перенос мышью доступны при любой настройке.
+Set `:keyboard-move="false"` to disable keyboard moves, or pass a modifier array such as `:keyboard-move="['Alt', 'Shift']"`. Supported modifiers are `Alt`, `Control`, `Meta` and `Shift`. Hold exactly the configured modifiers and press an arrow key. Unmodified arrow keys still navigate the tree, and pointer dragging remains available.
 
 
-## Справочник API
+## API reference
 
 <Controls of={Stories.Default} />
 
 
-### Метаданные строки
+### Row metadata
 
-Из текущего списка вычисляются поля строки `id`, `item`, `index`, `depth`, `parent`, `parents`, `children` и `end`. Индексы начинаются с нуля. `end` указывает на границу сразу за поддеревом, поэтому `end - index - 1` даёт число потомков. У корневого узла `parent` равен `null`. Поле `parents` перечисляет предков от корня до ближайшего родителя, а `children` содержит только непосредственных детей.
+Each row exposes `id`, `item`, `path`, `index`, `depth`, `parent`, `parents`, `children` and `end`. Indices start at zero. In the source list, `end` is the first index after the subtree. The descendant count is `end - index - 1`. A root has a null `parent`. The `parents` array runs from the root to the immediate parent. The `children` array contains only direct children.
 
-Ссылки между родителями и детьми образуют циклы. Для запросов к серверу используйте ID узлов. Метаданные пересчитываются при обновлении `items`, а серверные поля на `item` сохраняют исходные значения.
+Use `row.prevent` for the previous sibling and `row.next` for the next one. Both are `null` at the corresponding boundary. Parent and child links are circular, so send IDs to your server. The tree recalculates relationships when `items` changes and preserves server fields on `item`.
 
 
-### Данные событий
+### Event payloads
 
-| Событие | Данные |
+| Event | Payload |
 | --- | --- |
 | `move` | `{ kind: 'internal', source, branch, target, position, parent, index, depth, toIndex, items, event }` |
 | `external-drop` | `{ kind: 'external', payload, target, position, parent, index, depth, event }` |
-| `drag-change` | Текущая сессия или `null` после завершения или отмены. |
+| `drag-change` | Current session, or `null` after completion or cancellation. |
 
-`source`, `target` и `parent` содержат данные строк. `branch` включает исходный узел и всех его потомков. `parent` указывает будущего родителя и может быть `null`. При программном сбросе без целевого узла `target` равен `null`. Возможные значения `position` — `before`, `inside` и `after`.
+`source`, `target` and `parent` are rows. The `branch` array includes the source and all descendants. The proposed `parent` is `null` at root level. A programmatic drop can also have a null `target`. The possible positions are `before`, `inside` and `after`.
 
-`index` указывает место вставки в исходном массиве. Для внутреннего переноса `toIndex` указывает место вставки после извлечения исходной ветки, а `depth` задаёт предлагаемую глубину её корня. `items` содержит предложенный список в новом порядке и с обновлёнными глубинами. При внешнем сбросе передаётся исходный `payload`, а `items` сохраняется без изменений.
+`index` is the insertion point in the original list. For internal moves, `toIndex` is the insertion point after removing the source branch. The `depth` field gives the proposed level of the branch root. The new `items` array contains the updated order and depths. External drops return the original `payload` and leave the node list unchanged.
 
-`event` содержит нативное событие перетаскивания, если оно было передано, или `undefined`. Сессия имеет вид `{ kind: 'internal', sourceId, destination }` или `{ kind: 'external', payload, destination }`. `destination` содержит контекст допустимой точки сброса или `null`.
+`event` is the native drag event if supplied, otherwise `undefined`. A session has the shape `{ kind: 'internal', sourceId, destination }` or `{ kind: 'external', payload, destination }`. Its `destination` is a valid drop context or `null`.
 
 
-### Публичные методы
+### Public methods
 
-Методы доступны через ссылку на компонент в шаблоне. Передайте `null` в `targetId` для добавления в конец корневого списка. Для этой цели поддерживается только позиция `inside`. Используются те же проверки, что и при встроенном переносе.
+Access these methods through a template ref. Pass `null` as `targetId` with position `inside` to append at root level. This is the only supported position for a null target. The same validation runs for programmatic and built-in transfers.
 
-| Метод или поле | Поведение |
+| Method or field | Behavior |
 | --- | --- |
-| `startDrag(id, event?)` | Начинает перенос ветки и возвращает `true`, если операция разрешена. |
-| `beginExternalDrag(payload, event?)` | Регистрирует внешние данные и возвращает `true` при успехе. Для встроенного перетаскивания передайте нативное событие `dragstart`. |
-| `previewDrop(targetId, position = 'inside', event?)` | Проверяет цель и показывает предварительное положение ветки или подсвечивает цель для внешнего объекта. Возвращает контекст сброса или `null`. |
-| `commitDrop(targetId, position = 'inside', event?)` | Повторно проверяет цель, завершает сессию и отправляет событие, если сброс разрешён. Возвращает `true` при успехе. |
-| `endDrag()` | Отменяет перенос, убирает предпросмотр и снимает обработчики. |
-| `toggle(id)` | Раскрывает или сворачивает ветку, если сворачивание и взаимодействие включены. |
-| `collapseAll(level = 1)` | Оставляет видимыми узлы до указанного уровня включительно. Требует включённого сворачивания и взаимодействия. |
-| `expandAll()` | Раскрывает все ветки. Требует включённого сворачивания и взаимодействия. |
-| `drag` | Текущая сессия или `null`. Поле доступно только для чтения. |
+| `startDrag(id, event?)` | Starts a branch move. Returns `true` if allowed. |
+| `beginExternalDrag(payload, event?)` | Registers external data. Returns `true` on success. Pass the native `dragstart` event for browser dragging. |
+| `previewDrop(targetId, position = 'inside', event?)` | Checks the destination and previews the move or highlights the external target. Returns the drop context or `null`. |
+| `commitDrop(targetId, position = 'inside', event?)` | Rechecks the destination, ends the session and emits the event if allowed. Returns `true` on success. |
+| `endDrag()` | Cancels the transfer and removes the preview and listeners. |
+| `toggle(id)` | Opens or closes a branch when collapsing is enabled and the tree is interactive. |
+| `collapseAll(level = 1)` | Shows nodes through the specified level. Requires an interactive, collapsible tree. |
+| `expandAll()` | Opens all branches. Requires an interactive, collapsible tree. |
+| `drag` | Read-only current session or `null`. |
 
-В TypeScript используйте `ref<MpTreeApi>()`. Типы `MpTreeApi`, `MpTreeProps`, `MpTreeRowContext`, `MpTreeRow`, `MpTreeMove`, `MpTreeExternalDrop`, `MpTreeDrop` и `MpTreeDragHandleBindings` экспортируются из `futility-ui`.
+In TypeScript, use `ref<MpTreeApi>()`. Import `MpTreeApi`, `MpTreeProps`, `MpTreeRowContext`, `MpTreeRow`, `MpTreeMove`, `MpTreeExternalDrop`, `MpTreeDrop`, `MpTreeDrag` and `MpTreeDragHandleBindings` as types from `futility-ui`.
 
 
-## Диагностика
+## Diagnostics
 
 <Description of={Stories.Diagnostics} />
 
