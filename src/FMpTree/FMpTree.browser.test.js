@@ -197,18 +197,18 @@ test('diagnostic rows update parents, depth and index after moving a branch', as
 	const field = name => boots.locator('dl > div').filter({ has: page.locator('dt', { hasText: new RegExp(`^${name}$`) }) }).locator('dd');
 	const groups = await boots.locator('dt').evaluateAll(labels => Object.values(Object.groupBy(labels, label => label.getBoundingClientRect().top))
 		.map(group => group.map(label => label.textContent)));
-	assert.deepEqual(groups, [['index'], ['source path', 'depth'], ['parents', 'children', 'descendants'], ['previous', 'next'], ['state']]);
+	assert.deepEqual(groups, [['index'], ['path', 'depth'], ['parents', 'children', 'descendants'], ['previous', 'next'], ['state']]);
 	assert.equal(await field('index').textContent(), '02');
 	assert.equal(await field('depth').textContent(), '03');
 	assert.equal(await field('parents').textContent(), '#a, #b');
-	assert.equal(await field('source path').textContent(), '000100010001');
+	assert.equal(await field('path').textContent(), '000100010001');
 	const line = boots.locator('.fui-mpt-row-line').first();
 	assert.equal((await line.boundingBox()).height, (await boots.boundingBox()).height);
 	await page.evaluate(() => { window.tree().startDrag('b'); window.tree().commitDrop(null); });
 	assert.equal(await field('parents').textContent(), '#b');
 	assert.equal(await field('depth').textContent(), '02');
 	assert.equal(await field('index').textContent(), '05');
-	assert.equal(await field('source path').textContent(), '000100010001');
+	assert.equal(await field('path').textContent(), '000100010001');
 });
 
 // Diagnostic references distinguish node IDs (including zero) from counts and missing links.
