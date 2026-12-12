@@ -8,7 +8,7 @@
 			:class="[
 				'fui-tabs-button',
 				`fui-tabs-button-${tab.slug}`,
-				{ 'is-active': tab.slug === activeTab },
+				{ 'is-active': tab.id === activeTabID },
 			]"
 			:disabled="tab.disabled"
 			@click="setActiveByID(tab.id)"
@@ -22,7 +22,7 @@
 
 
 <script setup>
-import { computed, nextTick, provide, reactive, watch } from 'vue';
+import { computed, provide, reactive, watch } from 'vue';
 
 defineProps({
 	/** Tab header size. */
@@ -49,23 +49,11 @@ provide('fuiTabs:updateTab', (tab) => {
 	const index = state.tabs.findIndex(t => t.id === tab.id);
 	if (index === -1) return;
 
-	if (activeTab.value === state.tabs[index].slug && activeTab.value !== tab.slug) {
-		activeTab.value = tab.slug;
-	}
-
 	state.tabs[index] = tab;
 });
 
 provide('fuiTabs:removeTab', (id) => {
-	const wasActive = state.tabs.find(t => t.id === id)?.slug === activeTab.value;
 	state.tabs = state.tabs.filter(t => t.id !== id);
-
-	if (wasActive && state.tabs.length > 0) {
-		const firstEnabled = state.tabs.find(t => !t.disabled);
-		if (firstEnabled) {
-			activeTab.value = firstEnabled.slug;
-		}
-	}
 });
 
 
@@ -75,22 +63,26 @@ const activeTab = defineModel('activeTab', { type: String });
 
 const defaultTabSlug = computed(() => {
 	const first = state.tabs.find(t => !t.disabled);
-	return first?.slug ?? null;
+	return first?.slug;
 });
 
-watch(defaultTabSlug, (slug) => {
-	if (slug && !activeTab.value) {
-		nextTick(() => {
-			if (!activeTab.value) {
-				activeTab.value = slug;
-			}
-		});
+// Reconcile once after registrations change, including when several tabs are removed together.
+watch(() => state.tabs.slice(), (tabs, previous) => {
+	if (!activeTab.value) {
+		activeTab.value = defaultTabSlug.value;
+		return;
 	}
+
+	const selected = previous.find(tab => tab.slug === activeTab.value);
+	if (!selected) return;
+
+	const updated = tabs.find(tab => tab.id === selected.id && !tab.disabled);
+	activeTab.value = updated?.slug ?? defaultTabSlug.value;
 });
 
 const activeTabID = computed(() => {
 	if (activeTab.value) {
-		return state.tabs.find(t => t.slug === activeTab.value)?.id ?? null;
+		return state.tabs.find(t => !t.disabled && t.slug === activeTab.value)?.id ?? null;
 	}
 	return state.tabs.find(t => !t.disabled)?.id ?? null;
 });

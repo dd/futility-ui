@@ -25,7 +25,7 @@ import FTab from 'futility-ui/FTabs/FTab';
 </FTabsContainer>
 ```
 
-Tabs render in declaration order. The first non-disabled tab activates by default.
+Tabs render in declaration order. The first enabled tab activates by default. Long tab lists wrap in narrow containers.
 
 > `FTabsContainer` has multiple root elements (`header`, `hr`, `div`) - no extra wrapper needed, but attributes cannot be passed directly to the root.
 
@@ -42,7 +42,7 @@ Use `size="s"` for compact tab headers. The default size is `m`.
 
 ## Custom slugs
 
-The slug is used as the active tab identifier in `v-model:activeTab`. It is auto-generated from `name` if omitted. Set `slug` explicitly to sync tabs with route params or control them programmatically.
+The slug is used as the active tab identifier in `v-model:activeTab`. It is auto-generated from `name` if omitted. To use the slug in routes or control the tab programmatically, give each tab an explicit, unique slug.
 
 ```html
 <FTabsContainer v-model:activeTab="route.query.tab">
@@ -56,7 +56,7 @@ The slug is used as the active tab identifier in `v-model:activeTab`. It is auto
 
 ## Dynamic tabs
 
-Add or remove `FTab` components at runtime - the header updates automatically. When the active tab is removed, the first available tab activates.
+Add or remove `FTab` components at runtime - the header updates automatically. When the active tab is removed or disabled, the first enabled tab activates. If none remain, the selection clears. Adding an enabled tab then restores a selection.
 
 <Canvas of={FTabsContainerStories.Dynamic} />
 

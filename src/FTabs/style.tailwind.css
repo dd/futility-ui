@@ -9,7 +9,7 @@
 .fui-tabs-header {
 	display: flex;
 	flex-direction: row;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
 	justify-content: flex-start;
 
 	.fui-tabs-button {
@@ -68,7 +68,7 @@
 }
 
 .fui-tabs-size-s {
-	@apply fui:gap-6;
+	@apply fui:gap-x-6;
 
 	.fui-tabs-button {
 		@apply fui:p-1.5;
@@ -83,7 +83,7 @@
 }
 
 .fui-tabs-size-m {
-	@apply fui:gap-8;
+	@apply fui:gap-x-8;
 
 	.fui-tabs-button {
 		@apply fui:p-2;
