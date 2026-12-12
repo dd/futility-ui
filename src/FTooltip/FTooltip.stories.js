@@ -286,6 +286,9 @@ export const Placements = {
 
 
 export const Delay = {
+	parameters: {
+		docs: { description: { story: 'Move off the trigger before the show delay elapses to cancel the tooltip.' } },
+	},
 	render: (args, { argTypes }) => {
 		const [ , updateArgs ] = useArgs();
 		return {

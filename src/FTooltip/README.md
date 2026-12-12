@@ -19,6 +19,8 @@ import FTooltip from 'futility-ui/FTooltip';
 </FTooltip>
 ```
 
+With `openOn="hover"`, both pointer hover and keyboard focus can show the tooltip. Leaving the trigger before the show delay elapses cancels the pending tooltip. Switching to manual mode cancels pending interactions.
+
 
 ### Component (rich content)
 

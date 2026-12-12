@@ -1,6 +1,7 @@
 import { createApp, h, nextTick, ref } from 'vue';
 import FButton from './FButton/index.vue';
 import FButtonText from './FButtonText/index.vue';
+import FDropdown from './FDropdown/index.vue';
 import FTab from './FTabs/FTab.vue';
 import FTabsContainer from './FTabs/FTabsContainer.vue';
 import FControlLabel from './forms/FControlLabel/index.vue';
@@ -55,6 +56,15 @@ window.mountNumberPicker = (props = {}) => {
 			'onUpdate:modelValue': value => { model.value = value; },
 		}),
 	]));
+};
+
+window.mountDropdown = () => {
+	const label = ref('Original trigger');
+	window.replaceDropdownTrigger = () => { label.value = 'New trigger'; return nextTick(); };
+	mount(() => h(FDropdown, {}, {
+		trigger: () => h('button', { key: label.value }, label.value),
+		default: () => 'Dropdown panel',
+	}));
 };
 
 window.mountSwitchLabel = (colorScheme) => {

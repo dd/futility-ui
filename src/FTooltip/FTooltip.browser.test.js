@@ -40,3 +40,29 @@ test('FTooltip removes its own description on unmount', async t => {
 	await page.evaluate(() => window.unmountTooltip());
 	assert.equal(await original.getAttribute('aria-describedby'), 'help details');
 });
+
+// Moving away before the delay cancels a show queued by both focus and hover.
+test('FTooltip cancels a delayed show after simultaneous focus and hover', async t => {
+	const page = await browserFixture(t);
+	await page.clock.install();
+	await page.evaluate(() => window.mountTooltip({ open: false, mode: 'hover', delay: 1000 }));
+	await page.evaluate(() => {
+		const trigger = document.querySelector('button');
+		trigger.focus();
+		trigger.dispatchEvent(new MouseEvent('mouseenter'));
+		trigger.dispatchEvent(new MouseEvent('mouseleave'));
+	});
+	await page.clock.runFor(1100);
+	assert.equal(await page.evaluate(() => window.tooltipShows()), 0);
+});
+
+// Switching to manual control cancels an interaction queued by a previous mode.
+test('FTooltip cancels pending interaction when its mode changes', async t => {
+	const page = await browserFixture(t);
+	await page.clock.install();
+	await page.evaluate(() => window.mountTooltip({ open: false, mode: 'hover', delay: 1000 }));
+	await page.getByRole('button', { name: 'Trigger' }).focus();
+	await page.evaluate(() => window.setTooltipMode('manual'));
+	await page.clock.runFor(1100);
+	assert.equal(await page.evaluate(() => window.tooltipShows()), 0);
+});
