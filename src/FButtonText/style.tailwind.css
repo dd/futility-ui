@@ -20,13 +20,9 @@
 	transition-duration: .1s;
 	will-change: opacity, color, outline-color;
 
-	&.fui-bt-disabled {
-		pointer-events: none;
-	}
-
 	&.fui-bt-disabled,
 	&:disabled {
-		cursor: text;
+		cursor: default;
 		opacity: 0.5;
 	}
 }

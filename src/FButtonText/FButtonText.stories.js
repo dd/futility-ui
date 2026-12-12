@@ -122,7 +122,7 @@ export const Types = {
 	parameters: {
 		docs: {
 			description: {
-				story: `The \`type\` prop controls which underlying element is rendered.
+				story: `The \`type\` prop controls which underlying element is rendered. Tab to the link and press Enter to try activation in the disabled state.
 
 \`\`\`html
 <FButtonText type="<type>" >Button text</FButtonText>
@@ -138,7 +138,7 @@ export const Types = {
 		setup() { return { args }},
 		template: `<p>The component supports several rendering modes:
 	<FButtonText v-bind="args" type="button" >button</FButtonText>,
-	<FButtonText v-bind="args" type="a" >link</FButtonText>,
+	<FButtonText v-bind="args" type="a" href="#button-text-types" >link</FButtonText>,
 	<FButtonText v-bind="args" type="router-link" >&#x3C;router-link&#x3E;</FButtonText>
 	or <FButtonText v-bind="args" type="nuxt-link" >&#x3C;nuxt-link&#x3E;</FButtonText>
 </p>`,
