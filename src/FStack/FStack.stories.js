@@ -35,7 +35,8 @@ const DEFAULT_TEMP = `<FStack>
 
 
 export default {
-	title: 'FStack',
+	title: 'Layout & Navigation/FStack',
+	id: 'fstack',
 	component: FStack,
 	tags: [ 'autodocs' ],
 	parameters: {

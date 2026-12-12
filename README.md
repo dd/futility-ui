@@ -73,7 +73,7 @@ Or import only the components you need:
 import { FButton, FInput } from 'futility-ui';
 ```
 
-For more details about stylesheet selection and integration options, see the [Usage page](https://dd.github.io/futility-ui/?path=/docs/usage--docs) in the documentation.
+For more details about stylesheet selection and integration options, see the [Usage page](https://dd.github.io/futility-ui/?path=/docs/getting-started-usage--docs) in the documentation.
 
 
 ## Roadmap

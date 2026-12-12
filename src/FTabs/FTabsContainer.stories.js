@@ -12,7 +12,8 @@ const SIZE_CHOICES = Object.freeze([ 's', 'm' ]);
 
 
 export default {
-	title: 'FTabs/FTabsContainer',
+	title: 'Layout & Navigation/FTabs/FTabsContainer',
+	id: 'ftabs-ftabscontainer',
 	parameters: {
 		layout: 'centered',
 	},

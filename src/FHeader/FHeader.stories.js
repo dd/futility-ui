@@ -8,7 +8,8 @@ import { HeaderActions, Logo, NAV_ITEMS, renderHeader } from './storySupport';
 
 
 export default {
-	title: 'FHeader',
+	title: 'Layout & Navigation/FHeader',
+	id: 'fheader',
 	component: FHeader,
 	parameters: {
 		layout: 'fullscreen',

@@ -8,7 +8,8 @@ import FMLayoutDefault from './FMLayoutDefault.stories.js';
 console.log(FMLayoutDefault)
 
 export default {
-	title: 'FModal/Layouts/FMLayoutForm',
+	title: 'Overlays/FModal/Layouts/FMLayoutForm',
+	id: 'fmodal-layouts-fmlayoutform',
 	component: FMLayoutForm,
 	tags: [ 'autodocs' ],
 	parameters: {

@@ -8,7 +8,8 @@ import FMLayoutDefault from './FMLayoutDefault';
 
 
 export default {
-	title: 'FModal/Layouts/FMLayoutDefault',
+	title: 'Overlays/FModal/Layouts/FMLayoutDefault',
+	id: 'fmodal-layouts-fmlayoutdefault',
 	component: FMLayoutDefault,
 	tags: [ 'autodocs' ],
 	parameters: {

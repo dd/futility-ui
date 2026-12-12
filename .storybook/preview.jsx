@@ -37,33 +37,31 @@ const preview = {
 					return rank(a) - rank(b);
 				}
 
-				// Keep the existing navigation order when comparing different component titles.
+				// Order sections and keep related pages together inside each component.
 				let order = [
-					'Introduction',
-					'Contributing',
-					'*',
-					'FHeader',
+					'Getting Started',
+					['Introduction', 'Usage', 'Contributing'],
+					'Foundations',
+					['Typography', 'FIcon'],
+					'Basics',
+					['FButton', 'FButtonText', 'FLoader'],
+					'Layout & Navigation',
 					[
-						'FHeaderNav',
-						'Mobile Menu',
+						'FStack',
+						'FHeader',
+						['FHeaderNav', 'Mobile menu'],
+						'FTabs',
+						['FTabsContainer', 'FTab'],
 					],
-					'FModal',
+					'Overlays',
 					[
-						'Docs',
-						'Default',
-						'useFModal',
-						'Layouts',
-						[
-							'FMLayoutDefault',
-							'FMLayoutForm',
-							'FMLayoutDialog',
-						],
+						'FDropdown',
+						'FModal',
+						['Layouts', ['FMLayoutDefault', 'FMLayoutForm', 'FMLayoutDialog']],
+						'FTooltip',
 					],
-					'FTabs',
-					[
-						'FTabContainer',
-						'FTab',
-					],
+					'Data',
+					['FBooleanFlag', 'FMpTree'],
 					'Forms',
 					[
 						'*',

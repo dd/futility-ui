@@ -21,7 +21,8 @@ const solarSystemItems = () => [
 ];
 
 export default {
-	title: 'Futility UI/FMpTree',
+	title: 'Data/FMpTree',
+	id: 'fmptree',
 	component: FMpTree,
 	tags: ['!autodocs'],
 	parameters: { layout: 'centered' },

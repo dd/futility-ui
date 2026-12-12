@@ -32,7 +32,8 @@ That's it!
 
 
 export default {
-	title: 'FButtonText',
+	title: 'Basics/FButtonText',
+	id: 'fbuttontext',
 	component: FButtonText,
 	tags: [ 'autodocs' ],
 	parameters: {

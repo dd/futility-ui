@@ -26,7 +26,8 @@ Use it in your template:
 `;
 
 export default {
-	title: 'FBooleanFlag',
+	title: 'Data/FBooleanFlag',
+	id: 'fbooleanflag',
 	component: FBooleanFlag,
 	tags: [ 'autodocs' ],
 	parameters: {

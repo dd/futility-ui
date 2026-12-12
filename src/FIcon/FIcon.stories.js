@@ -48,7 +48,8 @@ function useIconCopyHandler() {
 
 
 export default {
-	title: 'FIcon',
+	title: 'Foundations/FIcon',
+	id: 'ficon',
 	component: FIcon,
 	parameters: {
 		layout: 'centered',
