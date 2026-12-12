@@ -1,1 +1,4 @@
-export { FMpTree as default } from './index.js';
+import type { Component } from 'vue';
+
+declare const FMpTree: Component;
+export default FMpTree;

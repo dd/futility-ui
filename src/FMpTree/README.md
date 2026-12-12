@@ -4,10 +4,13 @@ Use `FMpTree` to edit a hierarchy stored as a flat list of nodes with materializ
 
 Your application owns `items`. The `move` event proposes a new order and depths. Apply the proposal immediately or save the move and reload the tree from the server. The component preserves the original `path` values.
 
+
+## Basic usage
+
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { FMpTree } from 'futility-ui';
+import FMpTree from 'futility-ui/FMpTree';
 import 'futility-ui/styles/components.css';
 
 const nodes = ref([

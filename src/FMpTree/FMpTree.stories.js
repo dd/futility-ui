@@ -198,7 +198,7 @@ export const Empty = {
 };
 export const Disabled = {
 	...Default,
-	args: { disabled: true },
+	args: { disabled: true, collapsible: true },
 	parameters: { docs: { description: { story: 'Labels and connectors remain visible when navigation, collapsing and transfers are disabled.' } } },
 };
 
@@ -244,12 +244,11 @@ const diagnosticItems = () => [
 	{ id: 28, path: '0004', depth: 1, label: 'Unsorted' },
 ];
 
-function renderDiagnostics(args, diagnosticPreview) {
+function renderDiagnostics(args) {
 	return {
 		components: { FMpTree, FButtonText, PreviewData },
 		setup() {
-			const initialItems = diagnosticPreview ? diagnosticItems : workshopItems;
-			const items = ref(initialItems());
+			const items = ref(diagnosticItems());
 			const lastMove = ref();
 			const move = request => {
 				lastMove.value = {
@@ -263,16 +262,16 @@ function renderDiagnostics(args, diagnosticPreview) {
 				items.value = request.items;
 			};
 			const reset = () => {
-				items.value = initialItems();
+				items.value = diagnosticItems();
 				lastMove.value = undefined;
 			};
-			return { args, items, lastMove, move, reset, diagnosticPreview, diagnosticRow: markRaw(DiagnosticRow) };
+			return { args, items, lastMove, move, reset, diagnosticRow: markRaw(DiagnosticRow) };
 		},
 		template: `<div class="sbfui-preview-columns sbfui-mptree-diagnostics">
 			<div class="sbfui-mptree-structure">
 				<p class="sbfui-label">Tree structure</p>
 				<FMpTree v-bind="args" :items="items" aria-label="Workshop structure" :row-component="diagnosticRow" @move="move">
-					<template v-if="diagnosticPreview" #tmp-row="{ row }">row #{{ row.id }}</template>
+					<template #tmp-row="{ row }">row #{{ row.id }}</template>
 				</FMpTree>
 			</div>
 			<div class="sbfui-mptree-result">
@@ -287,7 +286,7 @@ function renderDiagnostics(args, diagnosticPreview) {
 
 export const Diagnostics = {
 	parameters: { docs: { description: { story: 'Move a branch across five levels and compare its index, depth and relatives with the last move request. Node references start with #. Source paths stay unchanged. Reset tree restores the original order and clears the request.' } } },
-	render: args => renderDiagnostics(args, true),
+	render: renderDiagnostics,
 };
 
 
@@ -333,9 +332,31 @@ export const CustomToggle = {
 
 
 export const LineOffset = {
-	render: args => renderDiagnostics(args, false),
-	args: { style: '--fui-spacing-tree-indent: 2rem; --fui-tree-line-offset: 1.25rem' },
-	parameters: { docs: { description: { story: 'Tall rows use a 2rem indent and a junction 1.25rem from the top. The junction stays near the first line of text.' } } },
+	args: { collapsible: true, style: '--fui-tree-line-offset: 26px' },
+	parameters: {
+		docs: { description: { story: 'Compare the same two-line rows at a 2rem indent. The left junction is halfway across the indent (1rem from the top). On the right, it sits 26px from the top. The branch caret follows the junction in both trees.' } },
+	},
+	render: args => ({
+		components: { FMpTree },
+		setup: () => ({ args, items: solarSystemItems().slice(0, 5) }),
+		template: `
+			<div class="sbfui-preview-columns" style="--fui-spacing-tree-indent: 2rem">
+				<div v-for="variant in ['Default offset', 'Custom offset']" :key="variant">
+					<p class="sbfui-label">{{ variant }}</p>
+					<FMpTree v-bind="{ ...args, style: variant === 'Custom offset' ? args.style : undefined }"
+						:items="items" :aria-label="variant" :can-drag="() => false">
+						<template #row="{ item, row }">
+							<div style="line-height: 22px">
+								<div>{{ item.label }}</div>
+								<small style="display: block; line-height: 16px">
+									{{ ['Star system', 'Planet', 'Moon'][row.depth - 1] }}
+								</small>
+							</div>
+						</template>
+					</FMpTree>
+				</div>
+			</div>`,
+	}),
 };
 
 

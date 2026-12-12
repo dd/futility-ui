@@ -12,9 +12,7 @@ A simple boolean indicator that displays a check or cross icon.
 Import the component:
 
 \`\`\`js
-import { FBooleanFlag } from 'futility-ui'
-// or
-import FBooleanFlag from 'futility-ui/FBooleanFlag'
+import { FBooleanFlag } from 'futility-ui';
 \`\`\`
 
 Use it in your template:

@@ -8,6 +8,9 @@ import * as FTabsContainerStories from './FTabsContainer.stories';
 
 Tab container component. Declare tabs via `FTab` components in the default slot.
 
+
+## Basic usage
+
 ```js
 import { FTabsContainer, FTab } from 'futility-ui';
 // or
@@ -16,7 +19,7 @@ import FTab from 'futility-ui/FTabs/FTab';
 ```
 
 ```html
-<FTabsContainer v-model:activeTab="currentTab">
+<FTabsContainer>
 	<FTab name="Overview">Overview content</FTab>
 	<FTab name="Settings">Settings content</FTab>
 </FTabsContainer>

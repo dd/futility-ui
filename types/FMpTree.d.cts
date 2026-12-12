@@ -1,2 +1,4 @@
-import { FMpTree } from './index.cjs';
+import type { Component } from 'vue';
+
+declare const FMpTree: Component;
 export = FMpTree;

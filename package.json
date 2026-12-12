@@ -98,32 +98,68 @@
       "import": "./dist/FHeader/useTranslatedNavigation.es.js"
     },
     "./FModal": {
-      "require": "./dist/FModal/index.cjs",
-      "import": "./dist/FModal/index.es.js"
+      "require": {
+        "types": "./types/modalComponent.d.cts",
+        "default": "./dist/FModal/index.cjs"
+      },
+      "import": {
+        "types": "./types/modalComponent.d.ts",
+        "default": "./dist/FModal/index.es.js"
+      }
     },
     "./FModal/constants": {
       "require": "./dist/FModal/constants.cjs",
       "import": "./dist/FModal/constants.es.js"
     },
     "./FModal/layouts/FMLayoutDefault": {
-      "require": "./dist/FModal/layouts/FMLayoutDefault/index.cjs",
-      "import": "./dist/FModal/layouts/FMLayoutDefault/index.es.js"
+      "require": {
+        "types": "./types/modalComponent.d.cts",
+        "default": "./dist/FModal/layouts/FMLayoutDefault/index.cjs"
+      },
+      "import": {
+        "types": "./types/modalComponent.d.ts",
+        "default": "./dist/FModal/layouts/FMLayoutDefault/index.es.js"
+      }
     },
     "./FModal/layouts/FMLayoutForm": {
-      "require": "./dist/FModal/layouts/FMLayoutForm/index.cjs",
-      "import": "./dist/FModal/layouts/FMLayoutForm/index.es.js"
+      "require": {
+        "types": "./types/modalComponent.d.cts",
+        "default": "./dist/FModal/layouts/FMLayoutForm/index.cjs"
+      },
+      "import": {
+        "types": "./types/modalComponent.d.ts",
+        "default": "./dist/FModal/layouts/FMLayoutForm/index.es.js"
+      }
     },
     "./FModal/layouts/FMLayoutDialog": {
-      "require": "./dist/FModal/layouts/FMLayoutDialog/index.cjs",
-      "import": "./dist/FModal/layouts/FMLayoutDialog/index.es.js"
+      "require": {
+        "types": "./types/modalComponent.d.cts",
+        "default": "./dist/FModal/layouts/FMLayoutDialog/index.cjs"
+      },
+      "import": {
+        "types": "./types/modalComponent.d.ts",
+        "default": "./dist/FModal/layouts/FMLayoutDialog/index.es.js"
+      }
     },
     "./FModal/useFModal": {
-      "require": "./dist/FModal/useFModal.cjs",
-      "import": "./dist/FModal/useFModal.es.js"
+      "require": {
+        "types": "./types/useFModal.d.cts",
+        "default": "./dist/FModal/useFModal.cjs"
+      },
+      "import": {
+        "types": "./types/useFModal.d.ts",
+        "default": "./dist/FModal/useFModal.es.js"
+      }
     },
     "./FModal/useFModalDialog": {
-      "require": "./dist/FModal/useFModalDialog.cjs",
-      "import": "./dist/FModal/useFModalDialog.es.js"
+      "require": {
+        "types": "./types/useFModalDialog.d.cts",
+        "default": "./dist/FModal/useFModalDialog.cjs"
+      },
+      "import": {
+        "types": "./types/useFModalDialog.d.ts",
+        "default": "./dist/FModal/useFModalDialog.es.js"
+      }
     },
     "./FTabs/FTabsContainer": {
       "require": "./dist/FTabs/FTabsContainer.cjs",

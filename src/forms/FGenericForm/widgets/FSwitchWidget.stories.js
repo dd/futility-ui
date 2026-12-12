@@ -14,7 +14,27 @@ other form fields in a two-column layout. Set \`meta.labelLayout\` to \`"label_f
 \`"control_first"\` to switch to an inline \`FControlLabel\` instead.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded
-automatically from the meta.`;
+automatically from the meta.
+
+### Basic usage
+
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+
+\`\`\`js
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+
+const meta = [{
+	type: 'switch',
+	label: 'Notifications',
+	fields: [{ fieldName: 'notifications' }],
+}];
+const formData = ref({ notifications: false });
+\`\`\`
+
+\`\`\`html
+<FGenericForm v-model="formData" :meta="meta" />
+\`\`\``;
 
 
 export default {

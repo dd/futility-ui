@@ -18,7 +18,36 @@ export default {
 			description: {
 				component: `Visually identical to \`FMLayoutDefault\`: it supports the same props and sizes.
 Structurally, it differs: the root element is \`<form @submit.prevent>\`, and the title is rendered as \`<legend>\` instead of \`<h3>\`.
-Use it when the modal content is a form with input fields and a submit button.`,
+Use it when the modal content is a form with input fields and a submit button.
+
+### Basic usage
+
+Follow the [FModal setup](?path=/docs/fmodal--docs) to configure the modal plugin.
+
+\`\`\`vue
+<script setup>
+import { ref } from 'vue';
+import FModal from 'futility-ui/FModal';
+import FMLayoutForm from 'futility-ui/FModal/layouts/FMLayoutForm';
+
+const isOpen = ref(false);
+const displayName = ref('');
+</script>
+
+<template>
+	<button type="button" @click="isOpen = true">Open modal</button>
+	<FModal v-model="isOpen">
+		<template #default="{ close }">
+			<FMLayoutForm title="Edit profile" @close="close" @submit="close">
+				<label>Display name <input v-model="displayName" required /></label>
+				<template #footer>
+					<button type="submit">Done</button>
+				</template>
+			</FMLayoutForm>
+		</template>
+	</FModal>
+</template>
+\`\`\``,
 			},
 		},
 	},

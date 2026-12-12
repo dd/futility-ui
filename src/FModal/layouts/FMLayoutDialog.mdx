@@ -9,6 +9,34 @@ import * as useFModalDialogStories from './useFModalDialog.stories';
 
 A layout for confirmations and notifications with a fixed width and centered content.
 
+## Basic usage
+
+Follow the [FModal setup](?path=/docs/fmodal--docs) to configure the modal plugin.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import FModal from 'futility-ui/FModal';
+import FMLayoutDialog from 'futility-ui/FModal/layouts/FMLayoutDialog';
+
+const isOpen = ref(false);
+</script>
+
+<template>
+	<button type="button" @click="isOpen = true">Show result</button>
+	<FModal v-model="isOpen">
+		<template #default="{ close }">
+			<FMLayoutDialog icon="success" @close="close">
+				<p>Your changes were saved.</p>
+				<template #controls>
+					<button type="button" @click="close">OK</button>
+				</template>
+			</FMLayoutDialog>
+		</template>
+	</FModal>
+</template>
+```
+
 <Canvas of={FMLayoutDialogStories.Default} />
 <Controls of={FMLayoutDialogStories.Default} />
 
@@ -23,7 +51,7 @@ A layout for confirmations and notifications with a fixed width and centered con
 Shortcut composable for typical confirmation/alert dialogs. Wraps `useFModal` + `FMLayoutDialog` + action buttons into a single call.
 
 ```js
-import { useFModalDialog } from 'futility-ui';
+import { useFModalDialog } from 'futility-ui/FModal/useFModalDialog';
 
 const { open, close } = useFModalDialog({
   icon: 'warning',
