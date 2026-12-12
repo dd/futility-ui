@@ -1,4 +1,5 @@
 import { after, before } from 'node:test';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -19,6 +20,9 @@ export function createBrowserFixture(entry, ready, { markup = '<div id="app"></d
 			root,
 			configFile: false,
 			logLevel: 'error',
+			cacheDir: resolve(root, 'node_modules/.vite-browser-fixtures', entry.slice(1)),
+			// The fixture HTML is served by middleware, so Vite cannot discover its entry on disk.
+			optimizeDeps: { entries: [entry.slice(1)] },
 			resolve: { extensions: ['.js', '.vue', '.json'], alias: { '@': source, '@storybook-internals': storybookInternals } },
 			plugins: [vue(), ...plugins, {
 				name: 'browser-test-fixture',
