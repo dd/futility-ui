@@ -4,8 +4,8 @@ import './style.tailwind.css';
 
 let app;
 
-window.mountModalForm = size => {
+window.mountModalForm = (size, title) => {
 	app?.unmount();
-	app = createApp({ render: () => h(FMLayoutForm, { size }) });
+	app = createApp({ render: () => h(FMLayoutForm, { size, title }) });
 	app.mount('#app');
 };

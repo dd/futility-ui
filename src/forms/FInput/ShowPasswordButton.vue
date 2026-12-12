@@ -2,6 +2,7 @@
 	<button
 		class="fui-input-pswd_btn fui-input-extra_btn"
 		type="button"
+		:disabled="disabled"
 		@click="clickHandler"
 		@mousedown="pressShowHandler"
 		@touchstart="pressShowHandler"
@@ -36,6 +37,7 @@ const props = defineProps({
 const showPasswordStatus = inject('showPasswordStatus');
 const showPassword = inject('showPassword');
 const hidePassword = inject('hidePassword');
+const disabled = inject('inputDisabled', false);
 
 const clickHandler = () => {
 	if (props.toggleMode) {

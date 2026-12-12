@@ -17,7 +17,7 @@ export default {
 		docs: {
 			description: {
 				component: `Visually identical to \`FMLayoutDefault\`: it supports the same props and sizes.
-Structurally, it differs: the root element is \`<form @submit.prevent>\`, and the title is rendered as \`<legend>\` instead of \`<h3>\`.
+The form layout renders the title as a heading and prevents native form submission by default.
 Use it when the modal content is a form with input fields and a submit button.
 
 ### Basic usage

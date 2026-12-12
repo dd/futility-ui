@@ -161,7 +161,7 @@ export const States = makeAppearanceStories(FNumberPicker, {
 		inheritArgs: false,
 		story: {
 			parameters: {
-				docs: { description: { story: 'Read only also locks the step buttons. Input disabled blocks direct editing and keeps the step buttons available. Disabled turns off the entire control.' } },
+				docs: { description: { story: 'Read only also locks the step buttons. In the Input disabled row, use Tab to reach the step buttons and Enter or Space to change the value. Disabled turns off the entire control.' } },
 			},
 			argTypes: {
 				modelValue: { control: { type: null } },

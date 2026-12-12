@@ -3,6 +3,9 @@ import FButton from './FButton/index.vue';
 import FButtonText from './FButtonText/index.vue';
 import FTab from './FTabs/FTab.vue';
 import FTabsContainer from './FTabs/FTabsContainer.vue';
+import FControlLabel from './forms/FControlLabel/index.vue';
+import FNumberPicker from './forms/FNumberPicker/index.vue';
+import FSwitch from './forms/FSwitch/index.vue';
 import './styles/components.tailwind.css';
 
 const mount = render => createApp({ render }).mount('#app');
@@ -36,4 +39,25 @@ window.mountTabs = (colorScheme = 'light') => {
 			'onUpdate:activeTab': value => { active.value = value; },
 		}, () => tabs.value.map(name => h(FTab, { name, key: name }, () => name + ' content'))),
 	]));
+};
+
+window.mountNumberPicker = (props = {}) => {
+	const model = ref(1);
+	window.getNumber = () => model.value;
+	mount(() => h('form', [
+		h(FNumberPicker, {
+			'aria-label': 'Quantity',
+			min: 0,
+			max: 1.5,
+			step: 'any',
+			...props,
+			modelValue: model.value,
+			'onUpdate:modelValue': value => { model.value = value; },
+		}),
+	]));
+};
+
+window.mountSwitchLabel = (colorScheme) => {
+	document.documentElement.style.colorScheme = colorScheme;
+	mount(() => h(FControlLabel, { label: 'Notifications', size: 'xl' }, () => h(FSwitch)));
 };

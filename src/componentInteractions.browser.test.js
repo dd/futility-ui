@@ -59,4 +59,38 @@ for (const scheme of ['light', 'dark']) {
 		const active = header.locator('.is-active');
 		assert.notEqual(await active.evaluate(button => getComputedStyle(button, '::after').backgroundColor), 'rgba(0, 0, 0, 0)');
 	});
+
+	// The switch label uses the defined line height in either color scheme.
+	test(`FControlLabel aligns its label with the switch in the ${scheme} scheme`, async t => {
+		const page = await fixture(t);
+		await page.evaluate(scheme => window.mountSwitchLabel(scheme), scheme);
+		const label = page.locator('label').filter({ has: page.getByRole('switch', { name: 'Notifications' }) });
+		assert.equal(await label.evaluate(element => getComputedStyle(element).lineHeight), '20px');
+	});
 }
+
+// The native form rejects values above the configured upper bound.
+test('FNumberPicker exposes its range to native validation', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountNumberPicker());
+	const input = page.getByRole('spinbutton', { name: 'Quantity' });
+	await input.fill('2');
+	assert.equal(await input.evaluate(element => element.validity.rangeOverflow), true);
+});
+
+// The step buttons remain keyboard reachable when direct editing is disabled.
+test('FNumberPicker provides keyboard access in button-only mode', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountNumberPicker({ disableInput: true }));
+	const button = page.getByRole('button', { name: 'Decrease' });
+	await page.keyboard.press('Tab');
+	assert.equal(await button.evaluate(element => element === document.activeElement), true);
+});
+
+// A step that would cross a fractional limit clamps the stored value.
+test('FNumberPicker clamps button steps to its bounds', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountNumberPicker());
+	await page.getByRole('button', { name: 'Increase' }).click();
+	assert.equal(await page.evaluate(() => window.getNumber()), 1.5);
+});

@@ -14,3 +14,10 @@ test('modal form uses the shared width presets', async t => {
 		assert.equal(await form.evaluate(element => getComputedStyle(element).maxWidth), maxWidth);
 	}
 });
+
+// A form title is exposed as a heading.
+test('modal form exposes its title as a heading', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountModalForm(undefined, 'Edit profile'));
+	assert.equal(await page.getByRole('heading', { name: 'Edit profile' }).textContent(), 'Edit profile');
+});
