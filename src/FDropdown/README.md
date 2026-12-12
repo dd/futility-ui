@@ -10,6 +10,9 @@ For select-like controls, `match-trigger-width` can keep the panel aligned with 
 > **Requires [@floating-ui/vue](https://floating-ui.com/docs/vue) and
 > [@vueuse/core](https://vueuse.org/)**
 
+
+## Basic usage
+
 ```js
 import { FDropdown } from 'futility-ui';
 // or
@@ -19,7 +22,7 @@ import FDropdown from 'futility-ui/FDropdown';
 ```html
 <FDropdown>
 	<template #trigger="{ triggerAttrs }">
-		<FButton v-bind="triggerAttrs">Open menu</FButton>
+		<button type="button" v-bind="triggerAttrs">Open dropdown</button>
 	</template>
 	<div>Content</div>
 </FDropdown>

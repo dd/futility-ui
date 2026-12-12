@@ -37,8 +37,8 @@
 		var(--fui-color-primary-200),
 		var(--fui-color-primary-900)
 	);
-	--color-focus-alter: light-dark(
-		var(--fui-color-primary-200),
+	--color-focus-secondary: light-dark(
+		var(--fui-color-primary-600),
 		var(--fui-color-primary-vivid)
 	);
 	--color-focus-error: light-dark(
@@ -66,6 +66,15 @@
 	outline-width: 4px;
 	outline-offset: 0;
 	outline-color: transparent;
+}
+@utility outline-focus-secondary-prepear {
+	outline-style: solid;
+	outline-width: 2px;
+	outline-offset: -2px;
+	outline-color: transparent;
+}
+@utility outline-focus-secondary {
+	outline-color: var(--fui-color-focus-secondary);
 }
 /* End of Focus */
 

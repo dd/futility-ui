@@ -41,7 +41,8 @@ I plan to revisit this behavior once Flowbite updates their theme - they mention
 
 
 export default {
-	title: 'FButton',
+	title: 'Basics/FButton',
+	id: 'fbutton',
 	component: FButton,
 	tags: [ 'autodocs' ],
 	parameters: {

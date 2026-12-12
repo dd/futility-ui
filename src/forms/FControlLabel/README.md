@@ -8,9 +8,10 @@ The `FControlLabel` component wraps form controls such as [FCheckbox](?path=/doc
 Import the component:
 
 ```js
-import { FControlLabel } from 'futility-ui'
-// or
-import FControlLabel from 'futility-ui/forms/FControlLabel'
+import { ref } from 'vue';
+import { FCheckbox, FControlLabel } from 'futility-ui';
+
+const value = ref(false);
 ```
 
 Use the `label` prop for plain-text labels:

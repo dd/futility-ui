@@ -39,15 +39,41 @@ test('local Storybook includes internal stories and MDX through recursive patter
 // Storybook indexes the display name from CSF before running the appearance factory.
 test('scheme stories keep their IDs and expose the Light/Dark name in the index', async () => {
 	const cases = [
-		['../src/FBooleanFlag/FBooleanFlag.stories.js', 'fbooleanflag--scheme'],
-		['../src/forms/select/FSelect/FSelect.stories.js', 'forms-select-fselect--scheme'],
+		['../src/FBooleanFlag/FBooleanFlag.stories.js', 'Data/FBooleanFlag', 'fbooleanflag--scheme'],
+		['../src/forms/select/FSelect/FSelect.stories.js', 'Forms/Select/FSelect', 'forms-select-fselect--scheme'],
 	];
-	for (const [path, id] of cases) {
+	for (const [path, title, id] of cases) {
 		const source = await readCsf(fileURLToPath(new URL(path, import.meta.url)), { makeTitle: title => title });
 		const scheme = source.parse().indexInputs.find(story => story.exportName === 'Scheme');
 		assert.equal(scheme?.name, 'Scheme (Light/Dark)');
+		assert.equal(scheme?.title, title);
 		assert.equal(scheme?.__id, id);
 	}
+});
+
+// Category order is shared by docs and stories, with component parts kept together.
+test('sorts sidebar categories and component pages', async () => {
+	const preview = await readFile(new URL('./preview.jsx', import.meta.url), 'utf8');
+	const compare = getStorySortParameter(preview);
+	const titles = [
+		'Getting Started/Introduction',
+		'Getting Started/Usage',
+		'Getting Started/Contributing',
+		'Foundations/Typography',
+		'Basics/FButton',
+		'Layout & Navigation/FHeader',
+		'Layout & Navigation/FHeader/FHeaderNav',
+		'Layout & Navigation/FHeader/Mobile menu',
+		'Layout & Navigation/FTabs/FTabsContainer',
+		'Layout & Navigation/FTabs/FTab',
+		'Overlays/FModal',
+		'Overlays/FModal/Layouts/FMLayoutDefault',
+		'Data/FMpTree',
+		'Forms/FInput',
+		'Internal/Select kit/Overview',
+	];
+	const entries = titles.slice().reverse().map(title => ({ title, type: 'docs' }));
+	assert.deepEqual(entries.sort(compare).map(entry => entry.title), titles);
 });
 
 // Keep the usual examples in declaration order and group the appearance stories at the end.

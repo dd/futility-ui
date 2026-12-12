@@ -10,31 +10,44 @@ A modal window component with several ready-made layout components for common mo
 
 > **Requires [vue-final-modal](https://vue-final-modal.org/)**
 
+Install `vue-final-modal` alongside `futility-ui` when using modals. Set up the modal plugin once in your application.
+
+```js
+import { createVfm } from 'vue-final-modal';
+import 'vue-final-modal/style.css';
+
+app.use(createVfm());
+```
+
+For programmatic modals, render `<ModalsContainer />` in the app and import it from `vue-final-modal`.
+
 
 ### Basic usage
 
-```js
-import { FModal, FMLayoutDefault } from 'futility-ui';
-// Or import from individual entry points:
+```vue
+<script setup>
+import { ref } from 'vue';
 import FModal from 'futility-ui/FModal';
 import FMLayoutDefault from 'futility-ui/FModal/layouts/FMLayoutDefault';
-```
 
-```html
-<FModal v-model="isOpen">
-	<template #default="{ close }">
-		<FMLayoutDefault title="Title" @close="close">
-			Modal content
-			<template #footer>
-				<FButton design="outline" @click="close">Cancel</FButton>
-				<FButton @click="confirm">Confirm</FButton>
-			</template>
-		</FMLayoutDefault>
-	</template>
-</FModal>
+const isOpen = ref(false);
+</script>
+
+<template>
+	<button type="button" @click="isOpen = true">Open modal</button>
+	<FModal v-model="isOpen" aria-label="Settings">
+		<template #default="{ close }">
+			<FMLayoutDefault title="Settings" @close="close">
+				Your changes are saved automatically.
+			</FMLayoutDefault>
+		</template>
+	</FModal>
+</template>
 ```
 
 Pass the layout component through the `default` slot. The slot exposes `{ close }` so content can close the modal.
+
+Set `aria-label` on `FModal` to name the dialog for assistive technology. Use the same text for the layout's visible title.
 
 The modal open state is synchronized through `v-model`.
 
@@ -48,7 +61,9 @@ The modal open state is synchronized through `v-model`.
 
 ```js
 import { h } from 'vue';
-import { useFModal, FMLayoutDefault, FButton } from 'futility-ui';
+import { FButton } from 'futility-ui';
+import FMLayoutDefault from 'futility-ui/FModal/layouts/FMLayoutDefault';
+import { useFModal } from 'futility-ui/FModal/useFModal';
 
 const { open } = useFModal(FMLayoutDefault, {
 	props: { title: 'Programmatic opening' },

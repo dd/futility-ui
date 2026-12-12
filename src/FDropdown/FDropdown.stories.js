@@ -16,7 +16,8 @@ const DEFAULT_TEMPLATE = `<FDropdown v-bind="args" >
 
 
 export default {
-	title: 'FDropdown',
+	title: 'Overlays/FDropdown',
+	id: 'fdropdown',
 	component: FDropdown,
 	tags: [ 'autodocs' ],
 	parameters: {

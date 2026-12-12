@@ -7,7 +7,8 @@ import FTab from './FTab';
 
 
 export default {
-	title: 'FTabs/FTab',
+	title: 'Layout & Navigation/FTabs/FTab',
+	id: 'ftabs-ftab',
 	component: FTab,
 	parameters: {
 		layout: 'centered',

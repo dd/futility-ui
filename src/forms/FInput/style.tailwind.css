@@ -5,7 +5,6 @@
 	--color-input-p: light-dark(var(--fui-color-gray-500), var(--fui-color-gray-400));
 	/* focus */
 	--color-input-bf: var(--fui-color-primary-600);
-	--color-input-eb-f: var(--fui-color-focus-alter);
 	/* disabled */
 	--color-input-cd: light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
 	--color-input-bd: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
@@ -219,8 +218,7 @@
 		cursor: pointer;
 		color: inherit;
 
-		@apply fui:outline-focus-prepear;
-		outline-width: 2px;
+		@apply fui:outline-focus-secondary-prepear;
 		transition-property: outline-color;
 		transition-duration: .1s;
 		will-change: outline-color;
@@ -232,7 +230,7 @@
 		}
 
 		&:focus-visible {
-			@apply fui:outline-input-eb-f;
+			@apply fui:outline-focus-secondary;
 		}
 	}
 

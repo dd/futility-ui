@@ -58,6 +58,19 @@ With `allowCreate: false`, tags can only be added from the list of options.
 <Canvas of={Stories.SelectionOnly} />
 
 
+### Create with a form
+
+Use `createTagHandler(text, { signal })` to open a creation form or save a new tag through an API. Return an option such as `{ value: 42, label: 'Blue Morpho' }` or a promise for that option. The chip displays the label and `v-model` receives the ID. If you omit `label`, the chip uses the entered text. Return `null` on cancellation. If the handler throws or rejects, the field keeps the query and emits `invalid` with reason `create`.
+
+The handler runs for new tags after text validation and takes the place of `createValue` and `createOption`. Existing options are selected directly. When a paste contains several new tags, the field waits for each result before requesting the next.
+
+Use the abort signal to close an open dialog or cancel a request when the field is cleared, reset, locked, or unmounted.
+
+<Description of={Stories.CreateWithForm} />
+
+<Canvas of={Stories.CreateWithForm} />
+
+
 ### Customization
 
 This example shows how a tag appears in the option list and in the field, and what gets stored in the model.

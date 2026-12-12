@@ -5,7 +5,7 @@
 			'fui-modal-layout-form',
 			{
 				'fui-modal-with_header': hasHeaderSlot || title,
-				[`fui-modal--${size}`]: size,
+				[`fui-modal-${size}`]: size,
 			},
 		]"
 		@submit.prevent

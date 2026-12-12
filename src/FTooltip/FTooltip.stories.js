@@ -17,7 +17,8 @@ const DEFAULT_TEMPLATE = `<FTooltip v-bind="args" >
 
 
 export default {
-	title: 'FTooltip',
+	title: 'Overlays/FTooltip',
+	id: 'ftooltip',
 	component: FTooltip,
 	tags: [ 'autodocs' ],
 	parameters: {

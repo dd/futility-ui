@@ -8,10 +8,6 @@ import * as MobileMenuStories from './FHeaderMobileMenu.stories';
 
 `FHeaderBurger` is the mobile-menu toggle. Place it in any bar slot; it renders nothing on desktop or when no `#menu` / `#menu-bottom` content is declared. Its default `bars` / `close` icons can be replaced through the default slot.
 
-```js
-import FHeaderBurger from 'futility-ui/FHeader/FHeaderBurger';
-```
-
 When the header crosses `breakpoint`:
 
 * `FHeaderBurger` appears and reflects `v-model:menuOpen`;
@@ -19,23 +15,22 @@ When the header crosses `breakpoint`:
 * custom bar content stays visible unless it uses the scoped `isMobile` value;
 * menu content comes explicitly from `#menu` and `#menu-bottom`.
 
-```html
-<FHeader>
-	<template #left><Logo /></template>
+## Basic usage
 
-	<template #right="{ isMobile }">
-		<UserActions v-if="!isMobile" />
-		<FHeaderBurger />
-	</template>
+```vue
+<script setup>
+import { FHeader, FHeaderBurger, FHeaderNav } from 'futility-ui';
 
-	<template #menu>
-		<FHeaderNav :items="navItems" />
-	</template>
+const items = [{ label: 'Documentation', url: '/docs' }];
+</script>
 
-	<template #menu-bottom>
-		<UserActions />
-	</template>
-</FHeader>
+<template>
+	<FHeader>
+		<template #left><a href="/">Brand</a></template>
+		<template #right><FHeaderBurger /></template>
+		<template #menu><FHeaderNav :items="items" /></template>
+	</FHeader>
+</template>
 ```
 
 The fullscreen layer opens **below the header bar**, so the logo and toggle remain visible. The page scroll is locked while it is open; `Escape` and a leaf navigation selection close it. The `#menu` area scrolls while `#menu-bottom` stays pinned.
