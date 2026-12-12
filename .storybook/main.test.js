@@ -3,6 +3,22 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { getStorySortParameter, readCsf } from 'storybook/internal/csf-tools';
+import loadMdx from '@storybook/addon-docs/mdx-loader';
+
+// Nested Vue fences use Storybook's HTML grammar alongside standard code fences.
+test('Storybook MDX highlights Vue fences as HTML', async () => {
+	const { default: config } = await import('./main.js');
+	const docs = config.addons.find(addon => addon.name === '@storybook/addon-docs');
+	const source = '> ```vue\n> <template><FButton /></template>\n> ```\n\n```css\nbutton { color: red; }\n```';
+	const compiled = await new Promise((resolve, reject) => loadMdx.call({
+		async: () => (error, result) => error ? reject(error) : resolve(result),
+		getOptions: () => docs.options.mdxPluginOptions,
+		resourcePath: 'example.mdx',
+	}, source));
+	assert.match(compiled, /className: "language-html"/);
+	assert.match(compiled, /<template><FButton \/><\/template>/);
+	assert.match(compiled, /className: "language-css"/);
+});
 
 // Public documentation excludes the internal kit while retaining public widget stories.
 test('public Storybook excludes select-kit stories and documentation', async () => {
