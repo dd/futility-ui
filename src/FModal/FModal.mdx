@@ -35,7 +35,7 @@ const isOpen = ref(false);
 
 <template>
 	<button type="button" @click="isOpen = true">Open modal</button>
-	<FModal v-model="isOpen">
+	<FModal v-model="isOpen" aria-label="Settings">
 		<template #default="{ close }">
 			<FMLayoutDefault title="Settings" @close="close">
 				Your changes are saved automatically.
@@ -46,6 +46,8 @@ const isOpen = ref(false);
 ```
 
 Pass the layout component through the `default` slot. The slot exposes `{ close }` so content can close the modal.
+
+Set `aria-label` on `FModal` to name the dialog for assistive technology. Use the same text for the layout's visible title.
 
 The modal open state is synchronized through `v-model`.
 
