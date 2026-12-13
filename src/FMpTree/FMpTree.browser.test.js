@@ -834,6 +834,41 @@ test('collapses to a requested level and expands every branch from the ref API',
 	assert.deepEqual(await labels(), branchingItems.map(item => item.label));
 });
 
+// Opening a hidden branch repeatedly reveals its children and preserves neighboring branches.
+test('opens a branch and its ancestors from the ref API', async t => {
+	const page = await mount(t, { items: branchingItems, showToggle: false });
+	await page.evaluate(() => {
+		const tree = window.tree();
+		tree.collapseAll();
+		tree.expandBranch('b');
+		tree.expandBranch('b');
+	});
+	const labels = await page.getByRole('treeitem').evaluateAll(rows => rows.map(row => row.getAttribute('aria-label')));
+	assert.deepEqual(labels, ['Catalog', 'Shoes', 'Boots', 'Clothing', 'Archive']);
+	assert.equal(await page.getByRole('treeitem', { name: 'Clothing', exact: true }).getAttribute('aria-expanded'), 'false');
+});
+
+// Selecting a leaf opens every ancestor so the leaf becomes visible.
+test('reveals a leaf through its collapsed ancestors', async t => {
+	const page = await mount(t, { items: branchingItems });
+	await page.evaluate(() => {
+		window.tree().collapseAll();
+		window.tree().expandBranch('c');
+	});
+	assert.equal(await page.getByRole('treeitem', { name: 'Boots', exact: true }).isVisible(), true);
+});
+
+// The ref API ignores branch expansion while interaction is disabled.
+test('ignores branch expansion on a disabled tree', async t => {
+	const page = await mount(t, { items: branchingItems });
+	await page.evaluate(async () => {
+		window.tree().collapseAll();
+		await window.setDisabled(true);
+		window.tree().expandBranch('b');
+	});
+	assert.equal(await page.getByRole('treeitem', { name: 'Catalog', exact: true }).getAttribute('aria-expanded'), 'false');
+});
+
 // Bulk methods respect the same disabled and collapsible settings as the row toggle.
 test('ignores bulk collapse when collapsing or interaction is disabled', async t => {
 	const page = await mount(t, { items: branchingItems, collapsible: false });
