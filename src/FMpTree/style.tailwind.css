@@ -10,7 +10,7 @@
 
 @theme inline {
 	--color-tree-text: light-dark(var(--fui-color-gray-900), var(--fui-color-gray-100));
-	--color-tree-drop-target: color-mix(in srgb, var(--fui-color-tree-accent) 8%, transparent);
+	--color-tree-drop-target: light-dark(var(--fui-color-primary-50), var(--fui-color-primary-950));
 	--inset-shadow-tree-drop-before: inset 0 2px var(--fui-color-tree-accent);
 	--inset-shadow-tree-drop-after: inset 0 -2px var(--fui-color-tree-accent);
 	--color-tree-hover: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
@@ -319,7 +319,7 @@
 	@apply fui:p-2;
 	@apply fui:rounded-lg;
 	@apply fui:text-error;
-	background: color-mix(in srgb, currentColor 6%, transparent);
+	background-color: light-dark(var(--fui-color-red-50), var(--fui-color-red-950));
 	font-size: 0.875rem;
 }
 .fui-mptree-busy {
