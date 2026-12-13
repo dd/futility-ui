@@ -11,6 +11,8 @@ import { COMPONENT_TYPES, COLOR_CHOICES } from './constants';
 const usage = `
 A text-style button component. It behaves like \`FButton\`, but is visually presented as inline text.
 
+Buttons with an icon keep the icon and label together when the surrounding text wraps. Press Tab to see how the browser outlines a text link that wraps across lines and a button with a label that wraps inside it.
+
 ### Usage
 
 Import the component:
@@ -164,11 +166,19 @@ export const Content = {
 		setup() {
 			return { args };
 		},
-		template: `<p>
-	A standard <FButtonText v-bind="args" >button</FButtonText>,
-	a button with an <FButtonText v-bind="args" >icon <FIcon :name="args.iconName" /></FButtonText>,
-	and an icon-only version <FButtonText v-bind="args" ><FIcon :name="args.iconName" /></FButtonText>
-</p>`,
+		template: `<div>
+	<p>
+		A standard <FButtonText v-bind="args" >button</FButtonText>,
+		a button with an <FButtonText v-bind="args" >icon <FIcon :name="args.iconName" /></FButtonText>,
+		and an icon-only version <FButtonText v-bind="args" ><FIcon :name="args.iconName" /></FButtonText>.
+	</p>
+	<p style="max-inline-size: 24ch">
+		See the <FButtonText v-bind="args" type="a" href="#button-text-wrapping">order history and shipping details</FButtonText> for more information.
+	</p>
+	<p style="max-inline-size: 24ch">
+		<FButtonText v-bind="args" type="button">Show order history and shipping details</FButtonText>
+	</p>
+</div>`,
 	}),
 	argTypes: {
 		default: { control: { type: null }},

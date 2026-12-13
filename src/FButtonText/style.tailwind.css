@@ -15,10 +15,17 @@
 
 	cursor: pointer;
 
-	@apply fui:outline-focus-prepear;
 	transition-property: opacity, color, outline-color;
 	transition-duration: .1s;
 	will-change: opacity, color, outline-color;
+	@apply fui:outline-focus-secondary-prepear;
+	outline-offset: 1px;
+	margin-inline: -2px;
+	padding-inline: 2px;
+
+	&:focus-visible {
+		@apply fui:outline-focus-secondary;
+	}
 
 	&.fui-bt-disabled,
 	&:disabled {
@@ -31,10 +38,25 @@
 /* Icon ****************************************/
 
 .fui-button-text {
+	:is(svg, img) {
+		@apply fui:inline-block;
+	}
+
 	.fui-icon {
 		height: 1.2em;
 		vertical-align: text-bottom;
 	}
+}
+
+.fui-button-text:has(svg, img) {
+	@apply fui:whitespace-nowrap;
+}
+
+
+/* Inline links ****************************************/
+
+a.fui-button-text:not(:has(svg, img)) {
+	display: inline;
 }
 
 
@@ -49,6 +71,5 @@
 
 	&:focus-visible {
 		color: var(--fui-bt-textcolor-active);
-		outline-color: var(--fui-bt-focus-color);
 	}
 }
