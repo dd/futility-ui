@@ -10,6 +10,7 @@
 
 @theme inline {
 	--color-tree-text: light-dark(var(--fui-color-gray-900), var(--fui-color-gray-100));
+	--color-tree-toggle: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-200));
 	--color-tree-drop-target: light-dark(var(--fui-color-primary-50), var(--fui-color-primary-950));
 	--inset-shadow-tree-drop-before: inset 0 2px var(--fui-color-tree-accent);
 	--inset-shadow-tree-drop-after: inset 0 -2px var(--fui-color-tree-accent);
@@ -60,17 +61,26 @@
 	}
 }
 
-/* Align the caret with the junction even on multiline rows. */
+/* Center the caret over the connector while keeping the label close. */
 .fui-mptree-toggle {
-	@apply fui:w-tree-indent;
+	--tree-caret-size: 0.875rem;
 	@apply fui:self-start;
+	@apply fui:pe-0.5;
+	@apply fui:text-tree-toggle;
+	padding-inline-start: max(0px, calc((var(--fui-spacing-tree-indent) - var(--tree-caret-size)) / 2));
 	min-height: min(1.5rem, calc(var(--tree-junction) * 2));
 	margin-block-start: max(0px, calc(var(--tree-junction) - 0.75rem));
+
+	@media (hover: hover) {
+		&:enabled:hover {
+			color: light-dark(var(--fui-color-black), var(--fui-color-white));
+		}
+	}
 }
 
 .fui-mptree-toggle .fui-icon {
-	width: 0.875rem;
-	height: 0.875rem;
+	width: var(--tree-caret-size);
+	height: var(--tree-caret-size);
 }
 
 .fui-mptree-caret-collapsed { transform: rotate(-90deg); }
@@ -247,6 +257,8 @@
 .fui-mpt-wrapper .dragged .fui-mptree-row-body {
 	max-width: 150px;
 	@apply fui:text-tree-drag-text;
+
+	> .fui-mptree-toggle { @apply fui:text-inherit; }
 }
 .fui-mpt-wrapper .dragged .fui-mptree-row-body::after {
 	content: "";
