@@ -11,6 +11,7 @@ export declare const FButton: Component;
 export declare const FButtonText: Component;
 export declare const FCheckbox: Component;
 export declare const FControlLabel: Component;
+export declare const FCopyButton: Component;
 export declare const FDropdown: Component;
 export declare const FFormRow: Component;
 export declare const FGenericForm: Component;

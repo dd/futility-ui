@@ -2,6 +2,7 @@ import FIcon from './FIcon';
 import FLoader from './FLoader';
 import FButton from './FButton';
 import FButtonText from './FButtonText';
+import FCopyButton from './FCopyButton';
 import FStack from './FStack';
 import FSwitch from './forms/FSwitch';
 import FCheckbox from './forms/FCheckbox';
@@ -38,6 +39,7 @@ export {
 	FLoader,
 	FButton,
 	FButtonText,
+	FCopyButton,
 	FSwitch,
 	FCheckbox,
 	FInput,
@@ -75,6 +77,7 @@ const components = {
 	FLoader,
 	FButton,
 	FButtonText,
+	FCopyButton,
 	FSwitch,
 	FCheckbox,
 	FInput,

@@ -1,29 +1,10 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import { useToast } from 'vue-toastification';
+import { writeClipboardText } from '../composables/clipboard.js';
 
 import Readme from './README.md?raw';
 import FIcon from '.';
 import { ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER } from './constants';
-
-
-function copyWithSelection(icon) {
-	const previousFocus = document.activeElement;
-	const field = document.createElement('textarea');
-	field.value = icon;
-	field.readOnly = true;
-	field.style.position = 'fixed';
-	field.style.opacity = '0';
-	document.body.append(field);
-
-	try {
-		field.focus({ preventScroll: true });
-		field.select();
-		if (!document.execCommand?.('copy')) throw new Error('Copy command failed');
-	} finally {
-		field.remove();
-		previousFocus?.focus({ preventScroll: true });
-	}
-}
 
 
 function useIconCopyHandler() {
@@ -31,12 +12,7 @@ function useIconCopyHandler() {
 
 	return async (icon) => {
 		try {
-			const clipboard = navigator.clipboard;
-			if (clipboard?.writeText) {
-				await clipboard.writeText(icon);
-			} else {
-				copyWithSelection(icon);
-			}
+			await writeClipboardText(icon);
 		} catch {
 			toaster.error('Could not copy icon name');
 			return;
