@@ -162,6 +162,49 @@ for (const label of [undefined, 'Copy SKU']) {
 	}
 }
 
+// Hover reveals the icon without resizing the button and leaving hides it again.
+test('FCopyButton reserves space for an icon revealed on hover', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountCopyButton({ text: 'SKU-1042', showIconOnHover: true }, 'Copy SKU'));
+	const button = page.getByRole('button', { name: 'Copy SKU' });
+	const icon = button.locator('svg');
+	const beforeHover = await button.boundingBox();
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).opacity), '0');
+	await button.hover();
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).opacity), '1');
+	assert.deepEqual(await button.boundingBox(), beforeHover);
+	await page.mouse.move(300, 300);
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).opacity), '0');
+});
+
+// Reaching a labeled button with the keyboard reveals its icon.
+test('FCopyButton reveals a hidden icon on keyboard focus', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountCopyButton({ text: 'SKU-1042', showIconOnHover: true }, 'Copy SKU'));
+	const button = page.getByRole('button', { name: 'Copy SKU' });
+	const icon = button.locator('svg');
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).opacity), '0');
+	await page.keyboard.press('Tab');
+	assert.equal(await button.evaluate(element => element.matches(':focus-visible')), true);
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).opacity), '1');
+});
+
+// A button without a label keeps its only visible content even when the flag is set.
+test('FCopyButton keeps its icon visible without a label', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountCopyButton({ text: 'SKU-1042', showIconOnHover: true }));
+	const icon = page.getByRole('button', { name: 'Copy to clipboard' }).locator('svg');
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).opacity), '1');
+});
+
+// A labeled button configured to reveal its icon leaves it visible on a touch device.
+test('FCopyButton keeps its icon visible on devices without hover', async t => {
+	const page = await fixture(t, { hasTouch: true, isMobile: true });
+	await page.evaluate(() => window.mountCopyButton({ text: 'SKU-1042', showIconOnHover: true }, 'Copy SKU'));
+	const icon = page.getByRole('button', { name: 'Copy SKU' }).locator('svg');
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).opacity), '1');
+});
+
 // An explicit palette color overrides both the label and the icon.
 test('FCopyButton applies an explicit color to the label and icon', async t => {
 	const page = await fixture(t);

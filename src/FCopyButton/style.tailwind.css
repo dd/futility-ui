@@ -17,3 +17,9 @@
 .fui-copy-button:is(:hover:not(:disabled), :focus-visible) > .fui-copy-button-default-icon {
 	--fui-icon-color: var(--fui-color-header);
 }
+
+@media (hover: hover) {
+	.fui-copy-button:not(:hover, :focus-visible) > .fui-copy-button-reveal-icon {
+		@apply fui:opacity-0;
+	}
+}

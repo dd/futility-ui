@@ -11,7 +11,10 @@
 		<slot />
 		<FIcon
 			name="copy_outline"
-			:class="{ 'fui-copy-button-default-icon': color == null }"
+			:class="{
+				'fui-copy-button-default-icon': color == null,
+				'fui-copy-button-reveal-icon': showIconOnHover && $slots.default,
+			}"
 		/>
 	</FButtonText>
 </template>
@@ -30,6 +33,8 @@ const props = defineProps({
 	color: String,
 	/** Prevents the button from being activated. */
 	disabled: Boolean,
+	/** Reveals the icon on hover or keyboard focus when the button has a label and the device supports hover. */
+	showIconOnHover: Boolean,
 	/** Accessible name. Defaults to "Copy to clipboard" for the icon-only button. */
 	ariaLabel: String,
 });
