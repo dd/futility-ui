@@ -39,6 +39,14 @@ const stories = isPublicBuild
 		'../src/**/!(_*)/*.stories.@(js|jsx|mjs|ts|tsx)',
 	];
 
+// Storybook's HTML grammar highlights Vue markup and embedded JavaScript and CSS.
+function remarkVueCode() {
+	return function visit(node) {
+		if (node.type === 'code' && node.lang === 'vue') node.lang = 'html';
+		node.children?.forEach(visit);
+	};
+}
+
 /** @type { import('@storybook/vue3-vite').StorybookConfig } */
 const config = {
 	stories,
@@ -56,7 +64,7 @@ const config = {
 				// MDX without GFM renders tables, strikethrough and task lists as plain text
 				mdxPluginOptions: {
 					mdxCompileOptions: {
-						remarkPlugins: [ remarkGfm ],
+						remarkPlugins: [ remarkGfm, remarkVueCode ],
 					},
 				},
 			},

@@ -4,7 +4,7 @@
 		type="button"
 		:aria-label="ariaLabel"
 		:title="title"
-		:disabled="readonly"
+		:disabled="readonly || disabled"
 		@click="clearValue"
 	>
 		<FIcon name="close" />
@@ -32,4 +32,5 @@ const props = defineProps({
 
 const clearValue = inject('clearValue');
 const readonly = inject('inputReadonly', false);
+const disabled = inject('inputDisabled', false);
 </script>

@@ -4,6 +4,7 @@
 		v-model="model"
 		:type="type"
 		:readonly="readonly"
+		:disabled="disabled"
 		:class="[
 			`fui-input-size-${size}`,
 			{
@@ -23,10 +24,9 @@
 </template>
 
 <script setup >
-import { computed, defineAsyncComponent, provide, useSlots } from 'vue';
+import { computed, provide, useSlots } from 'vue';
 
 import useSlotUtils from '@/composables/slot';
-const FIcon = defineAsyncComponent(() => import('@/FIcon'));
 import FInputText from './FInputText';
 import FInputPassword from './FInputPassword';
 import { TEXT_ALLOWED_TYPES } from './constants';
@@ -53,6 +53,9 @@ const props = defineProps({
 
 	/** Prevents editing and clearing while keeping the value available to the form. */
 	readonly: Boolean,
+
+	/** Disables the input and its built-in action buttons. */
+	disabled: Boolean,
 });
 
 const slots = useSlots();
@@ -60,10 +63,11 @@ const startSlotIsEmpty = useSlotUtils(slots.start).slotIsEmpty;
 const endSlotIsEmpty = useSlotUtils(slots.end).slotIsEmpty;
 
 const clearValue = () => {
-	if (!props.readonly) model.value = '';
+	if (!props.readonly && !props.disabled) model.value = '';
 };
 provide('clearValue', clearValue);
 provide('inputReadonly', computed(() => props.readonly));
+provide('inputDisabled', computed(() => props.disabled));
 
 const componentInstance = computed(() => {
 	if (props.type === 'password') {

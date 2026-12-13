@@ -20,4 +20,4 @@ Use it in your template:
 <FInput v-model="value" name="displayName" aria-label="Display name" />
 ```
 
-That's it!
+Set `disabled` to disable the field and its built-in action buttons. Set `readonly` to keep the field focusable and prevent editing and clearing.

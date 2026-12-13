@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import tailwindcss from '@tailwindcss/vite';
+import { createBrowserFixture } from '../../scripts/browserFixture.js';
+
+const fixture = createBrowserFixture('/src/FTabs/FTabs.browser.fixture.js', 'mountTabs', {
+	plugins: [tailwindcss()],
+});
+
+// Distinct localized tab names can be selected independently without explicit slugs.
+test('FTabs supports localized tab names', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountTabs());
+	await page.getByRole('button', { name: 'Настройки' }).click();
+	assert.equal(await page.evaluate(() => window.getActiveTab()), 'настройки');
+	assert.equal(await page.locator('.fui-tabs-button.is-active').textContent(), 'Настройки');
+	assert.equal(await page.locator('.fui-tabs-body').textContent(), 'Настройки content');
+});
+
+// Removing every tab clears selection so a later tab can become active.
+test('FTabs restores selection when tabs are added to an empty container', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountTabs());
+	await page.waitForFunction(() => window.getActiveTab() === 'обзор');
+	await page.evaluate(() => window.setTabs([]));
+	assert.equal(await page.evaluate(() => window.getActiveTab()), undefined);
+	await page.evaluate(() => window.setTabs(['Новая вкладка']));
+	assert.equal(await page.evaluate(() => window.getActiveTab()), 'новая-вкладка');
+	assert.equal(await page.locator('.fui-tabs-body').textContent(), 'Новая вкладка content');
+});
+
+for (const scheme of ['light', 'dark']) {
+	// A narrow container wraps its tabs while preserving their active indicator.
+	test(`FTabs wraps its header in the ${scheme} scheme`, async t => {
+		const page = await fixture(t);
+		await page.evaluate(scheme => window.mountTabs(scheme), scheme);
+		await page.evaluate(() => window.setTabs(['Overview', 'Configuration', 'Diagnostics']));
+		const header = page.locator('.fui-tabs-header');
+		const tops = await header.getByRole('button').evaluateAll(buttons => buttons.map(button => button.offsetTop));
+		assert.ok(tops[2] > tops[0]);
+		const active = header.locator('.is-active');
+		assert.notEqual(await active.evaluate(button => getComputedStyle(button, '::after').backgroundColor), 'rgba(0, 0, 0, 0)');
+	});
+}

@@ -7,6 +7,7 @@
 @import "../FButton/theme.tailwind.css" layer(components);
 @import "../FButtonText/style.tailwind.css" layer(components);
 @import "../FButtonText/theme.tailwind.css" layer(components);
+@import "../FCopyButton/style.tailwind.css" layer(components);
 @import "../FIcon/style.tailwind.css" layer(components);
 @import "../FBooleanFlag/style.tailwind.css" layer(components);
 @import "../FLoader/style.tailwind.css" layer(components);

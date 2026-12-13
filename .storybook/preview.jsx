@@ -44,7 +44,7 @@ const preview = {
 					'Foundations',
 					['Typography', 'FIcon'],
 					'Basics',
-					['FButton', 'FButtonText', 'FLoader'],
+					['FButton', 'FButtonText', 'FCopyButton', 'FLoader'],
 					'Layout & Navigation',
 					[
 						'FStack',

@@ -69,7 +69,7 @@ const UserOption = markRaw({
 					height: 28px;
 					flex: 0 0 28px;
 					border-radius: 999px;
-					background: color-mix(in srgb, currentColor 12%, transparent);
+					background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
 					font-size: 10px;
 					font-weight: 700;
 				"

@@ -23,12 +23,11 @@
 
 	&.fui-b-disabled,
 	&.fui-b-busy {
-		pointer-events: none;
+		cursor: default;
 	}
 
 	&.fui-b-disabled:not(.fui-b-busy),
 	&:disabled:not(.fui-b-busy) {
-		cursor: default;
 		opacity: 0.5;
 	}
 

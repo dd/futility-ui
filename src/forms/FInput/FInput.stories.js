@@ -192,7 +192,7 @@ export const States = makeAppearanceStories(FInput, {
 		omit: ['disabled', 'error', 'readonly', 'start', 'end'],
 		story: {
 			parameters: {
-				docs: { description: { story: 'The read-only field stays focusable and its text can be selected. The disabled field cannot receive focus.' } },
+				docs: { description: { story: 'The read-only field stays focusable and its text can be selected. The disabled field and its action buttons are skipped by Tab.' } },
 			},
 			argTypes: {
 				modelValue: { control: { type: null } },

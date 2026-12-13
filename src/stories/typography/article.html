@@ -1,0 +1,32 @@
+<article>
+	<header>
+		<h1>Writing release notes people can use</h1>
+		<p class="fui-lead">A good release note helps someone decide whether to upgrade and what to do next. Start with what changed in their workflow, then give them enough detail to act.</p>
+	</header>
+	<section>
+		<h2>Lead with the change</h2>
+		<p>Name the feature or page, describe what works differently, and say who is affected. Use the name people see in the interface so they can find it quickly.</p>
+		<blockquote>Saved filters now follow you across devices. Open <strong>Reports</strong> and select a filter to continue where you left off.</blockquote>
+	</section>
+	<section>
+		<h2>Make the upgrade clear</h2>
+		<p>Keep the steps in the order people will run them. Put commands on their own line so they are easy to copy.</p>
+		<ol>
+			<li>Check the supported versions.</li>
+			<li>Update the package:
+				<pre><code>pnpm update futility-ui</code></pre>
+			</li>
+			<li>Verify the affected screens.</li>
+		</ol>
+		<h3>Before you publish</h3>
+		<ul>
+			<li>Use <strong>bold</strong> for names of UI controls.</li>
+			<li>Use inline code for identifiers such as <code>color-scheme</code>.</li>
+			<li>Link to the relevant guide for longer instructions.</li>
+		</ul>
+	</section>
+	<hr>
+	<footer>
+		<p>For stylesheet imports and configuration, see the <a href="./?path=/docs/getting-started-usage--docs" target="_top">futility-ui usage guide</a>.</p>
+	</footer>
+</article>

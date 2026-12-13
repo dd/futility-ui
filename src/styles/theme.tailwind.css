@@ -27,6 +27,10 @@
 		var(--fui-color-primary-600),
 		var(--fui-color-primary-500)
 	);
+	--color-selection: light-dark(
+		var(--fui-color-primary-200),
+		var(--fui-color-primary-800)
+	);
 	--color-error: light-dark(
 		var(--fui-color-red-600),
 		var(--fui-color-red-500)

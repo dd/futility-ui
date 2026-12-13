@@ -71,3 +71,25 @@ test('FInput hides a held password when the window loses focus', async t => {
 	await page.evaluate(() => window.dispatchEvent(new Event('blur')));
 	assert.equal(await input.getAttribute('type'), 'password');
 });
+
+// Disabled text fields disable their clear buttons and keep the current value.
+test('FInput updates the disabled state of its input and clear action', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountInput('text', false));
+	await page.evaluate(() => window.setInputDisabled(true));
+	assert.equal(await page.getByRole('textbox').isDisabled(), true);
+	const clear = page.getByRole('button', { name: 'Clear input' });
+	assert.equal(await clear.isDisabled(), true);
+	await clear.dispatchEvent('click');
+	assert.equal(await page.evaluate(() => window.getValue()), 'sample value');
+});
+
+for (const type of ['text', 'password']) {
+	// Native attributes update even when the input type stays the same.
+	test(`FInput updates the accessible label on ${type} inputs`, async t => {
+		const page = await fixture(t);
+		await page.evaluate(type => window.mountInput(type, false), type);
+		await page.evaluate(() => window.setInputLabel('New label'));
+		assert.equal(await page.locator('input').getAttribute('aria-label'), 'New label');
+	});
+}

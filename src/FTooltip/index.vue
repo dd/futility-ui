@@ -194,8 +194,8 @@ const { floatingStyles, placement: currentPlacement, middlewareData } = useFloat
 
 
 // Show / hide logic
-let showTimer = null;
-let hideTimer = null;
+let showTimer;
+let hideTimer;
 
 const getDelays = () => {
 	const d = props.delay;
@@ -203,23 +203,30 @@ const getDelays = () => {
 };
 
 const doShow = () => {
+	showTimer = undefined;
+	if (isOpen.value) return;
 	isOpen.value = true;
 	emit('show');
 };
 
 const doHide = () => {
+	hideTimer = undefined;
+	if (!isOpen.value) return;
 	isOpen.value = false;
 	emit('hide');
 };
 
 const scheduleShow = () => {
 	clearTimeout(hideTimer);
+	if (isOpen.value || showTimer !== undefined) return;
 	showTimer = setTimeout(doShow, getDelays()[0] || 0);
 };
 
 const scheduleHide = () => {
 	if (pinTooltip.value) return;
 	clearTimeout(showTimer);
+	showTimer = undefined;
+	clearTimeout(hideTimer);
 	hideTimer = setTimeout(doHide, getDelays()[1] || 0);
 };
 
@@ -291,8 +298,12 @@ const cleanupTriggers = (el) => {
 };
 
 watch(
-	triggerEl,
-	(newEl, oldEl) => {
+	[triggerEl, openOn],
+	([newEl], [oldEl] = []) => {
+		clearTimeout(showTimer);
+		showTimer = undefined;
+		clearTimeout(hideTimer);
+		pinTooltip.value = false;
 		cleanupTriggers(oldEl);
 
 		if (openOn.value !== 'manual') {
@@ -300,14 +311,6 @@ watch(
 		}
 	},
 	{ immediate: true },
-);
-
-watch(
-	openOn,
-	(newOpenOn, oldOpenOn) => {
-		if (oldOpenOn !== 'manual') cleanupTriggers(triggerEl.value);
-		if (newOpenOn !== 'manual') setupTriggers(triggerEl.value);
-	},
 );
 
 

@@ -15,12 +15,6 @@
 	font-weight: 400;
 	@apply fui:text-cl;
 
-	&:has(.fui-switch) {
-		/*@apply fui:leading-5;*/
-		/*line-height: theme(spacing.5);*/
-		line-height: var(--fui-spacing-5);
-	}
-
 	.fui-checkbox,
 	.fui-radiobutton {
 		margin: 0;
@@ -66,5 +60,9 @@
 	&.fui-cl-size-xl {
 		@apply fui:text-base;
 		line-height: 150%;
+	}
+
+	&:has(.fui-switch) {
+		@apply fui:leading-5;
 	}
 }

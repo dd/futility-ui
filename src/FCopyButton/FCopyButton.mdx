@@ -1,0 +1,54 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FCopyButton.stories';
+
+<Meta of={Stories} />
+
+
+# FCopyButton
+
+Use `FCopyButton` to copy plain text such as a SKU, ID, or URL.
+
+```vue
+<script setup>
+import { FCopyButton } from 'futility-ui';
+</script>
+
+<template>
+	<FCopyButton text="SKU-1042" aria-label="Copy SKU" />
+</template>
+```
+
+<Canvas of={Stories.Default} />
+
+
+## Labels and feedback
+
+The icon-only button defaults to the accessible name “Copy to clipboard”. Pass `aria-label` to customize or translate it. Add text in the default slot to show a visible label beside the copy icon. That text also names the button unless you supply `aria-label`. You can pass `title` for a native tooltip.
+
+Press Tab to focus the button. Press Enter or Space to copy the text. Use the events to show feedback in your app, as in the example below.
+
+<Canvas of={Stories.WithLabel} />
+
+
+## API
+
+<ArgTypes of={Stories.Default} />
+
+- The `copied` event carries the copied string and fires after the browser confirms the write.
+- The `error` event carries the browser error when writing fails. It carries a `DOMException` named `NotSupportedError` if neither copy method is available.
+- The button uses the Clipboard API when available. On pages where it is unavailable, the button tries the browser's copy command. Browser permissions can restrict clipboard access.
+- The button ignores repeated activation while a write is pending.
+
+
+## States
+
+Only the enabled button can receive keyboard focus and copy text.
+
+<Canvas of={Stories.States} />
+
+
+## Light and dark schemes
+
+By default, the label uses `primary` from the `FButtonText` palette. The icon uses the regular text color and switches to the heading color on hover or keyboard focus. Set `color` to apply a palette color to both.
+
+<Canvas of={Stories.Scheme} />

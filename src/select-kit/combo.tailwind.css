@@ -50,7 +50,7 @@
 }
 
 .fui-select-combo-error {
-	margin-top: 4px;
+	margin: 4px 0 0;
 	font-size: 12px;
 	@apply fui:text-sk-ce;
 }

@@ -55,12 +55,9 @@ The scripts discover `*.test.js` under `src` and `.storybook`. Use the suffix `.
 
 ## Styles
 
-The library supports multiple style outputs:
+The package exports `futility-ui/styles/components.css` for compiled component styles and `futility-ui/styles/base.css` for optional typography and page defaults. The corresponding `components.tailwind.css` and `base.tailwind.css` exports provide the Tailwind source stylesheets.
 
-* `styles.base.css` – Base stylesheet containing only the core component styles from the library.
-* `styles.tailwind.css` – Extended stylesheet that includes both the component styles and all Tailwind CSS styles.
-
-To support this setup, styles from Vue `.vue` files are extracted into separate CSS files and centrally imported in `src/styles.css`.
+Keep component styles in their local `style.tailwind.css` files and import those files from `src/styles/components.tailwind.css`. Shared theme tokens live in `src/styles/theme.tailwind.css`.
 
 
 ## Tailwind CSS Guidelines
@@ -79,7 +76,7 @@ To support this setup, styles from Vue `.vue` files are extracted into separate 
 }
 ```
 
-Check visual changes in both light and dark schemes. When changing shared tokens or CSS imports, run `pnpm run build` and verify the affected styles in both `styles.base.css` and `styles.tailwind.css`.
+Check visual changes in both light and dark schemes. When changing shared tokens or CSS imports, run `pnpm run build` and verify the affected source and compiled stylesheets in `dist/styles`.
 
 
 ## Contribution Workflow
@@ -88,7 +85,7 @@ Check visual changes in both light and dark schemes. When changing shared tokens
 2. Create a feature branch: `git checkout -b feature/my-feature`.
 3. Make your changes.
 4. Run the relevant checks or builds.
-5. Write meaningful commits.
+5. Write meaningful commits. We prefer Gitmoji in commit titles, but its use is optional. For example, use `🐛 (tabs): Restore selection after removing tabs` for a bug fix.
 6. Open a pull request with a clear description.
 
 We welcome contributions of all sizes! ❤️

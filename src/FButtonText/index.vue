@@ -9,15 +9,16 @@
 			},
 		]"
 		v-bind="extraAttributes"
+		@click.capture="guardActivation"
+		@auxclick.capture="guardActivation"
 	>
 		<slot />
 	</component>
 </template>
 
 <script setup>
-import { computed, useAttrs } from 'vue';
+import { computed } from 'vue';
 
-import FLoader from '@/FLoader';
 import { COMPONENT_TYPES } from './constants';
 
 
@@ -39,15 +40,12 @@ const props = defineProps({
 		// validator: (color) => COLOR_CHOICES.includes(color),
 	},
 
-	/** Disable button button status. */
+	/** Disables activation, including when rendered as a link. */
 	disabled: {
 		type: Boolean,
 		default: false,
 	},
 });
-
-const attrs = useAttrs()
-
 
 /** Component type. */
 const componentType = computed(() => {
@@ -65,13 +63,20 @@ const extraAttributes = computed(() => {
 
 	if (componentType.value === 'button') {
 		result.type = props.type;
-		result.disabled = props.disabled || props.busy;
+		result.disabled = props.disabled;
 	}
 
-	if (props.disabled && componentType.value != 'button') {
+	if (props.disabled && componentType.value !== 'button') {
 		result['aria-disabled'] = 'true';
 	}
 
 	return result;
 });
+
+function guardActivation(event) {
+	if (props.disabled) {
+		event.preventDefault();
+		event.stopImmediatePropagation();
+	}
+}
 </script>

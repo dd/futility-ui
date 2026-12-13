@@ -49,7 +49,7 @@ import {
 	offset as middlewareOffset,
 	autoUpdate,
 } from '@floating-ui/vue';
-import { onClickOutside } from '@vueuse/core';
+import { onClickOutside, useMutationObserver } from '@vueuse/core';
 
 import { PLACEMENT_CHOICES, OPEN_ON_CHOICES } from './constants';
 
@@ -167,7 +167,14 @@ watch(() => props.trigger, (trigger) => {
 }, { immediate: true });
 
 const triggerWrapperRef = ref(null);
+const slotTrigger = ref(null);
 const floatingRef = ref(null);
+
+const updateSlotTrigger = () => {
+	slotTrigger.value = triggerWrapperRef.value?.firstElementChild ?? null;
+};
+watch(triggerWrapperRef, updateSlotTrigger, { flush: 'post' });
+useMutationObserver(triggerWrapperRef, updateSlotTrigger, { childList: true });
 
 const resolveEl = (value) => {
 	const target = isRef(value) ? value.value : value; // template ref object
@@ -178,7 +185,7 @@ const resolveEl = (value) => {
 const triggerEl = computed(() =>
 	props.triggerRef
 		? resolveEl(props.triggerRef)
-		: (triggerWrapperRef.value?.firstElementChild ?? null),
+		: slotTrigger.value,
 );
 
 const focusTrigger = () => {
@@ -333,6 +340,7 @@ const cleanupTriggers = (el) => {
 watch(
 	triggerEl,
 	(newEl, oldEl) => {
+		cancelHide();
 		oldEl?.removeEventListener('keydown', handleKeydown);
 		cleanupTriggers(oldEl);
 		newEl?.addEventListener('keydown', handleKeydown);
@@ -346,6 +354,7 @@ watch(
 watch(
 	openOn,
 	(newOpenOn, oldOpenOn) => {
+		cancelHide();
 		if (oldOpenOn !== 'manual') cleanupTriggers(triggerEl.value);
 		if (newOpenOn !== 'manual') setupTriggers(triggerEl.value);
 	},
