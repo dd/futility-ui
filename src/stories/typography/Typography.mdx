@@ -1,0 +1,52 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Typography.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# Typography
+
+Import the base stylesheet in your app to apply these defaults to semantic HTML.
+
+```css
+@import 'futility-ui/styles/base.css';
+```
+
+For Tailwind projects, see [Usage](?path=/docs/getting-started-usage--docs). The text, heading, and link colors follow the app's CSS `color-scheme`. Set `color-scheme: light dark` on the root to follow the system, or set `light` or `dark` when the app controls the theme.
+
+You can override `--fui-font-sans`, `--fui-color-text`, `--fui-color-header`, and `--fui-color-link` in your app's CSS. Component styles and Tailwind utilities take precedence over the base element rules.
+
+Add `class="fui-lead"` to an introductory paragraph for larger text and a more open line height.
+
+
+## Article
+
+<Canvas of={Stories.Article} sourceState="none" />
+
+
+## Headings
+
+<Canvas of={Stories.Headings} sourceState="none" />
+
+
+## Inline text
+
+Select any text in the example to see the highlight in the current color scheme. Set `--fui-color-selection` to customize its background.
+
+<Canvas of={Stories.Inline} sourceState="none" />
+
+
+## Text blocks and lists
+
+<Canvas of={Stories.Blocks} sourceState="none" />
+
+
+## Tables
+
+Default and Compact use the same data and text size. Compact reduces body cell padding from 16 px to 6 px vertically to fit more rows. The gallery also shows striped and gridded tables in both color schemes using the Storybook toolbar.
+
+<Canvas of={Stories.Tables} sourceState="none" />
+
+
+## Light and dark comparison
+
+<Canvas of={Stories.Scheme} sourceState="none" />

@@ -50,8 +50,15 @@ Or import it from your main CSS file:
 Available stylesheets:
 
 - `futility-ui/styles/components.css` contains the compiled component styles.
-- `futility-ui/styles/base.css` provides optional typography and page defaults.
 - `futility-ui/styles/components.tailwind.css` provides the component styles as Tailwind CSS source.
+
+Add the optional base stylesheet to style text, headings, links, lists, quotes, and code globally:
+
+```css
+@import 'futility-ui/styles/base.css';
+```
+
+If your main stylesheet imports Tailwind CSS, place the base import after Tailwind so its typography follows Preflight. The source version, `futility-ui/styles/base.tailwind.css`, uses the `fui:` Tailwind prefix.
 
 
 ## Usage

@@ -1,0 +1,5 @@
+@import 'tailwindcss' source(none);
+@import '../../styles/base.tailwind.css';
+@import '../../styles/components.tailwind.css';
+
+@source inline("fui:text-sm");
