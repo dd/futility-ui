@@ -32,6 +32,11 @@ export const WithLabel = {
 	}),
 };
 
+export const RevealOnHover = {
+	render: WithLabel.render,
+	args: { showIconOnHover: true },
+};
+
 const appearance = makeAppearanceStories(FCopyButton, {
 	States: {
 		rows: [

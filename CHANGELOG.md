@@ -1,3 +1,15 @@
+# v0.9.0 (Sun Dec 13 2026)
+
+#### 🚀 Enhancement
+
+- Release: tree editor, custom tags, and modal imports [#73](https://github.com/dd/futility-ui/pull/73) ([@dd](https://github.com/dd))
+
+#### Authors: 1
+
+- Dmitry Dobrynin ([@dd](https://github.com/dd))
+
+---
+
 # v0.8.0 (Thu Dec 10 2026)
 
 ### Release Notes
