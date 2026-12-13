@@ -38,31 +38,39 @@ Choose how you want to include styles in your project.
 Import the stylesheet from JavaScript:
 
 ```js
-import 'futility-ui/styles.tailwind.css'; // or styles.base.css
+import 'futility-ui/styles/components.css';
 ```
 
 Or import it from your main CSS file:
 
 ```css
-@import 'futility-ui/styles.tailwind.css'; /* or styles.base.css */
+@import 'futility-ui/styles/components.css';
 ```
 
 Available stylesheets:
 
-- `styles.base.css` includes only Futility UI component styles
-- `styles.tailwind.css` includes component styles together with Tailwind CSS utilities
+- `futility-ui/styles/components.css` contains the compiled component styles.
+- `futility-ui/styles/components.tailwind.css` provides the component styles as Tailwind CSS source.
+
+Add the optional base stylesheet to style text, headings, links, lists, quotes, and code globally:
+
+```css
+@import 'futility-ui/styles/base.css';
+```
+
+If your main stylesheet imports Tailwind CSS, place the base import after Tailwind so its typography follows Preflight. The source version, `futility-ui/styles/base.tailwind.css`, uses the `fui:` Tailwind prefix.
 
 
 ## Usage
 
-You can register the library globally:
+You can register the core components globally:
 
 ```js
 import { createApp } from 'vue';
-import FutilityUI from 'futility-ui';
+import { install } from 'futility-ui';
 
 createApp(App)
-	.use(FutilityUI)
+	.use(install)
 	.mount('#app')
 ;
 ```
@@ -73,7 +81,14 @@ Or import only the components you need:
 import { FButton, FInput } from 'futility-ui';
 ```
 
-For more details about stylesheet selection and integration options, see the [Usage page](https://dd.github.io/futility-ui/?path=/docs/usage--docs) in the documentation.
+Import the tree editor and modal components from their own entry points:
+
+```js
+import FMpTree from 'futility-ui/FMpTree';
+import FModal from 'futility-ui/FModal';
+```
+
+For more details about stylesheet selection and integration options, see the [Usage page](https://dd.github.io/futility-ui/?path=/docs/getting-started-usage--docs) in the documentation.
 
 
 ## Roadmap

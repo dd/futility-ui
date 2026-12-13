@@ -73,11 +73,7 @@
 	overflow: hidden;
 	@apply fui:text-dd-so-c;
 
-	/*@apply fui:outline-focus-prepear;*/
-	outline-style: solid;
-	outline-width: 2px;
-	outline-offset: -2px;
-	outline-color: transparent;
+	@apply fui:outline-focus-secondary-prepear;
 	cursor: pointer;
 
 	/* Hover and focus */
@@ -90,7 +86,7 @@
 	}
 
 	&:not(:disabled,.is-disabled):is(.is-active,:focus-visible) {
-		outline-color: var(--fui-color-focus-alter);
+		@apply fui:outline-focus-secondary;
 	}
 
 	/* Current  */

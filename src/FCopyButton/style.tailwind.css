@@ -1,0 +1,25 @@
+.fui-copy-button {
+	@apply fui:inline-flex;
+	@apply fui:items-center;
+	@apply fui:gap-1;
+
+	&.fui-copy-button-icon-only {
+		@apply fui:mx-0;
+		@apply fui:px-0;
+	}
+}
+
+.fui-copy-button-default-icon {
+	--fui-icon-color: var(--fui-color-text);
+	transition: color .1s;
+}
+
+.fui-copy-button:is(:hover:not(:disabled), :focus-visible) > .fui-copy-button-default-icon {
+	--fui-icon-color: var(--fui-color-header);
+}
+
+@media (hover: hover) {
+	.fui-copy-button:not(:hover, :focus-visible) > .fui-copy-button-reveal-icon {
+		@apply fui:opacity-0;
+	}
+}

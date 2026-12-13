@@ -1,4 +1,5 @@
 import { after, before } from 'node:test';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -6,10 +7,11 @@ import vue from '@vitejs/plugin-vue';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = fileURLToPath(new URL('../src/', import.meta.url));
+const storybookInternals = fileURLToPath(new URL('../.storybook/internals/', import.meta.url));
 const spriteId = '\0test-sprite';
 
 /** Run a browser fixture on a local Vite server with a fresh context for each test. */
-export function createBrowserFixture(entry, ready, { markup = '<div id="app"></div>' } = {}) {
+export function createBrowserFixture(entry, ready, { markup = '<div id="app"></div>', plugins = [] } = {}) {
 	let server;
 	let browser;
 
@@ -18,8 +20,11 @@ export function createBrowserFixture(entry, ready, { markup = '<div id="app"></d
 			root,
 			configFile: false,
 			logLevel: 'error',
-			resolve: { extensions: ['.js', '.vue', '.json'], alias: { '@': source } },
-			plugins: [vue(), {
+			cacheDir: resolve(root, 'node_modules/.vite-browser-fixtures', entry.slice(1)),
+			// The fixture HTML is served by middleware, so Vite cannot discover its entry on disk.
+			optimizeDeps: { entries: [entry.slice(1)] },
+			resolve: { extensions: ['.js', '.vue', '.json'], alias: { '@': source, '@storybook-internals': storybookInternals } },
+			plugins: [vue(), ...plugins, {
 				name: 'browser-test-fixture',
 				resolveId: id => id === './__spritemap' ? spriteId : undefined,
 				load: id => id === spriteId ? 'export default "";' : undefined,

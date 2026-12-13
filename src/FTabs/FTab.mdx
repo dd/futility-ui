@@ -6,9 +6,25 @@ import * as FTabStories from './FTab.stories';
 
 # FTab
 
-Registers a tab and its content inside a `FTabsContainer`. Renders slot content only when the tab is active.
+Registers a tab and its content inside a `FTabsContainer`. Renders slot content only when the tab is active. Labels such as `Обзор` and `Настройки` generate their own slugs.
 
 > Must be used inside `FTabsContainer`, otherwise `inject` will return `undefined` and throw an error.
+
+## Basic usage
+
+```vue
+<script setup>
+import FTab from 'futility-ui/FTabs/FTab';
+import FTabsContainer from 'futility-ui/FTabs/FTabsContainer';
+</script>
+
+<template>
+	<FTabsContainer>
+		<FTab name="Overview">Overview content</FTab>
+		<FTab name="Settings">Settings content</FTab>
+	</FTabsContainer>
+</template>
+```
 
 <Canvas of={FTabStories.Default} />
 <Controls of={FTabStories.Default} />

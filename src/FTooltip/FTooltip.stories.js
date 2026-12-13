@@ -17,7 +17,8 @@ const DEFAULT_TEMPLATE = `<FTooltip v-bind="args" >
 
 
 export default {
-	title: 'FTooltip',
+	title: 'Overlays/FTooltip',
+	id: 'ftooltip',
 	component: FTooltip,
 	tags: [ 'autodocs' ],
 	parameters: {
@@ -285,6 +286,9 @@ export const Placements = {
 
 
 export const Delay = {
+	parameters: {
+		docs: { description: { story: 'Move off the trigger before the show delay elapses to cancel the tooltip.' } },
+	},
 	render: (args, { argTypes }) => {
 		const [ , updateArgs ] = useArgs();
 		return {

@@ -5,7 +5,7 @@
 
 
 <script setup>
-import { computed, inject, onUnmounted, watch } from 'vue';
+import { computed, inject, onUnmounted, useId, watch } from 'vue';
 
 
 defineOptions({ inheritAttrs: false });
@@ -33,24 +33,22 @@ const removeTab = inject('fuiTabs:removeTab');
 const activeTabID = inject('fuiTabs:activeTabID');
 
 
-const ID = Math.random();
+const ID = useId();
 
 const actualSlug = computed(() => props.slug || slugify(props.name));
 const isActive = computed(() => activeTabID.value === ID);
 
 
 watch(
-	() => [ props.name, props.disabled, actualSlug.value, props.as ],
+	() => [ props.name, props.disabled, actualSlug.value ],
 	() => {
 		updateTab({
 			id: ID,
 			name: props.name,
 			disabled: props.disabled,
 			slug: actualSlug.value,
-			as: props.as,
 		});
 	},
-	{ deep: true },
 );
 
 addTab({
@@ -58,7 +56,6 @@ addTab({
 	name: props.name,
 	disabled: props.disabled,
 	slug: actualSlug.value,
-	as: props.as,
 });
 
 onUnmounted(() => {
@@ -67,18 +64,15 @@ onUnmounted(() => {
 
 
 /**
- * Converts a string to a URL-friendly slug (ASCII only, no transliteration).
+ * Preserves existing ASCII slugs and derives a Unicode slug for other names.
  *
  * @param {String} str
  * @returns {string}
  */
 function slugify(str) {
-	str = str.replace(/^\s+|\s+$/g, '');
-	str = str.toLowerCase();
-	str = str.replace(/[^a-z0-9\s-]/g, '');
-	str = str.replace(/\s+/g, '-');
-	str = str.replace(/-+/g, '-');
-	str = str.replace(/^-+|-+$/g, '');
-	return str;
+	const name = str.trim().toLowerCase();
+	const asciiSlug = name.replace(/[^a-z0-9\s-]/g, '').replace(/[\s-]+/g, '-').replace(/^-|-$/g, '');
+	const unicodeSlug = name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+	return asciiSlug || unicodeSlug || ID;
 }
 </script>

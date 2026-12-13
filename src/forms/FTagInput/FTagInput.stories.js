@@ -2,7 +2,12 @@ import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeApp
 import PreviewData from '@storybook-internals/PreviewData.vue';
 import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import { action } from 'storybook/actions';
-import { computed, h, ref } from 'vue';
+import { computed, h, onScopeDispose, ref, useId } from 'vue';
+import FButton from '@/FButton/index.vue';
+import FModal from '@/FModal/index.vue';
+import FMLayoutForm from '@/FModal/layouts/FMLayoutForm.vue';
+import FFormRow from '@/forms/FFormRow/index.vue';
+import FInput from '@/forms/FInput/index.vue';
 import FTagInput from './index.vue';
 import ComponentSource from './index.vue?raw';
 import { readPropDescriptions } from '../select/storyPropDescriptions.js';
@@ -21,16 +26,16 @@ const tagHandlers = createLocalHandlers({ options: TAGS, multiple: true });
 
 const propDescriptions = readPropDescriptions(ComponentSource);
 const propGroups = {
-	Value: ['modelValue', 'isValueEqual'],
+	'Value': ['modelValue', 'isValueEqual'],
 	'Data sources': ['requestHandler', 'requestCurrentHandler'],
 	'Text input and matching': ['delimiters', 'normalizeText', 'caseSensitive'],
-	'Tag creation': ['allowCreate', 'createValue', 'createOption'],
-	Validation: ['validateText', 'max', 'required'],
+	'Tag creation': ['allowCreate', 'createTagHandler', 'createValue', 'createOption'],
+	'Validation': ['validateText', 'max', 'required'],
 	'Form integration': ['id', 'name', 'form', 'serializeValue'],
 	'Field interaction': ['readonly', 'disabled', 'clearable'],
-	Appearance: ['size', 'chipColor', 'chipShape', 'success', 'error'],
+	'Appearance': ['size', 'chipColor', 'chipShape', 'success', 'error'],
 	'Labels and messages': ['placeholder', 'clearLabel', 'texts'],
-	Dropdown: ['dropdownClass', 'teleportTo'],
+	'Dropdown': ['dropdownClass', 'teleportTo'],
 };
 const groupedProps = Object.fromEntries(Object.entries(propGroups).flatMap(([subcategory, names]) =>
 	names.map(name => [name, { table: { category: 'props', subcategory } }]),
@@ -119,6 +124,66 @@ export const WithSuggestions = {
 
 export const SelectionOnly = {
 	args: { modelValue: ['cicada'], ...tagHandlers, allowCreate: false },
+};
+
+export const CreateWithForm = {
+	args: { modelValue: [], placeholder: 'Add insects', ...tagHandlers },
+	parameters: { docs: { description: { story: 'Type `Blue Morpho` and choose **Create**. Edit the name in the dialog and save. The field displays the returned label, and the model below shows the generated ID. Cancel to return without adding a tag.' } } },
+	render: args => ({
+		components: { FTagInput, FModal, FMLayoutForm, FFormRow, FInput, FButton, PreviewData },
+		setup() {
+			const values = ref([...args.modelValue]);
+			const isOpen = ref(false);
+			const label = ref('');
+			const labelId = useId();
+			const title = 'Create tag';
+			let nextId = 1;
+			let result = null;
+			let finish;
+			const close = () => { isOpen.value = false; };
+			const createTagHandler = (text, { signal }) => new Promise(resolve => {
+				label.value = text;
+				result = null;
+				signal.addEventListener('abort', close, { once: true });
+				finish = option => {
+					signal.removeEventListener('abort', close);
+					finish = undefined;
+					resolve(option);
+				};
+				isOpen.value = true;
+			});
+			const save = () => {
+				const name = label.value.trim();
+				if (!name) return;
+				result = { value: nextId++, label: name };
+				close();
+			};
+			const onClosed = () => finish?.(result);
+			onScopeDispose(() => finish?.(null));
+			return { args, values, isOpen, label, labelId, title, createTagHandler, save, onClosed };
+		},
+		template: `
+			<div class="sbfui-tag-input-form">
+				<FTagInput v-bind="args" v-model="values" :create-tag-handler="createTagHandler" />
+				<div>
+					<p class="sbfui-tag-input-form-label">Model value</p>
+					<PreviewData :value="values" />
+				</div>
+				<FModal v-model="isOpen" :aria-label="title" @closed="onClosed" v-slot="{ close }">
+					<FMLayoutForm :title="title" @close="close" @submit="save">
+						<FFormRow :id="labelId" layout="one_column" required>
+							<template #label>Tag name</template>
+							<FInput :id="labelId" v-model="label" required />
+						</FFormRow>
+						<template #footer>
+							<FButton design="outline" @click="close">Cancel</FButton>
+							<FButton type="submit">Save</FButton>
+						</template>
+					</FMLayoutForm>
+				</FModal>
+			</div>
+		`,
+	}),
 };
 
 const normalizeTagText = text => text.trim().replace(/\s+/g, ' ');

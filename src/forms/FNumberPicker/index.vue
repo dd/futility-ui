@@ -2,6 +2,7 @@
 	<div
 		class="fui-number-picker"
 		:class="[
+			$attrs.class,
 			`fui-np-size-${size}`,
 			{
 				'has-error': error,
@@ -14,7 +15,7 @@
 			type="button"
 			class="fui-np-btn fui-np-decrease"
 			:title="texts.decrease"
-			:tabindex="focusableButtons ? undefined : -1"
+			:tabindex="buttonsTabIndex"
 			:disabled="disabled || readonly || (disabledDecrease && !allowExtremeClicks)"
 			@click="decrease"
 		>
@@ -30,14 +31,16 @@
 				'fui-np-input-pseudo_active': disableInput,
 			}"
 			:disabled="disabled"
-			v-bind="inputAttrs"
+			:min="min"
+			:max="max"
+			v-bind="inputAttrs()"
 		>
 
 		<button
 			type="button"
 			class="fui-np-btn fui-np-increase"
 			:title="texts.increase"
-			:tabindex="focusableButtons ? undefined : -1"
+			:tabindex="buttonsTabIndex"
 			:disabled="disabled || readonly || (disabledIncrease && !allowExtremeClicks)"
 			@click="increase"
 		>
@@ -91,7 +94,7 @@ const props = defineProps({
 	/** Allow clicks at extreme values. */
 	allowExtremeClicks: Boolean,
 
-	/** Allow the +/− buttons to receive keyboard focus via Tab. */
+	/** Allows Tab to focus the +/− buttons. Also enabled when direct input is disabled. */
 	focusableButtons: Boolean,
 
 	/**
@@ -123,21 +126,24 @@ const texts = computed(() => ({
 	...DEFAULT_TEXTS,
 	...props.texts,
 }));
+const buttonsTabIndex = computed(() => props.focusableButtons || props.disableInput ? undefined : -1);
 
 
 // Value ////////////////////////////////////////
 const decrease = () => {
-	emit('clickDecrease', model.value - 1);
+	const next = Number(model.value) - 1;
+	emit('clickDecrease', next);
 
 	if (!disabledDecrease.value) {
-		model.value -= 1;
+		model.value = props.min === undefined ? next : Math.max(props.min, next);
 	}
 };
 const increase = () => {
-	emit('clickIncrease', model.value + 1);
+	const next = Number(model.value) + 1;
+	emit('clickIncrease', next);
 
 	if (!disabledIncrease.value) {
-		model.value += 1;
+		model.value = props.max === undefined ? next : Math.min(props.max, next);
 	}
 };
 const disabledDecrease = computed(() => {
@@ -150,8 +156,8 @@ const disabledIncrease = computed(() => {
 
 // Attrs ////////////////////////////////////////
 const attrs = useAttrs();
-const inputAttrs = computed(() => {
+function inputAttrs() {
 	const { class: __omit, ..._attrs } = attrs; // eslint-disable-line no-unused-vars
 	return props.disableInput && !props.readonly ? { ..._attrs, tabindex: -1 } : _attrs;
-});
+}
 </script>

@@ -12,7 +12,8 @@ const SIZE_CHOICES = Object.freeze([ 's', 'm' ]);
 
 
 export default {
-	title: 'FTabs/FTabsContainer',
+	title: 'Layout & Navigation/FTabs/FTabsContainer',
+	id: 'ftabs-ftabscontainer',
 	parameters: {
 		layout: 'centered',
 	},
@@ -193,6 +194,7 @@ const DYNAMIC_TEMP = `<div style="min-width: 400px">
 
 
 export const Dynamic = {
+	parameters: { docs: { description: { story: 'Remove all tabs, then add one to see the selection restored.' } } },
 	render: (args, { argTypes }) => {
 		const updateArgs = useArgs()[1];
 		const updateActiveTab = makeUpdateArg('activeTab', updateArgs)[2];

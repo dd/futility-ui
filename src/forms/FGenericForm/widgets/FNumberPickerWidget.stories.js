@@ -10,7 +10,27 @@ It renders \`FNumberPicker\` — a numeric input with increment and decrement bu
 
 Supports \`min\`, \`max\`, \`disableInput\`, \`allowExtremeClicks\`, \`focusableButtons\`,
 and \`texts\` options via field meta. Field-level flags \`disabled\` and per-field
-\`fieldErrors\` are forwarded automatically from the meta.`;
+\`fieldErrors\` are forwarded automatically from the meta.
+
+### Basic usage
+
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+
+\`\`\`js
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+
+const meta = [{
+	type: 'number_picker',
+	label: 'Quantity',
+	fields: [{ fieldName: 'quantity' }],
+}];
+const formData = ref({ quantity: 1 });
+\`\`\`
+
+\`\`\`html
+<FGenericForm v-model="formData" :meta="meta" />
+\`\`\``;
 
 
 export default {

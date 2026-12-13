@@ -9,7 +9,27 @@ const DEFAULT_DESCRIPTION = `\`FTextareaWidget\` is the built-in widget for \`ty
 It renders \`FTextarea\` inside \`FFormRow\`.
 
 Field-level flags \`disabled\`, \`readonly\`, \`required\`, and per-field \`fieldErrors\` are forwarded
-automatically from the meta.`;
+automatically from the meta.
+
+### Basic usage
+
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+
+\`\`\`js
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+
+const meta = [{
+	type: 'textarea',
+	label: 'Description',
+	fields: [{ fieldName: 'description' }],
+}];
+const formData = ref({ description: '' });
+\`\`\`
+
+\`\`\`html
+<FGenericForm v-model="formData" :meta="meta" />
+\`\`\``;
 
 
 export default {

@@ -41,7 +41,8 @@ I plan to revisit this behavior once Flowbite updates their theme - they mention
 
 
 export default {
-	title: 'FButton',
+	title: 'Basics/FButton',
+	id: 'fbutton',
 	component: FButton,
 	tags: [ 'autodocs' ],
 	parameters: {
@@ -161,7 +162,7 @@ export const Types = {
 	parameters: {
 		docs: {
 			description: {
-				story: `The \`type\` attribute defines the button type - either a regular button or a link.
+				story: `The \`type\` attribute defines the button type - either a regular button or a link. Tab to the anchor and press Enter to try activation with the disabled or busy control enabled.
 
 \`\`\`html
 <FButton type="<type>" >Button text</FButton>
@@ -188,7 +189,7 @@ export const Types = {
 	<tr v-for="type, i in COMPONENT_TYPES" :key="type" >
 		<td class="sbfui-pt-label" >{{ type }}</td>
 		<td>
-			<FButton v-bind="args" :type="type" >{{ LABELS[i] }}</FButton>
+			<FButton v-bind="args" :type="type" :href="type === 'a' ? '#button-types' : undefined" >{{ LABELS[i] }}</FButton>
 		</td>
 	</tr>
 </tbody></PreviewTable>`,

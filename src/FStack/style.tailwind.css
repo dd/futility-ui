@@ -10,12 +10,14 @@
 	/* z-index: 0; */
 	position: relative;
 
-	& > *:not(:first-child) {
+	& > *:not(:first-child),
+	& > .fui-select:not(:first-child) .fui-select-select {
 		border-top-left-radius: 0;
 		border-bottom-left-radius: 0;
 	}
 
-	& > *:not(:last-child) {
+	& > *:not(:last-child),
+	& > .fui-select:not(:last-child) .fui-select-select {
 		border-top-right-radius: 0;
 		border-bottom-right-radius: 0;
 	}
@@ -35,7 +37,9 @@
 		--fui-b-bordercolor: var(--fui-fstack-border);
 	}
 
-	& > .fui-input:has(.fui-input-input:focus-visible) {
+	& > .fui-input:has(.fui-input-input:focus-visible),
+	& > .fui-select.is-open,
+	& > .fui-select:has(.fui-select-select:focus-visible) {
 		z-index: 1;
 	}
 

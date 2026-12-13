@@ -224,7 +224,8 @@ const STANDALONE_NAV_TEMPLATE = `<div class="sbfui-fheader-canvas is-medium">
 
 
 export default {
-	title: 'FHeader/FHeaderNav',
+	title: 'Layout & Navigation/FHeader/FHeaderNav',
+	id: 'fheader-fheadernav',
 	component: FHeaderNav,
 	parameters: {
 		layout: 'fullscreen',

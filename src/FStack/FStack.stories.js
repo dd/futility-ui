@@ -1,6 +1,7 @@
 import { fn } from 'storybook/test';
 import FInput from '@/forms/FInput';
 import FInputAutocomplete from '@/forms/FInputAutocomplete';
+import FSelect from '@/forms/select/FSelect';
 import FButton from '@/FButton';
 import FIcon from '@/FIcon';
 
@@ -35,7 +36,8 @@ const DEFAULT_TEMP = `<FStack>
 
 
 export default {
-	title: 'FStack',
+	title: 'Layout & Navigation/FStack',
+	id: 'fstack',
 	component: FStack,
 	tags: [ 'autodocs' ],
 	parameters: {
@@ -63,6 +65,32 @@ export default {
 };
 
 export const Default = {};
+
+
+export const WithSelect = {
+	parameters: {
+		docs: {
+			description: {
+				story: 'Tab to the region select or open it with a click to see its focus outline across both seams.',
+			},
+		},
+	},
+	render: () => ({
+		components: { FStack, FButton, FSelect },
+		setup() {
+			const regions = [
+				{ value: 'us-east-1', label: 'US East (N. Virginia)' },
+				{ value: 'eu-west-1', label: 'Europe (Ireland)' },
+			];
+			return { regions };
+		},
+		template: `<FStack aria-label="Deployment controls">
+	<FButton color="gray-200">Preview</FButton>
+	<FSelect :option-list="regions" placeholder="Select region" aria-label="Region" />
+	<FButton color="gray-200">Deploy</FButton>
+</FStack>`,
+	}),
+};
 
 
 const requestHandler = fn((query, page) => {
@@ -100,12 +128,12 @@ export const WithAutocomplete = {
 		},
 		template: `<div style="display:flex; flex-direction:column; gap:12px; width:420px" >
 	<FStack>
-		<FInputAutocomplete :request-handler="requestHandler" placeholder-label="Select region" />
+		<FInputAutocomplete :request-handler="requestHandler" placeholder="Select region" aria-label="Region" />
 		<FButton color="primary" >Deploy</FButton>
 	</FStack>
 	<FStack>
 		<FButton color="gray-200" ><FIcon name="search_outline" /></FButton>
-		<FInputAutocomplete :request-handler="requestHandler" placeholder-label="Select region" />
+		<FInputAutocomplete :request-handler="requestHandler" placeholder="Select region" aria-label="Region" />
 		<FButton icon="square" color="white" ><FIcon name="clipboard_outline" /></FButton>
 	</FStack>
 </div>`,

@@ -14,15 +14,16 @@ A standard checkbox component for selecting one or multiple options.
 Import the component:
 
 \`\`\`js
-import { FCheckbox } from 'futility-ui'
-// or
-import FCheckbox from 'futility-ui/forms/FCheckbox'
+import { ref } from 'vue';
+import { FCheckbox } from 'futility-ui';
+
+const accepted = ref(false);
 \`\`\`
 
 Use it in your template:
 
 \`\`\`html
-<FCheckbox name="fcheckbox-1" />
+<label><FCheckbox v-model="accepted" name="terms" /> Accept terms</label>
 \`\`\`
 
 That's it!

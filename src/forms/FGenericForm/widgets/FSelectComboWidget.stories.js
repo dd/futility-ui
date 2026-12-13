@@ -19,7 +19,33 @@ utility from \`futility-ui/forms/select/requestHandlers\` to generate both handl
 a mapping function - no boilerplate required.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded
-automatically from the meta.`;
+automatically from the meta.
+
+### Basic usage
+
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+
+\`\`\`js
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
+
+const handlers = createLocalHandlers({
+	options: [{ value: 'berlin', label: 'Berlin' }, { value: 'oslo', label: 'Oslo' }],
+});
+
+const meta = [{
+	type: 'select_combo',
+	label: 'City',
+	fields: [{ fieldName: 'city' }],
+	...handlers,
+}];
+const formData = ref({ city: 'berlin' });
+\`\`\`
+
+\`\`\`html
+<FGenericForm v-model="formData" :meta="meta" />
+\`\`\``;
 
 
 const MOCK_OPTIONS = [

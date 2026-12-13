@@ -13,8 +13,21 @@ import * as FHeaderNavStories from './FHeaderNav.stories';
 * inside the mobile menu it renders a vertical accordion;
 * outside `FHeader` it works as a standalone horizontal menu.
 
-```js
+## Basic usage
+
+```vue
+<script setup>
 import FHeaderNav from 'futility-ui/FHeader/FHeaderNav';
+
+const items = [
+	{ label: 'Home', url: '/' },
+	{ label: 'Documentation', url: '/docs' },
+];
+</script>
+
+<template>
+	<FHeaderNav :items="items" />
+</template>
 ```
 
 <Canvas of={FHeaderNavStories.Default} />

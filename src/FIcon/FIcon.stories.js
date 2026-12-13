@@ -1,14 +1,31 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
-import { useClipboard } from '@vueuse/core';
 import { useToast } from 'vue-toastification';
+import { writeClipboardText } from '../composables/clipboard.js';
 
 import Readme from './README.md?raw';
 import FIcon from '.';
 import { ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER } from './constants';
 
 
+function useIconCopyHandler() {
+	const toaster = useToast();
+
+	return async (icon) => {
+		try {
+			await writeClipboardText(icon);
+		} catch {
+			toaster.error('Could not copy icon name');
+			return;
+		}
+
+		toaster.success('Copied', { timeout: 3000 });
+	};
+}
+
+
 export default {
-	title: 'FIcon',
+	title: 'Foundations/FIcon',
+	id: 'ficon',
 	component: FIcon,
 	parameters: {
 		layout: 'centered',
@@ -47,16 +64,7 @@ export const Diversity = {
 		props: Object.keys(argTypes),
 		components: { FIcon },
 		setup() {
-			const toaster = useToast();
-			const copyHandler = (data) => {
-				const { copy, isSupported } = useClipboard({ source: data });
-				if (isSupported) {
-					copy();
-					toaster.success('Copied', { timeout: 3000 });
-				} else {
-					toaster.error('Copying is not supported');
-				}
-			};
+			const copyHandler = useIconCopyHandler();
 			return { ...args, copyHandler, ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER };
 		},
 		template: `
@@ -131,16 +139,7 @@ export const Scheme = {
 				props: Object.keys(argTypes),
 				components: { FIcon },
 				setup() {
-					const toaster = useToast();
-					const copyHandler = (data) => {
-						const { copy, isSupported } = useClipboard({ source: data });
-						if (isSupported) {
-							copy();
-							toaster.success('Copied', { timeout: 3000 });
-						} else {
-							toaster.error('Copying is not supported');
-						}
-					};
+					const copyHandler = useIconCopyHandler();
 					return { ...args, copyHandler, ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER };
 				},
 				template: SCHEME_TEMPLATE,

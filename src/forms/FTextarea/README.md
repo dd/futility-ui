@@ -8,9 +8,10 @@
 Import the component:
 
 ```js
+import { ref } from 'vue';
 import { FTextarea } from 'futility-ui';
-// or
-import FTextarea from 'futility-ui/forms/FTextarea';
+
+const value = ref('');
 ```
 
 Use it in your template:

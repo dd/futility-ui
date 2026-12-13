@@ -9,14 +9,18 @@ The \`FInputClearButton\` component provides a convenient way to add a clear but
 \`FInput\` field.
 
 \`\`\`js
-import FInputClearButton from 'futility-ui/forms/FInput/ClearButton'
+import { ref } from 'vue';
+import { FInput } from 'futility-ui';
+import FInputClearButton from 'futility-ui/forms/FInput/ClearButton';
+
+const value = ref('Sample text');
 \`\`\`
 
 Example:
 
 \`\`\`html
-<FInput type="text" >
-	<template #end ><FInputClearButton /></template>
+<FInput v-model="value" aria-label="Text">
+	<template #end><FInputClearButton /></template>
 </FInput>
 \`\`\`
 

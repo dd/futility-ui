@@ -7,7 +7,8 @@ import FMLayoutDefault from './layouts/FMLayoutDefault';
 
 
 export default {
-	title: 'FModal',
+	title: 'Overlays/FModal',
+	id: 'fmodal',
 	component: FModal,
 	parameters: {
 		layout: 'centered',

@@ -10,6 +10,9 @@ For select-like controls, `match-trigger-width` can keep the panel aligned with 
 > **Requires [@floating-ui/vue](https://floating-ui.com/docs/vue) and
 > [@vueuse/core](https://vueuse.org/)**
 
+
+## Basic usage
+
 ```js
 import { FDropdown } from 'futility-ui';
 // or
@@ -19,7 +22,7 @@ import FDropdown from 'futility-ui/FDropdown';
 ```html
 <FDropdown>
 	<template #trigger="{ triggerAttrs }">
-		<FButton v-bind="triggerAttrs">Open menu</FButton>
+		<button type="button" v-bind="triggerAttrs">Open dropdown</button>
 	</template>
 	<div>Content</div>
 </FDropdown>
@@ -27,7 +30,7 @@ import FDropdown from 'futility-ui/FDropdown';
 
 The `trigger` slot receives `triggerAttrs` - `aria-expanded` and `aria-controls` pointing at the
 panel. Bind them to the focusable trigger element. Add `aria-haspopup` yourself when the content
-is a `menu` or a `listbox`.
+is a `menu` or a `listbox`. If the slot swaps its first element, the replacement becomes the trigger. Escape closes the panel and returns focus to the trigger.
 
 The panel height is limited by the space available in the viewport; long content scrolls inside.
 FDropdown exposes the geometry as CSS variables on the panel: `--fui-dropdown-available-height`

@@ -13,7 +13,28 @@ Set \`meta.emptyOptionLabel\` to customize the placeholder and add an empty opti
 In a required field the option is available only when \`meta.emptyOptionValue\` supplies a nonempty value.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded
-automatically from the meta.`;
+automatically from the meta.
+
+### Basic usage
+
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+
+\`\`\`js
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+
+const meta = [{
+	type: 'select',
+	label: 'Plan',
+	fields: [{ fieldName: 'plan' }],
+	choices: [{ value: 'free', label: 'Free' }, { value: 'pro', label: 'Pro' }],
+}];
+const formData = ref({ plan: 'free' });
+\`\`\`
+
+\`\`\`html
+<FGenericForm v-model="formData" :meta="meta" />
+\`\`\``;
 
 
 const PLAN_CHOICES = [

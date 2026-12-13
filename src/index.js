@@ -2,6 +2,7 @@ import FIcon from './FIcon';
 import FLoader from './FLoader';
 import FButton from './FButton';
 import FButtonText from './FButtonText';
+import FCopyButton from './FCopyButton';
 import FStack from './FStack';
 import FSwitch from './forms/FSwitch';
 import FCheckbox from './forms/FCheckbox';
@@ -19,12 +20,6 @@ import FHeader from './FHeader';
 import FHeaderNav from './FHeader/FHeaderNav.vue';
 import FHeaderBurger from './FHeader/FHeaderBurger.vue';
 import { useTranslatedNavigation } from './FHeader/useTranslatedNavigation';
-import FModal from './FModal';
-import { useFModal } from './FModal/useFModal';
-import { useFModalDialog } from './FModal/useFModalDialog';
-import FMLayoutDefault from './FModal/layouts/FMLayoutDefault';
-import FMLayoutForm from './FModal/layouts/FMLayoutForm';
-import FMLayoutDialog from './FModal/layouts/FMLayoutDialog';
 import FTooltip from './FTooltip';
 import { vTooltip } from './FTooltip/directive';
 import FTextarea from './forms/FTextarea';
@@ -44,6 +39,7 @@ export {
 	FLoader,
 	FButton,
 	FButtonText,
+	FCopyButton,
 	FSwitch,
 	FCheckbox,
 	FInput,
@@ -63,12 +59,6 @@ export {
 	FHeaderNav,
 	FHeaderBurger,
 	useTranslatedNavigation,
-	FModal,
-	useFModal,
-	useFModalDialog,
-	FMLayoutDefault,
-	FMLayoutForm,
-	FMLayoutDialog,
 	FTooltip,
 	vTooltip,
 	FNumberPicker,
@@ -87,6 +77,7 @@ const components = {
 	FLoader,
 	FButton,
 	FButtonText,
+	FCopyButton,
 	FSwitch,
 	FCheckbox,
 	FInput,
@@ -105,10 +96,6 @@ const components = {
 	FHeader,
 	FHeaderNav,
 	FHeaderBurger,
-	FModal,
-	FMLayoutDefault,
-	FMLayoutForm,
-	FMLayoutDialog,
 	FTooltip,
 	FNumberPicker,
 	FGenericForm,
@@ -118,6 +105,7 @@ const components = {
 	FBooleanFlag,
 };
 
+/** Register the components provided by the root entry. */
 export const install = (app) => {
 	Object.keys(components).forEach((key) => {
 		app.component(key, components[key]);

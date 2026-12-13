@@ -7,6 +7,7 @@ const messages = {
 	max: 'The tag limit has been reached.',
 	disabled: 'This option is unavailable.',
 	'no-match': 'Choose an option from the list.',
+	create: 'Could not create the tag.',
 };
 
 /** Edits chips and commits a batch of tags in a single model update. */
@@ -40,19 +41,58 @@ export function useTagEditing({ props, model, values, query, suggestions, rememb
 		if (typeof validation === 'string' || validation === false) {
 			return { text, reason: validation || 'Enter a valid tag.' };
 		}
+		if (props.createTagHandler) return { text, create: true };
 		const value = props.createValue(text);
 		return { text, option: { ...props.createOption(value, text), value } };
+	};
+
+	const getRejection = ({ option, reason }, selected) => {
+		if (reason) return reason;
+		if (defaultIsOptionDisabled(option)) return 'disabled';
+		if (selected.some(value => props.isValueEqual(value, option.value))) return 'duplicate';
+		if (props.max != null && selected.length >= props.max) return 'max';
+	};
+
+	// Resolve one candidate at a time so a paste can open multiple forms in order.
+	const resolveCreated = async (candidates, handler, signal) => {
+		const resolved = [];
+		const staged = [];
+		for (const candidate of candidates) {
+			if (signal.aborted) break;
+			const selected = [...values.value, ...staged];
+			let result = candidate;
+			if (candidate.create) {
+				const { text } = candidate;
+				if (props.max != null && selected.length >= props.max) {
+					resolved.push({ text, reason: 'max' });
+					continue;
+				}
+				try {
+					const option = await handler(text, { signal });
+					if (signal.aborted) break;
+					if (option == null) continue;
+					result = typeof option === 'object' && Object.hasOwn(option, 'value')
+						? { text, option: { label: text, ...option } }
+						: { text, reason: 'create' };
+				} catch {
+					if (signal.aborted) break;
+					result = { text, reason: 'create' };
+				}
+			}
+			if (!getRejection(result, [...values.value, ...staged])) staged.push(result.option.value);
+			resolved.push(result);
+		}
+		return resolved;
 	};
 
 	const append = (candidates) => {
 		clearError();
 		const next = [...values.value];
 		const added = [];
-		for (const { text, option, reason } of candidates) {
+		for (const candidate of candidates) {
+			const { text, option } = candidate;
+			const reason = getRejection(candidate, next);
 			if (reason) reject(text, reason);
-			else if (defaultIsOptionDisabled(option)) reject(text, 'disabled');
-			else if (next.some(value => props.isValueEqual(value, option.value))) reject(text, 'duplicate');
-			else if (props.max != null && next.length >= props.max) reject(text, 'max');
 			else {
 				next.push(option.value);
 				added.push(option);
@@ -101,5 +141,5 @@ export function useTagEditing({ props, model, values, query, suggestions, rememb
 
 	watch(() => [...values.value], reset, { flush: 'sync' });
 
-	return { activeTagIndex, errorText, announcement, reset, clearError, exactMatch, resolveText, append, remove, onChipKeydown };
+	return { activeTagIndex, errorText, announcement, reset, clearError, exactMatch, resolveText, resolveCreated, append, remove, onChipKeydown };
 }

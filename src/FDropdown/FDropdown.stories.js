@@ -16,7 +16,8 @@ const DEFAULT_TEMPLATE = `<FDropdown v-bind="args" >
 
 
 export default {
-	title: 'FDropdown',
+	title: 'Overlays/FDropdown',
+	id: 'fdropdown',
 	component: FDropdown,
 	tags: [ 'autodocs' ],
 	parameters: {
@@ -318,7 +319,7 @@ export const Items = {
 export const HoverTrigger = {
 	parameters: {
 		docs: {
-			description: { story: 'Opens on hover or keyboard focus, hides with a short delay after the pointer or focus leaves both the trigger and the panel.' },
+			description: { story: 'Opens on hover or keyboard focus, hides with a short delay after the pointer or focus leaves both the trigger and the panel. Press Escape to close it and return focus to the trigger.' },
 		},
 	},
 	render: (args, { argTypes }) => {

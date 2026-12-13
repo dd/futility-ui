@@ -7,7 +7,8 @@ import {
 
 
 export default {
-	title: 'FHeader/Mobile menu',
+	title: 'Layout & Navigation/FHeader/Mobile menu',
+	id: 'fheader-mobile-menu',
 	component: FHeader,
 	parameters: {
 		layout: 'fullscreen',

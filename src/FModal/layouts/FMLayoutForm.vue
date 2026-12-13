@@ -5,7 +5,7 @@
 			'fui-modal-layout-form',
 			{
 				'fui-modal-with_header': hasHeaderSlot || title,
-				[`fui-modal--${size}`]: size,
+				[`fui-modal-${size}`]: size,
 			},
 		]"
 		@submit.prevent
@@ -20,7 +20,7 @@
 			<FIcon name="close" />
 		</button>
 		<slot name="header">
-			<legend v-if="title" class="fui-modal-title">{{ title }}</legend>
+			<h3 v-if="title" class="fui-modal-title">{{ title }}</h3>
 		</slot>
 		<div class="fui-modal-body"><slot /></div>
 		<footer v-if="hasFooterSlot" class="fui-modal-footer">
@@ -37,7 +37,7 @@ import { isEmptySlot } from '@/composables/slot';
 
 defineOptions({ name: 'FMLayoutForm' });
 defineProps({
-	/** Form title shown as a <legend> in the header. */
+	/** Form title shown as a heading in the header. */
 	title: {
 		type: String,
 	},

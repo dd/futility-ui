@@ -46,7 +46,8 @@
 					aria-autocomplete="list"
 					:autocomplete="attrs.autocomplete ?? 'off'"
 					:disabled="disabled"
-					:readonly="readonly"
+					:readonly="readonly || creating"
+					:aria-busy="creating || undefined"
 					:placeholder="values.length ? undefined : placeholder"
 					:aria-expanded="panelOpen"
 					:aria-controls="panelOpen ? listboxId : undefined"
@@ -124,7 +125,7 @@
 </template>
 
 <script setup>
-import { computed, ref, useAttrs, useId, watch, watchPostEffect } from 'vue';
+import { computed, onBeforeUnmount, ref, shallowRef, useAttrs, useId, watch, watchPostEffect } from 'vue';
 import FTagInputChip from './FTagInputChip.vue';
 import FSelectClear from '@/select-kit/FSelectClear.vue';
 import FSelectDropdown from '@/select-kit/FSelectDropdown.vue';
@@ -158,6 +159,8 @@ const props = defineProps({
 	createValue: { type: Function, default: text => text },
 	/** Supplies the label and other chip data for a newly created tag. */
 	createOption: { type: Function, default: (_, text) => ({ label: text }) },
+	/** Creates a tag from `(text, { signal })`. Return an option with a `value` or `null` to cancel. Supports a promise. */
+	createTagHandler: Function,
 	/** Compares values when detecting duplicates and resolving labels. */
 	isValueEqual: { type: Function, default: isSelectValueEqual },
 	/** Characters that finish a tag while typing or split pasted text into tags. */
@@ -211,6 +214,8 @@ const input = ref(null);
 const formSelect = ref(null);
 const query = ref('');
 const open = ref(false);
+const creation = shallowRef(null);
+const creating = computed(() => creation.value !== null);
 const values = computed(() => Array.isArray(model.value) ? model.value : []);
 const editable = computed(() => !props.disabled && !props.readonly);
 const canClear = computed(() => editable.value && (values.value.length > 0 || query.value !== ''));
@@ -236,7 +241,7 @@ const suggestions = computed(() => flattenOptionList(options.value));
 const { selectedOptions, remember } = useResolvedOptions({
 	selectedValues: values, options: suggestions, handler: () => props.requestCurrentHandler, isEqual,
 });
-const { activeTagIndex, errorText, announcement, reset: resetChip, clearError, exactMatch, resolveText, append, remove, onChipKeydown } = useTagEditing({
+const { activeTagIndex, errorText, announcement, reset: resetChip, clearError, exactMatch, resolveText, resolveCreated, append, remove, onChipKeydown } = useTagEditing({
 	props, model, values, query, suggestions, remember, emit,
 });
 const displayOptions = computed(() => {
@@ -247,7 +252,7 @@ const displayOptions = computed(() => {
 const panelOpen = computed(() => open.value && editable.value && (
 	displayOptions.value.length > 0 || (Boolean(props.requestHandler) && !suppressed.value)
 ));
-const show = () => { if (editable.value) { resetChip(); open.value = true; } };
+const show = () => { if (editable.value && !creating.value) { resetChip(); open.value = true; } };
 const close = () => { open.value = false; resetChip(); };
 const focus = () => input.value?.focus();
 const activateInput = () => {
@@ -255,10 +260,29 @@ const activateInput = () => {
 	show();
 };
 
-const commit = candidates => {
+const commit = async candidates => {
+	if (creating.value) return;
+	if (candidates.some(candidate => candidate.create)) {
+		const controller = new AbortController();
+		creation.value = controller;
+		clearError();
+		close();
+		try {
+			candidates = await resolveCreated(candidates, props.createTagHandler, controller.signal);
+		} finally {
+			if (creation.value === controller) creation.value = null;
+		}
+		if (controller.signal.aborted || !editable.value || !candidates.length) return;
+	}
 	if (!append(candidates)) return;
 	close();
 	query.value = '';
+};
+
+const cancelCreation = () => {
+	const controller = creation.value;
+	creation.value = null;
+	controller?.abort();
 };
 
 const choose = (option) => {
@@ -280,6 +304,7 @@ const removeTag = (index) => {
 };
 const clear = () => {
 	if (!canClear.value) return;
+	cancelCreation();
 	focus();
 	close();
 	query.value = '';
@@ -298,6 +323,10 @@ const commitQuery = (waitForSuggestions) => {
 };
 const onKeydown = event => {
 	if (!editable.value || event.isComposing || event.target.composing || event.keyCode === 229) return;
+	if (creating.value) {
+		if (event.key === 'Enter') event.preventDefault();
+		return;
+	}
 	if (onChipKeydown(event, selectedOptions.value)) {
 		open.value = false;
 		return;
@@ -311,7 +340,7 @@ const onKeydown = event => {
 	onListboxKeydown(event);
 };
 const onPaste = event => {
-	if (!editable.value || !props.allowCreate || event.target.composing) return;
+	if (!editable.value || creating.value || !props.allowCreate || event.target.composing) return;
 	const pasted = event.clipboardData?.getData('text');
 	if (!pasted) return;
 
@@ -330,6 +359,7 @@ const { validationMessage, validationId, onInvalid } = useSelectForm({
 	formSelect, formId: () => props.form, focus, close,
 	snapshot: () => [...values.value],
 	restore: value => {
+		cancelCreation();
 		model.value = [...value];
 		query.value = '';
 		clearError();
@@ -337,7 +367,13 @@ const { validationMessage, validationId, onInvalid } = useSelectForm({
 });
 const message = computed(() => errorText.value || validationMessage.value);
 watch([query, open], resetHighlight, { flush: 'sync' });
-watch(editable, value => { if (!value) close(); });
+watch(editable, value => {
+	if (!value) {
+		cancelCreation();
+		close();
+	}
+});
+onBeforeUnmount(cancelCreation);
 watchPostEffect(() => {
 	const select = formSelect.value;
 	if (!select) return;

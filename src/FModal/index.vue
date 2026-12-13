@@ -5,6 +5,7 @@
 		content-transition="vfm-fade"
 		overlay-class="fui-modal-overlay"
 		content-class="fui-modal-content"
+		:aria-label="$attrs['aria-label']"
 		:click-to-close="clickToClose"
 		:esc-to-close="escToClose"
 		:teleport-to="teleportTo"

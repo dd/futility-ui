@@ -19,4 +19,4 @@ Use it in your template:
 <FButton>Button</FButton>
 ```
 
-That's it!
+Both `disabled` and `busy` block activation when the button is rendered as a link. Use Tab and Enter to try the keyboard interaction in Storybook.

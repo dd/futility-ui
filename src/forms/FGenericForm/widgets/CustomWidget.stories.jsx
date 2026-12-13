@@ -83,7 +83,9 @@ const { id, name, value, disabled, readonly, required, error, errorText } = useW
 ### Usage
 
 \`\`\`js
-import { DEFAULT_WIDGETS } from 'futility-ui';
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+import { DEFAULT_WIDGETS } from 'futility-ui/forms/FGenericForm/constants';
 import MyColorWidget from './MyColorWidget.vue';
 
 const widgets = {
@@ -93,13 +95,16 @@ const widgets = {
 		normalize: (v) => v ?? null,
 	},
 };
+
+const meta = [{ type: 'color', label: 'Accent color', fields: [{ fieldName: 'color' }] }];
+const formData = ref({ color: '#2563eb' });
 \`\`\`
 
 **normalize** - is a optional; coerces values for \`getDiff\` / \`getDataForQuery\`.
 
 
 \`\`\`html
-<FGenericForm :widgets="widgets" :meta="meta" />
+<FGenericForm v-model="formData" :widgets="widgets" :meta="meta" />
 \`\`\`
 
 The live example below registers a minimal \`color\` widget - a native \`<input type="color">\`.`;

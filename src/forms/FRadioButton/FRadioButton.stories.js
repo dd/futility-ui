@@ -14,15 +14,17 @@ A radio button component for selecting a single option from a group.
 Import the component:
 
 \`\`\`js
-import { FRadioButton } from 'futility-ui'
-// or
-import FRadioButton from 'futility-ui/forms/FRadioButton'
+import { ref } from 'vue';
+import { FRadioButton } from 'futility-ui';
+
+const plan = ref('free');
 \`\`\`
 
 Use it in your template:
 
 \`\`\`html
-<FRadioButton name="fradiobutton-1" />
+<label><FRadioButton v-model="plan" name="plan" value="free" /> Free</label>
+<label><FRadioButton v-model="plan" name="plan" value="pro" /> Pro</label>
 \`\`\`
 
 That's it!

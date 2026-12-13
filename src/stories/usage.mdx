@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
-<Meta title="Usage" />
+<Meta title="Getting Started/Usage" />
 
 # Usage
 
@@ -30,14 +30,23 @@ Or import it from your main CSS file:
 The library provides several stylesheet options:
 
 - `styles/components.css` – Component styles
-- `styles/base.css` – Base design system styles (typography, page defaults, and everything not tied
- to a specific component)
+- `styles/base.css` – Optional global [typography](?path=/docs/foundations-typography--docs)
 
 A separate set of files is available for use with Tailwind CSS, allowing you to override styles:
 
 - `styles/theme.tailwind.css` – Theme
 - `styles/components.tailwind.css` – Styles for all components
 - `styles/base.tailwind.css` – Base styles, equivalent to `styles/base.css`
+
+Add the base stylesheet to your main CSS file to style semantic HTML throughout the app. If your app uses Tailwind CSS, import Tailwind first so the base typography follows Preflight.
+
+```css
+@import 'tailwindcss';
+@import 'futility-ui/styles/base.css';
+@import 'futility-ui/styles/components.css';
+```
+
+The source stylesheets use the `fui:` Tailwind prefix. Use the compiled stylesheets in a Tailwind entry that generates unprefixed utilities for your app.
 
 
 ## Configuring component styles
@@ -70,14 +79,14 @@ You can customize the design tokens using standard Tailwind CSS techniques in yo
 
 ## Using the components
 
-Install the whole library as a plugin:
+Register the core components as a plugin:
 
 ```javascript
 import { createApp } from 'vue';
-import FutilityUI from 'futility-ui';
+import { install } from 'futility-ui';
 
 createApp(App)
-	.use(FutilityUI)
+	.use(install)
 	.mount('#app')
 ;
 ```
@@ -88,7 +97,20 @@ Alternatively, import only the components you need:
 import { FButton, FInput } from 'futility-ui';
 // or
 import FButton from 'futility-ui/FButton';
-import FInput from 'futility-ui/FInput';
+import FInput from 'futility-ui/forms/FInput';
 ```
 
-Tree-shaking is supported - only the components you import will be included in your bundle.
+Named ESM imports allow bundlers to remove unused exports. Use `install` to register all core components at once.
+
+### Tree editor and modals
+
+Import these components and modal helpers from their individual entry points. Register the components explicitly if you want to use them globally.
+
+```js
+import FMpTree from 'futility-ui/FMpTree';
+import FModal from 'futility-ui/FModal';
+import FMLayoutDefault from 'futility-ui/FModal/layouts/FMLayoutDefault';
+import { useFModal } from 'futility-ui/FModal/useFModal';
+```
+
+Modal features require `vue-final-modal`. See the [modal setup](?path=/docs/fmodal--docs) for details.

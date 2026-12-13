@@ -12,7 +12,27 @@ const DEFAULT_DESCRIPTION = `\`FInputWidget\` handles all text-like input types 
 
 The meta type \`'string'\` is normalised to \`'text'\` internally - use \`type: 'text'\` in your
 field meta. Field-level flags \`disabled\`, \`readonly\`, \`required\`, and per-field \`errors\`
-are all passed through field meta and routed automatically to each widget.`;
+are all passed through field meta and routed automatically to each widget.
+
+### Basic usage
+
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+
+\`\`\`js
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+
+const meta = [{
+	type: 'text',
+	label: 'Display name',
+	fields: [{ fieldName: 'displayName' }],
+}];
+const formData = ref({ displayName: '' });
+\`\`\`
+
+\`\`\`html
+<FGenericForm v-model="formData" :meta="meta" />
+\`\`\``;
 
 
 export default {

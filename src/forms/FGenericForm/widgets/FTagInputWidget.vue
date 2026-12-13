@@ -23,6 +23,7 @@
 			:validate-text="meta.validateText"
 			:create-value="meta.createValue"
 			:create-option="meta.createOption"
+			:create-tag-handler="meta.createTagHandler"
 			:delimiters="meta.delimiters"
 			:max="meta.max"
 			:disabled="disabled"

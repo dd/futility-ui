@@ -6,9 +6,10 @@
 ### Usage
 
 ```js
-import { FFormRow } from 'futility-ui';
-// or
-import FFormRow from 'futility-ui/forms/FFormRow';
+import { ref } from 'vue';
+import { FFormRow, FInput } from 'futility-ui';
+
+const value = ref('');
 ```
 
 ```html

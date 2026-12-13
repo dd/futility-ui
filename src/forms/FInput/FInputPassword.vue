@@ -1,7 +1,7 @@
 <template>
 	<label
 		class="fui-input fui-input-password"
-		:class="widgetAttrs"
+		:class="$attrs.class"
 	>
 		<slot
 			name="start"
@@ -13,7 +13,7 @@
 		/>
 		<input
 			v-model="model"
-			v-bind="inputAttrs"
+			v-bind="inputAttrs()"
 			:type="inputType"
 			:disabled="disabled"
 			class="fui-input-input"
@@ -31,7 +31,6 @@
 
 <script setup >
 import { computed, ref, useAttrs, provide } from 'vue';
-import FIcon from '@/FIcon';
 
 
 defineOptions({
@@ -40,28 +39,18 @@ defineOptions({
 });
 defineEmits([ 'update:modelValue' ]);
 const model = defineModel({ type: String });
-const props = defineProps({
+defineProps({
 	/** Disable flag. */
 	disabled: Boolean,
 });
 const attrs = useAttrs();
 
 
-const widgetAttrs = computed(() => {
-	const result = [];
-
-	if (attrs.class) {
-		result.push(attrs.class);
-	}
-
-	return result;
-});
-
-const inputAttrs = computed(() => {
-	let { class: __omit, ..._attrs } = attrs; // eslint-disable-line no-unused-vars
+function inputAttrs() {
+	const { class: __omit, ..._attrs } = attrs; // eslint-disable-line no-unused-vars
 
 	return _attrs;
-});
+}
 
 
 // Show Password ////////////////////////////////

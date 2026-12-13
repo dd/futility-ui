@@ -1,6 +1,6 @@
 # FStack
 
-A layout component for grouping related controls, such as buttons and inputs, into a single stack.
+A layout component for joining related controls, such as buttons, inputs, and selects, in one horizontal row. Place the controls directly in the default slot so their shared edges meet and the outside corners stay rounded.
 
 
 ### Usage
@@ -8,20 +8,16 @@ A layout component for grouping related controls, such as buttons and inputs, in
 Import the component:
 
 ```js
-import { FStack } from 'futility-ui';
-// or
-import FStack from 'futility-ui/FStack';
+import { FButton, FInput, FStack } from 'futility-ui';
 ```
 
 Use it in your template:
 
 ```html
-<FStack>
-	<FButton>Generate</FButton>
-	<FInput placeholder="API key" />
-	<FButton icon="square" color="white" ><FIcon name="clipboard_outline" /></FButton>
-	<FButton color="gray-200" >Revoke</FButton>
+<FStack aria-label="Search controls">
+	<FInput aria-label="Search" placeholder="Search" />
+	<FButton>Search</FButton>
 </FStack>
 ```
 
-That's it!
+Press Tab to move between the controls. If the group needs a name, pass `aria-label` or point `aria-labelledby` to an existing label.

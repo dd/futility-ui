@@ -279,10 +279,11 @@ test('tag input keeps its vertical spacing when chips wrap', async t => {
 	const single = await measure('500px');
 	const wrapped = await measure('180px');
 	assert.ok(wrapped.height > single.height);
-	assert.equal(single.top, 11);
-	assert.equal(single.bottom, 11);
-	assert.equal(single.left, 11);
-	assert.equal(single.right, 11);
+	// The default size m has 9px padding and a 1px border on each side.
+	assert.equal(single.top, 10);
+	assert.equal(single.bottom, 10);
+	assert.equal(single.left, 10);
+	assert.equal(single.right, 10);
 	assert.equal(wrapped.top, single.top);
 	assert.equal(wrapped.bottom, single.bottom);
 	assert.equal(wrapped.left, single.left);
@@ -428,4 +429,105 @@ test('tag input resets chip navigation after an in-place reorder', async t => {
 	await page.evaluate(() => window.getValue().reverse());
 	await input.press('Delete');
 	assert.deepEqual(await page.evaluate(() => window.getValue()), ['B', 'A']);
+});
+
+
+// A creation handler commits its returned ID and displays its label after it resolves.
+test('tag input adds an option returned by an asynchronous creation handler', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => {
+		window.creationCalls = [];
+		return window.mountTags({
+			createTagHandler: text => new Promise(resolve => {
+				window.creationCalls.push(text);
+				window.finishCreation = resolve;
+			}),
+		});
+	});
+	const input = page.getByRole('combobox');
+	await input.fill('  Blue Morpho  ');
+	await input.press('Enter');
+	assert.equal(await input.getAttribute('aria-busy'), 'true');
+	await input.press('Enter');
+	assert.deepEqual(await page.evaluate(() => window.creationCalls), ['Blue Morpho']);
+	assert.deepEqual(await page.evaluate(() => window.getValue()), []);
+	await page.evaluate(() => window.finishCreation({ value: 42, label: 'Morpho butterfly' }));
+	await page.getByRole('button', { name: 'Remove Morpho butterfly' }).waitFor();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), [42]);
+	assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('tags')), ['42']);
+});
+
+
+// Cancelling leaves the query editable, while a rejected handler reports a creation error.
+test('tag input keeps the query when a creation form is cancelled or fails', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => {
+		window.failCreation = false;
+		return window.mountTags({
+			createTagHandler: async () => {
+				if (window.failCreation) throw new Error('Could not save');
+				return null;
+			},
+		});
+	});
+	const input = page.getByRole('combobox');
+	await input.fill('Cicada');
+	await page.getByRole('option', { name: 'Create "Cicada"' }).click();
+	assert.equal(await input.inputValue(), 'Cicada');
+	assert.deepEqual(await page.evaluate(() => window.getInvalidTags()), []);
+	await page.evaluate(() => { window.failCreation = true; });
+	await input.press('Enter');
+	await page.getByRole('alert').getByText('Could not create the tag.').waitFor();
+	assert.equal(await input.inputValue(), 'Cicada');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), []);
+	assert.deepEqual(await page.evaluate(() => window.getInvalidTags()), [{ text: 'Cicada', reason: 'create' }]);
+});
+
+
+// Form reset aborts a pending creation and discards a late result.
+test('tag input ignores a creation result after form reset', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountTags({
+		createTagHandler: (text, { signal }) => new Promise(resolve => {
+			window.creationSignal = signal;
+			window.finishCreation = () => resolve({ value: 42, label: text });
+		}),
+	}));
+	const input = page.getByRole('combobox');
+	await input.fill('Cicada');
+	await input.press('Enter');
+	await page.getByRole('button', { name: 'Reset tags' }).click();
+	await page.waitForFunction(() => window.creationSignal.aborted);
+	await page.evaluate(async () => {
+		window.finishCreation();
+		await new Promise(resolve => requestAnimationFrame(resolve));
+	});
+	assert.deepEqual(await page.evaluate(() => window.getValue()), []);
+	assert.equal(await input.inputValue(), '');
+});
+
+
+// Pasted tags invoke the creation handler in order and respect the available slots.
+test('tag input resolves pasted tags in order without exceeding the limit', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => {
+		window.creationCalls = [];
+		return window.mountTags({
+			max: 2,
+			createTagHandler: async text => {
+				window.creationCalls.push(text);
+				return { value: window.creationCalls.length };
+			},
+		});
+	});
+	await page.getByRole('combobox').evaluate(element => {
+		const clipboardData = new DataTransfer();
+		clipboardData.setData('text/plain', 'Cicada, Firefly, Ladybug');
+		element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }));
+	});
+	await page.getByRole('button', { name: 'Remove Firefly' }).waitFor();
+	assert.deepEqual(await page.evaluate(() => window.creationCalls), ['Cicada', 'Firefly']);
+	assert.deepEqual(await page.evaluate(() => window.getValue()), [1, 2]);
+	assert.equal(await page.evaluate(() => window.getTagUpdates()), 1);
+	assert.deepEqual(await page.evaluate(() => window.getInvalidTags()), [{ text: 'Ladybug', reason: 'max' }]);
 });

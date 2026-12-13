@@ -5,22 +5,125 @@
 
 @layer base {
 	:root {
+		@apply fui:font-sans;
 		@apply fui:text-text;
+		line-height: 1.5;
+		tab-size: 4;
 	}
 
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
+	::selection {
+		@apply fui:bg-selection;
+		@apply fui:text-header;
+	}
+
+	:is(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr) {
+		margin-block: 0 1rem;
+	}
+
+	:is(h1, h2, h3, h4, h5, h6) {
 		font-weight: 700;
 		@apply fui:text-header;
 	}
 
+	h1 {
+		@apply fui:text-4xl;
+		@apply fui:sm:text-5xl;
+		@apply fui:tracking-tight;
+	}
+
+	h2 {
+		@apply fui:text-3xl;
+	}
+
+	h3 {
+		@apply fui:text-2xl;
+	}
+
+	h4 {
+		@apply fui:text-xl;
+	}
+
+	h5 {
+		@apply fui:text-lg;
+	}
+
+	h6 {
+		@apply fui:text-base;
+	}
+
 	a {
 		text-decoration: underline;
-		text-underline-offset: 4px;
+		text-underline-offset: 2px;
 		@apply fui:text-link;
+	}
+
+	:is(strong, b) {
+		font-weight: bold;
+		@apply fui:text-header;
+	}
+
+	.fui-lead {
+		@apply fui:text-lg;
+		line-height: 1.65;
+	}
+
+	:is(ul, ol) {
+		list-style: revert-layer;
+		padding-inline-start: 1.5em;
+	}
+
+	li > :is(ul, ol) {
+		margin-block-end: 0;
+	}
+
+	blockquote {
+		margin-inline: 0;
+		padding-inline-start: 1em;
+		border-inline-start: 0.25em solid light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
+		font-style: italic;
+		color: light-dark(var(--fui-color-gray-800), var(--fui-color-gray-300));
+	}
+
+	:is(code) {
+		@apply fui:font-mono;
+		font-size: 0.875em;
+		letter-spacing: -0.05em;
+	}
+
+	:is(kbd, samp, pre) {
+		@apply fui:font-mono;
+		font-size: 0.875em;
+	}
+
+	kbd {
+		display: inline-block;
+		padding-inline: 0.35em;
+		border: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+		border-block-end-width: 2px;
+		border-radius: 4px;
+		background-color: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
+		line-height: 1.4;
+		white-space: nowrap;
+		font-size: 0.85em;
+		letter-spacing: -0.07em;
+	}
+
+	pre {
+		overflow-x: auto;
+		font-size: 0.875em;
+
+		code {
+			font-size: inherit;
+		}
+	}
+
+	hr {
+		height: 0;
+		border: 0;
+		border-block-start: 1px solid currentColor;
+	}
+
+	u, ins {
+		text-underline-offset: 2px;
 	}
 }

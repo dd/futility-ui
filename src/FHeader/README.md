@@ -5,42 +5,24 @@ Site header shell with explicit placement. The header knows nothing about logos 
 
 ### Usage
 
-Import the components:
+```vue
+<script setup>
+import { FHeader, FHeaderBurger, FHeaderNav } from 'futility-ui';
 
-```js
-import { FHeader, FHeaderNav, FHeaderBurger } from 'futility-ui';
-// or
-import FHeader from 'futility-ui/FHeader';
-import FHeaderNav from 'futility-ui/FHeader/FHeaderNav';
-import FHeaderBurger from 'futility-ui/FHeader/FHeaderBurger';
-```
+const items = [
+	{ label: 'Documentation', url: '/docs' },
+	{ label: 'About', url: '/about' },
+];
+</script>
 
-Use them in your template:
-
-```html
-<FHeader :breakpoint="768">
-	<template #left>
-		<a href="/">Brand</a>
-	</template>
-
-	<template #center>
-		<FHeaderNav :items="navItems" @item-click="onNav" />
-	</template>
-
-	<template #right="{ isMobile }">
-		<LangSwitcher v-if="!isMobile" />
-		<UserMenu />
-		<FHeaderBurger />
-	</template>
-
-	<template #menu>
-		<FHeaderNav :items="navItems" @item-click="onNav" />
-	</template>
-
-	<template #menu-bottom>
-		<LangSwitcher />
-	</template>
-</FHeader>
+<template>
+	<FHeader :breakpoint="768">
+		<template #left><a href="/">Brand</a></template>
+		<template #center><FHeaderNav :items="items" /></template>
+		<template #right><FHeaderBurger /></template>
+		<template #menu><FHeaderNav :items="items" /></template>
+	</FHeader>
+</template>
 ```
 
 

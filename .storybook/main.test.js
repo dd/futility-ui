@@ -3,6 +3,22 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { getStorySortParameter, readCsf } from 'storybook/internal/csf-tools';
+import loadMdx from '@storybook/addon-docs/mdx-loader';
+
+// Nested Vue fences use Storybook's HTML grammar alongside standard code fences.
+test('Storybook MDX highlights Vue fences as HTML', async () => {
+	const { default: config } = await import('./main.js');
+	const docs = config.addons.find(addon => addon.name === '@storybook/addon-docs');
+	const source = '> ```vue\n> <template><FButton /></template>\n> ```\n\n```css\nbutton { color: red; }\n```';
+	const compiled = await new Promise((resolve, reject) => loadMdx.call({
+		async: () => (error, result) => error ? reject(error) : resolve(result),
+		getOptions: () => docs.options.mdxPluginOptions,
+		resourcePath: 'example.mdx',
+	}, source));
+	assert.match(compiled, /className: "language-html"/);
+	assert.match(compiled, /<template><FButton \/><\/template>/);
+	assert.match(compiled, /className: "language-css"/);
+});
 
 // Public documentation excludes the internal kit while retaining public widget stories.
 test('public Storybook excludes select-kit stories and documentation', async () => {
@@ -39,15 +55,41 @@ test('local Storybook includes internal stories and MDX through recursive patter
 // Storybook indexes the display name from CSF before running the appearance factory.
 test('scheme stories keep their IDs and expose the Light/Dark name in the index', async () => {
 	const cases = [
-		['../src/FBooleanFlag/FBooleanFlag.stories.js', 'fbooleanflag--scheme'],
-		['../src/forms/select/FSelect/FSelect.stories.js', 'forms-select-fselect--scheme'],
+		['../src/FBooleanFlag/FBooleanFlag.stories.js', 'Data/FBooleanFlag', 'fbooleanflag--scheme'],
+		['../src/forms/select/FSelect/FSelect.stories.js', 'Forms/Select/FSelect', 'forms-select-fselect--scheme'],
 	];
-	for (const [path, id] of cases) {
+	for (const [path, title, id] of cases) {
 		const source = await readCsf(fileURLToPath(new URL(path, import.meta.url)), { makeTitle: title => title });
 		const scheme = source.parse().indexInputs.find(story => story.exportName === 'Scheme');
 		assert.equal(scheme?.name, 'Scheme (Light/Dark)');
+		assert.equal(scheme?.title, title);
 		assert.equal(scheme?.__id, id);
 	}
+});
+
+// Category order is shared by docs and stories, with component parts kept together.
+test('sorts sidebar categories and component pages', async () => {
+	const preview = await readFile(new URL('./preview.jsx', import.meta.url), 'utf8');
+	const compare = getStorySortParameter(preview);
+	const titles = [
+		'Getting Started/Introduction',
+		'Getting Started/Usage',
+		'Getting Started/Contributing',
+		'Foundations/Typography',
+		'Basics/FButton',
+		'Layout & Navigation/FHeader',
+		'Layout & Navigation/FHeader/FHeaderNav',
+		'Layout & Navigation/FHeader/Mobile menu',
+		'Layout & Navigation/FTabs/FTabsContainer',
+		'Layout & Navigation/FTabs/FTab',
+		'Overlays/FModal',
+		'Overlays/FModal/Layouts/FMLayoutDefault',
+		'Data/FMpTree',
+		'Forms/FInput',
+		'Internal/Select kit/Overview',
+	];
+	const entries = titles.slice().reverse().map(title => ({ title, type: 'docs' }));
+	assert.deepEqual(entries.sort(compare).map(entry => entry.title), titles);
 });
 
 // Keep the usual examples in declaration order and group the appearance stories at the end.

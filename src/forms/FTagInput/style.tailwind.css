@@ -122,7 +122,7 @@
 	outline-width: 2px;
 
 	&:focus-visible {
-		outline-color: var(--fui-color-focus-alter);
+		@apply fui:outline-focus-secondary;
 	}
 
 	.fui-icon {
@@ -242,7 +242,7 @@
 	kbd {
 		flex: none;
 		padding-inline: 4px;
-		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+		border: 1px solid light-dark(var(--fui-color-gray-300), var(--fui-color-gray-500));
 		white-space: nowrap;
 		@apply fui:rounded-sm fui:text-xs fui:font-medium;
 	}

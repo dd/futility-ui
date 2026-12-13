@@ -61,6 +61,11 @@ export const ICON_LIST_SOLID = Object.freeze([
 	'cart_solid',
 	'cart_plus_solid',
 	'cart_plus_alt_solid',
+	'caret_down_solid',
+	'caret_left_solid',
+	'caret_right_solid',
+	'caret_up_solid',
+	'caret_sort_solid',
 ]);
 
 
@@ -127,6 +132,11 @@ export const ICON_LIST_OUTLINE = Object.freeze([
 	'cart_outline',
 	'cart_plus_outline',
 	'cart_plus_alt_outline',
+	'caret_down_outline',
+	'caret_left_outline',
+	'caret_right_outline',
+	'caret_up_outline',
+	'caret_sort_outline',
 ]);
 
 

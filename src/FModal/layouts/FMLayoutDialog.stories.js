@@ -7,7 +7,8 @@ import FMLayoutDialog from './FMLayoutDialog';
 
 
 export default {
-	title: 'FModal/Layouts/FMLayoutDialog',
+	title: 'Overlays/FModal/Layouts/FMLayoutDialog',
+	id: 'fmodal-layouts-fmlayoutdialog',
 	component: FMLayoutDialog,
 	parameters: {
 		layout: 'centered',

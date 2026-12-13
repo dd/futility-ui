@@ -2,13 +2,28 @@
 
 A text field with suggestions. `v-model` stores a string and is updated as the user types. The user can keep any text or insert a name from the list. To pick a value from a catalog, use [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs).
 
+
+## Basic usage
+
 ```vue
-<FInputAutocomplete
-	v-model="city"
-	name="city"
-	:request-handler="searchCities"
-	placeholder="Enter a city"
-/>
+<script setup>
+import { ref } from 'vue';
+import FInputAutocomplete from 'futility-ui/forms/FInputAutocomplete';
+import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
+
+const city = ref('');
+const { requestHandler } = createLocalHandlers({
+	options: [
+		{ value: 'berlin', label: 'Berlin' },
+		{ value: 'oslo', label: 'Oslo' },
+	],
+});
+</script>
+
+<template>
+	<FInputAutocomplete v-model="city" name="city" aria-label="City"
+		:request-handler="requestHandler" placeholder="Enter a city" />
+</template>
 ```
 
 

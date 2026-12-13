@@ -14,15 +14,16 @@ A toggle switch component for switching between two or three states.
 Import the component:
 
 \`\`\`js
-import { FSwitch } from 'futility-ui'
-// or
-import FSwitch from 'futility-ui/forms/FSwitch'
+import { ref } from 'vue';
+import { FSwitch } from 'futility-ui';
+
+const notifications = ref(false);
 \`\`\`
 
 Use it in your template:
 
 \`\`\`html
-<FSwitch name="fswitch-1" />
+<label><FSwitch v-model="notifications" name="notifications" /> Notifications</label>
 \`\`\`
 
 That's it!

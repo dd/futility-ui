@@ -1,12 +1,12 @@
 <template>
 	<label
 		class="fui-input fui-input-text"
-		:class="widgetClasses"
+		:class="[`fui-input-text-${type}`, $attrs.class]"
 	>
 		<slot name="start" />
 		<input
 			v-model="model"
-			v-bind="inputAttrs"
+			v-bind="inputAttrs()"
 			:type="type"
 			class="fui-input-input"
 		>
@@ -24,7 +24,7 @@
 </template>
 
 <script setup >
-import { computed, useAttrs, defineAsyncComponent } from 'vue';
+import { useAttrs, defineAsyncComponent } from 'vue';
 const FIcon = defineAsyncComponent(() => import('@/FIcon'));
 import { TEXT_ALLOWED_TYPES } from './constants';
 
@@ -36,7 +36,7 @@ defineOptions({
 defineEmits([ 'update:modelValue' ]);
 const model = defineModel({ type: [ String, Number ]});
 
-const props = defineProps({
+defineProps({
 	/** Input type. */
 	type: {
 		type: String,
@@ -47,20 +47,8 @@ const props = defineProps({
 const attrs = useAttrs();
 
 
-const widgetClasses = computed(() => {
-	const result = [
-		`fui-input-text-${props.type}`,
-	];
-
-	if (attrs.class) {
-		result.push(attrs.class);
-	}
-
-	return result;
-});
-
-const inputAttrs = computed(() => {
+function inputAttrs() {
 	const { class: __omit, ..._attrs } = attrs; // eslint-disable-line no-unused-vars
 	return _attrs;
-});
+}
 </script>

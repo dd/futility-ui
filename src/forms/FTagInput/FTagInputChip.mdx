@@ -8,6 +8,21 @@ import * as Stories from './FTagInputChip.stories';
 
 This internal component displays one tag in `FTagInput`. When it emits `remove`, the field updates the selected values and returns focus to the input.
 
+Use chips through [FTagInput](?path=/docs/forms-ftaginput--docs). Pass the selected tags to its `v-model` to show one chip per value.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FTagInput } from 'futility-ui';
+
+const tags = ref(['Cicada']);
+</script>
+
+<template>
+	<FTagInput v-model="tags" />
+</template>
+```
+
 
 ## Content
 

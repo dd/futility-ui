@@ -6,7 +6,28 @@ import { DEFAULT_WIDGETS } from '../constants.js';
 
 const DESCRIPTION = `\`FRadioButtonWidget\` is the built-in widget for \`type: 'radio'\`.
 It renders a group of \`FRadioButton\` inputs with \`FControlLabel\`, driven by \`meta.choices\`.
-The field value is the selected choice's \`value\`.`;
+The field value is the selected choice's \`value\`.
+
+### Basic usage
+
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+
+\`\`\`js
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui';
+
+const meta = [{
+	type: 'radio',
+	label: 'Plan',
+	fields: [{ fieldName: 'plan' }],
+	choices: [{ value: 'free', label: 'Free' }, { value: 'pro', label: 'Pro' }],
+}];
+const formData = ref({ plan: 'free' });
+\`\`\`
+
+\`\`\`html
+<FGenericForm v-model="formData" :meta="meta" />
+\`\`\``;
 
 
 const PLAN_CHOICES = [

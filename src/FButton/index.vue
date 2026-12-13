@@ -13,6 +13,8 @@
 			},
 		]"
 		v-bind="extraAttributes"
+		@click.capture="guardActivation"
+		@auxclick.capture="guardActivation"
 	>
 		<transition name="loader-fade" >
 			<FLoader v-if="busy && !noBusyLoader" hideTrack class="fui-b-busy-indicator" />
@@ -22,7 +24,7 @@
 </template>
 
 <script setup>
-import { computed, useAttrs } from 'vue';
+import { computed } from 'vue';
 
 import FLoader from '@/FLoader';
 import { COMPONENT_TYPES } from './constants';
@@ -60,7 +62,7 @@ const props = defineProps({
 		// validator: (size) => SIZE_CHOICES.includes(size),
 	},
 
-	/** Disable button button status. */
+	/** Disables activation, including when rendered as a link. */
 	disabled: {
 		type: Boolean,
 		default: false,
@@ -86,9 +88,6 @@ const props = defineProps({
 	},
 });
 
-const attrs = useAttrs()
-
-
 /** Component type. */
 const componentType = computed(() => {
 	if (props.type === 'submit') {
@@ -112,10 +111,17 @@ const extraAttributes = computed(() => {
 		result['aria-busy'] = 'true';
 	}
 
-	if ((props.disabled || props.busy) && componentType.value != 'button') {
+	if ((props.disabled || props.busy) && componentType.value !== 'button') {
 		result['aria-disabled'] = 'true';
 	}
 
 	return result;
 });
+
+function guardActivation(event) {
+	if (props.disabled || props.busy) {
+		event.preventDefault();
+		event.stopImmediatePropagation();
+	}
+}
 </script>
