@@ -88,6 +88,21 @@ export interface MpTreeApi {
 	readonly drag: MpTreeDrag | null;
 }
 
+/** Optional overrides for the tree's messages and accessible control labels. */
+export interface MpTreeTexts {
+	noItems?: string;
+	saving?: string;
+	invalidData?: string;
+	/** Replaces the built-in validation details shown below the error title. */
+	invalidDataMessage?: string;
+	collapseBranch?: string;
+	expandBranch?: string;
+	/** Drag handle label. Use {label} to insert the item's label. */
+	moveBranch?: string;
+	branchMoveRequested?: string;
+	externalDropRequested?: string;
+}
+
 export interface MpTreeProps {
 	items?: MpTreeItem[];
 	idParam?: string;
@@ -95,6 +110,7 @@ export interface MpTreeProps {
 	depthParam?: string;
 	labelParam?: string;
 	ariaLabel?: string;
+	texts?: MpTreeTexts;
 	rowComponent?: Component;
 	disabled?: boolean;
 	busy?: boolean;

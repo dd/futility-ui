@@ -98,7 +98,7 @@ test('keyboard users can promote a branch through its handle', async t => {
 // An empty tree shows a message while an application can still request a root drop explicitly.
 test('shows an empty state and preserves explicit root drops and unmount cleanup', async t => {
 	const page = await mount(t, { items: [] });
-	const mark = page.locator('.fui-mptree-empty-mark');
+	const mark = page.locator('svg.fui-mptree-empty-img');
 	assert.equal(await mark.isVisible(), true);
 	assert.equal(await mark.getAttribute('aria-hidden'), 'true');
 	await page.locator('#product').dragTo(page.getByText('No items'));
@@ -112,18 +112,43 @@ test('shows an empty state and preserves explicit root drops and unmount cleanup
 	assert.equal(await page.evaluate(() => window.savedApi.drag), null);
 });
 
-// The decorative schematic sits above the empty message and uses half-height nodes.
-test('draws a larger tree schematic above the empty label', async t => {
+// The decorative SVG keeps the three-node tree above the empty message.
+test('draws the empty tree schematic as an SVG above the label', async t => {
 	const page = await mount(t, { items: [] });
-	const mark = page.locator('.fui-mptree-empty-mark');
+	const mark = page.locator('svg.fui-mptree-empty-img');
 	const iconBox = await mark.boundingBox();
 	const textBox = await page.getByText('No items').boundingBox();
+	assert.deepEqual([iconBox.width, iconBox.height], [58, 61]);
 	assert.ok(iconBox.y + iconBox.height < textBox.y);
-	assert.deepEqual(await mark.evaluate(element => {
-		const connectors = getComputedStyle(element, '::before');
-		const nodes = getComputedStyle(element, '::after');
-		return [connectors.borderLeftWidth, nodes.height, parseFloat(connectors.top) - parseFloat(nodes.height), 24 - parseFloat(connectors.left) - parseFloat(connectors.width)];
-	}), ['2px', '15px', 2, 2]);
+	assert.deepEqual(await mark.locator('rect').evaluateAll(nodes => nodes.map(node => {
+		const { x, y, width, height } = node.getBBox();
+		return [x, y, width, height];
+	})), [[0, 0, 34, 15], [24, 23, 34, 15], [24, 46, 34, 15]]);
+	assert.equal(await mark.locator('path').evaluate(element => getComputedStyle(element).strokeWidth), '2px');
+});
+
+// A localized empty state replaces the tree only until items arrive.
+test('uses the configured empty message only when there are no items', async t => {
+	const page = await mount(t, { items: [], texts: { noItems: 'No categories yet' } });
+	const empty = page.getByText('No categories yet', { exact: true });
+	assert.equal(await empty.isVisible(), true);
+	assert.equal(await page.getByRole('tree').count(), 0);
+	await page.evaluate(() => window.setItems([{ id: 'a', depth: 1, label: 'Catalog' }]));
+	assert.equal(await page.getByRole('treeitem', { name: 'Catalog' }).isVisible(), true);
+	assert.equal(await empty.count(), 0);
+});
+
+// An empty tree uses the saving message and live announcement until busy clears.
+test('replaces the empty state with the configured saving message while busy', async t => {
+	const page = await mount(t, { items: [], texts: { saving: 'Saving categories…' } });
+	await page.evaluate(() => window.setTreeProps({ busy: true }));
+	const saving = page.locator('.fui-mptree-busy');
+	assert.equal(await saving.isVisible(), true);
+	assert.equal((await saving.innerText()).trim(), 'Saving categories…');
+	assert.equal(await page.getByRole('status').textContent(), 'Saving categories…');
+	assert.equal(await page.getByText('No items', { exact: true }).count(), 0);
+	await page.evaluate(() => window.setTreeProps({ busy: false }));
+	assert.equal(await page.getByText('No items', { exact: true }).isVisible(), true);
 });
 
 // Dropping a product previews its target without inserting a category into the tree.
@@ -171,6 +196,21 @@ test('draws connected branch lines and preserves them across collapsing and movi
 	await page.evaluate(() => { window.tree().toggle('b'); window.tree().startDrag('b'); window.tree().commitDrop('f'); });
 	assert.equal(await row('Shoes').locator('.line-end').count(), 1);
 	assert.equal(await row('Boots').locator('.line-pass').count(), 0);
+});
+
+// The row bodies leave a gap while their connecting columns still touch.
+test('leaves four pixels between row bodies without breaking connectors', async t => {
+	const page = await mount(t, { items: branchingItems });
+	const shoes = page.getByRole('treeitem', { name: 'Shoes', exact: true });
+	const boots = page.getByRole('treeitem', { name: 'Boots', exact: true });
+	const shoesBody = await shoes.locator('.fui-mptree-row-body').boundingBox();
+	const bootsBody = await boots.locator('.fui-mptree-row-body').boundingBox();
+	const parentLine = await shoes.locator('.line-pass_and_here').boundingBox();
+	const childLine = await boots.locator('.line-pass').boundingBox();
+	assert.equal(bootsBody.y - (shoesBody.y + shoesBody.height), 4);
+	assert.equal(shoesBody.height, parentLine.height - 4);
+	assert.equal(bootsBody.height, childLine.height - 4);
+	assert.equal(parentLine.y + parentLine.height, childLine.y);
 });
 
 // CSS density overrides reduce row height and connector width without replacing the row renderer.
@@ -453,6 +493,8 @@ test('commits the displayed native preview when a stationary pointer is over a d
 test('supports a custom drag handle with the supplied bindings', async t => {
 	const page = await mount(t, { customHandle: true });
 	assert.equal(await page.locator('.fui-mptree-handle').count(), 0);
+	const shoes = page.getByRole('treeitem', { name: 'Shoes', exact: true });
+	assert.equal(await shoes.locator('.fui-mptree-row-body').getByRole('button', { name: 'Move Shoes' }).count(), 0);
 	const handle = page.getByRole('button', { name: 'Move Shoes', exact: true });
 	await handle.dragTo(page.getByRole('treeitem', { name: 'Clothing', exact: true }));
 	await handle.press('Alt+ArrowLeft');
@@ -491,7 +533,7 @@ test('promotes the phantom to root and draws the guide to the end of the previou
 
 // The optional caret replaces the leading content padding only on branches with children.
 test('renders plain rows and enables the sprite caret only on opt-in', async t => {
-	const page = await mount(t, { useComponentDefaults: true, items: branchingItems });
+	const page = await mount(t, { useComponentDefaults: true, items: branchingItems, dragHandle: false });
 	const catalog = page.getByRole('treeitem', { name: 'Catalog', exact: true });
 	assert.equal(await catalog.innerText(), 'Catalog');
 	assert.equal(await catalog.getAttribute('aria-expanded'), null);
@@ -513,7 +555,7 @@ test('renders plain rows and enables the sprite caret only on opt-in', async t =
 
 // The label sits close to the caret, which stays aligned with both connecting lines when rotated.
 test('keeps the branch caret aligned with the connectors and close to the label', async t => {
-	const page = await mount(t, { items: branchingItems });
+	const page = await mount(t, { items: branchingItems, dragHandle: false });
 	const row = page.getByRole('treeitem', { name: 'Shoes', exact: true });
 	const toggle = row.locator('.fui-mptree-toggle');
 	const icon = toggle.locator('svg');
@@ -532,13 +574,48 @@ test('keeps the branch caret aligned with the connectors and close to the label'
 	assert.equal((await labelText.boundingBox()).x, label.x);
 });
 
+// The built-in grip leaves less space after a caret and the same space before either label.
+test('places the built-in handle before the label and after the caret', async t => {
+	const page = await mount(t, { items: branchingItems });
+	const shoes = page.getByRole('treeitem', { name: 'Shoes', exact: true });
+	const shoesBody = shoes.locator('.fui-mptree-row-body');
+	const shoesHandle = await shoesBody.getByRole('button', { name: 'Move Shoes' }).boundingBox();
+	const shoesGrip = await shoesBody.locator('.fui-mptree-grip').boundingBox();
+	const shoesLabel = await shoes.getByText('Shoes', { exact: true }).boundingBox();
+	const shoesCaret = await shoesBody.getByRole('button', { name: 'Collapse branch' }).boundingBox();
+	assert.equal(shoesHandle.x, shoesCaret.x + shoesCaret.width);
+	assert.equal(shoesGrip.x - shoesHandle.x, 4);
+	assert.equal(shoesLabel.x, shoesHandle.x + shoesHandle.width);
+
+	const boots = page.getByRole('treeitem', { name: 'Boots', exact: true });
+	const bootsBody = boots.locator('.fui-mptree-row-body');
+	const bootsHandle = await bootsBody.getByRole('button', { name: 'Move Boots' }).boundingBox();
+	const bootsGrip = await bootsBody.locator('.fui-mptree-grip').boundingBox();
+	const bootsLabel = await boots.getByText('Boots', { exact: true }).boundingBox();
+	assert.equal(bootsHandle.x, (await bootsBody.boundingBox()).x);
+	assert.equal(bootsGrip.x - bootsHandle.x, 8);
+	assert.equal(bootsLabel.x, bootsHandle.x + bootsHandle.width);
+	assert.equal(shoesLabel.x - (shoesGrip.x + shoesGrip.width), bootsLabel.x - (bootsGrip.x + bootsGrip.width));
+});
+
+// The control labels can be translated and the move text can place the item label anywhere.
+test('uses configured accessible labels for the branch controls', async t => {
+	const page = await mount(t, { texts: { collapseBranch: 'Fold branch', expandBranch: 'Open branch', moveBranch: '{label} verschieben' } });
+	const row = page.getByRole('treeitem', { name: 'Catalog', exact: true });
+	assert.equal(await row.getByRole('button', { name: 'Catalog verschieben', exact: true }).count(), 1);
+	await row.getByRole('button', { name: 'Fold branch', exact: true }).click();
+	assert.equal(await row.getByRole('button', { name: 'Open branch', exact: true }).count(), 1);
+});
+
 for (const [scheme, idleColor, hoverColor] of [
 	['light', 'rgb(209, 213, 219)', 'rgb(0, 0, 0)'],
-	['dark', 'rgb(229, 231, 235)', 'rgb(255, 255, 255)'],
+	['dark', 'rgb(75, 85, 99)', 'rgb(255, 255, 255)'],
 ]) {
+	const style = `color-scheme: ${scheme}; --fui-color-gray-300: #d1d5db; --fui-color-gray-600: #4b5563`;
+
 	// The caret changes color only while the pointer is over its button.
 	test(`emphasizes the branch toggle on hover in the ${scheme} scheme`, async t => {
-		const page = await mount(t, { style: `color-scheme: ${scheme}; --fui-color-gray-300: #d1d5db; --fui-color-gray-200: #e5e7eb` });
+		const page = await mount(t, { style });
 		const catalog = page.getByRole('treeitem', { name: 'Catalog', exact: true });
 		const toggle = catalog.getByRole('button', { name: 'Collapse branch' });
 		const color = () => toggle.locator('svg').evaluate(element => getComputedStyle(element).color);
@@ -548,10 +625,27 @@ for (const [scheme, idleColor, hoverColor] of [
 		await catalog.getByText('Catalog', { exact: true }).hover();
 		assert.equal(await color(), idleColor);
 	});
+
+	// The handle stays visible outside the hovered row and gains contrast when hovered directly.
+	test(`keeps the drag handle visible at rest in the ${scheme} scheme`, async t => {
+		const page = await mount(t, { style });
+		const catalog = page.getByRole('treeitem', { name: 'Catalog', exact: true });
+		const handle = catalog.getByRole('button', { name: 'Move Catalog', exact: true });
+		const appearance = () => handle.evaluate(element => {
+			const { color, opacity } = getComputedStyle(element);
+			return [color, opacity];
+		});
+		await page.locator('#outside').hover();
+		assert.deepEqual(await appearance(), [idleColor, '1']);
+		await handle.hover();
+		assert.deepEqual(await appearance(), [hoverColor, '1']);
+		await catalog.getByText('Catalog', { exact: true }).hover();
+		assert.deepEqual(await appearance(), [idleColor, '1']);
+	});
 }
 
-// The intrinsic width includes labels and indentation but is capped by the parent.
-test('sizes the tree to its content and lets callers opt into full width', async t => {
+// Short and long labels use the full container width and long labels are clipped within it.
+test('fills the container regardless of label length', async t => {
 	const page = await mount(t, { collapsible: false, dragHandle: false });
 	const tree = page.locator('.fui-mptree');
 	const size = () => tree.evaluate(element => ({
@@ -559,15 +653,24 @@ test('sizes the tree to its content and lets callers opt into full width', async
 		parent: element.parentElement.clientWidth,
 	}));
 	const initial = await size();
-	assert.ok(initial.tree < initial.parent);
+	assert.equal(initial.tree, initial.parent);
 	await page.evaluate(() => window.setItems([{ id: 'long', depth: 1, label: 'A very long category label '.repeat(100) }]));
 	const constrained = await size();
 	assert.equal(constrained.tree, constrained.parent);
 	assert.ok(await tree.locator('.fui-mptree-content').evaluate(element => element.scrollWidth > element.clientWidth));
-	await page.evaluate(() => window.setItems([{ id: 'short', depth: 1, label: 'Short' }]));
-	await tree.evaluate(element => { element.style.width = '100%'; });
-	const full = await size();
-	assert.equal(full.tree, full.parent);
+});
+
+// A native drag keeps using the container width when its layout changes.
+test('follows container width changes during a drag', async t => {
+	const page = await mount(t);
+	const tree = page.locator('.fui-mptree');
+	await tree.evaluate(element => { element.parentElement.style.width = '320px'; });
+	assert.equal((await tree.boundingBox()).width, 320);
+	const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
+	await page.getByRole('button', { name: 'Move Shoes', exact: true }).dispatchEvent('dragstart', { dataTransfer });
+	assert.equal(await page.evaluate(() => window.tree().drag?.kind), 'internal');
+	await tree.evaluate(element => { element.parentElement.style.width = '500px'; });
+	assert.equal((await tree.boundingBox()).width, 500);
 });
 
 // Clipped labels keep their normal ellipsis after the dotted drag placeholder disappears.
@@ -614,31 +717,94 @@ test('shows saving progress and blocks only transfers while busy', async t => {
 	assert.equal(await page.evaluate(() => window.tree().startDrag('a')), true);
 });
 
-// The drag outline contains both the pale label and the collapse caret.
-test('shows pale labels and collapse controls on the dragged branch', async t => {
-	const page = await mount(t, { items: branchingItems, style: '--fui-color-gray-50: #f1f3f5' });
+// The saving overlay follows the bottom of a short tree without affecting its layout.
+test('overlays the saving footer without resizing the tree', async t => {
+	const page = await mount(t);
+	const tree = page.locator('.fui-mptree');
+	const following = page.locator('#outside');
+	const treeBox = await tree.boundingBox();
+	const followingBox = await following.boundingBox();
+	await page.evaluate(() => window.setTreeProps({ busy: true }));
+	const footer = page.locator('.fui-mptree-footer');
+	const footerBox = await footer.boundingBox();
+	assert.equal(footerBox.y + footerBox.height, treeBox.y + treeBox.height);
+	assert.deepEqual(await tree.boundingBox(), treeBox);
+	assert.deepEqual(await following.boundingBox(), followingBox);
+	assert.equal(await footer.evaluate(element => getComputedStyle(element).pointerEvents), 'none');
+});
+
+// A tree can set its own surface color for the saving footer gradient.
+test('uses the tree footer surface token for the saving gradient', async t => {
+	const page = await mount(t, { style: '--fui-color-tree-footer-surface: #224466' });
+	await page.evaluate(() => window.setTreeProps({ busy: true }));
+	const background = await page.locator('.fui-mptree-footer').evaluate(element => getComputedStyle(element).backgroundImage);
+	assert.match(background, /^linear-gradient\(.*rgb\(34, 68, 102\)\)$/);
+});
+
+for (const scrollArea of ['page', 'container']) {
+	// A long tree pins the footer to the visible bottom until the tree's own bottom comes into view.
+	test(`keeps the saving footer visible when scrolling the ${scrollArea}`, async t => {
+		const page = await mount(t, { items: Array.from({ length: 18 }, (_, id) => ({ id, depth: 1, label: `Category ${id}` })) });
+		await page.setViewportSize({ width: 600, height: 280 });
+		const tree = page.locator('.fui-mptree');
+		await tree.evaluate((element, scrollArea) => {
+			element.parentElement.querySelector('#outside').style.height = '240px';
+			if (scrollArea === 'container') Object.assign(element.parentElement.style, { height: '160px', overflowY: 'auto' });
+		}, scrollArea);
+		await page.evaluate(() => window.setTreeProps({ busy: true }));
+		const measure = () => tree.evaluate((element, scrollArea) => ({
+			footerBottom: element.querySelector('.fui-mptree-footer').getBoundingClientRect().bottom,
+			treeBottom: element.getBoundingClientRect().bottom,
+			visibleBottom: scrollArea === 'page' ? window.innerHeight : element.parentElement.getBoundingClientRect().bottom,
+		}), scrollArea);
+		const initial = await measure();
+		assert.ok(initial.treeBottom > initial.visibleBottom);
+		assert.equal(initial.footerBottom, initial.visibleBottom);
+		await tree.evaluate((element, scrollArea) => {
+			const scroller = scrollArea === 'page' ? element.ownerDocument.scrollingElement : element.parentElement;
+			scroller.scrollTop = 80;
+		}, scrollArea);
+		const middle = await measure();
+		assert.ok(middle.treeBottom < initial.treeBottom);
+		assert.equal(middle.footerBottom, middle.visibleBottom);
+		await tree.evaluate((element, { scrollArea, visibleBottom }) => {
+			const scroller = scrollArea === 'page' ? element.ownerDocument.scrollingElement : element.parentElement;
+			scroller.scrollTop += element.getBoundingClientRect().bottom - visibleBottom + 40;
+		}, { scrollArea, visibleBottom: middle.visibleBottom });
+		const end = await measure();
+		assert.ok(end.treeBottom < end.visibleBottom);
+		assert.equal(end.footerBottom, end.treeBottom);
+	});
+}
+
+// The drag outline keeps its layout while the label, caret and grip become transparent.
+test('makes the dragged branch label and controls transparent in the light scheme', async t => {
+	const page = await mount(t, { items: branchingItems, style: 'color-scheme: light' });
 	const shoes = page.getByRole('treeitem', { name: 'Shoes', exact: true });
 	const clothing = page.getByRole('treeitem', { name: 'Clothing', exact: true });
 	const toggle = shoes.locator('.fui-mptree-toggle');
+	const handle = shoes.getByRole('button', { name: 'Move Shoes' });
 	const normalColor = await toggle.evaluate(element => getComputedStyle(element).color);
 	await page.evaluate(() => { window.tree().startDrag('b'); window.tree().previewDrop('f'); });
 	assert.equal(await toggle.isVisible(), true);
 	const outline = shoes.locator('.fui-mptree-row-body');
-	assert.equal(await outline.evaluate(element => getComputedStyle(element, '::after').outlineStyle), 'dotted');
+	assert.equal(await outline.evaluate(element => getComputedStyle(element).outlineStyle), 'dotted');
 	const box = await outline.boundingBox();
 	const icon = await toggle.locator('svg').boundingBox();
 	assert.ok(icon.x >= box.x + 4 && icon.x + icon.width <= box.x + box.width - 4);
-	assert.equal(await toggle.evaluate(element => getComputedStyle(element).color), 'rgb(241, 243, 245)');
-	assert.equal(await shoes.locator('.fui-mptree-label').evaluate(element => getComputedStyle(element).color), 'rgb(241, 243, 245)');
+	assert.equal(await toggle.evaluate(element => getComputedStyle(element).color), 'rgba(0, 0, 0, 0)');
+	assert.equal(await handle.evaluate(element => getComputedStyle(element).color), 'rgba(0, 0, 0, 0)');
+	assert.equal(await shoes.locator('.fui-mptree-label').evaluate(element => getComputedStyle(element).color), 'rgba(0, 0, 0, 0)');
 	assert.equal(await clothing.locator('.fui-mptree-toggle').evaluate(element => getComputedStyle(element).color), normalColor);
 	await page.keyboard.press('Escape');
 	assert.equal(await toggle.evaluate(element => getComputedStyle(element).color), normalColor);
+	assert.equal(await handle.evaluate(element => getComputedStyle(element).color), normalColor);
 });
 
 for (const [mode, dragHandle] of [['whole-row', false], ['handle', true], ['inline handle', 'custom']]) {
 	// Holding Alt shows the same placeholders as a pointer drag without opening a drag session.
 	test(`marks the focused branch while Alt is held in ${mode} mode`, async t => {
-		const page = await mount(t, { dragHandle, style: '--fui-color-gray-50: #f1f3f5' });
+		const page = await mount(t, { dragHandle });
 		const shoes = page.getByRole('treeitem', { name: 'Shoes', exact: true });
 		const focusTarget = dragHandle ? shoes.getByRole('button', { name: 'Move Shoes' }) : shoes;
 		await focusTarget.focus();
@@ -647,12 +813,13 @@ for (const [mode, dragHandle] of [['whole-row', false], ['handle', true], ['inli
 		assert.deepEqual(await marked.evaluateAll(rows => rows.map(row => row.getAttribute('aria-label'))), ['Shoes', 'Boots']);
 		assert.equal(await marked.locator('.fui-mptree-toggle:visible').count(), 1);
 		assert.equal(await marked.locator('.fui-mptree-label:visible').count(), 2);
-		assert.equal(await marked.locator('.fui-mptree-toggle').evaluate(element => getComputedStyle(element).color), 'rgb(241, 243, 245)');
+		assert.equal(await marked.locator('.fui-mptree-toggle').evaluate(element => getComputedStyle(element).color), 'rgba(0, 0, 0, 0)');
 		assert.deepEqual(await marked.locator('.fui-mptree-label').evaluateAll(elements =>
-			elements.map(element => getComputedStyle(element).color)), ['rgb(241, 243, 245)', 'rgb(241, 243, 245)']);
+			elements.map(element => getComputedStyle(element).color)), ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)']);
 		assert.equal(await focusTarget.evaluate(element => element === document.activeElement), true);
 		assert.deepEqual(await marked.locator('.fui-mptree-row-body').evaluateAll(elements => elements.map(element => {
-			return [getComputedStyle(element, '::after').outlineStyle, getComputedStyle(element).maxWidth];
+			const { outlineStyle, maxWidth } = getComputedStyle(element);
+			return [outlineStyle, maxWidth];
 		})), [['dotted', '150px'], ['dotted', '150px']]);
 		assert.deepEqual(await page.evaluate(() => [window.moves.length, window.tree().drag]), [0, null]);
 		await page.keyboard.up('Alt');
@@ -762,7 +929,7 @@ test('respects partially selected row labels when copying', async t => {
 	assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '├oes\n│└Boot');
 });
 
-// A row without a caret gets extra ring space without changing the label position.
+// Keyboard focus outlines the row body without moving its label or covering the connector.
 test('draws keyboard focus around the row body only', async t => {
 	const page = await mount(t, { items: branchingItems, style: '--fui-color-focus-secondary: #2563eb' });
 	const row = page.getByRole('treeitem', { name: 'Boots', exact: true });
@@ -770,16 +937,18 @@ test('draws keyboard focus around the row body only', async t => {
 	const beforeFocus = await label.boundingBox();
 	await page.keyboard.press('Tab');
 	const branch = page.getByRole('treeitem', { name: 'Catalog', exact: true });
-	assert.equal(await branch.locator('.fui-mptree-row-body').evaluate(element => getComputedStyle(element, '::after').left), '0px');
+	const branchBody = branch.locator('.fui-mptree-row-body');
+	assert.equal(await branchBody.evaluate(element => getComputedStyle(element).outlineColor), 'rgb(37, 99, 235)');
 	await page.keyboard.press('ArrowDown');
 	await page.keyboard.press('ArrowDown');
 	assert.equal(await row.evaluate(element => element.matches(':focus-visible')), true);
 	assert.equal(await row.evaluate(element => getComputedStyle(element).outlineStyle), 'none');
+	assert.equal(await branchBody.evaluate(element => getComputedStyle(element).outlineColor), 'rgba(0, 0, 0, 0)');
 	assert.deepEqual(await label.boundingBox(), beforeFocus);
 	assert.deepEqual(await row.locator('.fui-mptree-row-body').evaluate(element => {
-		const style = getComputedStyle(element, '::after');
-		return [style.outlineStyle, style.outlineColor, style.outlineWidth, style.top, style.bottom, style.left, style.right, style.borderTopLeftRadius];
-	}), ['solid', 'rgb(37, 99, 235)', '2px', '1px', '1px', '-4px', '-4px', '6px']);
+		const { outlineStyle, outlineColor, outlineWidth, outlineOffset, borderTopLeftRadius } = getComputedStyle(element);
+		return [outlineStyle, outlineColor, outlineWidth, outlineOffset, borderTopLeftRadius];
+	}), ['solid', 'rgb(37, 99, 235)', '2px', '-2px', '6px']);
 });
 
 // The connector can receive a dragged branch but cannot start a drag itself.
@@ -816,6 +985,34 @@ test('reports invalid input in the tree and renders again after a valid refresh'
 	await page.evaluate(items => window.setItems(items), branchingItems);
 	assert.equal(await alert.count(), 0);
 	assert.equal(await page.getByRole('treeitem').count(), branchingItems.length);
+});
+
+// Configured error text replaces the default ready-to-display title and validation details.
+test('uses configured messages for invalid data', async t => {
+	const page = await mount(t, {
+		items: [{ id: 'a', depth: 2 }],
+		texts: { invalidData: 'Cannot open categories', invalidDataMessage: 'Refresh to try again.' },
+	});
+	const alert = page.getByRole('alert');
+	assert.equal(await alert.getByText('Cannot open categories', { exact: true }).isVisible(), true);
+	assert.equal(await alert.getByText('Refresh to try again.', { exact: true }).isVisible(), true);
+	assert.equal(await page.locator('.fui-mptree-empty').count(), 0);
+});
+
+// Successful moves and external drops use their own announcement text.
+test('uses configured announcements for committed transfers', async t => {
+	const page = await mount(t, { texts: { branchMoveRequested: 'Moving category.', externalDropRequested: 'Adding product.' } });
+	const status = page.getByRole('status');
+	await page.evaluate(() => {
+		window.tree().startDrag('b');
+		window.tree().commitDrop('d', 'after');
+	});
+	assert.equal(await status.textContent(), 'Moving category.');
+	await page.evaluate(() => {
+		window.tree().beginExternalDrag({ id: 42 });
+		window.tree().commitDrop('d');
+	});
+	assert.equal(await status.textContent(), 'Adding product.');
 });
 
 // Bulk collapse reopens shallower branches and moves focus to the nearest surviving ancestor.
@@ -883,26 +1080,17 @@ test('ignores bulk collapse when collapsing or interaction is disabled', async t
 	assert.equal(await page.getByRole('treeitem').count(), 2);
 });
 
-// The hover fill and focus ring cover the same area, leaving hierarchy lines outside.
-test('highlights a standard item using the focus ring geometry', async t => {
+// Hover fills the row body and leaves the hierarchy lines outside.
+test('highlights the row body when hovering a standard item', async t => {
 	const page = await mount(t);
 	const shoes = page.getByRole('treeitem', { name: 'Shoes', exact: true });
 	const body = shoes.locator('.fui-mptree-row-body');
-	const background = () => body.evaluate(element => getComputedStyle(element, '::after').backgroundColor);
-	const geometry = () => body.evaluate(element => {
-		const style = getComputedStyle(element, '::after');
-		return [style.top, style.right, style.bottom, style.left, style.borderTopLeftRadius];
-	});
+	const background = () => body.evaluate(element => getComputedStyle(element).backgroundColor);
 	const original = await background();
 	await shoes.locator('.fui-mptree-label').hover();
 	assert.notEqual(await background(), original);
-	const hover = await geometry();
 	await shoes.locator('.fui-mpt-row-line').hover();
 	assert.equal(await background(), original);
-	await page.keyboard.press('Tab');
-	await page.keyboard.press('ArrowDown');
-	assert.equal(await shoes.evaluate(element => element.matches(':focus-visible')), true);
-	assert.deepEqual(await geometry(), hover);
 });
 
 // A custom row keeps ownership of its hover appearance.
@@ -910,7 +1098,7 @@ test('leaves the hover background of custom rows alone', async t => {
 	const page = await mount(t, { slot: true });
 	const shoes = page.getByRole('treeitem', { name: 'Shoes', exact: true });
 	const body = shoes.locator('.fui-mptree-row-body');
-	const background = () => body.evaluate(element => getComputedStyle(element, '::after').backgroundColor);
+	const background = () => body.evaluate(element => getComputedStyle(element).backgroundColor);
 	const original = await background();
 	await shoes.locator('.slot-row').hover();
 	assert.equal(await background(), original);
@@ -932,30 +1120,31 @@ for (const dragHandle of [false, true]) {
 	});
 }
 
-// Starting a drag keeps the label aligned to the same contour used for hover.
-test('aligns the dragged outline with the hover fill', async t => {
+// Dragging outlines the leaf body without moving its label.
+test('outlines the leaf body and preserves its label position while dragging', async t => {
 	const page = await mount(t, { dragHandle: false });
 	const leaf = page.getByRole('treeitem', { name: 'Boots', exact: true });
 	const label = leaf.locator('.fui-mptree-label');
 	const body = leaf.locator('.fui-mptree-row-body');
-	const leftInset = () => body.evaluate(element => getComputedStyle(element, '::after').left);
 	await label.hover();
 	const before = await label.boundingBox();
-	const hoverInset = await leftInset();
 	const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
 	await body.dispatchEvent('dragstart', { dataTransfer });
-	assert.equal(await body.evaluate(element => getComputedStyle(element, '::after').outlineStyle), 'dotted');
-	assert.equal(await leftInset(), hoverInset);
+	assert.deepEqual(await body.evaluate(element => {
+		const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(element);
+		return [outlineStyle, outlineWidth, outlineOffset];
+	}), ['dotted', '2px', '-2px']);
 	assert.equal((await label.boundingBox()).x, before.x);
 });
 
-// Dark theme uses its own muted color for the label and caret inside the outline.
-test('uses a muted dark-theme color inside the drag outline', async t => {
-	const page = await mount(t, { style: 'color-scheme: dark; --fui-color-gray-500: #6b7280' });
+// The label and controls also become transparent against dark backgrounds.
+test('makes the dragged branch label and controls transparent in the dark scheme', async t => {
+	const page = await mount(t, { style: 'color-scheme: dark; --fui-color-gray-600: #4b5563' });
 	const row = page.getByRole('treeitem', { name: 'Shoes', exact: true });
+	assert.equal(await row.locator('.fui-mptree-toggle').evaluate(element => getComputedStyle(element).color), 'rgb(75, 85, 99)');
 	await page.evaluate(() => window.tree().startDrag('b'));
-	for (const selector of ['.fui-mptree-label', '.fui-mptree-toggle']) {
-		assert.equal(await row.locator(selector).evaluate(element => getComputedStyle(element).color), 'rgb(107, 114, 128)');
+	for (const selector of ['.fui-mptree-label', '.fui-mptree-toggle', '.fui-mptree-handle']) {
+		assert.equal(await row.locator(selector).evaluate(element => getComputedStyle(element).color), 'rgba(0, 0, 0, 0)');
 	}
 });
 
