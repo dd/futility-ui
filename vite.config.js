@@ -234,6 +234,7 @@ export default defineConfig({
 				'forms/FGenericForm/widgets/FInputWidget': resolve(__dirname, 'src/forms/FGenericForm/widgets/FInputWidget.vue'),
 				'styles/base.css': resolve(__dirname, 'src/styles/base.tailwind.css'),
 				'styles/components.css': resolve(__dirname, 'src/styles/components.tailwind.css'),
+				'styles/vue-toastification.css': resolve(__dirname, 'src/styles/vue-toastification.tailwind.css'),
 			},
 			// Under `type: module`, CommonJS entries need a real `.cjs` extension
 			// to be loaded correctly by Node.

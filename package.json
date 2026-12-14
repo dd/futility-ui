@@ -330,6 +330,8 @@
     "./styles/components.tailwind.css": "./dist/styles/components.tailwind.css",
     "./styles/base.css": "./dist/styles/base.css",
     "./styles/base.tailwind.css": "./dist/styles/base.tailwind.css",
+    "./styles/vue-toastification.css": "./dist/styles/vue-toastification.css",
+    "./styles/vue-toastification.tailwind.css": "./dist/styles/vue-toastification.tailwind.css",
     "./assets/sprite.svg": "./dist/assets/sprite.svg",
     "./FMpTree": {
       "require": {
