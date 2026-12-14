@@ -26,8 +26,10 @@ export default {
 	component: FMpTree,
 	tags: ['!autodocs'],
 	parameters: { layout: 'centered' },
-	decorators: [() => ({
-		template: '<div style="width: fit-content; max-width: 100%; margin-inline: auto"><story /></div>',
+	decorators: [(_story, { parameters }) => ({
+		template: parameters.layout === 'fullscreen'
+			? '<story />'
+			: '<div style="width: fit-content; max-width: 100%; margin-inline: auto"><story /></div>',
 	})],
 	argTypes: {
 		items: { control: 'object', table: { category: 'props', subcategory: 'Tree data' } },
@@ -36,6 +38,7 @@ export default {
 		depthParam: { table: { category: 'props', subcategory: 'Tree data' } },
 		labelParam: { table: { category: 'props', subcategory: 'Tree data' } },
 		ariaLabel: { table: { category: 'props', subcategory: 'Accessibility' } },
+		texts: { control: 'object', table: { category: 'props', subcategory: 'Localization' } },
 		rowComponent: { control: false, table: { category: 'props', subcategory: 'Row content' } },
 		collapsible: { table: { category: 'props', subcategory: 'Collapsing' } },
 		showToggle: { table: { category: 'props', subcategory: 'Collapsing' } },
@@ -81,7 +84,7 @@ export const KeyboardMove = {
 export const Copyable = {
 	...Default,
 	args: { dragHandle: true, items: solarSystemItems() },
-	parameters: { docs: { description: { story: 'Select several labels and copy them into a text editor to see the branch connectors.' } } },
+	parameters: { docs: { description: { story: 'Drag from the visible grip to the left of a label, or select several labels and copy them into a text editor to see the branch connectors.' } } },
 };
 
 export const TreeData = {
@@ -115,12 +118,13 @@ export const CustomComponent = {
 
 export const CustomSlot = {
 	args: { dragHandle: true },
-	parameters: { docs: { description: { story: 'Edit a label in place. The input updates a local object. Drag the handle to move a branch without interfering with text selection.' } } },
+	parameters: { docs: { description: { story: 'Edit a label in place and drag the handle to move a branch. The tmp-row slot renders the edited labels as plain text in the drag image.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup() { return { args, items: ref(solarSystemItems()) }; },
 		template: `<FMpTree v-bind="args" :items="items" @move="items = $event.items">
 			<template #row="{ item }"><input v-model="item.label" :aria-label="'Rename node ' + item.id" /></template>
+			<template #tmp-row="{ item }">{{ item.label }}</template>
 		</FMpTree>`,
 	}),
 };
@@ -163,6 +167,12 @@ export const ExternalBooks = {
 	}),
 };
 
+export const Busy = {
+	...Default,
+	args: { ...Default.args, busy: true, collapsible: true },
+	parameters: { docs: { description: { story: 'The saving indicator overlays the bottom of the tree. Collapse a branch while saving, or turn off busy in Controls to hide the indicator.' } } },
+};
+
 export const Saving = {
 	args: { busy: false, collapsible: true },
 	parameters: { docs: { description: { story: 'Move a branch to simulate saving. You can still expand and collapse branches while the request is pending.' } } },
@@ -196,6 +206,13 @@ export const Empty = {
 	args: { items: [] },
 	parameters: { docs: { description: { story: 'An empty list shows a small tree diagram above the No items label.' } } },
 };
+
+export const LocalizedTexts = {
+	...Default,
+	args: { items: [], texts: { noItems: 'No categories yet', saving: 'Saving categories…' } },
+	parameters: { docs: { description: { story: 'Edit noItems in the texts control, or turn on busy to see the custom saving message.' } } },
+};
+
 export const Disabled = {
 	...Default,
 	args: { disabled: true, collapsible: true },
@@ -367,12 +384,21 @@ const appearance = makeAppearanceStories(FMpTree, {
 			components: { FMpTree },
 			setup: () => ({ args, items: ref({ light: solarSystemItems(), dark: solarSystemItems() }), disabledItems: solarSystemItems().slice(0, 4) }),
 			template: `
-				<div style="width: fit-content; max-width: 100%; margin-inline: auto; padding: 24px; box-sizing: border-box">
-				<h3 style="margin-bottom: 12px">{{ scheme === 'light' ? 'Light' : 'Dark' }}</h3>
-				<FMpTree v-bind="args" :items="items[scheme]" :aria-label="'Solar System - ' + scheme"
-					@move="items[scheme] = $event.items" />
-				<h4 style="margin-top: 24px">Disabled</h4>
-				<FMpTree v-bind="args" :items="disabledItems" disabled :aria-label="'Disabled tree - ' + scheme" />
+				<div style="max-width: 100%; min-width: 0">
+					<h3 style="margin-bottom: 12px">{{ scheme === 'light' ? 'Light' : 'Dark' }}</h3>
+					<FMpTree
+						v-bind="args"
+						:items="items[scheme]"
+						:aria-label="'Solar System - ' + scheme"
+						@move="items[scheme] = $event.items"
+					/>
+					<h4 style="margin-top: 24px">Disabled</h4>
+					<FMpTree
+						v-bind="args"
+						:items="disabledItems"
+						disabled
+						:aria-label="'Disabled tree - ' + scheme"
+					/>
 				</div>
 			`,
 		}),

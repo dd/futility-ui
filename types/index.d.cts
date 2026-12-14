@@ -42,4 +42,4 @@ export declare const useTranslatedNavigation: any;
 export declare const vTooltip: any;
 export declare const version: any;
 
-export type { MpTreeId, MpTreePosition, MpTreeItem, MpTreeRow, MpTreeDestination, MpTreeMove, MpTreeExternalDrop, MpTreeDrop, MpTreeDrag, MpTreeRowContext, MpTreeDragHandleBindings, MpTreeApi, MpTreeProps } from './mpTreeTypes.cjs';
+export type { MpTreeId, MpTreePosition, MpTreeItem, MpTreeRow, MpTreeDestination, MpTreeMove, MpTreeExternalDrop, MpTreeDrop, MpTreeDrag, MpTreeRowContext, MpTreeDragHandleBindings, MpTreeApi, MpTreeProps, MpTreeTexts } from './mpTreeTypes.cjs';

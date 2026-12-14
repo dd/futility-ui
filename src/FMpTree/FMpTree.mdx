@@ -16,7 +16,7 @@ import Readme from './README.md?raw';
 
 ## Tree data
 
-Pass a flat list to `items` in preorder. Each parent comes immediately before its descendants. To edit the entire hierarchy when the API paginates results, load all pages first. The default is an empty array.
+Pass a flat list to `items`. List each parent before its descendants and keep each subtree together. Roots start at depth `1`, and depth can increase by at most one between consecutive items. Load all pages first when the API paginates a hierarchy you need to edit in full. The default is an empty array.
 
 | Default field | Required | Field name prop | Meaning |
 | --- | --- | --- | --- |
@@ -24,9 +24,8 @@ Pass a flat list to `items` in preorder. Each parent comes immediately before it
 | `depth` | Yes | `depthParam` | Integer starting at `1` for roots. Each child is one level deeper than its parent. |
 | `path` | No | `pathParam` | Materialized path from the API, available as `row.path`. |
 | `label` | No | `labelParam` | Default label and accessible name. A missing or null label falls back to the ID. |
-| `numchild` | No | | Child count from the server. The tree derives relationships from order and depth. |
 
-Order and `depth` define the hierarchy. The tree carries fields such as `path` and `numchild` through unchanged, even after a move. Read these fields from `item` in the row slot and reload server-calculated values after saving.
+The tree carries server fields such as `path` and `numchild` through unchanged in a move proposal. Read them from `item` in the [row slot](#custom-rows) and reload server-calculated values after saving.
 
 <Description of={Stories.TreeData} />
 
@@ -44,16 +43,55 @@ const items = [
 ```
 
 
-### Invalid data
-
-Invalid data displays **Invalid tree data** with the reason. Errors tied to an individual node include its row number. Transfers are blocked until the application supplies valid data. Use `#invalid="{ message }"` to customize the message or add a recovery action.
-
-<Canvas of={Stories.InvalidData} />
+## Navigating the tree
 
 
-## Copying the tree
+### Collapsing branches
 
-Enable a separate handle with `drag-handle` to select text with the mouse. Select multiple labels and press <kbd>Ctrl</kbd> + <kbd>C</kbd> or <kbd>⌘</kbd> + <kbd>C</kbd> on Mac. The clipboard contains plain text with branch connectors. Hidden descendants are omitted.
+Collapsing is off by default. Enable `collapsible` to let users close branches. With `showToggle` enabled by default, each branch with children gets a caret. See [Custom toggles](#custom-toggles) to supply your own control.
+
+<Canvas of={Stories.Collapsible} />
+
+Setting `:collapsible="false"` expands every branch and clears the saved state. The built-in buttons disappear and `toggle` has no effect. The left and right arrow keys still navigate between parents and children.
+
+
+### Controlling visible levels
+
+Use a template ref with `collapsible` enabled. For a ref named `tree`, call `tree.value.collapseAll()` to show only roots, `tree.value.collapseAll(2)` to show roots and their immediate children, or `tree.value.expandAll()` to open every branch.
+
+Call `tree.value.expandBranch(id)` to open one branch and all of its ancestors. Pass a leaf ID to reveal that leaf. Call `collapseAll()` first to start with all other branches collapsed.
+
+<Canvas of={Stories.CollapseLevels} />
+
+
+### Keyboard controls
+
+Give the tree an accessible name with `ariaLabel`. Use <kbd>Tab</kbd> to focus the active row and any focusable handles or custom actions. The built-in caret is operated with the row's arrow keys. Custom controls handle their own keys.
+
+| Focus | Keys | Action |
+| --- | --- | --- |
+| Row | <kbd>↑</kbd> / <kbd>↓</kbd> | Focus the previous or next visible row. |
+| Row | <kbd>Home</kbd> / <kbd>End</kbd> | Focus the first or last visible row. |
+| Row | <kbd>→</kbd> | Expand the branch or focus its first child. |
+| Row | <kbd>←</kbd> | Collapse the branch or focus its parent. |
+
+
+## Moving branches
+
+Drag a row to move the whole branch, including its hidden descendants. Move vertically to choose a row and horizontally over the dotted placeholder to choose the depth. The first column is the root level. Start the drag on the row or its handle and move over the connectors to change depth.
+
+If the insertion point is farther down than the placeholder, an arrow marks where the branch will land. A valid preview temporarily opens collapsed ancestors of the destination. Press <kbd>Esc</kbd> to cancel and restore the previous view.
+
+The tree rejects drops onto the source, its descendants or its original position. Previewing and canceling leave `items` untouched. The [move event](#event-payloads) proposes the new order and depths.
+
+### Drag handles
+
+Set `drag-handle` when rows contain inputs or selectable text. The grip stays visible before the label, after the caret on a collapsible branch, and gains contrast on hover. The grip starts the drag and the label can be selected with the mouse. See [Custom drag handles](#custom-drag-handles) to supply your own handle.
+
+
+### Copying the tree
+
+With `drag-handle` enabled, select several labels and press <kbd>Ctrl</kbd> + <kbd>C</kbd> or <kbd>⌘</kbd> + <kbd>C</kbd> on Mac. The clipboard contains plain text with connectors for the selected, visible rows.
 
 <Canvas of={Stories.Copyable} />
 
@@ -73,46 +111,26 @@ Solar System
 ```
 
 
-## Moving branches
+### Keyboard moves
 
-Drag an item to move the whole branch, including its hidden descendants. Move vertically to choose a row. Move horizontally over the dotted placeholder to choose the depth. The first column is the root level. You can drag over the connectors to change depth but cannot start a drag there.
+Focus the drag handle, or the row itself when `dragHandle` is `false`. Hold <kbd>Alt</kbd> (<kbd>Option</kbd> on Mac) to mark the branch and its visible descendants with dotted outlines. Their labels and controls become transparent while marked. The same `canDrag` and `canDrop` checks apply to keyboard and pointer moves.
 
-If the insertion point is farther down than the placeholder, an arrow marks where the branch will land. A valid preview temporarily opens collapsed ancestors of the destination. Canceling restores the previous view.
+| Shortcut | Action |
+| --- | --- |
+| <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Move before the previous sibling or after the next sibling. |
+| <kbd>Alt</kbd> + <kbd>←</kbd> | Promote the branch to its parent's level, after the parent's remaining subtree. |
+| <kbd>Alt</kbd> + <kbd>→</kbd> | Move the branch inside the previous sibling as its last child. |
 
-The tree rejects drops onto the source, its descendants or its original position. Previewing and canceling leave `items` untouched. The [move event](#event-payloads) proposes the new order and depths.
+> **Storybook shortcuts.** Storybook also uses <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> to switch components and <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> to switch stories. The example below uses <kbd>Alt</kbd> + <kbd>Shift</kbd> with the arrow keys.
 
-Use <kbd>Alt</kbd> with the arrow keys to move the focused branch. See [keyboard moves](#keyboard-moves) for shortcuts and configuration.
+<Canvas of={Stories.KeyboardMove} />
 
-
-### Drag handles
-
-Use `drag-handle` for rows with inputs or selectable text. To replace the separate handle, use the `drag-handle` slot. It receives `row` and `bindings`. Apply `v-bind="bindings"` to a button to give it an accessible name, disabled state and event handlers.
-
-```vue
-<FMpTree :items="nodes" drag-handle @move="saveMove">
-	<template #drag-handle="{ bindings }">
-		<button type="button" v-bind="bindings">↕</button>
-	</template>
-</FMpTree>
-```
-
-<Canvas of={Stories.CustomDragHandle} />
-
-To put the handle inside the row, set `drag-handle="custom"`. Both the row component and the `row` slot receive `dragBindings`.
-
-```vue
-<FMpTree :items="nodes" drag-handle="custom" @move="saveMove">
-	<template #row="{ item, dragBindings }">
-		<span>{{ item.label }}</span>
-		<button type="button" v-bind="dragBindings">Move</button>
-	</template>
-</FMpTree>
-```
+Set `:keyboard-move="false"` to disable keyboard moves, or pass a modifier array such as `:keyboard-move="['Alt', 'Shift']"`. Supported modifiers are `Alt`, `Control`, `Meta` and `Shift`. Hold exactly the configured modifiers and press an arrow key. Unmodified arrow keys still navigate the tree, and pointer dragging remains available.
 
 
 ### Saving to a server
 
-The tree waits for the application to update `items`. Set `busy` while saving to display a progress indicator below the rows and pause branch moves and external drops. Users can still navigate and collapse branches. Here, `api` is your application's API client.
+Handle `move` in the parent and apply the new `items` when the server confirms the request. Set `busy` while saving so users can continue browsing while transfers are paused. In this example, `api` is your application's API client and `nodes` is the ref passed to the tree.
 
 <Canvas of={Stories.Saving} />
 
@@ -124,6 +142,8 @@ async function saveMove({ source, target, position }) {
 	try {
 		await api.moveNode(source.id, target?.id ?? null, position);
 		nodes.value = await api.listNodes();
+	} catch (error) {
+		reportError(error);
 	} finally {
 		saving.value = false;
 	}
@@ -134,85 +154,10 @@ async function saveMove({ source, target, position }) {
 <FMpTree :items="nodes" :busy="saving" @move="saveMove" />
 ```
 
-Map `before`, `inside` and `after` to your backend operations. If saving fails, keep the previous list and display the error in your application. On success, reload the server's paths and counts.
+Map `before`, `inside` and `after` to your backend operations. Use your application's error handler in place of `reportError`. The previous list stays visible if saving fails.
 
 
-## Collapsing branches
-
-Collapsing is off by default. Enable `collapsible` to let users close branches. The built-in caret appears on branches with children when `showToggle` is `true`, its default value.
-
-<Canvas of={Stories.Collapsible} />
-
-Setting `:collapsible="false"` expands every branch and clears the saved state. The built-in buttons disappear and `toggle` has no effect. The left and right arrow keys still navigate between parents and children.
-
-
-### Controlling visible levels
-
-Enable `collapsible` and obtain a template ref to the tree. Call `tree.collapseAll()` to show only roots, `tree.collapseAll(2)` to show roots and their immediate children, or `tree.expandAll()` to open every branch. Levels start at `1`.
-
-Call `tree.expandBranch(id)` to open one branch and all of its ancestors. Pass a leaf ID to reveal that leaf. To start with every other branch collapsed, call `tree.collapseAll()` first.
-
-<Canvas of={Stories.CollapseLevels} />
-
-
-### Custom toggles
-
-With `collapsible` enabled, set `:show-toggle="false"` to hide the built-in carets and reclaim their space. Expansion state, keyboard controls and `toggle(id)` remain available.
-
-<Description of={Stories.CustomToggle} />
-
-<Canvas of={Stories.CustomToggle} />
-
-This example uses `rowComponent`. The `row` slot receives the same context.
-
-```vue
-<FMpTree :items="nodes" collapsible :show-toggle="false">
-	<template #row="{ row, item, expanded, canToggle, toggle }">
-		<span>{{ item.label }}</span>
-		<button v-if="row.children.length" type="button"
-			:disabled="!canToggle" :aria-expanded="expanded" @click="toggle">
-			{{ expanded ? 'Collapse branch' : 'Expand branch' }}
-		</button>
-	</template>
-</FMpTree>
-```
-
-
-## Custom rows
-
-Pass a reusable component to `rowComponent` or provide a `row` slot. The slot takes precedence. The tree handles indentation, connectors, keyboard navigation, drag handles and drop targets.
-
-The drag image uses the same content as the rows. Override it with the `tmp-row` slot, which receives `row` and `item` for each visible node in the branch.
-
-| Context field | Meaning |
-| --- | --- |
-| `row` | Derived [row metadata](#row-metadata). |
-| `item` | Original object from `items`. |
-| `expanded` | Whether the branch is open. Always `true` when collapsing is disabled. |
-| `canToggle` | Whether the row has children, collapsing is enabled and the tree is interactive. |
-| `toggle()` | Opens or closes the branch when `canToggle` is true. |
-| `dragBindings` | Attributes and handlers for a drag handle inside the row. |
-| `dragging` | Whether the row belongs to the branch in an active internal drag session. Holding a keyboard modifier alone leaves this value `false`. |
-| `dropPosition` | Allowed drop position when this row is the preview target, or `null`. |
-
-
-### Row component
-
-<Description of={Stories.CustomComponent} />
-
-<Canvas of={Stories.CustomComponent} />
-
-
-### Row slot and actions
-
-<Description of={Stories.CustomSlot} />
-
-<Canvas of={Stories.CustomSlot} />
-
-Your application handles creating, renaming and deleting nodes. Row actions can open forms, save edits and update `items`. Disable custom controls separately when the tree is disabled.
-
-
-## Dragging from an external list
+### Dragging from an external list
 
 Call `beginExternalDrag(payload, event)` in the source's native `dragstart` handler. Each tree manages its own session. Your application decides how to use the payload after a drop.
 
@@ -224,13 +169,22 @@ For external objects, the top quarter of a row means `before`, the middle half m
 
 ```vue
 <template>
-	<div v-for="book in books" :key="book.id" draggable="true"
+	<div
+		v-for="book in books"
+		:key="book.id"
+		draggable="true"
 		@dragstart="tree.beginExternalDrag({ type: 'book', book }, $event)"
-		@dragend="tree.endDrag()">
+		@dragend="tree.endDrag()"
+	>
 		{{ book.label }}
 	</div>
-	<FMpTree ref="tree" :items="nodes" :can-drop="canDrop"
-		@move="saveMove" @external-drop="assignBook" />
+	<FMpTree
+		ref="tree"
+		:items="nodes"
+		:can-drop="canDrop"
+		@move="saveMove"
+		@external-drop="assignBook"
+	/>
 </template>
 ```
 
@@ -253,12 +207,160 @@ const canDrop = context => context.kind === 'internal' || (
 
 Use the context to restrict payloads, destination types, positions or depths. Perform asynchronous validation and persistence in the event handlers. To reject a move request, leave the application data unchanged.
 
-Native dragging targets desktop browsers. To support touch gestures, use the [public methods](#public-methods) to start, preview, commit or cancel a transfer.
+For custom gestures such as touch dragging, use the [public methods](#public-methods) to start, preview, commit or cancel a transfer.
+
+
+## Tree states
+
+
+### Empty tree
+
+An empty list displays a diagram above `No items` in place of the tree. Set `texts.noItems` to change the label, or use `#empty` for custom content such as a button to create the first node. The [saving indicator](#saving-indicator) takes the place of the empty state while `busy` is set.
+
+<Canvas of={Stories.Empty} />
+
+
+### Saving indicator
+
+Set `busy` while saving. On a populated tree, the indicator overlays the bottom of the widget without changing its height. If the bottom is below the visible area, the indicator sticks to the lower edge of the viewport or the enclosing scroll container. Users can still navigate and collapse branches. Internal moves and external drops are paused until saving finishes. See [Saving to a server](#saving-to-a-server) for the full request flow.
+
+The overlay gradient uses `--fui-color-tree-footer-surface`. It defaults to white in the light scheme and Gray 900 in the dark scheme. Set the token on the tree or an ancestor to match a custom surface.
+
+<Canvas of={Stories.Busy} />
+
+
+### Invalid data
+
+Invalid data displays **Invalid tree data** with the reason. Errors tied to an individual node include its row number. Transfers are blocked until the application supplies valid data. Use `#invalid="{ message }"` to customize the message or add a recovery action.
+
+<Canvas of={Stories.InvalidData} />
+
+
+### Disabled tree
+
+Set `disabled` to block built-in navigation, collapsing, moves and external drops. The tree retains its expansion state. Disable custom controls separately.
+
+<Canvas of={Stories.Disabled} />
+
+
+## Customization
+
+
+### Custom rows
+
+Pass a reusable component to `rowComponent` or provide a `row` slot. The slot takes precedence. The tree handles indentation, connectors, keyboard navigation, drag handles and drop targets.
+
+The drag image uses the same content as the rows. Override it with the `tmp-row` slot, which receives `row` and `item` for each visible node in the branch.
+
+| Context field | Meaning |
+| --- | --- |
+| `row` | Derived [row metadata](#row-metadata). |
+| `item` | Original object from `items`. |
+| `expanded` | Whether the branch is open. Always `true` when collapsing is disabled. |
+| `canToggle` | Whether the row has children, collapsing is enabled and the tree is interactive. |
+| `toggle()` | Opens or closes the branch when `canToggle` is true. |
+| `dragBindings` | Attributes and handlers for a drag handle inside the row. |
+| `dragging` | Whether the row belongs to the branch in an active internal drag session. Holding a keyboard modifier alone leaves this value `false`. |
+| `dropPosition` | Allowed drop position when this row is the preview target, or `null`. |
+
+
+#### Row component
+
+<Description of={Stories.CustomComponent} />
+
+<Canvas of={Stories.CustomComponent} />
+
+
+#### Row slot and actions
+
+<Description of={Stories.CustomSlot} />
+
+<Canvas of={Stories.CustomSlot} />
+
+Your application handles creating, renaming and deleting nodes. Row actions can open forms, save edits and update `items`. Disable custom controls separately when the tree is disabled.
+
+
+### Custom toggles
+
+With `collapsible` enabled, set `:show-toggle="false"` to hide the built-in carets and reclaim their space. Expansion state, keyboard controls and `toggle(id)` remain available.
+
+<Description of={Stories.CustomToggle} />
+
+<Canvas of={Stories.CustomToggle} />
+
+This example uses `rowComponent`. The `row` slot receives the same context.
+
+```vue
+<FMpTree :items="nodes" collapsible :show-toggle="false">
+	<template #row="{ row, item, expanded, canToggle, toggle }">
+		<span>{{ item.label }}</span>
+		<button
+			v-if="row.children.length"
+			type="button"
+			:disabled="!canToggle"
+			:aria-expanded="expanded"
+			@click="toggle"
+		>
+			{{ expanded ? 'Collapse branch' : 'Expand branch' }}
+		</button>
+	</template>
+</FMpTree>
+```
+
+
+### Custom drag handles
+
+With `drag-handle` enabled, use `#drag-handle` to render a custom handle after the row body. The slot receives `row` and `bindings`. Apply `v-bind="bindings"` to the button for its accessible name, disabled state and event handlers.
+
+```vue
+<FMpTree :items="nodes" drag-handle @move="saveMove">
+	<template #drag-handle="{ bindings }">
+		<button type="button" v-bind="bindings">↕</button>
+	</template>
+</FMpTree>
+```
+
+<Canvas of={Stories.CustomDragHandle} />
+
+To place a custom handle within your own row content, set `drag-handle="custom"`. Both the row component and the `row` slot receive `dragBindings`.
+
+```vue
+<FMpTree :items="nodes" drag-handle="custom" @move="saveMove">
+	<template #row="{ item, dragBindings }">
+		<span>{{ item.label }}</span>
+		<button type="button" v-bind="dragBindings">Move</button>
+	</template>
+</FMpTree>
+```
+
+
+### Localized texts
+
+Pass a `texts` object with the messages and control labels you want to override. Omitted keys keep their defaults. Use `aria-label` to set the accessible name of the tree itself.
+
+```vue
+<FMpTree
+	:items="nodes"
+	:texts="{ noItems: 'No categories yet', saving: 'Saving categories…' }"
+/>
+```
+
+| Key | Purpose |
+| --- | --- |
+| `noItems` | Label in the empty state. |
+| `saving` | Visible saving message and screen reader announcement while busy. |
+| `invalidData` | Title of the validation error. |
+| `invalidDataMessage` | Optional replacement for the diagnostic message below the error title. |
+| `collapseBranch`, `expandBranch` | Accessible names of the branch toggle. |
+| `moveBranch` | Accessible name of the drag handle. Use `{label}` to insert the item label. |
+| `branchMoveRequested`, `externalDropRequested` | Screen reader announcements after a move or external drop is requested. |
+
+<Canvas of={Stories.LocalizedTexts} />
 
 
 ## Appearance
 
-By default, the tree is as wide as its content and indentation, up to the width of its container. Set `style="width: 100%"` to fill the available space.
+The tree fills its container, including during dragging. Set the width on the surrounding layout to fit a panel, sidebar or dialog.
 
 <Description of={Stories.Surface} />
 
@@ -267,7 +369,7 @@ By default, the tree is as wide as its content and indentation, up to the width 
 
 ### Compact rows
 
-A default row is 30 px tall. Custom content determines its own height. Set `min-height` on `.fui-mpt-row-wrapper` if you need a lower bound.
+A default row takes up 30 px, including the 4 px gap between row bodies. The connectors run through that gap. Custom content determines its own height. Set `min-height` on `.fui-mpt-row-wrapper` if you need a lower bound.
 
 <Description of={Stories.Compact} />
 
@@ -286,7 +388,7 @@ A connector ends at the junction of the last child. If a child has a sibling bel
 | --- | --- | --- |
 | `--fui-spacing-tree-indent` | `30px` | Width of one indentation level. |
 | `--fui-leading-tree-label` | `22px` | Line height of a default label. |
-| `--fui-spacing-tree-padding-block` | `4px` | Vertical padding around row content. |
+| `--fui-spacing-tree-padding-block` | `4px` | Vertical space per side of a row, including the inset that creates the gap. |
 | `--fui-spacing-tree-padding-inline` | `6px` | Horizontal padding around row content. |
 | `--fui-spacing-tree-arrow-width` | `4px` | Stroke width of the insertion arrow. |
 | `--fui-tree-line-offset` | Half the indent | Distance from the top of the row to the junction. Use a CSS length such as `16px`. |
@@ -296,57 +398,19 @@ A connector ends at the junction of the last child. If a child has a sibling bel
 The horizontal indent and the vertical junction offset can be set independently. The built-in caret aligns with the junction. For multiline rows, set the offset to match the line you want to connect.
 
 ```vue
-<FMpTree :items="nodes" collapsible
-	style="--fui-spacing-tree-indent: 2rem; --fui-tree-line-offset: 26px" />
+<FMpTree
+	:items="nodes"
+	collapsible
+	style="--fui-spacing-tree-indent: 2rem; --fui-tree-line-offset: 26px"
+/>
 ```
 
 
-### Empty and disabled trees
-
-An empty list displays a diagram above the label `No items`. Replace this content with the `empty` slot, for example to offer a button that creates the first node. While `busy` is set, the saving indicator takes the place of the empty state.
-
-<Canvas of={Stories.Empty} />
-
-Set `disabled` to block built-in navigation, collapsing, moves and external drops. The tree retains its expansion state. Disable custom controls separately.
-
-<Canvas of={Stories.Disabled} />
-
-
-### Light and dark themes
+### Light and dark schemes
 
 <Description of={Stories.Scheme} />
 
 <Canvas of={Stories.Scheme} />
-
-
-## Keyboard controls
-
-Give the tree an accessible name with `ariaLabel`. Use <kbd>Tab</kbd> to focus the active row and any focusable handles or custom actions. The built-in caret is operated with the row's arrow keys. Custom controls handle their own keys.
-
-| Focus | Keys | Action |
-| --- | --- | --- |
-| Row | <kbd>↑</kbd> / <kbd>↓</kbd> | Focus the previous or next visible row. |
-| Row | <kbd>Home</kbd> / <kbd>End</kbd> | Focus the first or last visible row. |
-| Row | <kbd>→</kbd> | Expand the branch or focus its first child. |
-| Row | <kbd>←</kbd> | Collapse the branch or focus its parent. |
-| During a move | <kbd>Esc</kbd> | Cancel the move and clear the preview. |
-
-
-### Keyboard moves
-
-Focus the drag handle, or the row itself when `dragHandle` is `false`. Hold <kbd>Alt</kbd> (<kbd>Option</kbd> on Mac) to see the dotted outlines, muted labels and carets of the branch and its visible descendants. The same `canDrag` and `canDrop` checks apply to keyboard and pointer moves.
-
-| Shortcut | Action |
-| --- | --- |
-| <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Move before the previous sibling or after the next sibling. |
-| <kbd>Alt</kbd> + <kbd>←</kbd> | Promote the branch to its parent's level, after the parent's remaining subtree. |
-| <kbd>Alt</kbd> + <kbd>→</kbd> | Move the branch inside the previous sibling as its last child. |
-
-> **Storybook shortcuts.** Storybook also uses <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> to switch components and <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> to switch stories. The example below uses <kbd>Alt</kbd> + <kbd>Shift</kbd> with the arrow keys.
-
-<Canvas of={Stories.KeyboardMove} />
-
-Set `:keyboard-move="false"` to disable keyboard moves, or pass a modifier array such as `:keyboard-move="['Alt', 'Shift']"`. Supported modifiers are `Alt`, `Control`, `Meta` and `Shift`. Hold exactly the configured modifiers and press an arrow key. Unmodified arrow keys still navigate the tree, and pointer dragging remains available.
 
 
 ## API reference
@@ -393,10 +457,10 @@ Access these methods through a template ref. Pass `null` as `targetId` with posi
 | `expandAll()` | Opens all branches. Requires an interactive, collapsible tree. |
 | `drag` | Read-only current session or `null`. |
 
-In TypeScript, use `ref<MpTreeApi>()`. Import `MpTreeApi`, `MpTreeProps`, `MpTreeRowContext`, `MpTreeRow`, `MpTreeMove`, `MpTreeExternalDrop`, `MpTreeDrop`, `MpTreeDrag` and `MpTreeDragHandleBindings` as types from `futility-ui`.
+In TypeScript, use `ref<MpTreeApi>()`. Import `MpTreeApi`, `MpTreeProps`, `MpTreeTexts`, `MpTreeRowContext`, `MpTreeRow`, `MpTreeMove`, `MpTreeExternalDrop`, `MpTreeDrop`, `MpTreeDrag` and `MpTreeDragHandleBindings` as types from `futility-ui`.
 
 
-## Diagnostics
+### Diagnostics
 
 <Description of={Stories.Diagnostics} />
 

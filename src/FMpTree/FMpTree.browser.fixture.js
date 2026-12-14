@@ -12,7 +12,11 @@ window.mountTree = async (options = {}) => {
 	]);
 	const tree = ref();
 	const disabled = ref(false);
-	const config = ref({ collapsible: options.useComponentDefaults ? undefined : options.collapsible ?? true, showToggle: options.showToggle ?? true });
+	const config = ref({
+		collapsible: options.useComponentDefaults ? undefined : options.collapsible ?? true,
+		showToggle: options.showToggle ?? true,
+		texts: options.texts,
+	});
 	window.setTreeProps = async patch => { Object.assign(config.value, patch); await nextTick(); };
 	let allowed = true;
 	window.moves = [];
