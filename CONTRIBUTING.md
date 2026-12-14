@@ -39,6 +39,27 @@ pnpm run build-storybook
 The scripts discover `*.test.js` under `src` and `.storybook`. Use the suffix `.browser.test.js` for tests that need a browser. CI runs both suites on pull requests.
 
 
+## Vue Template Formatting
+
+Keep the opening tag on one line when it has only a few short attributes. If it wraps, put the tag name on its own line, put each attribute or directive on a separate indented line, and align the closing `>` or `/>` with the opening `<`.
+
+```vue
+<button v-if="collapsible" type="button">Show branches</button>
+
+<button
+	v-if="collapsible && showToggle && row.children.length"
+	type="button"
+	class="fui-mptree-toggle"
+	tabindex="-1"
+	:aria-label="isExpanded(row) ? 'Collapse branch' : 'Expand branch'"
+	:disabled="disabled"
+	@click="toggle(row.id)"
+>
+	<FIcon name="caret_down_solid" />
+</button>
+```
+
+
 ## Storybook Examples
 
 - Ship each new component with a Storybook documentation page (`<Component>.mdx`) and stories (`<Component>.stories.*`) alongside its implementation. Update both in the same change when component behavior or its public API changes.
@@ -57,22 +78,33 @@ The scripts discover `*.test.js` under `src` and `.storybook`. Use the suffix `.
 
 The package exports `futility-ui/styles/components.css` for compiled component styles and `futility-ui/styles/base.css` for optional typography and page defaults. The corresponding `components.tailwind.css` and `base.tailwind.css` exports provide the Tailwind source stylesheets.
 
-Keep component styles in their local `style.tailwind.css` files and import those files from `src/styles/components.tailwind.css`. Shared theme tokens live in `src/styles/theme.tailwind.css`.
+Keep each component's styles in its local `style.tailwind.css` and import it from `src/styles/components.tailwind.css`. Shared theme tokens live in `src/styles/theme.tailwind.css`.
+
+
+### Organizing component styles
+
+Group rules into sections within the component's `style.tailwind.css`. Use short English comments to label parts such as row content, connectors, and drag and drop. Keep related selectors, states, and media queries together, with base rules before their overrides.
+
+Use comments to explain constraints that the CSS does not make obvious, such as spacing that keeps separate pieces aligned.
 
 
 ## Tailwind CSS Guidelines
 
+* Use plain CSS for fixed layout and element behavior. Write declarations such as `display: flex`, `box-sizing: border-box`, and `max-width: 100%` directly.
+* Use theme tokens for design values such as spacing, colors, typography, radii, and shadows. Use an existing token-backed `fui:` utility with `@apply` when it fits the declaration. Use `var()` to reference a token directly, use it in a calculation, or read a custom property overridden per instance.
 * Define public theme settings in `@theme {}` and document supported overrides. Use `@theme inline` for internal values that need a named utility. Reuse existing tokens for the same purpose and place shared tokens in `src/styles/theme.tailwind.css`.
 * Use `@theme static` when a public variable must be emitted even if no generated style references it.
-* In component CSS, prefer `@apply` with an existing `fui:` utility wherever it expresses the declaration. Use `var()` where CSS needs to resolve a value at runtime and no equivalent utility fits, such as in a calculation or when reading a custom property overridden per instance.
 * Write one utility per `@apply` directive. Keep each directive on its own line.
 * **Avoid inline utility classes in Vue templates.**
 * Atomic classes are acceptable only in Storybook demos or temporary dev scaffolding, not in production components.
 
 ```css
 .fui-example {
+	box-sizing: border-box;
+	max-width: 100%;
+	@apply fui:p-2;
 	@apply fui:rounded-lg;
-	@apply fui:text-sm;
+	@apply fui:text-text;
 }
 ```
 
