@@ -150,6 +150,8 @@ Setting `:collapsible="false"` expands every branch and clears the saved state. 
 
 Enable `collapsible` and obtain a template ref to the tree. Call `tree.collapseAll()` to show only roots, `tree.collapseAll(2)` to show roots and their immediate children, or `tree.expandAll()` to open every branch. Levels start at `1`.
 
+Call `tree.expandBranch(id)` to open one branch and all of its ancestors. Pass a leaf ID to reveal that leaf. To start with every other branch collapsed, call `tree.collapseAll()` first.
+
 <Canvas of={Stories.CollapseLevels} />
 
 
@@ -386,6 +388,7 @@ Access these methods through a template ref. Pass `null` as `targetId` with posi
 | `commitDrop(targetId, position = 'inside', event?)` | Rechecks the destination, ends the session and emits the event if allowed. Returns `true` on success. |
 | `endDrag()` | Cancels the transfer and removes the preview and listeners. |
 | `toggle(id)` | Opens or closes a branch when collapsing is enabled and the tree is interactive. |
+| `expandBranch(id)` | Opens the node and its ancestors while preserving the expansion state of other branches. Ignores unknown IDs. Requires an interactive, collapsible tree. |
 | `collapseAll(level = 1)` | Shows nodes through the specified level. Requires an interactive, collapsible tree. |
 | `expandAll()` | Opens all branches. Requires an interactive, collapsible tree. |
 | `drag` | Read-only current session or `null`. |

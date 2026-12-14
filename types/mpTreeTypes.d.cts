@@ -79,6 +79,8 @@ export interface MpTreeApi {
 	commitDrop(targetId: MpTreeId | null, position?: MpTreePosition, event?: DragEvent): boolean;
 	endDrag(): void;
 	toggle(id: MpTreeId): void;
+	/** Expand the node and its ancestors. Requires an interactive, collapsible tree. */
+	expandBranch(id: MpTreeId): void;
 	/** Keep nodes through this level visible. Defaults to root level. Requires collapsible. */
 	collapseAll(level?: number): void;
 	/** Expand every branch. Requires collapsible. */

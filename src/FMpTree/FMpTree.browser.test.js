@@ -489,7 +489,7 @@ test('promotes the phantom to root and draws the guide to the end of the previou
 	assert.deepEqual(await page.evaluate(() => window.getItems()), branchingItems);
 });
 
-// The connector-width caret replaces the leading content padding on branches with children.
+// The optional caret replaces the leading content padding only on branches with children.
 test('renders plain rows and enables the sprite caret only on opt-in', async t => {
 	const page = await mount(t, { useComponentDefaults: true, items: branchingItems });
 	const catalog = page.getByRole('treeitem', { name: 'Catalog', exact: true });
@@ -499,7 +499,6 @@ test('renders plain rows and enables the sprite caret only on opt-in', async t =
 	await page.evaluate(() => window.setTreeProps({ collapsible: true }));
 	const toggle = catalog.getByRole('button', { name: 'Collapse branch' });
 	assert.equal(await toggle.locator('.fui-icon-caret_down_solid').count(), 1);
-	assert.equal((await toggle.boundingBox()).width, (await page.locator('.fui-mpt-row-line').first().boundingBox()).width);
 	const leadingPadding = row => row.locator('.fui-mptree-content').evaluate(element => getComputedStyle(element).paddingInlineStart);
 	assert.equal(await leadingPadding(catalog), '0px');
 	const leaf = page.getByRole('treeitem', { name: 'Boots', exact: true });
@@ -511,6 +510,45 @@ test('renders plain rows and enables the sprite caret only on opt-in', async t =
 	await toggle.click();
 	assert.equal(await catalog.locator('.fui-mptree-caret-collapsed').count(), 1);
 });
+
+// The label sits close to the caret, which stays aligned with both connecting lines when rotated.
+test('keeps the branch caret aligned with the connectors and close to the label', async t => {
+	const page = await mount(t, { items: branchingItems });
+	const row = page.getByRole('treeitem', { name: 'Shoes', exact: true });
+	const toggle = row.locator('.fui-mptree-toggle');
+	const icon = toggle.locator('svg');
+	const labelText = row.getByText('Shoes', { exact: true });
+	const caret = await icon.boundingBox();
+	const label = await labelText.boundingBox();
+	const childConnector = await page.getByRole('treeitem', { name: 'Boots', exact: true }).locator('.fui-mpt-row-line').last().boundingBox();
+	const parentJunction = await row.locator('.fui-mpt-row-line_extra').evaluate(element =>
+		element.parentElement.getBoundingClientRect().top + parseFloat(getComputedStyle(element, '::before').top));
+	assert.equal(caret.x + caret.width / 2, childConnector.x + childConnector.width / 2);
+	assert.equal(caret.y + caret.height / 2, parentJunction);
+	assert.equal(label.x - (caret.x + caret.width), 2);
+	await toggle.click();
+	assert.equal(await toggle.getAttribute('aria-label'), 'Expand branch');
+	assert.deepEqual(await icon.boundingBox(), caret);
+	assert.equal((await labelText.boundingBox()).x, label.x);
+});
+
+for (const [scheme, idleColor, hoverColor] of [
+	['light', 'rgb(209, 213, 219)', 'rgb(0, 0, 0)'],
+	['dark', 'rgb(229, 231, 235)', 'rgb(255, 255, 255)'],
+]) {
+	// The caret changes color only while the pointer is over its button.
+	test(`emphasizes the branch toggle on hover in the ${scheme} scheme`, async t => {
+		const page = await mount(t, { style: `color-scheme: ${scheme}; --fui-color-gray-300: #d1d5db; --fui-color-gray-200: #e5e7eb` });
+		const catalog = page.getByRole('treeitem', { name: 'Catalog', exact: true });
+		const toggle = catalog.getByRole('button', { name: 'Collapse branch' });
+		const color = () => toggle.locator('svg').evaluate(element => getComputedStyle(element).color);
+		assert.equal(await color(), idleColor);
+		await toggle.hover();
+		assert.equal(await color(), hoverColor);
+		await catalog.getByText('Catalog', { exact: true }).hover();
+		assert.equal(await color(), idleColor);
+	});
+}
 
 // The intrinsic width includes labels and indentation but is capped by the parent.
 test('sizes the tree to its content and lets callers opt into full width', async t => {
@@ -794,6 +832,41 @@ test('collapses to a requested level and expands every branch from the ref API',
 	assert.deepEqual(await labels(), ['Catalog', 'Shoes', 'Clothing', 'Archive']);
 	await page.evaluate(() => window.tree().expandAll());
 	assert.deepEqual(await labels(), branchingItems.map(item => item.label));
+});
+
+// Opening a hidden branch repeatedly reveals its children and preserves neighboring branches.
+test('opens a branch and its ancestors from the ref API', async t => {
+	const page = await mount(t, { items: branchingItems, showToggle: false });
+	await page.evaluate(() => {
+		const tree = window.tree();
+		tree.collapseAll();
+		tree.expandBranch('b');
+		tree.expandBranch('b');
+	});
+	const labels = await page.getByRole('treeitem').evaluateAll(rows => rows.map(row => row.getAttribute('aria-label')));
+	assert.deepEqual(labels, ['Catalog', 'Shoes', 'Boots', 'Clothing', 'Archive']);
+	assert.equal(await page.getByRole('treeitem', { name: 'Clothing', exact: true }).getAttribute('aria-expanded'), 'false');
+});
+
+// Selecting a leaf opens every ancestor so the leaf becomes visible.
+test('reveals a leaf through its collapsed ancestors', async t => {
+	const page = await mount(t, { items: branchingItems });
+	await page.evaluate(() => {
+		window.tree().collapseAll();
+		window.tree().expandBranch('c');
+	});
+	assert.equal(await page.getByRole('treeitem', { name: 'Boots', exact: true }).isVisible(), true);
+});
+
+// The ref API ignores branch expansion while interaction is disabled.
+test('ignores branch expansion on a disabled tree', async t => {
+	const page = await mount(t, { items: branchingItems });
+	await page.evaluate(async () => {
+		window.tree().collapseAll();
+		await window.setDisabled(true);
+		window.tree().expandBranch('b');
+	});
+	assert.equal(await page.getByRole('treeitem', { name: 'Catalog', exact: true }).getAttribute('aria-expanded'), 'false');
 });
 
 // Bulk methods respect the same disabled and collapsible settings as the row toggle.

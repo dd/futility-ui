@@ -298,7 +298,7 @@ export const Collapsible = {
 
 export const CollapseLevels = {
 	args: { collapsible: true },
-	parameters: { docs: { description: { story: 'Choose how many levels to show, then expand one branch at a time or restore the full tree.' } } },
+	parameters: { docs: { description: { story: 'Show only roots, then click Open Mars to expand Mars and its ancestor. Expand all restores the full tree.' } } },
 	render: args => ({
 		components: { FMpTree },
 		setup: () => ({ args, tree: ref(), items: ref(solarSystemItems()) }),
@@ -306,6 +306,7 @@ export const CollapseLevels = {
 			<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem">
 				<button type="button" @click="tree.collapseAll()">Roots only</button>
 				<button type="button" @click="tree.collapseAll(2)">Show two levels</button>
+				<button type="button" @click="tree.expandBranch(4)">Open Mars</button>
 				<button type="button" @click="tree.expandAll()">Expand all</button>
 			</div>
 			<FMpTree ref="tree" v-bind="args" :items="items" @move="items = $event.items" />

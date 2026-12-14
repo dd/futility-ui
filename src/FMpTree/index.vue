@@ -315,6 +315,17 @@ function toggle(id) {
 	collapsed.value = next;
 }
 
+/** Reveal the node and open its branch by expanding the entire path from the root. */
+function expandBranch(id) {
+	if (!props.collapsible || props.disabled) return;
+	const row = rows.value.find(row => row.id === id);
+	if (!row) return;
+	const next = new Set(collapsed.value);
+	next.delete(row.id);
+	for (const parent of row.parents) next.delete(parent.id);
+	if (next.size !== collapsed.value.size) collapsed.value = next;
+}
+
 /** Keep nodes through the specified level visible and collapse branches from that level down. */
 function collapseAll(level = 1) {
 	if (!props.collapsible || props.disabled || !Number.isInteger(level) || level < 1) return;
@@ -632,5 +643,5 @@ watch(() => [props.keyboardMove, props.dragHandle, props.busy, props.disabled], 
 // A server refresh invalidates a drag based on the previous tree snapshot.
 watch(() => [props.items, props.idParam, props.pathParam, props.depthParam, props.disabled, props.busy], endDrag, { deep: true, flush: 'sync' });
 onBeforeUnmount(cancelInteraction);
-defineExpose({ startDrag, beginExternalDrag, previewDrop, commitDrop, endDrag, toggle, collapseAll, expandAll, drag: computed(() => drag.value) });
+defineExpose({ startDrag, beginExternalDrag, previewDrop, commitDrop, endDrag, toggle, expandBranch, collapseAll, expandAll, drag: computed(() => drag.value) });
 </script>
