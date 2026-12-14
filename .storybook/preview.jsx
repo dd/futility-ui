@@ -61,7 +61,7 @@ const preview = {
 						'FTooltip',
 					],
 					'Data',
-					['FBooleanFlag', 'FMpTree'],
+					['Table', 'FBooleanFlag', 'FMpTree'],
 					'Forms',
 					[
 						'*',

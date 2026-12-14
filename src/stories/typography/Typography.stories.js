@@ -4,7 +4,6 @@ import article from './article.html?raw';
 import blocks from './blocks.html?raw';
 import headings from './headings.html?raw';
 import inline from './inline.html?raw';
-import tables from './tables.html?raw';
 
 export default {
 	title: 'Foundations/Typography',
@@ -34,10 +33,6 @@ export const Inline = {
 
 export const Blocks = {
 	args: { title: 'Block typography', markup: blocks },
-};
-
-export const Tables = {
-	args: { title: 'Table typography', markup: tables },
 };
 
 export const Scheme = {

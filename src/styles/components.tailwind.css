@@ -35,3 +35,4 @@
 @import "../forms/FTextarea/style.tailwind.css" layer(components);
 
 @import "../FMpTree/style.tailwind.css" layer(components);
+@import "../table/style.tailwind.css" layer(components);

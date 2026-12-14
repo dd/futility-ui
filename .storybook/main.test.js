@@ -84,6 +84,7 @@ test('sorts sidebar categories and component pages', async () => {
 		'Layout & Navigation/FTabs/FTab',
 		'Overlays/FModal',
 		'Overlays/FModal/Layouts/FMLayoutDefault',
+		'Data/Table',
 		'Data/FMpTree',
 		'Forms/FInput',
 		'Internal/Select kit/Overview',
