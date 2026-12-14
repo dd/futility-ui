@@ -1080,6 +1080,15 @@ test('ignores bulk collapse when collapsing or interaction is disabled', async t
 	assert.equal(await page.getByRole('treeitem').count(), 2);
 });
 
+for (const [scheme, color] of [['light', 'rgb(17, 24, 39)'], ['dark', 'rgb(243, 244, 246)']]) {
+	// Row labels use their scheme's text color even when the surrounding widget sets another color.
+	test(`uses the tree text color for rows in the ${scheme} scheme`, async t => {
+		const page = await mount(t, { style: `color-scheme: ${scheme}; color: #c026d3; --fui-color-gray-900: #111827; --fui-color-gray-100: #f3f4f6` });
+		const label = page.getByRole('treeitem', { name: 'Shoes', exact: true }).locator('.fui-mptree-label');
+		assert.equal(await label.evaluate(element => getComputedStyle(element).color), color);
+	});
+}
+
 // Hover fills the row body and leaves the hierarchy lines outside.
 test('highlights the row body when hovering a standard item', async t => {
 	const page = await mount(t);
