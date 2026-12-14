@@ -1,66 +1,18 @@
 import { h } from 'vue';
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import PreviewTable from '@storybook-internals/PreviewTable.vue';
-import React from 'react';
-import { Title, Primary, Controls, Stories, Markdown, Subtitle, Description } from '@storybook/addon-docs/blocks';
-
-import Readme from './README.md?raw';
 import FIcon from '@/FIcon';
 import { ICON_LIST_SOLID, ICON_LIST_OUTLINE, ICON_LIST_OTHER } from '@/FIcon/constants';
 import FButton from '.';
 import { COMPONENT_TYPES, SIZE_CHOICES, COLOR_CHOICES, DESIGN_CHOICES, ICON_STYLE_CHOICES } from './constants';
 
 
-const ending = `
-### Accessibility
-
-- FButton includes \`aria-busy\` when \`busy\` is set
-- Adds \`aria-disabled\` for non-button types
-- When using \`icon\` mode, make sure the icon has an appropriate accessible name, such as an \`aria-label\` or \`title\`
-
-
-### Roadmap
-
-Planned enhancements:
-
-- Support for a \`full-width\` layout
-- Accessibility review and polish
-- More control over the busy-state spinner
-
-
-### Color behavior in dark mode
-
-In dark mode, I believe gray and white should invert:
-
-* \`gray\` should become lighter
-* \`white\` should become darker
-
-This helps preserve visual accents and maintain a clear hierarchy.
-I plan to revisit this behavior once Flowbite updates their theme - they mentioned a Figma refresh around **Q2 2025**, which should include revised button styles.
-`;
-
-
 export default {
 	title: 'Basics/FButton',
 	id: 'fbutton',
 	component: FButton,
-	tags: [ 'autodocs' ],
 	parameters: {
 		layout: 'centered',
-		docs: {
-			description: { component: Readme.replace(/^# .+\n?/m, '') },
-			page: () => (
-				<>
-					<Title />
-					<Subtitle />
-					<Description />
-					<Primary />
-					<Controls />
-					<Stories includePrimary={false} title={null} />
-					<Markdown children={ending} />
-				</>
-			),
-		},
 	},
 	argTypes: {
 		type: {
@@ -390,6 +342,69 @@ export const Busy = {
 		iconName: ICON_LIST_SOLID[0],
 		busy: true,
 	},
+};
+
+
+export const CustomSizes = {
+	name: 'Custom Sizes',
+	parameters: {
+		controls: { include: ['design', 'color'] },
+		docs: {
+			description: {
+				story: 'Сравни кнопки с кастомными размерами в трёх состояниях. Через Controls можно менять дизайн и цвет.',
+			},
+		},
+	},
+	render: (args) => ({
+		components: { FButton, FIcon, PreviewTable },
+		setup() {
+			const rows = [
+				{ label: 'Default' },
+				{ label: 'Busy with spinner', busy: true },
+				{ label: 'Busy without spinner', busy: true, noBusyLoader: true },
+			];
+			const iconStyle = {
+				'--fui-b-height': '16px',
+				'--fui-b-spacing-y': '2px',
+				width: 'var(--fui-b-height)',
+			};
+			const columns = [
+				{ label: 'Square 16 × 16', icon: 'square', size: '3xs', style: iconStyle, loaderStyle: { '--fui-b-bheight': '10px' } },
+				{ label: 'Circle 16 × 16', icon: 'circle', size: '3xs', style: iconStyle, loaderStyle: { '--fui-b-bheight': '10px' } },
+				{
+					label: 'Text, min. 32 px',
+					size: 'xs',
+					style: {
+						'--fui-b-height': '32px',
+						'--fui-b-spacing-y': '6px',
+						'--fui-b-spacing-x': '12px',
+						'--fui-b-fontsize': '12px',
+					},
+					loaderStyle: {
+						'--fui-b-bheight': '12px',
+						'--fui-b-busy-i-left': '8px',
+						'--fui-b-busy-c-transform': '12px',
+					},
+				},
+			];
+			return { args, rows, columns };
+		},
+		template: `<PreviewTable :rows="rows" :columns="columns" v-slot="{ row, column }">
+	<FButton
+		:color="args.color"
+		:design="args.design"
+		:size="column.size"
+		:icon="column.icon"
+		:busy="row.busy"
+		:no-busy-loader="row.noBusyLoader"
+		:style="[column.style, row.busy && !row.noBusyLoader ? column.loaderStyle : undefined]"
+		:aria-label="column.icon ? 'Archive' : undefined"
+	>
+		<FIcon v-if="column.icon" name="archive_solid" />
+		<template v-else>Save changes</template>
+	</FButton>
+</PreviewTable>`,
+	}),
 };
 
 
