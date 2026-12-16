@@ -2,6 +2,7 @@ import { createApp } from 'vue/dist/vue.esm-bundler.js';
 import { installStorybookToast } from '@storybook-internals/toast.js';
 
 import FIcon from './index.vue';
+import '../styles/components.tailwind.css';
 import { Default, Diversity, Scheme, Sizes } from './FIcon.stories.js';
 
 

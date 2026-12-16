@@ -3,6 +3,11 @@
 	--icon-size: 24px;
 }
 
+@theme static {
+	--icon-stroke-width: 2;
+	--icon-vector-effect: non-scaling-stroke;
+}
+
 
 .fui-icon {
 	color: var(--fui-icon-color);

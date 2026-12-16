@@ -14,7 +14,7 @@ const DEFAULT_TEMP = `<FStack>
 	<FButton>Generate</FButton>
 	<FInput placeholder="seed" style="width:70px" />
 	<FInput placeholder="API key" />
-	<FButton icon="square" color="white" ><FIcon name="clipboard_outline" /></FButton>
+	<FButton icon="square" color="white" ><FIcon :stroke-width="1.6" name="clipboard_outline" /></FButton>
 	<FButton color="gray-200" >Revoke</FButton>
 </FStack>
 <br />
@@ -22,7 +22,7 @@ const DEFAULT_TEMP = `<FStack>
 	<FButton disabled >Generate</FButton>
 	<FInput placeholder="seed" style="width:70px" disabled />
 	<FInput placeholder="API key" disabled />
-	<FButton icon="square" color="white" disabled ><FIcon name="clipboard_outline" /></FButton>
+	<FButton icon="square" color="white" disabled ><FIcon :stroke-width="1.6" name="clipboard_outline" /></FButton>
 	<FButton color="gray-200" disabled >Revoke</FButton>
 </FStack>
 <br />
@@ -30,7 +30,7 @@ const DEFAULT_TEMP = `<FStack>
 	<FButton disabled >Generate</FButton>
 	<FInput placeholder="seed" style="width:70px" disabled />
 	<FInput placeholder="API key" />
-	<FButton icon="square" color="white" ><FIcon name="clipboard_outline" /></FButton>
+	<FButton icon="square" color="white" ><FIcon :stroke-width="1.6" name="clipboard_outline" /></FButton>
 	<FButton color="gray-200" disabled >Revoke</FButton>
 </FStack>`;
 
@@ -134,7 +134,7 @@ export const WithAutocomplete = {
 	<FStack>
 		<FButton color="gray-200" ><FIcon name="search_outline" /></FButton>
 		<FInputAutocomplete :request-handler="requestHandler" placeholder="Select region" aria-label="Region" />
-		<FButton icon="square" color="white" ><FIcon name="clipboard_outline" /></FButton>
+		<FButton icon="square" color="white" ><FIcon :stroke-width="1.6" name="clipboard_outline" /></FButton>
 	</FStack>
 </div>`,
 	}),

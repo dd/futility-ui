@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import tailwindcss from '@tailwindcss/vite';
 import { createBrowserFixture } from '../../scripts/browserFixture.js';
 import ficonSpritemap from '../../scripts/ficonSpritemap.js';
 
 const fixture = createBrowserFixture('/src/FIcon/FIcon.browser.fixture.js', 'mountIconStory', {
-	markup: '<style>.fui-icon { height: var(--fui-icon-size, 24px); aspect-ratio: 1; }</style><div id="app"></div>',
-	plugins: [ficonSpritemap()],
+	plugins: [tailwindcss(), ficonSpritemap()],
 });
 
 

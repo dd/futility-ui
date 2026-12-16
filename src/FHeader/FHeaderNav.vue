@@ -40,7 +40,7 @@
 								:aria-label="moreLabel"
 								:aria-expanded="String(overflowOpen)"
 							>
-								<FIcon name="dots_horizontal" />
+								<FIcon :stroke-width="3" name="dots_horizontal" />
 							</button>
 						</template>
 
@@ -86,6 +86,7 @@
 					>
 						{{ item.label }}
 						<FIcon
+							:stroke-width="1.6"
 							v-if="hasChildContent(item)"
 							name="chevron_down"
 							class="fui-header-item-arrow"
@@ -100,7 +101,7 @@
 					type="button"
 					tabindex="-1"
 				>
-					<FIcon name="dots_horizontal" />
+					<FIcon :stroke-width="2" name="dots_horizontal" />
 				</button>
 			</div>
 		</template>

@@ -25,23 +25,22 @@ const props = defineProps({
 	/** Size in pixels. Falls back to the theme size (24 px by default). */
 	size: Number,
 	/** Outline width in pixels for a fixed stroke, or SVG units for a scaled stroke. */
-	strokeWidth: {
-		type: Number,
-		default: 2,
-	},
+	strokeWidth: Number,
 	/** Whether the outline stays fixed in pixels or scales with the icon. */
 	strokeMode: {
 		type: String,
-		default: 'fixed',
 		validator: value => value === 'fixed' || value === 'scaled',
 	},
 });
 
-const iconStyle = computed(() => ({
-	'--fui-icon-size': props.size == null ? undefined : `${props.size}px`,
-	'--fui-icon-stroke-width': props.strokeWidth,
-	'--fui-icon-vector-effect': props.strokeMode === 'scaled' ? 'none' : 'non-scaling-stroke',
-}));
+const iconStyle = computed(() => {
+	const style = {};
+	if (props.size != null) style['--fui-icon-size'] = `${props.size}px`;
+	if (props.strokeWidth != null) style['--fui-icon-stroke-width'] = props.strokeWidth;
+	if (props.strokeMode === 'scaled') style['--fui-icon-vector-effect'] = 'none';
+	if (props.strokeMode === 'fixed') style['--fui-icon-vector-effect'] = 'non-scaling-stroke';
+	return style;
+});
 
 
 const iconPath = computed(() => {

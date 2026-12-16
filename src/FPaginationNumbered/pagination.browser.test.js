@@ -41,6 +41,18 @@ test('pagination has the FButton focus ring and no layout padding', async t => {
 	assert.deepEqual(layout, [36, 36, 0, 'visible', '0px']);
 });
 
+// Both arrows use the same thin fixed stroke next to the page numbers.
+test('numbered pagination arrows use a fixed 1.6 px stroke', async t => {
+	const page = await fixture(t);
+	const icons = page.locator('.fui-pagination-arrow svg');
+	await icons.last().waitFor();
+	const strokes = await icons.evaluateAll(elements => elements.map(icon => {
+		const style = getComputedStyle(icon);
+		return [style.getPropertyValue('--fui-icon-stroke-width'), style.getPropertyValue('--fui-icon-vector-effect')];
+	}));
+	assert.deepEqual(strokes, [['1.6', 'non-scaling-stroke'], ['1.6', 'non-scaling-stroke']]);
+});
+
 // The size prop sets the height of the standalone strip and keeps its current page.
 test('standalone numbered pagination accepts compact sizes', async t => {
 	const page = await fixture(t);
