@@ -44,6 +44,7 @@ test('the table footer stays in place while its columns scroll', async t => {
 	await card.locator('.fui-pagination-row-stacked').waitFor();
 
 	assert.equal(await card.evaluate(element => getComputedStyle(element).borderTopWidth), '1px');
+	assert.equal(await card.evaluate(element => getComputedStyle(element).boxShadow), 'none');
 	assert.equal(await scroller.evaluate(element => getComputedStyle(element).borderTopWidth), '0px');
 	assert.equal(await card.locator('footer').evaluate(element => getComputedStyle(element).borderTopWidth), '1px');
 	const footerX = (await navigation.boundingBox()).x;

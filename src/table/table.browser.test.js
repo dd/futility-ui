@@ -217,12 +217,14 @@ test('table frame contains horizontal overflow', async t => {
 	const frame = page.locator('.fui-table-wrap').first();
 	const dimensions = await frame.evaluate(element => ({
 		radius: getComputedStyle(element).borderRadius,
+		shadow: getComputedStyle(element).boxShadow,
 		frameWidth: element.clientWidth,
 		contentWidth: element.scrollWidth,
 		pageWidth: document.documentElement.scrollWidth,
 	}));
 
 	assert.equal(dimensions.radius, '8px');
+	assert.equal(dimensions.shadow, 'none');
 	assert.equal(dimensions.contentWidth, 600);
 	assert.ok(dimensions.frameWidth < dimensions.contentWidth);
 	assert.equal(dimensions.pageWidth, 390);
