@@ -3,13 +3,15 @@ import { computed } from 'vue';
 import FButton from '../FButton';
 import FIcon from '../FIcon';
 import FLoader from '../FLoader';
-import { positiveInteger } from '../FPaginationNumbered/pagination.js';
+import { paginationSizes, positiveInteger } from '../FPaginationNumbered/pagination.js';
 
 defineOptions({ name: 'FPaginationPrevNext' });
 
 const props = defineProps({
 	/** Total number of pages. */
 	pageCount: { type: Number, required: true },
+	/** Control size. */
+	size: { type: String, default: 's', validator: value => paginationSizes.includes(value) },
 	/** Disables both navigation buttons. */
 	disabled: Boolean,
 	/** Shows a loader on the given button and locks both controls during navigation. */
@@ -39,7 +41,7 @@ const locked = computed(() => props.disabled || Boolean(props.loadingDirection))
 <template>
 	<nav class="fui-pagination-prev-next" :aria-label="labels.navigation ?? 'Pagination'">
 		<FButton
-			size="xs"
+			:size="size"
 			color="gray-200"
 			design="outline"
 			:busy="loadingDirection === 'previous'"
@@ -53,7 +55,7 @@ const locked = computed(() => props.disabled || Boolean(props.loadingDirection))
 		</FButton>
 		<FButton
 			:class="{ 'fui-pagination-prev-next-forward': accented }"
-			size="xs"
+			:size="size"
 			:color="accented ? 'gray-100' : 'gray-200'"
 			:design="accented ? 'normal' : 'outline'"
 			:busy="loadingDirection === 'next'"

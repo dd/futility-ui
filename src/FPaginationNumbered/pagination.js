@@ -1,3 +1,5 @@
+export const paginationSizes = Object.freeze(['s', 'xs', '2xs']);
+
 // Page numbers and sizes must be positive integers that JavaScript can represent exactly.
 export function positiveInteger(value, fallback) {
 	return Number.isSafeInteger(value) && value > 0 ? value : fallback;

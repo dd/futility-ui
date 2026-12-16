@@ -9,30 +9,35 @@
 	--fui-pagination-border: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-700));
 	--fui-pagination-surface: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
 	--fui-pagination-hover: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
-	--fui-pagination-cell-min-size: calc(var(--fui-spacing) * 8.5);
-	--fui-pagination-cell-width: max(var(--fui-pagination-cell-min-size), calc(var(--fui-pagination-digits) * 1ch + var(--fui-spacing) + 2px));
+	--fui-pagination-cell-min-width: var(--fui-pagination-min-button-width, 34px);
+	--fui-pagination-cell-width: max(var(--fui-pagination-cell-min-width), calc(var(--fui-pagination-digits) * 1ch + var(--fui-spacing) + 2px));
 
 	@apply fui:text-sm;
+	font-size: var(--fui-pagination-control-font-size, var(--fui-text-sm));
 	@apply fui:text-text;
 	box-sizing: border-box;
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: var(--fui-pagination-cell-width);
-	inline-size: calc(11 * var(--fui-pagination-cell-width) + 2 * var(--fui-spacing));
+	inline-size: calc(11 * var(--fui-pagination-cell-width));
 	max-inline-size: 100%;
 	min-inline-size: 0;
-	overflow-x: auto;
-	/* Leave room for the same outside focus ring used by FButton. */
-	@apply fui:p-1;
-	margin-block: calc(-1 * var(--fui-spacing));
 	font-variant-numeric: tabular-nums;
+}
+
+.fui-pagination-pages-scrollable {
+	overflow-x: auto;
+
+	.fui-pagination-page:focus-visible {
+		outline-offset: -4px;
+	}
 }
 
 .fui-pagination-pages-minimal {
 	grid-template-columns:
-		var(--fui-pagination-cell-min-size)
-		minmax(var(--fui-pagination-cell-min-size), var(--fui-pagination-cell-width))
-		var(--fui-pagination-cell-min-size);
+		var(--fui-pagination-cell-min-width)
+		minmax(var(--fui-pagination-cell-min-width), var(--fui-pagination-cell-width))
+		var(--fui-pagination-cell-min-width);
 
 	.fui-pagination-page {
 		min-inline-size: 0;
@@ -43,7 +48,7 @@
 .fui-pagination-cell {
 	display: grid;
 	place-items: center;
-	min-block-size: var(--fui-pagination-cell-min-size);
+	min-block-size: var(--fui-pagination-control-height, var(--fui-control-height-s));
 	padding: 0;
 }
 

@@ -3,7 +3,7 @@ import FButton from '../FButton/index.vue';
 import FPaginationNumbered from './index.vue';
 import '../styles/components.tailwind.css';
 
-const state = reactive({ page: 1, pageCount: 10, disabled: false });
+const state = reactive({ page: 1, pageCount: 10, disabled: false, size: undefined });
 const updates = [];
 
 createApp({
@@ -12,6 +12,7 @@ createApp({
 			modelValue: state.page,
 			pageCount: state.pageCount,
 			disabled: state.disabled,
+			size: state.size,
 			'onUpdate:modelValue': page => {
 				updates.push(page);
 				state.page = page;

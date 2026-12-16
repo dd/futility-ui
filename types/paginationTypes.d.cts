@@ -1,5 +1,7 @@
 import type { ComputedRef, DefineComponent } from 'vue';
 
+export type PaginationSize = 's' | 'xs' | '2xs';
+
 export interface PaginationModel {
 	page: number;
 	pageSize: number;
@@ -22,6 +24,7 @@ export interface PaginationLabels {
 }
 
 type PageNumbers = {
+	size?: PaginationSize;
 	modelValue?: number;
 	pageCount: number;
 	disabled?: boolean;
@@ -41,6 +44,7 @@ export declare const FPaginationPrevNext: DefineComponent<PageNumbers & {
 }>;
 
 export declare const FPaginationMore: DefineComponent<{
+	size?: PaginationSize;
 	hasMore?: boolean;
 	disabled?: boolean;
 	loading?: boolean;

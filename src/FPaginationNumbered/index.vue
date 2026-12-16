@@ -2,13 +2,15 @@
 import { useResizeObserver } from '@vueuse/core';
 import { computed, ref, watch } from 'vue';
 import FIcon from '../FIcon';
-import { compactPageSlots, pageSlots, positiveInteger } from './pagination.js';
+import { compactPageSlots, pageSlots, paginationSizes, positiveInteger } from './pagination.js';
 
 defineOptions({ name: 'FPaginationNumbered' });
 
 const props = defineProps({
 	/** Total number of pages. */
 	pageCount: { type: Number, required: true },
+	/** Control size. */
+	size: { type: String, default: 's', validator: value => paginationSizes.includes(value) },
 	/** Disables navigation while data is unavailable. */
 	disabled: Boolean,
 	/** Overrides the English labels shown by this instance. */
@@ -31,6 +33,7 @@ const page = computed(() => Math.min(positiveInteger(model.value, 1), pageCount.
 const digits = computed(() => String(pageCount.value).length);
 const strip = ref(null);
 const slotLimit = ref(9);
+const needsScroll = ref(false);
 const pages = computed(() => slotLimit.value === 9
 	? pageSlots(page.value, pageCount.value)
 	: compactPageSlots(page.value, pageCount.value, slotLimit.value));
@@ -40,16 +43,17 @@ function updateSlotLimit() {
 
 	const style = getComputedStyle(strip.value);
 	const cellWidth = parseFloat(style.gridAutoColumns);
+	const minCellWidth = parseFloat(style.getPropertyValue('--fui-pagination-cell-min-width'));
 	const maxSlots = Number(style.getPropertyValue('--fui-pagination-max-slots')) || 9;
-	const space = strip.value.getBoundingClientRect().width
-		- parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
+	const space = strip.value.getBoundingClientRect().width;
 
 	// Keep an odd number of page slots, with one arrow on either side.
 	slotLimit.value = [9, 7, 5, 3].find(limit => limit <= maxSlots && (limit + 2) * cellWidth <= space + 0.01) ?? 1;
+	needsScroll.value = space < 3 * minCellWidth;
 }
 
 useResizeObserver(strip, updateSlotLimit);
-watch(digits, updateSlotLimit, { flush: 'post' });
+watch([digits, () => props.size], updateSlotLimit, { flush: 'post' });
 
 function selectPage(nextPage) {
 	if (props.disabled || nextPage < 1 || nextPage > pageCount.value || nextPage === model.value) return;
@@ -62,8 +66,12 @@ function selectPage(nextPage) {
 		v-if="pageCount > 1"
 		ref="strip"
 		class="fui-pagination-pages"
-		:class="{ 'fui-pagination-pages-minimal': slotLimit === 1 }"
+		:class="{
+			'fui-pagination-pages-minimal': slotLimit === 1,
+			'fui-pagination-pages-scrollable': needsScroll,
+		}"
 		:aria-label="labels.navigation"
+		:data-fui-pagination-size="size"
 		:style="{ '--fui-pagination-digits': digits }"
 	>
 		<button

@@ -8,8 +8,8 @@ const fixture = createBrowserFixture('/src/FPaginationNumbered/pagination.browse
 	plugins: [tailwindcss(), ficonSpritemap()],
 });
 
-// The numbered pager uses the same outside keyboard focus ring as the standard button.
-test('pagination focus matches FButton and has room to paint at the strip edges', async t => {
+// The focus ring can paint outside the 36 px strip without changing its bounds.
+test('pagination has the FButton focus ring and no layout padding', async t => {
 	const page = await fixture(t);
 	await page.addStyleTag({ content: '.fui-button { transition: none; }' });
 	const next = page.getByRole('button', { name: 'Next page' });
@@ -31,12 +31,25 @@ test('pagination focus matches FButton and has room to paint at the strip edges'
 		assert.equal(focused.outlineOffset, '0px');
 		assert.equal(await next.evaluate(element => element.matches(':focus-visible')), true);
 	}
-	const space = await next.evaluate(element => {
-		const strip = element.parentElement.getBoundingClientRect();
+	const layout = await next.evaluate(element => {
+		const strip = element.parentElement;
+		const bounds = strip.getBoundingClientRect();
 		const button = element.getBoundingClientRect();
-		return [button.top - strip.top, strip.right - button.right, strip.bottom - button.bottom];
+		const { overflowX, padding } = getComputedStyle(strip);
+		return [bounds.height, button.height, bounds.right - button.right, overflowX, padding];
 	});
-	assert.deepEqual(space, [4, 4, 4]);
+	assert.deepEqual(layout, [36, 36, 0, 'visible', '0px']);
+});
+
+// The size prop sets the height of the standalone strip and keeps its current page.
+test('standalone numbered pagination accepts compact sizes', async t => {
+	const page = await fixture(t);
+	const current = page.getByRole('button', { name: 'Page 1', exact: true });
+	for (const [size, height] of [['xs', 34], ['2xs', 28], ['s', 36]]) {
+		await page.evaluate(size => window.paginationFixture({ size }), size);
+		assert.equal((await current.boundingBox()).height, height);
+		assert.equal(await current.getAttribute('aria-current'), 'page');
+	}
 });
 
 // The page strip reserves the same space at the start, in the middle and at the end.
@@ -100,11 +113,23 @@ test('the pager compacts to fit its container and restores the desktop slots', a
 		const { width, height } = button.getBoundingClientRect();
 		return [width, height];
 	}));
-	assert.deepEqual(minimalSizes, [[34, 34], [34, 34], [34, 34]]);
+	assert.deepEqual(minimalSizes, [[34, 36], [34, 36], [34, 36]]);
 
 	await page.locator('#app').evaluate(element => { element.style.width = '900px'; });
 	await page.waitForFunction(() => document.querySelector('.fui-pagination-pages')?.children.length === 11);
 	assert.equal(await strip.getByRole('button', { name: 'Page 8', exact: true }).getAttribute('aria-current'), 'page');
+});
+
+// A strip narrower than three minimum-width buttons scrolls and keeps the keyboard outline visible.
+test('the smallest numbered pager can still reach the next button by keyboard', async t => {
+	const page = await fixture(t);
+	await page.locator('#app').evaluate(element => { element.style.width = '96px'; });
+	const strip = page.locator('.fui-pagination-pages-scrollable');
+	const next = strip.getByRole('button', { name: 'Next page' });
+	await next.press('Enter');
+	assert.equal(await strip.getByRole('button', { name: 'Page 2', exact: true }).getAttribute('aria-current'), 'page');
+	assert.equal(await next.evaluate(element => getComputedStyle(element).outlineOffset), '-4px');
+	assert.equal(await strip.evaluate(element => element.scrollWidth > element.clientWidth), true);
 });
 
 // Wide page numbers reserve the same larger cell width before the user navigates there.

@@ -38,6 +38,7 @@ export {
 	type PaginationLabels,
 	type PaginationModel,
 	type PaginationRange,
+	type PaginationSize,
 } from './paginationTypes.cjs';
 export declare const FRadioButton: Component;
 export declare const FSelect: Component;

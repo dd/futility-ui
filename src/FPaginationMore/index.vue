@@ -4,6 +4,8 @@ import FButton from '../FButton';
 defineOptions({ name: 'FPaginationMore' });
 
 defineProps({
+	/** Button size. */
+	size: { type: String, default: 's' },
 	/** Whether another page can be requested. */
 	hasMore: Boolean,
 	/** Disables the load-more button. */
@@ -16,7 +18,14 @@ const emit = defineEmits(['loadMore']);
 </script>
 
 <template>
-	<FButton design="outline" color="gray-200" :disabled="disabled || !hasMore" :busy="loading" @click="emit('loadMore')">
+	<FButton
+		:size="size"
+		design="outline"
+		color="gray-200"
+		:disabled="disabled || !hasMore"
+		:busy="loading"
+		@click="emit('loadMore')"
+	>
 		<slot>Load more</slot>
 	</FButton>
 </template>
