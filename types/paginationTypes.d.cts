@@ -28,8 +28,16 @@ type PageNumbers = {
 	'onUpdate:modelValue'?: (page: number) => void;
 };
 
+type PaginationLoadingDirection = 'previous' | 'next' | null;
+
 export declare const FPaginationNumbered: DefineComponent<PageNumbers & {
 	labels?: Partial<Pick<PaginationLabels, 'navigation' | 'previous' | 'next' | 'page'>>;
+}>;
+
+export declare const FPaginationPrevNext: DefineComponent<PageNumbers & {
+	appearance?: 'uniform' | 'accented';
+	loadingDirection?: PaginationLoadingDirection;
+	labels?: Partial<Pick<PaginationLabels, 'navigation' | 'previous' | 'next'>>;
 }>;
 
 export declare const FPaginationMore: DefineComponent<{

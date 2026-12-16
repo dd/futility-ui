@@ -113,6 +113,16 @@
         "default": "./dist/FPaginationNumbered/index.es.js"
       }
     },
+    "./FPaginationPrevNext": {
+      "require": {
+        "types": "./types/FPaginationPrevNext.d.cts",
+        "default": "./dist/FPaginationPrevNext/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationPrevNext.d.ts",
+        "default": "./dist/FPaginationPrevNext/index.es.js"
+      }
+    },
     "./FPaginationMore": {
       "require": {
         "types": "./types/FPaginationMore.d.cts",

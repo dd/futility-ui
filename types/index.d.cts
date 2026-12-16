@@ -33,6 +33,7 @@ export declare const FNumberPicker: Component;
 export {
 	FPaginationNumbered,
 	FPaginationMore,
+	FPaginationPrevNext,
 	usePaginationQuery,
 	type PaginationLabels,
 	type PaginationModel,

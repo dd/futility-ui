@@ -1,0 +1,59 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationPrevNext.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationPrevNext
+
+Переход на соседнюю страницу кнопками «Previous» и «Next».
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FPaginationPrevNext } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const page = ref(1);
+</script>
+
+<template>
+	<FPaginationPrevNext v-model="page" :page-count="4" />
+</template>
+```
+
+Компонент также доступен как импорт по умолчанию из `futility-ui/FPaginationPrevNext`. Кнопки доступны через Tab, Enter и пробел.
+
+<Canvas of={Stories.Default} sourceState="none" />
+
+Для оформления из макета задайте `appearance="accented"`. У кнопки Next появятся заливка и акцентный цвет текста.
+
+<Canvas of={Stories.Accented} sourceState="none" />
+
+
+## Props
+
+| Проп | Тип или значения | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `modelValue` (`v-model`) | `number` | `1` | Номер текущей страницы, начиная с единицы. |
+| `pageCount` | `number` | Обязательный | Общее количество страниц. На краях блокируется соответствующая кнопка. |
+| `disabled` | `boolean` | `false` | Блокирует обе кнопки. |
+| `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Заменяет стрелку выбранного направления индикатором и блокирует обе кнопки. |
+| `appearance` | `'uniform'`, `'accented'` | `'uniform'` | В `uniform` обе кнопки контурные, в `accented` кнопка Next выделена. |
+| `labels` | `object` | `{}` | Переопределяет английские подписи `navigation`, `previous` и `next`. |
+
+
+## Events
+
+| Событие | Данные | Когда срабатывает |
+| --- | --- | --- |
+| `update:modelValue` | Номер страницы | Пользователь нажимает доступную кнопку перехода. |
+
+
+## States
+
+<Canvas of={Stories.States} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />
