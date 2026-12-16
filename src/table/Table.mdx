@@ -5,7 +5,7 @@ import * as Stories from './Table.stories';
 
 # Table
 
-Подключите стили компонентов и добавьте `fui-table` к HTML-таблице. Обёртка `fui-table-wrap` рисует скруглённую рамку и прокручивает широкую таблицу внутри доступной области. Для подписи используйте `<caption>` или свяжите таблицу с заголовком через `aria-labelledby`.
+Import the component styles and add `fui-table` to an HTML table. The `fui-table-wrap` wrapper adds a rounded border and lets wide tables scroll within the available space. Give the table an accessible name with `<caption>` or use `aria-labelledby` to reference a heading.
 
 ```css
 @import 'futility-ui/styles/components.css';
@@ -14,12 +14,12 @@ import * as Stories from './Table.stories';
 ```html
 <div class="fui-table-wrap">
 	<table class="fui-table">
-		<caption>Заказы</caption>
+		<caption>Orders</caption>
 		<thead>
-			<tr><th scope="col">Заказ</th><th scope="col">Сумма</th></tr>
+			<tr><th scope="col">Order</th><th scope="col">Amount</th></tr>
 		</thead>
 		<tbody>
-			<tr><th scope="row">№ 1042</th><td>199 €</td></tr>
+			<tr><th scope="row">#1042</th><td>€199</td></tr>
 		</tbody>
 	</table>
 </div>
@@ -30,34 +30,34 @@ import * as Stories from './Table.stories';
 
 ## Table card
 
-Используйте `fui-table-card` для общей рамки вокруг таблицы и соседних блоков. Разместите `fui-table-card-header`, прокручиваемую обёртку `fui-table-wrap` и `fui-table-card-footer` на одном уровне. Для навигации поместите [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs#table-footer) в футер.
+Use `fui-table-card` to give the table and its surrounding controls a shared border. Place `fui-table-card-header`, the scrollable `fui-table-wrap`, and `fui-table-card-footer` as siblings inside the card. Put [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs#table-footer) in the footer.
 
 <Canvas of={Stories.WithPagination} sourceState="none" />
 
 
 ## Classes
 
-Добавляйте модификаторы к `<table class="fui-table">`. Выберите одну плотность и совместите её с нужными стилями. Например, `class="fui-table fui-table-density-dense fui-table-plain fui-table-striped"` задаёт сверхплотную таблицу без рамки с чередующимся фоном.
+Apply modifiers to `<table class="fui-table">`. Choose one density and combine it with the appearance modifiers you need. For example, `class="fui-table fui-table-density-dense fui-table-plain fui-table-striped"` creates a dense, frameless table with alternating row backgrounds.
 
-| Что меняется | Класс | Результат |
+| Aspect | Class | Effect |
 | --- | --- | --- |
-| Плотность | Без модификатора | 20 px по горизонтали и вертикали, текст 14 px |
-| Плотность | `fui-table-density-compact` | 16 px по горизонтали, 6 px по вертикали, текст 14 px |
-| Плотность | `fui-table-density-dense` | 8 px по горизонтали, 2 px по вертикали, текст 12 px |
-| Рамка | `fui-table-plain` | Убирает рамку и линию под шапкой. Скругляет края шапки и строк с заливкой |
-| Строки | Без модификатора | Горизонтальные разделители между строками данных |
-| Строки | `fui-table-striped` | Чередует фон строк данных вместо горизонтальных разделителей |
-| Строки | `fui-table-no-row-lines` | Убирает горизонтальные разделители между строками данных без чередования фона |
-| Колонки | `fui-table-column-lines` | Добавляет вертикальные разделители между ячейками |
-| Колонки | `fui-table-highlight-first` | Подсвечивает первую колонку данных. В сочетании с вертикальными разделителями убирает линию между первой и второй колонками |
-| Строки | `fui-table-hover` | Подсвечивает строку при наведении или при фокусе на элементе внутри строки |
+| Density | Default | 20 px of padding on all sides, 14 px text |
+| Density | `fui-table-density-compact` | 16 px horizontal padding, 6 px vertical padding, 14 px text |
+| Density | `fui-table-density-dense` | 8 px horizontal padding, 2 px vertical padding, 12 px text |
+| Frame | `fui-table-plain` | Removes the outer border and the divider below the header. Rounds the outer corners of the header and rows with a background fill. |
+| Rows | Default | Horizontal dividers between data rows. |
+| Rows | `fui-table-striped` | Alternating row backgrounds with no dividers between data rows. |
+| Rows | `fui-table-no-row-lines` | Removes dividers between data rows and leaves their backgrounds unchanged. |
+| Columns | `fui-table-column-lines` | Adds vertical dividers between cells. |
+| Columns | `fui-table-highlight-first` | Highlights the first data column. When used with column dividers, removes the divider between the first two columns. |
+| Rows | `fui-table-hover` | Highlights a row on hover or when a control inside it receives focus. |
 
-Плотность применяется к шапке, строкам данных и строкам итогов. Футер `fui-table-card-footer` получает такие же отступы от таблицы внутри карточки. В примере With Pagination настройка `paginationSize` передаёт [размер пагинатора](?path=/docs/data-tables-pagination-fpaginationrow--docs#sizes) через проп `size`. Классы `fui-table-compact` и `fui-table-dense` работают как прежние имена этих режимов.
+Density applies to header, body, and totals cells. The `fui-table-card-footer` uses the same padding as the table inside the card. In With Pagination, `paginationSize` sets the [paginator size](?path=/docs/data-tables-pagination-fpaginationrow--docs#sizes) through the `size` prop. `fui-table-compact` and `fui-table-dense` are aliases for the corresponding density classes.
 
 
 ## Light and dark schemes
 
-Цвета рамки, фона и текста следуют CSS-свойству `color-scheme`.
+Border, background, and text colors follow the CSS `color-scheme` property.
 
 <Canvas of={Stories.Scheme} sourceState="none" />
 <Controls of={Stories.Scheme} />

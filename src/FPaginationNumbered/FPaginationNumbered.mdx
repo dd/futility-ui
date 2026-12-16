@@ -5,7 +5,7 @@ import * as Stories from './FPaginationNumbered.stories';
 
 # FPaginationNumbered
 
-Постраничная навигация с номерами страниц. Для строки с выбором размера и статистикой используйте [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs).
+Page navigation with numbered buttons. Use [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) to add a page-size selector and a results summary.
 
 ```vue
 <script setup>
@@ -21,32 +21,32 @@ const page = ref(2);
 </template>
 ```
 
-Компонент также доступен как импорт по умолчанию из `futility-ui/FPaginationNumbered`. Стрелки и текущая страница занимают фиксированные позиции. Пустые места по краям сохраняют ширину ряда.
+You can also import the component as the default export from `futility-ui/FPaginationNumbered`. In the wide layout, the arrows and current page have fixed positions. Empty slots at the ends keep the strip the same width as you change pages.
 
 <Canvas of={Stories.Default} sourceState="none" />
 
 
 ## Props
 
-| Проп | Тип | По умолчанию | Назначение |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `modelValue` (`v-model`) | `number` | `1` | Номер текущей страницы, начиная с единицы. |
-| `pageCount` | `number` | Обязательный | Общее количество страниц. При одной странице или пустой выборке навигация скрыта. |
-| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Высота кнопок 36, 34 или 28 px соответственно. |
-| `disabled` | `boolean` | `false` | Блокирует навигацию. |
-| `labels` | `object` | `{}` | Переопределяет английские подписи `navigation`, `previous`, `next` и `page(number)`. |
+| `modelValue` (`v-model`) | `number` | `1` | Current page number, starting at 1. |
+| `pageCount` | `number` | Required | Total number of pages. Navigation is hidden when there is one page or no results. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Button height of 36, 34, or 28 px, respectively. |
+| `disabled` | `boolean` | `false` | Disables navigation. |
+| `labels` | `object` | `{}` | Overrides the English labels for `navigation`, `previous`, `next`, and `page(number)`. |
 
 
 ## Events
 
-| Событие | Данные | Когда срабатывает |
+| Event | Payload | When it fires |
 | --- | --- | --- |
-| `update:modelValue` | Номер страницы | Пользователь выбирает другую страницу. |
+| `update:modelValue` | Page number | The user selects another page. |
 
 
 ## Keyboard navigation
 
-Кнопки доступны через Tab, Enter и пробел. Текущая страница помечена `aria-current="page"`.
+Press Tab to focus the buttons. Press Enter or Space to activate them. The current page has `aria-current="page"`.
 
 
 ## States

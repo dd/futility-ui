@@ -5,9 +5,9 @@ import * as Stories from './FPaginationMoreContainer.stories';
 
 # FPaginationMoreContainer
 
-Выводит уже загруженные страницы и расставляет кнопки `FPaginationMore` по краям и в пропусках. Приложение получает запрос на конкретную страницу и добавляет её номер в `loadedPages`, когда данные готовы.
+Renders loaded pages and places `FPaginationMore` buttons at the ends and in gaps between pages. The application receives a request for a specific page and adds its number to `loadedPages` when the data arrives.
 
-Используйте контейнер, если список может открываться с середины, догружаться в обе стороны или содержать пропуски между страницами. Для последовательной догрузки с первой страницы достаточно [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) с `variant="more"`.
+Use the container when a list can start midway through its results, load in either direction, or contain gaps between pages. For loading successive batches starting from page one, use [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) with `variant="more"`.
 
 ```vue
 <script setup>
@@ -18,7 +18,7 @@ import 'futility-ui/styles/components.css';
 const pages = ref([3, 6, 7]);
 
 function loadPage({ page }) {
-	// После получения данных добавьте номер страницы.
+	// Add the page number after its data arrives.
 	pages.value = [...pages.value, page];
 }
 </script>
@@ -26,52 +26,52 @@ function loadPage({ page }) {
 <template>
 	<FPaginationMoreContainer :page-count="8" :loaded-pages="pages" @load-page="loadPage">
 		<template #page="{ page }">
-			<section>Данные страницы {{ page }}</section>
+			<section>Results for page {{ page }}</section>
 		</template>
 	</FPaginationMoreContainer>
 </template>
 ```
 
-Компонент также доступен как импорт по умолчанию из `futility-ui/FPaginationMoreContainer`.
+You can also import the component as the default export from `futility-ui/FPaginationMoreContainer`.
 
-Нажмите «Load page 4» в примере. Между загруженными результатами появятся три карточки заказов, а тот же пропуск предложит страницу 5. Кнопки доступны с клавиатуры через Tab, Enter и пробел.
+Select "Load page 4" in the example. Three order cards appear between the loaded results, and the button in that gap offers page 5. Use Tab to focus the buttons and Enter or Space to activate them.
 
 <Canvas of={Stories.Default} sourceState="none" />
 
 
 ## Props
 
-| Проп | Тип | По умолчанию | Назначение |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `pageCount` | `number` | Обязательный | Общее количество страниц. При `0` используется слот `empty`. |
-| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Высота кнопок догрузки 36, 34 или 28 px. Размер также передаётся в `buttonProps`. |
-| `loadedPages` | `readonly number[]` | Обязательный | Номера загруженных страниц, начиная с единицы. Порядок произвольный. |
-| `loadingPages` | `readonly number[]` | `[]` | Страницы, для которых выполняется запрос. Блокирует соответствующие кнопки. |
-| `disabled` | `boolean` | `false` | Блокирует все кнопки догрузки. Загруженные страницы остаются видимыми. |
-| `labels` | `object` | `previous` → `Load previous`, `gap` → `Load page N` (номер страницы), `next` → `Load next` | Переопределяет любую из подписей текстом или функцией. |
+| `pageCount` | `number` | Required | Total number of pages. When it is `0`, the container renders the `empty` slot. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Load button height of 36, 34, or 28 px, respectively. The size is also included in `buttonProps`. |
+| `loadedPages` | `readonly number[]` | Required | Loaded page numbers, starting at 1. You can pass them in any order. |
+| `loadingPages` | `readonly number[]` | `[]` | Pages with requests in progress. Disables the corresponding buttons. |
+| `disabled` | `boolean` | `false` | Disables all load buttons and keeps the loaded pages visible. |
+| `labels` | `object` | `previous` → `Load previous`, `gap` → `Load page N` (where `N` is the page number), `next` → `Load next` | Overrides any of the labels with a string or function. |
 
 
 ## Events
 
-| Событие | Данные | Когда срабатывает |
+| Event | Payload | When it fires |
 | --- | --- | --- |
-| `loadPage` | `{ page, direction }` | Пользователь запрашивает страницу. `direction` принимает `previous`, `gap` или `next`. |
+| `loadPage` | `{ page, direction }` | The user requests a page. `direction` is `previous`, `gap`, or `next`. |
 
 
 ## Slots
 
-| Слот | Данные | Назначение |
+| Slot | Slot props | Description |
 | --- | --- | --- |
-| `page` | `{ page }` | Разметка загруженной страницы. |
-| `control` | `{ page, direction, remaining, label, buttonProps }` | Заменяет стандартную кнопку догрузки. |
-| `empty` | Без параметров | Содержимое при отсутствии страниц. |
+| `page` | `{ page }` | Markup for a loaded page. |
+| `control` | `{ page, direction, remaining, label, buttonProps }` | Replaces the default load button. |
+| `empty` | None | Content to display when there are no pages. |
 
 
 ## Loading pages
 
-При положительном `pageCount` и пустом `loadedPages` контейнер предлагает загрузить страницу 1. После ошибки уберите номер из `loadingPages`, чтобы кнопку можно было нажать повторно. При вставке данных сверху приложение может сохранить прокрутку относительно видимой строки.
+With a positive `pageCount` and an empty `loadedPages` array, the container offers to load page 1. If a request fails, remove the page number from `loadingPages` so the user can retry. When inserting results above the visible rows, the application can preserve the scroll position relative to a visible row.
 
-Функции из `labels` получают `page`, `direction` и, внутри пропуска, `remaining` с числом пропущенных страниц. Для слота `control` контейнер дополнительно передаёт готовую подпись `label`, а в `buttonProps` включает обработчик и состояние кнопки.
+Functions in `labels` receive `page` and `direction`. For a gap, they also receive `remaining`, the number of missing pages. The `control` slot receives the resolved `label`. Its `buttonProps` include the click handler and current button state.
 
 <Canvas of={Stories.LoadingGap} sourceState="none" />
 <Canvas of={Stories.Disabled} sourceState="none" />
@@ -79,7 +79,7 @@ function loadPage({ page }) {
 
 ## In a table
 
-Контейнер выводит слоты прямо в родительский элемент. Внутри `<tbody>` рендерите строки страницы через `page`, а через `control` рендерите `<tr>` с ячейкой на всю ширину. В ячейке передайте `buttonProps` в `FPaginationMore`, а `label` используйте как подпись.
+The container renders its slots directly inside the parent element. In a `<tbody>`, use `page` to render the data rows and `control` to render a `<tr>` with a full-width cell. Inside that cell, pass `buttonProps` to `FPaginationMore` and use `label` as its text.
 
 ```vue
 <tbody>

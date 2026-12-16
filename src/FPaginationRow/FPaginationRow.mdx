@@ -5,7 +5,7 @@ import * as Stories from './FPaginationRow.stories';
 
 # FPaginationRow
 
-Строка пагинации для таблицы или списка. Слева размещаются выбор размера страницы и статистика, справа выбранный навигатор.
+A pagination row for a table or list. The page-size selector and results summary sit on the left, and the selected navigator sits on the right.
 
 ```vue
 <script setup>
@@ -26,12 +26,12 @@ const pagination = ref({ page: 1, pageSize: 10 });
 </template>
 ```
 
-Компонент также доступен как импорт по умолчанию из `futility-ui/FPaginationRow`.
+You can also import the component as the default export from `futility-ui/FPaginationRow`.
 
 
 ## Table footer
 
-Поместите прокручиваемую обёртку `fui-table-wrap` и футер `fui-table-card-footer` рядом внутри `fui-table-card`. Карточка задаёт общую рамку, а прокрутка остаётся внутри обёртки. Отступы футера следуют [плотности таблицы](?path=/docs/data-tables-pagination-table--docs#classes). Если нужен заголовок или панель действий, добавьте `fui-table-card-header` перед обёрткой.
+Place the scrollable `fui-table-wrap` and the `fui-table-card-footer` as siblings inside `fui-table-card`. The card provides a shared border, and the columns scroll inside the wrapper. The footer padding follows the [table density](?path=/docs/data-table--docs#classes). For a heading or toolbar, place `fui-table-card-header` before the wrapper.
 
 ```vue
 <section class="fui-table-card" aria-label="Orders">
@@ -59,15 +59,15 @@ const pagination = ref({ page: 1, pageSize: 10 });
 
 ## Variants
 
-| Значение `variant` | Навигация |
+| `variant` | Navigation |
 | --- | --- |
-| `numbered` | Номера страниц через `FPaginationNumbered`. Режим по умолчанию. |
-| `prev-next` | Кнопки предыдущей и следующей страницы через `FPaginationPrevNext`. |
-| `more` | Кнопка догрузки через `FPaginationMore`. |
+| `numbered` | Page numbers using `FPaginationNumbered`. This is the default. |
+| `prev-next` | Previous and next buttons using `FPaginationPrevNext`. |
+| `more` | A load-more button using `FPaginationMore`. |
 
-Для `variant="prev-next"` проп `prevNextAppearance` управляет оформлением кнопок. По умолчанию `uniform`, а `accented` выделяет Next, как в примере с футером.
+With `variant="prev-next"`, use `prevNextAppearance` to set the button style. The default is `uniform`. Set it to `accented` to highlight Next, as in the table footer example.
 
-Режим `more` рассчитан на загрузку с первой страницы и последовательное добавление следующих порций в конец списка. Если список открывается с середины, нужна догрузка вверх или между уже загруженными страницами, используйте [FPaginationMoreContainer](?path=/docs/layout-navigation-fpaginationmorecontainer--docs).
+The `more` variant starts on page one and appends successive batches. Use [FPaginationMoreContainer](?path=/docs/layout-navigation-fpaginationmorecontainer--docs) when a list can start midway through its results, load earlier pages, or fill gaps between loaded pages.
 
 <Canvas of={Stories.Default} sourceState="none" />
 <Canvas of={Stories.LoadMore} sourceState="none" />
@@ -75,70 +75,70 @@ const pagination = ref({ page: 1, pageSize: 10 });
 
 ## Narrow containers
 
-В узком контейнере навигация переходит на отдельную строку. В режиме `prev-next` две кнопки делят её поровну. Режим `numbered` сокращает число видимых страниц, сохраняя текущую страницу и обе стрелки. Переключите `variant` в Controls, чтобы сравнить варианты.
+In a narrow container, navigation moves onto its own line. The `prev-next` buttons share the available width equally. The `numbered` variant shows fewer page numbers while keeping the current page and both arrows visible. Change `variant` in Controls to compare the layouts.
 
 <Canvas of={Stories.NarrowTable} sourceState="none" />
 
 
 ## Sizes
 
-| Размер | Высота контролов |
+| Size | Control height |
 | --- | --- |
 | `s` | 36 px |
 | `xs` | 34 px |
 | `2xs` | 28 px |
 
-Укажите `size` при размещении строки. Если размер должен следовать плотности таблицы, вычислите его из того же состояния, что и класс таблицы. `FPaginationRow` передаёт `size` выбранному навигатору и подгоняет высоту селекта количества записей на страницу.
+Set `size` on the row. To match the controls to the table density, derive `size` from the same state that sets the table class. `FPaginationRow` passes `size` to the selected navigator and adjusts the height of the page-size selector.
 
 
 ## Props
 
-| Проп | Тип или значения | По умолчанию | Назначение |
+| Prop | Type or values | Default | Description |
 | --- | --- | --- | --- |
-| `modelValue` (`v-model`) | `{ page: number, pageSize: number }` | `{ page: 1, pageSize: 25 }` | Номер страницы и размер порции. |
-| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Задаёт высоту навигации и выбора размера страницы. |
-| `variant` | `'numbered'`, `'prev-next'`, `'more'` | `'numbered'` | Выбирает навигатор. |
-| `prevNextAppearance` | `'uniform'`, `'accented'` | `'uniform'` | Оформление кнопок в режиме `prev-next`. |
-| `total` | `number` | `undefined` | Общее количество записей для статистики и навигации. |
-| `pageSizes` | `number[]` | `[]` | Варианты размера страницы. При пустом списке выбор скрыт. |
-| `showPageSize` | `boolean` | `true` | Показывает выбор размера, если есть варианты. |
-| `showSummary` | `boolean` | `true` | Показывает статистику, если передан `total` или слот `summary`. |
-| `disabled` | `boolean` | `false` | Блокирует все элементы управления. |
-| `loading` | `boolean` | `false` | Показывает индикатор на кнопке догрузки в режиме `more`. |
-| `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Выбирает кнопку с индикатором в режиме `prev-next`. |
-| `hasMore` | `boolean` | `undefined` | Задаёт доступность следующей порции в режиме `more`. |
-| `labels` | `object` | `{}` | Переопределяет подписи навигатора, `pageSize`, `loadMore` и `range({ start, end, total })`. |
+| `modelValue` (`v-model`) | `{ page: number, pageSize: number }` | `{ page: 1, pageSize: 25 }` | Current page and number of records per page. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Sets the height of the navigation controls and page-size selector. |
+| `variant` | `'numbered'`, `'prev-next'`, `'more'` | `'numbered'` | Chooses the navigation controls. |
+| `prevNextAppearance` | `'uniform'`, `'accented'` | `'uniform'` | Styles the buttons in `prev-next` mode. |
+| `total` | `number` | `undefined` | Total record count used for the summary and navigation. |
+| `pageSizes` | `number[]` | `[]` | Available page sizes. An empty list hides the selector. |
+| `showPageSize` | `boolean` | `true` | Shows the page-size selector when options are available. |
+| `showSummary` | `boolean` | `true` | Shows the summary when `total` or the `summary` slot is provided. |
+| `disabled` | `boolean` | `false` | Disables all controls. |
+| `loading` | `boolean` | `false` | Shows a spinner on the load-more button in `more` mode. |
+| `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Chooses which button shows a spinner in `prev-next` mode. |
+| `hasMore` | `boolean` | `undefined` | Controls whether another batch is available in `more` mode. |
+| `labels` | `object` | `{}` | Overrides the navigation labels, `pageSize`, `loadMore`, and `range({ start, end, total })`. |
 
 
 ## Events
 
-| Событие | Данные | Когда срабатывает |
+| Event | Payload | When it fires |
 | --- | --- | --- |
-| `update:modelValue` | `{ page, pageSize }` | Пользователь меняет страницу или размер порции. |
-| `loadMore` | Без аргументов | Пользователь запрашивает следующую порцию в режиме `more`. |
+| `update:modelValue` | `{ page, pageSize }` | The user changes the page or page size. |
+| `loadMore` | None | The user requests another batch in `more` mode. |
 
 
 ## Slots
 
-| Слот | Данные | Назначение |
+| Slot | Slot props | Description |
 | --- | --- | --- |
-| `summary` | `{ start, end, total }` | Заменяет отображение статистики. |
+| `summary` | `{ start, end, total }` | Replaces the results summary. |
 
 
 ## Loading and page size
 
-При смене размера через `FSelect` строка одним событием передаёт новый `pageSize` и сбрасывает `page` до `1`.
+When the user changes the page size through `FSelect`, the row emits a single update with the new `pageSize` and resets `page` to `1`.
 
-В режиме `prev-next` укажите направление в `loadingDirection` на время запроса. Строка блокирует обе кнопки и выбор размера страницы. После завершения запроса верните `null`.
+In `prev-next` mode, set `loadingDirection` while a request is in progress. The row disables both navigation buttons and the page-size selector. Set `loadingDirection` back to `null` when the request finishes.
 
-В режиме `more` приложение обновляет данные и модель после `loadMore`. При известном `total` диапазон статистики охватывает все загруженные записи, начиная с первой. Если `hasMore` опущен, доступность следующей порции определяется по текущей странице и `total`. При догрузке по курсору можно передавать `hasMore` без `total`.
+In `more` mode, the application updates its data and model after `loadMore`. When `total` is available, the summary covers all loaded records from the first page onward. If you omit `hasMore`, the row uses the current page and `total` to determine whether another batch is available. For cursor-based loading, you can pass `hasMore` without `total`.
 
 
 ## Query synchronization
 
-`usePaginationQuery` связывает модель строки с Vue Router. Ключи `page` и `page_size` можно переопределить через `pageKey` и `pageSizeKey`. По умолчанию переходы добавляются в историю. Опция `replace: true` обновляет текущую запись.
+`usePaginationQuery` binds the row model to Vue Router. Use `pageKey` and `pageSizeKey` to override the default query keys `page` and `page_size`. Navigation adds entries to the browser history by default. Set `replace` to `true` to update the current entry.
 
-Первая страница и размер по умолчанию опускаются из URL. Утилита сохраняет остальные параметры и якорь. Переходы назад и вперёд восстанавливают модель из URL.
+The utility omits the first page and default page size from the URL and preserves unrelated query parameters and the URL fragment. Browser Back and Forward restore the model from the URL.
 
 ```vue
 <script setup>
