@@ -1,0 +1,167 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationRow.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationRow
+
+A pagination row for a table or list. The page-size selector and results summary sit on the left, and the selected navigator sits on the right.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FPaginationRow } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const pagination = ref({ page: 1, pageSize: 10 });
+</script>
+
+<template>
+	<FPaginationRow
+		v-model="pagination"
+		variant="prev-next"
+		:total="96"
+		:page-sizes="[10, 25, 50]"
+	/>
+</template>
+```
+
+You can also import the component as the default export from `futility-ui/FPaginationRow`.
+
+
+## Table footer
+
+Place the scrollable `fui-table-wrap` and the `fui-table-card-footer` as siblings inside `fui-table-card`. The card provides a shared border, and the columns scroll inside the wrapper. The footer padding follows the [table density](?path=/docs/data-table--docs#classes). For a heading or toolbar, place `fui-table-card-header` before the wrapper.
+
+```vue
+<section class="fui-table-card" aria-label="Orders">
+	<div class="fui-table-wrap" tabindex="0" role="region" aria-label="Order columns">
+		<table class="fui-table" aria-label="Orders">
+			<thead>
+				<tr><th scope="col">Order</th><th scope="col">Status</th></tr>
+			</thead>
+			<tbody>
+				<tr v-for="order in orders" :key="order.id">
+					<th scope="row">{{ order.id }}</th>
+					<td>{{ order.status }}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<footer class="fui-table-card-footer">
+		<FPaginationRow v-model="pagination" :total="total" :page-sizes="[10, 25, 50]" variant="prev-next" />
+	</footer>
+</section>
+```
+
+<Canvas of={Stories.BelowTable} sourceState="none" />
+
+
+## Variants
+
+| `variant` | Navigation |
+| --- | --- |
+| `numbered` | Page numbers using `FPaginationNumbered`. This is the default. |
+| `prev-next` | Previous and next buttons using `FPaginationPrevNext`. |
+| `more` | A load-more button using `FPaginationMore`. |
+
+With `variant="prev-next"`, use `prevNextAppearance` to set the button style. The default is `uniform`. Set it to `accented` to highlight Next, as in the table footer example.
+
+The `more` variant starts on page one and appends successive batches. Use [FPaginationMoreContainer](?path=/docs/layout-navigation-fpaginationmorecontainer--docs) when a list can start midway through its results, load earlier pages, or fill gaps between loaded pages.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Canvas of={Stories.LoadMore} sourceState="none" />
+
+
+## Narrow containers
+
+In a narrow container, navigation moves onto its own line. The `prev-next` buttons share the available width equally. The `numbered` variant shows fewer page numbers while keeping the current page and both arrows visible. Change `variant` in Controls to compare the layouts.
+
+<Canvas of={Stories.NarrowTable} sourceState="none" />
+
+
+## Sizes
+
+| Size | Control height |
+| --- | --- |
+| `s` | 36 px |
+| `xs` | 34 px |
+| `2xs` | 28 px |
+
+Set `size` on the row. To match the controls to the table density, derive `size` from the same state that sets the table class. `FPaginationRow` passes `size` to the selected navigator and adjusts the height of the page-size selector.
+
+
+## Props
+
+| Prop | Type or values | Default | Description |
+| --- | --- | --- | --- |
+| `modelValue` (`v-model`) | `{ page: number, pageSize: number }` | `{ page: 1, pageSize: 25 }` | Current page and number of records per page. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Sets the height of the navigation controls and page-size selector. |
+| `variant` | `'numbered'`, `'prev-next'`, `'more'` | `'numbered'` | Chooses the navigation controls. |
+| `prevNextAppearance` | `'uniform'`, `'accented'` | `'uniform'` | Styles the buttons in `prev-next` mode. |
+| `total` | `number` | `undefined` | Total record count used for the summary and navigation. |
+| `pageSizes` | `number[]` | `[]` | Available page sizes. An empty list hides the selector. |
+| `showPageSize` | `boolean` | `true` | Shows the page-size selector when options are available. |
+| `showSummary` | `boolean` | `true` | Shows the summary when `total` or the `summary` slot is provided. |
+| `disabled` | `boolean` | `false` | Disables all controls. |
+| `loading` | `boolean` | `false` | Shows a spinner on the load-more button in `more` mode. |
+| `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Chooses which button shows a spinner in `prev-next` mode. |
+| `hasMore` | `boolean` | `undefined` | Controls whether another batch is available in `more` mode. |
+| `labels` | `object` | `{}` | Overrides the navigation labels, `pageSize`, `loadMore`, and `range({ start, end, total })`. |
+
+
+## Events
+
+| Event | Payload | When it fires |
+| --- | --- | --- |
+| `update:modelValue` | `{ page, pageSize }` | The user changes the page or page size. |
+| `loadMore` | None | The user requests another batch in `more` mode. |
+
+
+## Slots
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `summary` | `{ start, end, total }` | Replaces the results summary. |
+
+
+## Loading and page size
+
+When the user changes the page size through `FSelect`, the row emits a single update with the new `pageSize` and resets `page` to `1`.
+
+In `prev-next` mode, set `loadingDirection` while a request is in progress. The row disables both navigation buttons and the page-size selector. Set `loadingDirection` back to `null` when the request finishes.
+
+In `more` mode, the application updates its data and model after `loadMore`. When `total` is available, the summary covers all loaded records from the first page onward. If you omit `hasMore`, the row uses the current page and `total` to determine whether another batch is available. For cursor-based loading, you can pass `hasMore` without `total`.
+
+
+## Query synchronization
+
+`usePaginationQuery` binds the row model to Vue Router. Use `pageKey` and `pageSizeKey` to override the default query keys `page` and `page_size`. Navigation adds entries to the browser history by default. Set `replace` to `true` to update the current entry.
+
+The utility omits the first page and default page size from the URL and preserves unrelated query parameters and the URL fragment. Browser Back and Forward restore the model from the URL.
+
+```vue
+<script setup>
+import { useRoute, useRouter } from 'vue-router';
+import { FPaginationRow, usePaginationQuery } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const { pagination, setPagination } = usePaginationQuery(useRoute(), useRouter(), {
+	defaultPageSize: 25,
+});
+</script>
+
+<template>
+	<FPaginationRow
+		:model-value="pagination"
+		:total="96"
+		:page-sizes="[10, 25, 50]"
+		@update:model-value="setPagination"
+	/>
+</template>
+```
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

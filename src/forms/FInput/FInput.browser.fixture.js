@@ -2,7 +2,10 @@ import { createApp, h, ref, nextTick } from 'vue';
 import FInput from '/src/forms/FInput/index.vue';
 import ClearButton from '/src/forms/FInput/ClearButton.vue';
 import ShowPasswordButton from '/src/forms/FInput/ShowPasswordButton.vue';
-window.mountInput = async (type, readonly, toggleMode = true) => {
+import FIcon from '/src/FIcon/index.vue';
+import '../../styles/components.tailwind.css';
+
+window.mountInput = async (type, readonly, toggleMode = true, strokeWidth) => {
 	const value = ref('sample value');
 	const locked = ref(readonly);
 	const disabled = ref(false);
@@ -19,10 +22,13 @@ window.mountInput = async (type, readonly, toggleMode = true) => {
 			'aria-label': ariaLabel.value,
 			modelValue: value.value,
 			'onUpdate:modelValue': next => { value.value = next; },
-		}, { end: () => [
-			h(ClearButton),
-			...(type === 'password' ? [h(ShowPasswordButton, { toggleMode })] : []),
-		] }),
+		}, {
+			...(strokeWidth !== undefined ? { start: () => h(FIcon, { name: 'search_outline', strokeWidth }) } : {}),
+			end: () => [
+				h(ClearButton),
+				...(type === 'password' ? [h(ShowPasswordButton, { toggleMode })] : []),
+			],
+		}),
 	});
 	app.mount('#app');
 	await nextTick();

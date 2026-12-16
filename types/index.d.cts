@@ -1,4 +1,4 @@
-import type { Component } from 'vue';
+import type { Component, DefineComponent } from 'vue';
 
 export type {
 	SelectOption,
@@ -18,13 +18,31 @@ export declare const FGenericForm: Component;
 export declare const FHeader: Component;
 export declare const FHeaderBurger: Component;
 export declare const FHeaderNav: Component;
-export declare const FIcon: Component;
+export declare const FIcon: DefineComponent<{
+	name: string;
+	size?: number;
+	strokeWidth?: number;
+	strokeMode?: 'fixed' | 'scaled';
+}>;
 export declare const FInput: Component;
 export declare const FInputAutocomplete: Component;
 export declare const FLoader: Component;
 export declare const FMultiSelect: Component;
 export declare const FMultiSelectCombo: Component;
 export declare const FNumberPicker: Component;
+export {
+	FPaginationNumbered,
+	FPaginationMore,
+	FPaginationPrevNext,
+	FPaginationRow,
+	FPaginationMoreContainer,
+	usePaginationQuery,
+	type PaginationLabels,
+	type PaginationModel,
+	type PaginationMoreRequest,
+	type PaginationRange,
+	type PaginationSize,
+} from './paginationTypes.cjs';
 export declare const FRadioButton: Component;
 export declare const FSelect: Component;
 export declare const FSelectCombo: Component;
@@ -42,4 +60,4 @@ export declare const useTranslatedNavigation: any;
 export declare const vTooltip: any;
 export declare const version: any;
 
-export type { MpTreeId, MpTreePosition, MpTreeItem, MpTreeRow, MpTreeDestination, MpTreeMove, MpTreeExternalDrop, MpTreeDrop, MpTreeDrag, MpTreeRowContext, MpTreeDragHandleBindings, MpTreeApi, MpTreeProps } from './mpTreeTypes.cjs';
+export type { MpTreeId, MpTreePosition, MpTreeItem, MpTreeRow, MpTreeDestination, MpTreeMove, MpTreeExternalDrop, MpTreeDrop, MpTreeDrag, MpTreeRowContext, MpTreeDragHandleBindings, MpTreeApi, MpTreeProps, MpTreeTexts } from './mpTreeTypes.cjs';

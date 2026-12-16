@@ -10,6 +10,8 @@
 	>
 		<slot />
 		<FIcon
+			:stroke-width="1.6"
+			stroke-mode="fixed"
 			name="copy_outline"
 			:class="{
 				'fui-copy-button-default-icon': color == null,

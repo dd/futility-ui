@@ -58,6 +58,7 @@
 					>
 						{{ item.label }}
 						<FIcon
+							:stroke-width="1.6"
 							:name="openIndex === index ? 'chevron_up' : 'chevron_down'"
 							class="fui-header-item-arrow"
 							aria-hidden="true"

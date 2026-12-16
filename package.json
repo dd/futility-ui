@@ -42,8 +42,14 @@
       "import": "./dist/FLoader/index.es.js"
     },
     "./FIcon": {
-      "require": "./dist/FIcon/index.cjs",
-      "import": "./dist/FIcon/index.es.js"
+      "require": {
+        "types": "./types/FIcon.d.cts",
+        "default": "./dist/FIcon/index.cjs"
+      },
+      "import": {
+        "types": "./types/FIcon.d.ts",
+        "default": "./dist/FIcon/index.es.js"
+      }
     },
     "./FIcon/constants": {
       "require": "./dist/FIcon/constants.cjs",
@@ -96,6 +102,56 @@
     "./FHeader/useTranslatedNavigation": {
       "require": "./dist/FHeader/useTranslatedNavigation.cjs",
       "import": "./dist/FHeader/useTranslatedNavigation.es.js"
+    },
+    "./FPaginationNumbered": {
+      "require": {
+        "types": "./types/FPaginationNumbered.d.cts",
+        "default": "./dist/FPaginationNumbered/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationNumbered.d.ts",
+        "default": "./dist/FPaginationNumbered/index.es.js"
+      }
+    },
+    "./FPaginationPrevNext": {
+      "require": {
+        "types": "./types/FPaginationPrevNext.d.cts",
+        "default": "./dist/FPaginationPrevNext/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationPrevNext.d.ts",
+        "default": "./dist/FPaginationPrevNext/index.es.js"
+      }
+    },
+    "./FPaginationRow": {
+      "require": {
+        "types": "./types/FPaginationRow.d.cts",
+        "default": "./dist/FPaginationRow/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationRow.d.ts",
+        "default": "./dist/FPaginationRow/index.es.js"
+      }
+    },
+    "./FPaginationMore": {
+      "require": {
+        "types": "./types/FPaginationMore.d.cts",
+        "default": "./dist/FPaginationMore/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationMore.d.ts",
+        "default": "./dist/FPaginationMore/index.es.js"
+      }
+    },
+    "./FPaginationMoreContainer": {
+      "require": {
+        "types": "./types/FPaginationMoreContainer.d.cts",
+        "default": "./dist/FPaginationMoreContainer/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationMoreContainer.d.ts",
+        "default": "./dist/FPaginationMoreContainer/index.es.js"
+      }
     },
     "./FModal": {
       "require": {
@@ -330,6 +386,8 @@
     "./styles/components.tailwind.css": "./dist/styles/components.tailwind.css",
     "./styles/base.css": "./dist/styles/base.css",
     "./styles/base.tailwind.css": "./dist/styles/base.tailwind.css",
+    "./styles/vue-toastification.css": "./dist/styles/vue-toastification.css",
+    "./styles/vue-toastification.tailwind.css": "./dist/styles/vue-toastification.tailwind.css",
     "./assets/sprite.svg": "./dist/assets/sprite.svg",
     "./FMpTree": {
       "require": {

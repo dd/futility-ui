@@ -1,0 +1,69 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationMore.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationMore
+
+A "Load more" button that appends another batch of results. It works with page-based and cursor-based APIs. The application tracks the next page or cursor and appends the results when they arrive.
+
+To load successive batches starting from page one, use [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) with `variant="more"`. To load earlier pages or fill gaps between loaded pages, use [FPaginationMoreContainer](?path=/docs/layout-navigation-fpaginationmorecontainer--docs).
+
+```vue
+<script setup>
+import { FPaginationMore } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+defineProps({ hasMore: Boolean, loading: Boolean });
+const emit = defineEmits(['loadMore']);
+</script>
+
+<template>
+	<FPaginationMore :has-more="hasMore" :loading="loading" @load-more="emit('loadMore')">
+		Load more
+	</FPaginationMore>
+</template>
+```
+
+You can also import the component as the default export from `futility-ui/FPaginationMore`.
+
+<Canvas of={Stories.Default} sourceState="none" />
+
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Button height of 36, 34, or 28 px, respectively. |
+| `hasMore` | `boolean` | `false` | Enables the button when another batch is available. |
+| `disabled` | `boolean` | `false` | Disables the button. |
+| `loading` | `boolean` | `false` | Shows a spinner and disables the button while the request is in progress. |
+
+
+## Events
+
+| Event | Payload | When it fires |
+| --- | --- | --- |
+| `loadMore` | None | The user activates the button. |
+
+
+## Slots
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `default` | None | Button label. Defaults to `Load more`. |
+
+
+## Usage notes
+
+Press Tab to focus the button. Press Enter or Space to activate it. Set `hasMore` to `false` when the API has no more pages.
+
+
+## States
+
+<Canvas of={Stories.States} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

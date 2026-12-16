@@ -28,6 +28,9 @@
 
 
 .fui-input {
+	--fui-icon-stroke-width: 1.6;
+	--fui-icon-vector-effect: non-scaling-stroke;
+
 	display: flex;
 	flex-direction: row;
 	flex-wrap: nowrap;

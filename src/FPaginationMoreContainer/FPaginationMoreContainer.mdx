@@ -1,0 +1,105 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationMoreContainer.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationMoreContainer
+
+Renders loaded pages and places `FPaginationMore` buttons at the ends and in gaps between pages. The application receives a request for a specific page and adds its number to `loadedPages` when the data arrives.
+
+Use the container when a list can start midway through its results, load in either direction, or contain gaps between pages. For loading successive batches starting from page one, use [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) with `variant="more"`.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FPaginationMoreContainer } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const pages = ref([3, 6, 7]);
+
+function loadPage({ page }) {
+	// Add the page number after its data arrives.
+	pages.value = [...pages.value, page];
+}
+</script>
+
+<template>
+	<FPaginationMoreContainer :page-count="8" :loaded-pages="pages" @load-page="loadPage">
+		<template #page="{ page }">
+			<section>Results for page {{ page }}</section>
+		</template>
+	</FPaginationMoreContainer>
+</template>
+```
+
+You can also import the component as the default export from `futility-ui/FPaginationMoreContainer`.
+
+Select "Load page 4" in the example. Three order cards appear between the loaded results, and the button in that gap offers page 5. Use Tab to focus the buttons and Enter or Space to activate them.
+
+<Canvas of={Stories.Default} sourceState="none" />
+
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pageCount` | `number` | Required | Total number of pages. When it is `0`, the container renders the `empty` slot. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Load button height of 36, 34, or 28 px, respectively. The size is also included in `buttonProps`. |
+| `loadedPages` | `readonly number[]` | Required | Loaded page numbers, starting at 1. You can pass them in any order. |
+| `loadingPages` | `readonly number[]` | `[]` | Pages with requests in progress. Disables the corresponding buttons. |
+| `disabled` | `boolean` | `false` | Disables all load buttons and keeps the loaded pages visible. |
+| `labels` | `object` | `previous` → `Load previous`, `gap` → `Load page N` (where `N` is the page number), `next` → `Load next` | Overrides any of the labels with a string or function. |
+
+
+## Events
+
+| Event | Payload | When it fires |
+| --- | --- | --- |
+| `loadPage` | `{ page, direction }` | The user requests a page. `direction` is `previous`, `gap`, or `next`. |
+
+
+## Slots
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `page` | `{ page }` | Markup for a loaded page. |
+| `control` | `{ page, direction, remaining, label, buttonProps }` | Replaces the default load button. |
+| `empty` | None | Content to display when there are no pages. |
+
+
+## Loading pages
+
+With a positive `pageCount` and an empty `loadedPages` array, the container offers to load page 1. If a request fails, remove the page number from `loadingPages` so the user can retry. When inserting results above the visible rows, the application can preserve the scroll position relative to a visible row.
+
+Functions in `labels` receive `page` and `direction`. For a gap, they also receive `remaining`, the number of missing pages. The `control` slot receives the resolved `label`. Its `buttonProps` include the click handler and current button state.
+
+<Canvas of={Stories.LoadingGap} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+
+## In a table
+
+The container renders its slots directly inside the parent element. In a `<tbody>`, use `page` to render the data rows and `control` to render a `<tr>` with a full-width cell. Inside that cell, pass `buttonProps` to `FPaginationMore` and use `label` as its text.
+
+```vue
+<tbody>
+	<FPaginationMoreContainer :page-count="8" :loaded-pages="pages" @load-page="loadPage">
+		<template #page="{ page }">
+			<tr v-for="order in ordersByPage[page]" :key="order.id">
+				<th scope="row">{{ order.id }}</th>
+				<td>{{ order.status }}</td>
+			</tr>
+		</template>
+		<template #control="{ buttonProps, label }">
+			<tr><td colspan="2"><FPaginationMore v-bind="buttonProps">{{ label }}</FPaginationMore></td></tr>
+		</template>
+	</FPaginationMoreContainer>
+</tbody>
+```
+
+<Canvas of={Stories.InTable} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

@@ -1,6 +1,8 @@
 /* Base and sizes */
 
 .fui-tag-input-chip {
+	--fui-icon-stroke-width: 1;
+	--fui-icon-vector-effect: non-scaling-stroke;
 	--tag-chip-height: 22px;
 	--tag-chip-compact-height: 20px;
 	--tag-chip-padding-inline: 10px;

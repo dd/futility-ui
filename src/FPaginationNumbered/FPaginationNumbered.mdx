@@ -1,0 +1,59 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationNumbered.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationNumbered
+
+Page navigation with numbered buttons. Use [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) to add a page-size selector and a results summary.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FPaginationNumbered } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const page = ref(2);
+</script>
+
+<template>
+	<FPaginationNumbered v-model="page" :page-count="100" />
+</template>
+```
+
+You can also import the component as the default export from `futility-ui/FPaginationNumbered`. In the wide layout, the arrows and current page have fixed positions. Empty slots at the ends keep the strip the same width as you change pages.
+
+<Canvas of={Stories.Default} sourceState="none" />
+
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `modelValue` (`v-model`) | `number` | `1` | Current page number, starting at 1. |
+| `pageCount` | `number` | Required | Total number of pages. Navigation is hidden when there is one page or no results. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Button height of 36, 34, or 28 px, respectively. |
+| `disabled` | `boolean` | `false` | Disables navigation. |
+| `labels` | `object` | `{}` | Overrides the English labels for `navigation`, `previous`, `next`, and `page(number)`. |
+
+
+## Events
+
+| Event | Payload | When it fires |
+| --- | --- | --- |
+| `update:modelValue` | Page number | The user selects another page. |
+
+
+## Keyboard navigation
+
+Press Tab to focus the buttons. Press Enter or Space to activate them. The current page has `aria-current="page"`.
+
+
+## States
+
+<Canvas of={Stories.States} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

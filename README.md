@@ -61,6 +61,28 @@ Add the optional base stylesheet to style text, headings, links, lists, quotes, 
 If your main stylesheet imports Tailwind CSS, place the base import after Tailwind so its typography follows Preflight. The source version, `futility-ui/styles/base.tailwind.css`, uses the `fui:` Tailwind prefix.
 
 
+### Vue Toastification theme
+
+With `vue-toastification` v2 installed, import its stylesheet followed by the Futility UI theme in your main CSS:
+
+```css
+@import 'vue-toastification/dist/index.css';
+@import 'futility-ui/styles/vue-toastification.css';
+```
+
+If you compile the Futility UI styles with Tailwind, use `futility-ui/styles/vue-toastification.tailwind.css` for the second import.
+
+Set `toastClassName` when registering the plugin to apply the theme to its toasts:
+
+```js
+import Toast from 'vue-toastification';
+
+app.use(Toast, { toastClassName: 'fui-toast' });
+```
+
+Pass the same option to `createToastInterface()` for a standalone instance. The theme follows the CSS `color-scheme` of the toast container, which Vue Toastification appends to `document.body` by default. Set the scheme on `html` or `body` for the default container. See the [Toast theme guide and interactive examples](https://dd.github.io/futility-ui/?path=/docs/overlays-toast-theme--docs).
+
+
 ## Usage
 
 You can register the core components globally:

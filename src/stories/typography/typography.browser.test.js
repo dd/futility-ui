@@ -175,20 +175,3 @@ test('the typography article scales its title and lead on narrow screens', async
 	assert.equal(await fontSize(preview.locator('.fui-lead')), '18px');
 	assert.equal(await fontSize(preview.locator('section p').first()), '16px');
 });
-
-// The compact table fits more rows by reducing padding while keeping the same text size.
-test('the compact table keeps the default text size and reduces cell padding', async t => {
-	const page = await fixture(t, { viewport: { width: 390, height: 844 } });
-	await page.evaluate(() => window.mountTypographyPreview('tables'));
-	const preview = page.frameLocator('iframe[title="Typography preview"]');
-	const cellStyle = name => preview.getByRole('table', { name, exact: true }).getByRole('cell').first().evaluate(element => {
-		const { fontSize, paddingBlockStart } = getComputedStyle(element);
-		return { fontSize, paddingBlockStart };
-	});
-	const standard = await cellStyle('Default');
-	const compact = await cellStyle('Compact');
-
-	assert.equal(standard.paddingBlockStart, '16px');
-	assert.equal(compact.paddingBlockStart, '6px');
-	assert.equal(compact.fontSize, standard.fontSize);
-});

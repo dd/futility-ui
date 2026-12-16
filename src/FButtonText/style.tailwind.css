@@ -1,4 +1,5 @@
 .fui-button-text {
+	--fui-icon-vector-effect: none;
 	display: inline-block;
 	appearance: none;
 	@apply fui:rounded-sm;

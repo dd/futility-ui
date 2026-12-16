@@ -1,8 +1,24 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import tailwindcss from '@tailwindcss/vite';
 import { createBrowserFixture } from '../../../scripts/browserFixture.js';
 
-const fixture = createBrowserFixture('/src/forms/FInput/FInput.browser.fixture.js', 'mountInput');
+const fixture = createBrowserFixture('/src/forms/FInput/FInput.browser.fixture.js', 'mountInput', {
+	plugins: [tailwindcss()],
+});
+
+// Controls inside FInput receive its stroke defaults, and a slotted icon can override them.
+test('FInput uses 1.6 px for its clear icon and respects an explicit slot override', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountInput('text', false, true, 2));
+	const stroke = name => page.locator(`.fui-icon-${name}`).evaluate(element =>
+		getComputedStyle(element).getPropertyValue('--fui-icon-stroke-width'));
+	assert.equal(await stroke('close'), '1.6');
+	assert.equal(await stroke('search_outline'), '2');
+	await page.locator('.fui-input').evaluate(element => element.style.setProperty('--fui-icon-stroke-width', '1'));
+	assert.equal(await stroke('close'), '1');
+	assert.equal(await stroke('search_outline'), '2');
+});
 
 // A read-only input skips the clear button in Tab order and blocks clear events.
 test('FInput blocks clearing while readonly', async t => {
@@ -78,8 +94,9 @@ test('FInput updates the disabled state of its input and clear action', async t 
 	await page.evaluate(() => window.mountInput('text', false));
 	await page.evaluate(() => window.setInputDisabled(true));
 	assert.equal(await page.getByRole('textbox').isDisabled(), true);
-	const clear = page.getByRole('button', { name: 'Clear input' });
+	const clear = page.getByRole('button', { name: 'Clear input', includeHidden: true });
 	assert.equal(await clear.isDisabled(), true);
+	assert.equal(await clear.isVisible(), false);
 	await clear.dispatchEvent('click');
 	assert.equal(await page.evaluate(() => window.getValue()), 'sample value');
 });

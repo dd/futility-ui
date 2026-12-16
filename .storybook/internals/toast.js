@@ -5,7 +5,7 @@ const toast = createToastInterface({
 	position: 'bottom-left',
 	newestOnTop: false,
 	maxToasts: 10,
-	toastClassName: 'dashboard-toast',
+	toastClassName: 'fui-toast',
 	toastDefaults: {
 		[TYPE.ERROR]: {
 			timeout: 15000,

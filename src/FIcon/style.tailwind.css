@@ -3,10 +3,15 @@
 	--icon-size: 24px;
 }
 
+@theme static {
+	--icon-stroke-width: 2;
+	--icon-vector-effect: non-scaling-stroke;
+}
+
 
 .fui-icon {
 	color: var(--fui-icon-color);
-	height: var(--fui-icon-size);
+	height: var(--fui-icon-size, 24px);
 	aspect-ratio: 1;
 	flex-grow: 0;
 	flex-shrink: 0;

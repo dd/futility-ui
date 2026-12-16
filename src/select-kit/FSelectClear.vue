@@ -7,7 +7,7 @@
 		:disabled="disabled"
 		@click="$emit('clear', $event)"
 	>
-		<FIcon name="close" />
+		<FIcon :stroke-width="1.6" name="close" />
 	</button>
 </template>
 

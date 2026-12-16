@@ -8,6 +8,17 @@ const fixture = createBrowserFixture('/src/FButtonText/FButtonText.browser.fixtu
 	plugins: [tailwindcss()],
 });
 
+// Slotted icons grow with the surrounding text, including their stroke.
+test('FButtonText scales its icon outline with the font size', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountButtonTextInParagraph({ withIcon: true }));
+	const icon = page.locator('.fui-icon-copy_outline');
+	assert.equal(await icon.evaluate(element => getComputedStyle(element).getPropertyValue('--fui-icon-vector-effect')), 'none');
+	const initial = (await icon.boundingBox()).height;
+	await page.locator('#app p').evaluate(element => { element.style.fontSize = '24px'; });
+	assert.ok(Math.abs((await icon.boundingBox()).height - initial * 1.5) < 0.05);
+});
+
 // A disabled text link blocks keyboard and pointer activation until it is re-enabled.
 test('FButtonText suppresses link activation while disabled', async t => {
 	const page = await fixture(t);

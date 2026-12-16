@@ -11,7 +11,7 @@ import FHeaderBurger from './FHeaderBurger.vue';
 export const Logo = {
 	components: { FIcon },
 	template: `<a href="#" class="sbfui-fheader-logo">
-	<span class="sbfui-fheader-logo-icon"><FIcon name="infinity" /></span>
+	<span class="sbfui-fheader-logo-icon"><FIcon :stroke-width="2" name="infinity" /></span>
 	<span>Flowbite</span>
 </a>`,
 };

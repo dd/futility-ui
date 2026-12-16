@@ -1,0 +1,88 @@
+.fui-pagination-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	@apply fui:gap-3;
+	@apply fui:text-sm;
+	@apply fui:text-text;
+
+	&:is([data-fui-pagination-size="xs"], [data-fui-pagination-size="2xs"]) {
+		@apply fui:text-xs;
+
+		.fui-pagination-page-size.fui-select .fui-select-select {
+			@apply fui:text-xs;
+		}
+	}
+
+	&[data-fui-pagination-size="xs"] .fui-pagination-page-size {
+		block-size: 34px;
+	}
+
+	&[data-fui-pagination-size="2xs"] .fui-pagination-page-size {
+		block-size: 28px;
+	}
+}
+
+.fui-pagination-page-size.fui-select {
+	block-size: 36px;
+
+	.fui-select-select {
+		padding-block: 0;
+	}
+}
+
+.fui-pagination-summary {
+	flex: 1 1 10rem;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	font-variant-numeric: tabular-nums;
+
+	strong {
+		@apply fui:font-medium;
+		@apply fui:text-header;
+	}
+}
+
+.fui-pagination-size {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	@apply fui:gap-2;
+}
+
+/* Keep the popup in the row's color scheme without reserving another flex item. */
+.fui-pagination-size-panel {
+	display: contents;
+}
+
+.fui-pagination-row-controls {
+	margin-inline-start: auto;
+}
+
+.fui-pagination-row-stacked {
+	justify-content: space-between;
+
+	> .fui-pagination-summary {
+		flex: 0 1 auto;
+	}
+
+	> .fui-pagination-row-controls {
+		flex-basis: 100%;
+		margin-inline-start: 0;
+	}
+
+	> .fui-pagination-row-controls.fui-pagination-pages {
+		--fui-pagination-max-slots: 7;
+	}
+
+	> .fui-pagination-row-controls.fui-pagination-prev-next {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		overflow-wrap: anywhere;
+	}
+}
+
+.fui-table-card-footer > .fui-pagination-row > .fui-pagination-pages {
+	justify-content: safe end;
+	margin-inline-start: auto;
+}

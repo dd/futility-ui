@@ -1,0 +1,138 @@
+.fui-pagination-cell {
+	box-sizing: border-box;
+	border: 1px solid var(--fui-pagination-border);
+	background-color: var(--fui-pagination-surface);
+	color: inherit;
+}
+
+.fui-pagination-pages {
+	--fui-pagination-border: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-700));
+	--fui-pagination-surface: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
+	--fui-pagination-hover: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
+	--fui-pagination-cell-min-width: 34px;
+	--fui-pagination-cell-width: max(var(--fui-pagination-cell-min-width), calc(var(--fui-pagination-digits) * 1ch + var(--fui-spacing) + 2px));
+
+	@apply fui:text-sm;
+	@apply fui:text-text;
+	box-sizing: border-box;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: var(--fui-pagination-cell-width);
+	inline-size: calc(11 * var(--fui-pagination-cell-width));
+	max-inline-size: 100%;
+	min-inline-size: 0;
+	font-variant-numeric: tabular-nums;
+
+	&:is([data-fui-pagination-size="xs"], [data-fui-pagination-size="2xs"]) {
+		@apply fui:text-xs;
+	}
+
+	&[data-fui-pagination-size="xs"] > .fui-pagination-cell {
+		min-block-size: 34px;
+	}
+
+	&[data-fui-pagination-size="2xs"] {
+		--fui-pagination-cell-min-width: 28px;
+
+		> .fui-pagination-cell {
+			min-block-size: 28px;
+		}
+	}
+}
+
+.fui-pagination-pages-scrollable {
+	overflow-x: auto;
+
+	.fui-pagination-page:focus-visible {
+		outline-offset: -4px;
+	}
+}
+
+.fui-pagination-pages-minimal {
+	grid-template-columns:
+		var(--fui-pagination-cell-min-width)
+		minmax(var(--fui-pagination-cell-min-width), var(--fui-pagination-cell-width))
+		var(--fui-pagination-cell-min-width);
+
+	.fui-pagination-page {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+.fui-pagination-cell {
+	display: grid;
+	place-items: center;
+	min-block-size: 36px;
+	padding: 0;
+}
+
+.fui-pagination-placeholder {
+	visibility: hidden;
+}
+
+/* Keep both border widths so content stays centered in every slot. */
+.fui-pagination-cell:not(:first-child) {
+	border-inline-start-color: transparent;
+}
+
+.fui-pagination-placeholder + .fui-pagination-cell:not(.fui-pagination-placeholder) {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset-block: -1px;
+		/* Paint on the preceding slot's last pixel, past our transparent border. */
+		inset-inline-start: -2px;
+		inline-size: 1px;
+		background-color: var(--fui-pagination-border);
+		pointer-events: none;
+	}
+}
+
+.fui-pagination-arrow:first-child {
+	@apply fui:rounded-s-lg;
+}
+
+.fui-pagination-arrow:last-child {
+	@apply fui:rounded-e-lg;
+}
+
+.fui-pagination-page:enabled {
+	cursor: pointer;
+}
+
+.fui-pagination-page:enabled:hover {
+	background-color: var(--fui-pagination-hover);
+}
+
+.fui-pagination-page[aria-current="page"] {
+	background-color: light-dark(var(--fui-color-primary-50), var(--fui-color-primary-900));
+	color: light-dark(var(--fui-color-primary-700), var(--fui-color-primary-200));
+}
+
+.fui-pagination-page:disabled:not([aria-current]) {
+	color: light-dark(var(--fui-color-gray-400), var(--fui-color-gray-500));
+}
+
+.fui-pagination-page {
+	@apply fui:outline-focus-prepear;
+
+	&:focus-visible {
+		outline-color: var(--fui-color-focus);
+	}
+}
+
+.fui-pagination-page:focus-visible {
+	position: relative;
+	z-index: 1;
+}
+
+.fui-pagination-arrow svg {
+	@apply fui:size-5;
+}
+
+.fui-pagination-arrow:dir(rtl) svg {
+	transform: scaleX(-1);
+}

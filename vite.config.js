@@ -2,7 +2,7 @@ import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 import { fileURLToPath, URL } from 'node:url';
 import { resolve, join, relative } from 'path';
-import VitePluginSvgSpritemap from '@spiriit/vite-plugin-svg-spritemap';
+import ficonSpritemap from './scripts/ficonSpritemap.js';
 import { version } from './package.json';
 import { readdirSync } from 'node:fs';
 import tailwindcss from "@tailwindcss/vite";
@@ -189,18 +189,7 @@ export default defineConfig({
 	plugins: [
 		vue(),
 		tailwindcss(),
-		VitePluginSvgSpritemap(
-			'./src/FIcon/icons/*.svg',
-			{
-				output: {
-					name: 'sprite.svg',
-					filename: 'sprite[extname]',
-					use: false,
-					view: false,
-				},
-				prefix: 'ficon-',
-			},
-		),
+		ficonSpritemap(),
 		FixFIconSpriteImport(),
 		copyTailwindPlugin(),
 	],
@@ -234,6 +223,7 @@ export default defineConfig({
 				'forms/FGenericForm/widgets/FInputWidget': resolve(__dirname, 'src/forms/FGenericForm/widgets/FInputWidget.vue'),
 				'styles/base.css': resolve(__dirname, 'src/styles/base.tailwind.css'),
 				'styles/components.css': resolve(__dirname, 'src/styles/components.tailwind.css'),
+				'styles/vue-toastification.css': resolve(__dirname, 'src/styles/vue-toastification.tailwind.css'),
 			},
 			// Under `type: module`, CommonJS entries need a real `.cjs` extension
 			// to be loaded correctly by Node.

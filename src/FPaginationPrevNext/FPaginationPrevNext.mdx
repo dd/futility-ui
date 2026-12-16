@@ -1,0 +1,60 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationPrevNext.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationPrevNext
+
+Navigate one page at a time using the "Previous" and "Next" buttons.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FPaginationPrevNext } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const page = ref(1);
+</script>
+
+<template>
+	<FPaginationPrevNext v-model="page" :page-count="4" />
+</template>
+```
+
+You can also import the component as the default export from `futility-ui/FPaginationPrevNext`. Press Tab to focus the buttons and Enter or Space to activate them.
+
+<Canvas of={Stories.Default} sourceState="none" />
+
+Set `appearance="accented"` to give the Next button a fill and an accent text color.
+
+<Canvas of={Stories.Accented} sourceState="none" />
+
+
+## Props
+
+| Prop | Type or values | Default | Description |
+| --- | --- | --- | --- |
+| `modelValue` (`v-model`) | `number` | `1` | Current page number, starting at 1. |
+| `pageCount` | `number` | Required | Total number of pages. Previous is disabled on the first page, and Next is disabled on the last page. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Button height of 36, 34, or 28 px, respectively. |
+| `disabled` | `boolean` | `false` | Disables both buttons. |
+| `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Replaces the arrow in the selected direction with a spinner and disables both buttons. |
+| `appearance` | `'uniform'`, `'accented'` | `'uniform'` | `uniform` outlines both buttons. `accented` highlights Next. |
+| `labels` | `object` | `{}` | Overrides the English labels for `navigation`, `previous`, and `next`. |
+
+
+## Events
+
+| Event | Payload | When it fires |
+| --- | --- | --- |
+| `update:modelValue` | Page number | The user activates an enabled navigation button. |
+
+
+## States
+
+<Canvas of={Stories.States} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

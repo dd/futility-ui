@@ -79,11 +79,28 @@ export interface MpTreeApi {
 	commitDrop(targetId: MpTreeId | null, position?: MpTreePosition, event?: DragEvent): boolean;
 	endDrag(): void;
 	toggle(id: MpTreeId): void;
+	/** Expand the node and its ancestors. Requires an interactive, collapsible tree. */
+	expandBranch(id: MpTreeId): void;
 	/** Keep nodes through this level visible. Defaults to root level. Requires collapsible. */
 	collapseAll(level?: number): void;
 	/** Expand every branch. Requires collapsible. */
 	expandAll(): void;
 	readonly drag: MpTreeDrag | null;
+}
+
+/** Optional overrides for the tree's messages and accessible control labels. */
+export interface MpTreeTexts {
+	noItems?: string;
+	saving?: string;
+	invalidData?: string;
+	/** Replaces the built-in validation details shown below the error title. */
+	invalidDataMessage?: string;
+	collapseBranch?: string;
+	expandBranch?: string;
+	/** Drag handle label. Use {label} to insert the item's label. */
+	moveBranch?: string;
+	branchMoveRequested?: string;
+	externalDropRequested?: string;
 }
 
 export interface MpTreeProps {
@@ -93,6 +110,7 @@ export interface MpTreeProps {
 	depthParam?: string;
 	labelParam?: string;
 	ariaLabel?: string;
+	texts?: MpTreeTexts;
 	rowComponent?: Component;
 	disabled?: boolean;
 	busy?: boolean;
