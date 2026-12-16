@@ -22,8 +22,8 @@ Use it in your template:
 ### Size and stroke width
 
 - `size` sets the icon size in pixels. When omitted, the theme size applies (24 px by default).
-- `stroke-width` sets the outline width. It defaults to `2` and applies to icons drawn with strokes.
-- `stroke-mode` defaults to `fixed`, which keeps the stroke width constant in pixels. Use `scaled` to scale the stroke with the icon. A fractional scale can produce softer edges.
+- `stroke-width` overrides the outline width for this icon. The base style uses `2`, and a host component can set a different default through `--fui-icon-stroke-width`.
+- `stroke-mode` overrides how the outline scales. The base style uses a fixed stroke in pixels. Use `scaled` to scale the stroke with the icon, or set `fixed` explicitly inside a component that scales its icons.
 
 Compare both modes in the **Sizes** story.
 

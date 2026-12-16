@@ -9,7 +9,7 @@
 		@click="context.toggleMenu"
 	>
 		<slot :open="context.menuOpen">
-			<FIcon :name="context.menuOpen ? 'close' : 'bars'" />
+			<FIcon :stroke-width="2" :name="context.menuOpen ? 'close' : 'bars'" />
 		</slot>
 	</button>
 </template>

@@ -55,7 +55,7 @@
 					@click="onBuiltInClick(item, index, $event)"
 				>
 					<span v-if="item.icon" class="fui-header-child-icon" aria-hidden="true">
-						<FIcon :name="item.icon" />
+						<FIcon :stroke-width="1" :name="item.icon" />
 					</span>
 
 					<span class="fui-header-child-copy">
@@ -66,6 +66,7 @@
 					</span>
 
 					<FIcon
+						:stroke-width="1.6"
 						v-if="hasChildContent(item)"
 						:name="variant === 'accordion' && isExpanded(index) ? 'chevron_down' : 'chevron_right'"
 						class="fui-header-child-arrow"

@@ -17,7 +17,7 @@
 			:aria-label="closeLabel"
 			@click="emit('close')"
 		>
-			<FIcon name="close" />
+			<FIcon :stroke-width="2" name="close" />
 		</button>
 		<slot name="header">
 			<h3 v-if="title" class="fui-modal-title">{{ title }}</h3>

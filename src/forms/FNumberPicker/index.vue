@@ -19,7 +19,7 @@
 			:disabled="disabled || readonly || (disabledDecrease && !allowExtremeClicks)"
 			@click="decrease"
 		>
-			<FIcon name="minus" class="fui-np-icon" />
+			<FIcon :stroke-width="size === 'xl' ? 2 : 1.6" name="minus" class="fui-np-icon" />
 		</button>
 
 		<input
@@ -44,7 +44,7 @@
 			:disabled="disabled || readonly || (disabledIncrease && !allowExtremeClicks)"
 			@click="increase"
 		>
-			<FIcon name="plus" class="fui-np-icon" />
+			<FIcon :stroke-width="size === 'xl' ? 2 : 1" name="plus" class="fui-np-icon" />
 		</button>
 	</div>
 </template>

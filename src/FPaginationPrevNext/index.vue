@@ -50,7 +50,7 @@ const locked = computed(() => props.disabled || Boolean(props.loadingDirection))
 			@click="model = page - 1"
 		>
 			<FLoader v-if="loadingDirection === 'previous'" class="fui-pagination-prev-next-spinner" hide-track />
-			<FIcon v-else name="arrow_left" stroke-mode="scaled" class="fui-pagination-prev-next-arrow" />
+			<FIcon v-else name="arrow_left" :stroke-width="1.6" class="fui-pagination-prev-next-arrow" />
 			{{ labels.previous ?? 'Previous' }}
 		</FButton>
 		<FButton
@@ -65,7 +65,7 @@ const locked = computed(() => props.disabled || Boolean(props.loadingDirection))
 		>
 			{{ labels.next ?? 'Next' }}
 			<FLoader v-if="loadingDirection === 'next'" class="fui-pagination-prev-next-spinner" hide-track />
-			<FIcon v-else name="arrow_right" stroke-mode="scaled" class="fui-pagination-prev-next-arrow" />
+			<FIcon v-else name="arrow_right" :stroke-width="1.6" class="fui-pagination-prev-next-arrow" />
 		</FButton>
 	</nav>
 </template>

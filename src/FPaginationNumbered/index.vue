@@ -80,7 +80,7 @@ function selectPage(nextPage) {
 			:aria-label="labels.previous"
 			:disabled="disabled || page === 1"
 			@click="selectPage(page - 1)"
-		><FIcon name="chevron_left" /></button>
+		><FIcon :stroke-width="1.6" name="chevron_left" /></button>
 
 		<template v-for="(item, index) in pages" :key="typeof item === 'number' ? item : `slot-${index}`">
 			<button
@@ -106,6 +106,6 @@ function selectPage(nextPage) {
 			:aria-label="labels.next"
 			:disabled="disabled || page === pageCount"
 			@click="selectPage(page + 1)"
-		><FIcon name="chevron_right" /></button>
+		><FIcon :stroke-width="1.6" name="chevron_right" /></button>
 	</nav>
 </template>

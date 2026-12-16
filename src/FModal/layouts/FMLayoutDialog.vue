@@ -7,12 +7,13 @@
 			:aria-label="closeLabel"
 			@click="emit('close')"
 		>
-			<FIcon name="close" />
+			<FIcon :stroke-width="2" name="close" />
 		</button>
 
 		<div v-if="hasIcon" class="fui-modal-icon" >
 			<slot name="icon">
 				<FIcon
+					:stroke-width="2"
 					:name="iconName"
 					:class="{
 						'fui-modal-icon-colored': color,

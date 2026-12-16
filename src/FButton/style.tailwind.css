@@ -1,4 +1,5 @@
 .fui-button {
+	--fui-icon-stroke-width: 2;
 	position: relative;
 	display: inline-block;
 
@@ -42,6 +43,10 @@
 	.fui-icon {
 		height: calc(1em * 1.5);
 		vertical-align: text-bottom;
+	}
+
+	&:is(.fui-b-size-3xs, .fui-b-size-2xs, .fui-b-size-xs) {
+		--fui-icon-stroke-width: 1.6;
 	}
 }
 

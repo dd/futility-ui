@@ -5,9 +5,9 @@ import * as Stories from './FPaginationMore.stories';
 
 # FPaginationMore
 
-Кнопка «Загрузить ещё» для последовательного добавления результатов. Подходит для постраничного API и API с курсором. Приложение хранит курсор или номер следующей страницы и добавляет результаты к уже показанным.
+A "Load more" button that appends another batch of results. It works with page-based and cursor-based APIs. The application tracks the next page or cursor and appends the results when they arrive.
 
-Для обычной догрузки с первой страницы эту кнопку можно использовать в [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) с `variant="more"`. Для догрузки вверх и заполнения пропусков используйте [FPaginationMoreContainer](?path=/docs/layout-navigation-fpaginationmorecontainer--docs).
+To load successive batches starting from page one, use [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs) with `variant="more"`. To load earlier pages or fill gaps between loaded pages, use [FPaginationMoreContainer](?path=/docs/layout-navigation-fpaginationmorecontainer--docs).
 
 ```vue
 <script setup>
@@ -20,43 +20,43 @@ const emit = defineEmits(['loadMore']);
 
 <template>
 	<FPaginationMore :has-more="hasMore" :loading="loading" @load-more="emit('loadMore')">
-		Загрузить ещё
+		Load more
 	</FPaginationMore>
 </template>
 ```
 
-Компонент также доступен как импорт по умолчанию из `futility-ui/FPaginationMore`.
+You can also import the component as the default export from `futility-ui/FPaginationMore`.
 
 <Canvas of={Stories.Default} sourceState="none" />
 
 
 ## Props
 
-| Проп | Тип | По умолчанию | Назначение |
+| Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Высота кнопки 36, 34 или 28 px соответственно. |
-| `hasMore` | `boolean` | `false` | Активирует кнопку, когда доступна следующая порция. |
-| `disabled` | `boolean` | `false` | Блокирует кнопку. |
-| `loading` | `boolean` | `false` | Показывает индикатор и блокирует кнопку на время запроса. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Button height of 36, 34, or 28 px, respectively. |
+| `hasMore` | `boolean` | `false` | Enables the button when another batch is available. |
+| `disabled` | `boolean` | `false` | Disables the button. |
+| `loading` | `boolean` | `false` | Shows a spinner and disables the button while the request is in progress. |
 
 
 ## Events
 
-| Событие | Данные | Когда срабатывает |
+| Event | Payload | When it fires |
 | --- | --- | --- |
-| `loadMore` | Без аргументов | Пользователь активирует кнопку. |
+| `loadMore` | None | The user activates the button. |
 
 
 ## Slots
 
-| Слот | Данные | Назначение |
+| Slot | Slot props | Description |
 | --- | --- | --- |
-| `default` | Без параметров | Подпись кнопки. По умолчанию используется `Load more`. |
+| `default` | None | Button label. Defaults to `Load more`. |
 
 
 ## Usage notes
 
-Кнопка доступна с клавиатуры через Tab, Enter и пробел. Когда в ответе больше нет страниц, передайте `hasMore: false`.
+Press Tab to focus the button. Press Enter or Space to activate it. Set `hasMore` to `false` when the API has no more pages.
 
 
 ## States
