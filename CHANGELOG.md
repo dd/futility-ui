@@ -1,3 +1,24 @@
+# v0.10.0 (Wed Dec 16 2026)
+
+#### 🚀 Enhancement
+
+- Dev [#76](https://github.com/dd/futility-ui/pull/76) ([@dd](https://github.com/dd))
+- Dev [#74](https://github.com/dd/futility-ui/pull/74) ([@dd](https://github.com/dd))
+- Dev [#72](https://github.com/dd/futility-ui/pull/72) ([@dd](https://github.com/dd))
+
+#### 🐛 Bug Fix
+
+- Dev [#78](https://github.com/dd/futility-ui/pull/78) ([@dd](https://github.com/dd))
+- Dev [#77](https://github.com/dd/futility-ui/pull/77) ([@dd](https://github.com/dd))
+- Dev [#75](https://github.com/dd/futility-ui/pull/75) ([@github-actions[bot]](https://github.com/github-actions[bot]) [@dd](https://github.com/dd))
+
+#### Authors: 2
+
+- [@github-actions[bot]](https://github.com/github-actions[bot])
+- Dmitry Dobrynin ([@dd](https://github.com/dd))
+
+---
+
 # v0.9.0 (Sun Dec 13 2026)
 
 #### 🚀 Enhancement
