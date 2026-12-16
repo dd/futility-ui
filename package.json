@@ -123,6 +123,16 @@
         "default": "./dist/FPaginationPrevNext/index.es.js"
       }
     },
+    "./FPaginationRow": {
+      "require": {
+        "types": "./types/FPaginationRow.d.cts",
+        "default": "./dist/FPaginationRow/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationRow.d.ts",
+        "default": "./dist/FPaginationRow/index.es.js"
+      }
+    },
     "./FPaginationMore": {
       "require": {
         "types": "./types/FPaginationMore.d.cts",

@@ -1,0 +1,167 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationRow.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationRow
+
+Строка пагинации для таблицы или списка. Слева размещаются выбор размера страницы и статистика, справа выбранный навигатор.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FPaginationRow } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const pagination = ref({ page: 1, pageSize: 10 });
+</script>
+
+<template>
+	<FPaginationRow
+		v-model="pagination"
+		variant="prev-next"
+		:total="96"
+		:page-sizes="[10, 25, 50]"
+	/>
+</template>
+```
+
+Компонент также доступен как импорт по умолчанию из `futility-ui/FPaginationRow`.
+
+
+## Table footer
+
+Поместите прокручиваемую обёртку `fui-table-wrap` и футер `fui-table-card-footer` рядом внутри `fui-table-card`. Карточка задаёт общую рамку, а прокрутка остаётся внутри обёртки. Отступы футера следуют [плотности таблицы](?path=/docs/data-tables-pagination-table--docs#classes). Если нужен заголовок или панель действий, добавьте `fui-table-card-header` перед обёрткой.
+
+```vue
+<section class="fui-table-card" aria-label="Orders">
+	<div class="fui-table-wrap" tabindex="0" role="region" aria-label="Order columns">
+		<table class="fui-table" aria-label="Orders">
+			<thead>
+				<tr><th scope="col">Order</th><th scope="col">Status</th></tr>
+			</thead>
+			<tbody>
+				<tr v-for="order in orders" :key="order.id">
+					<th scope="row">{{ order.id }}</th>
+					<td>{{ order.status }}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<footer class="fui-table-card-footer">
+		<FPaginationRow v-model="pagination" :total="total" :page-sizes="[10, 25, 50]" variant="prev-next" />
+	</footer>
+</section>
+```
+
+<Canvas of={Stories.BelowTable} sourceState="none" />
+
+
+## Variants
+
+| Значение `variant` | Навигация |
+| --- | --- |
+| `numbered` | Номера страниц через `FPaginationNumbered`. Режим по умолчанию. |
+| `prev-next` | Кнопки предыдущей и следующей страницы через `FPaginationPrevNext`. |
+| `more` | Кнопка догрузки через `FPaginationMore`. |
+
+Для `variant="prev-next"` проп `prevNextAppearance` управляет оформлением кнопок. По умолчанию `uniform`, а `accented` выделяет Next, как в примере с футером.
+
+Режим `more` рассчитан на загрузку с первой страницы и последовательное добавление следующих порций в конец списка. Если список открывается с середины, нужна догрузка вверх или между уже загруженными страницами, используйте [FPaginationMoreContainer](?path=/docs/layout-navigation-fpaginationmorecontainer--docs).
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Canvas of={Stories.LoadMore} sourceState="none" />
+
+
+## Narrow containers
+
+В узком контейнере навигация переходит на отдельную строку. В режиме `prev-next` две кнопки делят её поровну. Режим `numbered` сокращает число видимых страниц, сохраняя текущую страницу и обе стрелки. Переключите `variant` в Controls, чтобы сравнить варианты.
+
+<Canvas of={Stories.NarrowTable} sourceState="none" />
+
+
+## Sizes
+
+| Размер | Высота контролов |
+| --- | --- |
+| `s` | 36 px |
+| `xs` | 34 px |
+| `2xs` | 28 px |
+
+Укажите `size` при размещении строки. Если размер должен следовать плотности таблицы, вычислите его из того же состояния, что и класс таблицы. `FPaginationRow` передаёт `size` выбранному навигатору и подгоняет высоту селекта количества записей на страницу.
+
+
+## Props
+
+| Проп | Тип или значения | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `modelValue` (`v-model`) | `{ page: number, pageSize: number }` | `{ page: 1, pageSize: 25 }` | Номер страницы и размер порции. |
+| `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Задаёт высоту навигации и выбора размера страницы. |
+| `variant` | `'numbered'`, `'prev-next'`, `'more'` | `'numbered'` | Выбирает навигатор. |
+| `prevNextAppearance` | `'uniform'`, `'accented'` | `'uniform'` | Оформление кнопок в режиме `prev-next`. |
+| `total` | `number` | `undefined` | Общее количество записей для статистики и навигации. |
+| `pageSizes` | `number[]` | `[]` | Варианты размера страницы. При пустом списке выбор скрыт. |
+| `showPageSize` | `boolean` | `true` | Показывает выбор размера, если есть варианты. |
+| `showSummary` | `boolean` | `true` | Показывает статистику, если передан `total` или слот `summary`. |
+| `disabled` | `boolean` | `false` | Блокирует все элементы управления. |
+| `loading` | `boolean` | `false` | Показывает индикатор на кнопке догрузки в режиме `more`. |
+| `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Выбирает кнопку с индикатором в режиме `prev-next`. |
+| `hasMore` | `boolean` | `undefined` | Задаёт доступность следующей порции в режиме `more`. |
+| `labels` | `object` | `{}` | Переопределяет подписи навигатора, `pageSize`, `loadMore` и `range({ start, end, total })`. |
+
+
+## Events
+
+| Событие | Данные | Когда срабатывает |
+| --- | --- | --- |
+| `update:modelValue` | `{ page, pageSize }` | Пользователь меняет страницу или размер порции. |
+| `loadMore` | Без аргументов | Пользователь запрашивает следующую порцию в режиме `more`. |
+
+
+## Slots
+
+| Слот | Данные | Назначение |
+| --- | --- | --- |
+| `summary` | `{ start, end, total }` | Заменяет отображение статистики. |
+
+
+## Loading and page size
+
+При смене размера через `FSelect` строка одним событием передаёт новый `pageSize` и сбрасывает `page` до `1`.
+
+В режиме `prev-next` укажите направление в `loadingDirection` на время запроса. Строка блокирует обе кнопки и выбор размера страницы. После завершения запроса верните `null`.
+
+В режиме `more` приложение обновляет данные и модель после `loadMore`. При известном `total` диапазон статистики охватывает все загруженные записи, начиная с первой. Если `hasMore` опущен, доступность следующей порции определяется по текущей странице и `total`. При догрузке по курсору можно передавать `hasMore` без `total`.
+
+
+## Query synchronization
+
+`usePaginationQuery` связывает модель строки с Vue Router. Ключи `page` и `page_size` можно переопределить через `pageKey` и `pageSizeKey`. По умолчанию переходы добавляются в историю. Опция `replace: true` обновляет текущую запись.
+
+Первая страница и размер по умолчанию опускаются из URL. Утилита сохраняет остальные параметры и якорь. Переходы назад и вперёд восстанавливают модель из URL.
+
+```vue
+<script setup>
+import { useRoute, useRouter } from 'vue-router';
+import { FPaginationRow, usePaginationQuery } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const { pagination, setPagination } = usePaginationQuery(useRoute(), useRouter(), {
+	defaultPageSize: 25,
+});
+</script>
+
+<template>
+	<FPaginationRow
+		:model-value="pagination"
+		:total="96"
+		:page-sizes="[10, 25, 50]"
+		@update:model-value="setPagination"
+	/>
+</template>
+```
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

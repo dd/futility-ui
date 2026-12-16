@@ -9,6 +9,7 @@ const rows = `
 		<tr><th scope="row">Order #1042</th><td>Paid</td><td>$199.00</td></tr>
 		<tr><th scope="row">Order #1035</th><td>Pending</td><td>$399.00</td></tr>
 	</tbody>
+	<tfoot><tr><th scope="row" colspan="2">Total</th><td>$598.00</td></tr></tfoot>
 `;
 
 const fixture = createBrowserFixture('/src/table/table.browser.fixture.js', 'setTableScheme', {
@@ -18,10 +19,10 @@ const fixture = createBrowserFixture('/src/table/table.browser.fixture.js', 'set
 			<table class="fui-table" aria-label="Default">${rows}</table>
 		</div>
 		<div class="fui-table-wrap">
-			<table class="fui-table fui-table-compact" aria-label="Compact">${rows}</table>
+			<table class="fui-table fui-table-density-compact" aria-label="Compact">${rows}</table>
 		</div>
 		<div class="fui-table-wrap">
-			<table class="fui-table fui-table-dense fui-table-striped fui-table-hover" aria-label="Dense striped">${rows}</table>
+			<table class="fui-table fui-table-density-dense fui-table-striped fui-table-hover" aria-label="Dense striped">${rows}</table>
 		</div>
 		<div class="fui-table-wrap">
 			<table class="fui-table fui-table-plain" aria-label="Plain">${rows}</table>
@@ -63,19 +64,22 @@ test('column headings have regular font weight', async t => {
 	assert.deepEqual(weights, ['400', '500']);
 });
 
-// Compact density reduces cell padding with the same type size as the default.
-test('compact table reduces padding and preserves text size', async t => {
+// Each density applies the same insets to header, body, and total cells.
+test('table densities set padding across all sections', async t => {
 	const page = await fixture(t);
-	const cellStyle = name => page.getByRole('table', { name, exact: true }).getByRole('cell').first().evaluate(element => {
-		const { fontSize, paddingBlockStart } = getComputedStyle(element);
-		return { fontSize, paddingBlockStart };
-	});
-	const standard = await cellStyle('Default');
-	const compact = await cellStyle('Compact');
-
-	assert.equal(standard.paddingBlockStart, '16px');
-	assert.equal(compact.paddingBlockStart, '6px');
-	assert.equal(compact.fontSize, standard.fontSize);
+	for (const [name, inline, block, fontSize] of [
+		['Default', '20px', '20px', '14px'],
+		['Compact', '16px', '6px', '14px'],
+		['Dense striped', '8px', '2px', '12px'],
+	]) {
+		const table = page.getByRole('table', { name, exact: true });
+		const cells = table.locator('thead th:first-child, tbody td:first-of-type, tfoot td');
+		const styles = await cells.evaluateAll(elements => elements.map(cell => {
+			const style = getComputedStyle(cell);
+			return [style.paddingInlineStart, style.paddingInlineEnd, style.paddingBlockStart, style.paddingBlockEnd, style.fontSize];
+		}));
+		assert.deepEqual(styles, Array.from({ length: 4 }, () => [inline, inline, block, block, fontSize]));
+	}
 });
 
 // Dense padding and type size apply independently of the striped appearance.

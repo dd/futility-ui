@@ -43,6 +43,24 @@ export declare const FPaginationPrevNext: DefineComponent<PageNumbers & {
 	labels?: Partial<Pick<PaginationLabels, 'navigation' | 'previous' | 'next'>>;
 }>;
 
+export declare const FPaginationRow: DefineComponent<{
+	size?: PaginationSize;
+	modelValue?: PaginationModel;
+	variant?: 'numbered' | 'prev-next' | 'more';
+	prevNextAppearance?: 'uniform' | 'accented';
+	total?: number;
+	pageSizes?: number[];
+	showPageSize?: boolean;
+	showSummary?: boolean;
+	disabled?: boolean;
+	loading?: boolean;
+	loadingDirection?: PaginationLoadingDirection;
+	hasMore?: boolean;
+	labels?: Partial<PaginationLabels>;
+	'onUpdate:modelValue'?: (model: PaginationModel) => void;
+	onLoadMore?: () => void;
+}>;
+
 export declare const FPaginationMore: DefineComponent<{
 	size?: PaginationSize;
 	hasMore?: boolean;

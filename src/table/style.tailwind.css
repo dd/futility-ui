@@ -1,3 +1,58 @@
+/* Table with a header or footer outside the scrolling area. */
+.fui-table-card {
+	min-inline-size: 0;
+	border: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	background-color: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
+	@apply fui:rounded-lg;
+	@apply fui:shadow-xs;
+
+	> .fui-table-wrap {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+
+		&:first-child {
+			border-start-start-radius: inherit;
+			border-start-end-radius: inherit;
+		}
+
+		&:last-child {
+			border-end-start-radius: inherit;
+			border-end-end-radius: inherit;
+		}
+	}
+}
+
+.fui-table-card-header {
+	border-block-end: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	@apply fui:px-4;
+	@apply fui:py-3;
+}
+
+.fui-table-card-footer {
+	border-block-start: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	padding-inline: var(--fui-table-padding-inline);
+	padding-block: var(--fui-table-padding-block);
+}
+
+.fui-table,
+.fui-table-card-footer {
+	--fui-table-padding-inline: calc(var(--fui-spacing) * 5);
+	--fui-table-padding-block: calc(var(--fui-spacing) * 5);
+}
+
+.fui-table:is(.fui-table-density-compact, .fui-table-compact),
+.fui-table-card:has(> .fui-table-wrap > .fui-table:is(.fui-table-density-compact, .fui-table-compact)) > .fui-table-card-footer {
+	--fui-table-padding-inline: calc(var(--fui-spacing) * 4);
+	--fui-table-padding-block: calc(var(--fui-spacing) * 1.5);
+}
+
+.fui-table:is(.fui-table-density-dense, .fui-table-dense),
+.fui-table-card:has(> .fui-table-wrap > .fui-table:is(.fui-table-density-dense, .fui-table-dense)) > .fui-table-card-footer {
+	--fui-table-padding-inline: calc(var(--fui-spacing) * 2);
+	--fui-table-padding-block: calc(var(--fui-spacing) * 0.5);
+}
+
 /* Scroll container */
 .fui-table-wrap {
 	max-inline-size: 100%;
@@ -28,8 +83,8 @@
 	@apply fui:text-text;
 
 	& > :where(thead, tbody, tfoot) > tr > :where(th, td) {
-		@apply fui:px-4;
-		@apply fui:py-4;
+		padding-inline: var(--fui-table-padding-inline);
+		padding-block: var(--fui-table-padding-block);
 		text-align: start;
 	}
 
@@ -40,7 +95,6 @@
 	}
 
 	& > thead > tr > :where(th, td) {
-		@apply fui:py-3;
 		@apply fui:font-normal;
 		background-color: var(--fui-table-header-bg);
 		color: light-dark(var(--fui-color-gray-600), var(--fui-color-gray-400));
@@ -52,18 +106,8 @@
 		@apply fui:text-header;
 	}
 
-	/* Density */
-	&.fui-table-compact > :where(thead, tbody, tfoot) > tr > :where(th, td) {
-		@apply fui:py-1.5;
-	}
-
-	&.fui-table-dense {
+	&:is(.fui-table-density-dense, .fui-table-dense) {
 		@apply fui:text-xs;
-
-		& > :where(thead, tbody, tfoot) > tr > :where(th, td) {
-			@apply fui:px-2;
-			@apply fui:py-0.5;
-		}
 	}
 
 	/* Row styles */

@@ -20,6 +20,7 @@
 @import "../FTabs/style.tailwind.css" layer(components);
 @import "../FPaginationNumbered/style.tailwind.css" layer(components);
 @import "../FPaginationPrevNext/style.tailwind.css" layer(components);
+@import "../FPaginationRow/style.tailwind.css" layer(components);
 @import "./pagination.tailwind.css" layer(components);
 @import "../forms/FCheckbox/style.tailwind.css" layer(components);
 @import "../forms/FControlLabel/style.tailwind.css" layer(components);

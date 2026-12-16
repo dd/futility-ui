@@ -28,14 +28,22 @@ import * as Stories from './Table.stories';
 <Canvas of={Stories.Default} sourceState="none" />
 
 
+## Table card
+
+Используйте `fui-table-card` для общей рамки вокруг таблицы и соседних блоков. Разместите `fui-table-card-header`, прокручиваемую обёртку `fui-table-wrap` и `fui-table-card-footer` на одном уровне. Для навигации поместите [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs#table-footer) в футер.
+
+<Canvas of={Stories.WithPagination} sourceState="none" />
+
+
 ## Classes
 
-Добавляйте модификаторы к `<table class="fui-table">`. Выберите одну плотность и совместите её с нужными стилями. Например, `class="fui-table fui-table-dense fui-table-plain fui-table-striped"` задаёт сверхплотную таблицу без рамки с чередующимся фоном.
+Добавляйте модификаторы к `<table class="fui-table">`. Выберите одну плотность и совместите её с нужными стилями. Например, `class="fui-table fui-table-density-dense fui-table-plain fui-table-striped"` задаёт сверхплотную таблицу без рамки с чередующимся фоном.
 
 | Что меняется | Класс | Результат |
 | --- | --- | --- |
-| Плотность | `fui-table-compact` | Вертикальные отступы по 6 px, текст 14 px |
-| Плотность | `fui-table-dense` | Вертикальные отступы по 2 px, горизонтальные по 8 px, текст 12 px |
+| Плотность | Без модификатора | 20 px по горизонтали и вертикали, текст 14 px |
+| Плотность | `fui-table-density-compact` | 16 px по горизонтали, 6 px по вертикали, текст 14 px |
+| Плотность | `fui-table-density-dense` | 8 px по горизонтали, 2 px по вертикали, текст 12 px |
 | Рамка | `fui-table-plain` | Убирает рамку и линию под шапкой. Скругляет края шапки и строк с заливкой |
 | Строки | Без модификатора | Горизонтальные разделители между строками данных |
 | Строки | `fui-table-striped` | Чередует фон строк данных вместо горизонтальных разделителей |
@@ -44,7 +52,7 @@ import * as Stories from './Table.stories';
 | Колонки | `fui-table-highlight-first` | Подсвечивает первую колонку данных. В сочетании с вертикальными разделителями убирает линию между первой и второй колонками |
 | Строки | `fui-table-hover` | Подсвечивает строку при наведении или при фокусе на элементе внутри строки |
 
-В базовой таблице вертикальные отступы в строках данных составляют 16 px, а размер текста составляет 14 px. Используйте настройки под примером, чтобы сравнить сочетания.
+Плотность применяется к шапке, строкам данных и строкам итогов. Футер `fui-table-card-footer` получает такие же отступы от таблицы внутри карточки. В примере With Pagination настройка `paginationSize` передаёт [размер пагинатора](?path=/docs/data-tables-pagination-fpaginationrow--docs#sizes) через проп `size`. Классы `fui-table-compact` и `fui-table-dense` работают как прежние имена этих режимов.
 
 
 ## Light and dark schemes

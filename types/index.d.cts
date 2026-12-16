@@ -34,6 +34,7 @@ export {
 	FPaginationNumbered,
 	FPaginationMore,
 	FPaginationPrevNext,
+	FPaginationRow,
 	usePaginationQuery,
 	type PaginationLabels,
 	type PaginationModel,

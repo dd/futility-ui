@@ -1,4 +1,7 @@
+import { computed, ref } from 'vue';
 import SchemePreview from '@storybook-internals/SchemePreview.vue';
+import FPaginationRow from '../FPaginationRow';
+import { paginationSizes } from '../FPaginationNumbered/pagination.js';
 
 const rows = [
 	{ reference: 'Order #1042', due: '15 Mar 2025', amount: '$199.00' },
@@ -9,6 +12,7 @@ const rows = [
 
 const Example = {
 	props: {
+		rows: { type: Array, default: () => rows },
 		density: String,
 		frameless: Boolean,
 		rowStyle: String,
@@ -16,7 +20,6 @@ const Example = {
 		highlightFirstColumn: Boolean,
 		highlightRows: Boolean,
 	},
-	setup: () => ({ rows }),
 	template: `
 		<div class="fui-table-wrap">
 			<table
@@ -49,7 +52,8 @@ const Example = {
 };
 
 export default {
-	title: 'Data/Table',
+	title: 'Data/Tables & Pagination/Table',
+	id: 'data-table',
 	args: {
 		density: '',
 		frameless: false,
@@ -60,8 +64,15 @@ export default {
 	},
 	argTypes: {
 		density: {
-			options: ['', 'fui-table-compact', 'fui-table-dense'],
-			control: { type: 'select', labels: { '': 'Default' } },
+			options: ['', 'fui-table-density-compact', 'fui-table-density-dense'],
+			control: {
+				type: 'select',
+				labels: {
+					'': 'Default (20 × 20)',
+					'fui-table-density-compact': 'Compact (16 × 6)',
+					'fui-table-density-dense': 'Dense (8 × 2)',
+				},
+			},
 		},
 		frameless: { control: 'boolean' },
 		rowStyle: {
@@ -89,11 +100,11 @@ export default {
 export const Default = {};
 
 export const Compact = {
-	args: { density: 'fui-table-compact' },
+	args: { density: 'fui-table-density-compact' },
 };
 
 export const Dense = {
-	args: { density: 'fui-table-dense' },
+	args: { density: 'fui-table-density-dense' },
 };
 
 export const Striped = {
@@ -106,6 +117,44 @@ export const Plain = {
 
 export const Columns = {
 	args: { columnLines: true, highlightFirstColumn: true },
+};
+
+export const WithPagination = {
+	args: { variant: 'prev-next', paginationSize: 's' },
+	argTypes: {
+		variant: { control: 'select', options: ['numbered', 'prev-next'] },
+		paginationSize: { control: 'select', options: paginationSizes },
+	},
+	render: args => ({
+		components: { Example, FPaginationRow },
+		setup() {
+			const pagination = ref({ page: 1, pageSize: 2 });
+			const visibleRows = computed(() => {
+				const { page, pageSize } = pagination.value;
+				const start = (page - 1) * pageSize;
+				return rows.slice(start, start + pageSize);
+			});
+			const tableArgs = computed(() => {
+				const { variant, paginationSize, ...appearance } = args;
+				return appearance;
+			});
+			return { args, pagination, rows, tableArgs, visibleRows };
+		},
+		template: `
+			<section class="fui-table-card" aria-label="Transactions">
+				<Example v-bind="tableArgs" :rows="visibleRows" />
+				<footer class="fui-table-card-footer">
+					<FPaginationRow
+						v-model="pagination"
+						:variant="args.variant"
+						:size="args.paginationSize"
+						:total="rows.length"
+						:page-sizes="[2, 4]"
+					/>
+				</footer>
+			</section>
+		`,
+	}),
 };
 
 export const Scheme = {
