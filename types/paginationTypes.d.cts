@@ -32,6 +32,13 @@ export declare const FPaginationNumbered: DefineComponent<PageNumbers & {
 	labels?: Partial<Pick<PaginationLabels, 'navigation' | 'previous' | 'next' | 'page'>>;
 }>;
 
+export declare const FPaginationMore: DefineComponent<{
+	hasMore?: boolean;
+	disabled?: boolean;
+	loading?: boolean;
+	onLoadMore?: () => void;
+}>;
+
 interface PaginationRoute {
 	path: string;
 	hash: string;

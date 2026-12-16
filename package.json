@@ -113,6 +113,16 @@
         "default": "./dist/FPaginationNumbered/index.es.js"
       }
     },
+    "./FPaginationMore": {
+      "require": {
+        "types": "./types/FPaginationMore.d.cts",
+        "default": "./dist/FPaginationMore/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationMore.d.ts",
+        "default": "./dist/FPaginationMore/index.es.js"
+      }
+    },
     "./FModal": {
       "require": {
         "types": "./types/modalComponent.d.cts",

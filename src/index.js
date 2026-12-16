@@ -30,6 +30,7 @@ import FNumberPicker from './forms/FNumberPicker';
 import FFormRow from './forms/FFormRow';
 import FBooleanFlag from './FBooleanFlag';
 import FPaginationNumbered from './FPaginationNumbered';
+import FPaginationMore from './FPaginationMore';
 import { usePaginationQuery } from './FPaginationNumbered/usePaginationQuery';
 
 
@@ -70,6 +71,7 @@ export {
 	FFormRow,
 	FBooleanFlag,
 	FPaginationNumbered,
+	FPaginationMore,
 	usePaginationQuery,
 };
 
@@ -108,6 +110,7 @@ const components = {
 	FFormRow,
 	FBooleanFlag,
 	FPaginationNumbered,
+	FPaginationMore,
 };
 
 /** Register the components provided by the root entry. */

@@ -32,6 +32,7 @@ export declare const FMultiSelectCombo: Component;
 export declare const FNumberPicker: Component;
 export {
 	FPaginationNumbered,
+	FPaginationMore,
 	usePaginationQuery,
 	type PaginationLabels,
 	type PaginationModel,
