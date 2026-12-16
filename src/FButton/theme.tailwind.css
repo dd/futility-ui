@@ -25,7 +25,7 @@
 	--fui-b-spacing-x: calc(var(--fui-spacing) * 2.5);
 	--fui-b-spacing-y: var(--fui-spacing);
 	--fui-b-fontsize: var(--fui-text-xs);
-	--fui-b-height: var(--fui-control-height-2xs);
+	--fui-b-height: 28px;
 	--fui-b-bheight: 14px;
 
 	--fui-b-busy-i-left: 3px;
@@ -45,7 +45,7 @@
 	--fui-b-spacing-x: calc(var(--fui-spacing) * 3);
 	--fui-b-spacing-y: calc(var(--fui-spacing) * 2);
 	--fui-b-fontsize: var(--fui-text-xs);
-	--fui-b-height: var(--fui-control-height-xs);
+	--fui-b-height: 34px;
 	--fui-b-bheight: 14px;
 
 	--fui-b-busy-i-left: 4px;
@@ -63,7 +63,7 @@
 	--fui-b-spacing-x: calc(var(--fui-spacing) * 3);
 	--fui-b-spacing-y: 7.5px;
 	--fui-b-fontsize: var(--fui-text-sm);
-	--fui-b-height: var(--fui-control-height-s);
+	--fui-b-height: 36px;
 	--fui-b-bheight: 14px;
 
 	--fui-b-busy-i-left: 4px;

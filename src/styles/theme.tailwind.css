@@ -1,9 +1,3 @@
-@theme static {
-	--control-height-s: 36px;
-	--control-height-xs: 34px;
-	--control-height-2xs: 28px;
-}
-
 @theme {
 	--color-primary-50: var(--fui-color-blue-50);
 	--color-primary-100: var(--fui-color-blue-100);

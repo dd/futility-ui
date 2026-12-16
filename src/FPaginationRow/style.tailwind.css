@@ -4,15 +4,29 @@
 	align-items: center;
 	@apply fui:gap-3;
 	@apply fui:text-sm;
-	font-size: var(--fui-pagination-control-font-size, var(--fui-text-sm));
 	@apply fui:text-text;
+
+	&:is([data-fui-pagination-size="xs"], [data-fui-pagination-size="2xs"]) {
+		@apply fui:text-xs;
+
+		.fui-pagination-page-size.fui-select .fui-select-select {
+			@apply fui:text-xs;
+		}
+	}
+
+	&[data-fui-pagination-size="xs"] .fui-pagination-page-size {
+		block-size: 34px;
+	}
+
+	&[data-fui-pagination-size="2xs"] .fui-pagination-page-size {
+		block-size: 28px;
+	}
 }
 
 .fui-pagination-page-size.fui-select {
-	block-size: var(--fui-pagination-control-height, var(--fui-control-height-s));
+	block-size: 36px;
 
 	.fui-select-select {
-		font-size: var(--fui-pagination-control-font-size, var(--fui-text-sm));
 		padding-block: 0;
 	}
 }

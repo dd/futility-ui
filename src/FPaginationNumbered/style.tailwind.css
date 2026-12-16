@@ -9,11 +9,10 @@
 	--fui-pagination-border: light-dark(var(--fui-color-gray-300), var(--fui-color-gray-700));
 	--fui-pagination-surface: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
 	--fui-pagination-hover: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
-	--fui-pagination-cell-min-width: var(--fui-pagination-min-button-width, 34px);
+	--fui-pagination-cell-min-width: 34px;
 	--fui-pagination-cell-width: max(var(--fui-pagination-cell-min-width), calc(var(--fui-pagination-digits) * 1ch + var(--fui-spacing) + 2px));
 
 	@apply fui:text-sm;
-	font-size: var(--fui-pagination-control-font-size, var(--fui-text-sm));
 	@apply fui:text-text;
 	box-sizing: border-box;
 	display: grid;
@@ -23,6 +22,22 @@
 	max-inline-size: 100%;
 	min-inline-size: 0;
 	font-variant-numeric: tabular-nums;
+
+	&:is([data-fui-pagination-size="xs"], [data-fui-pagination-size="2xs"]) {
+		@apply fui:text-xs;
+	}
+
+	&[data-fui-pagination-size="xs"] > .fui-pagination-cell {
+		min-block-size: 34px;
+	}
+
+	&[data-fui-pagination-size="2xs"] {
+		--fui-pagination-cell-min-width: 28px;
+
+		> .fui-pagination-cell {
+			min-block-size: 28px;
+		}
+	}
 }
 
 .fui-pagination-pages-scrollable {
@@ -48,7 +63,7 @@
 .fui-pagination-cell {
 	display: grid;
 	place-items: center;
-	min-block-size: var(--fui-pagination-control-height, var(--fui-control-height-s));
+	min-block-size: 36px;
 	padding: 0;
 }
 
