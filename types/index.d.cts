@@ -1,4 +1,4 @@
-import type { Component } from 'vue';
+import type { Component, DefineComponent } from 'vue';
 
 export type {
 	SelectOption,
@@ -18,7 +18,12 @@ export declare const FGenericForm: Component;
 export declare const FHeader: Component;
 export declare const FHeaderBurger: Component;
 export declare const FHeaderNav: Component;
-export declare const FIcon: Component;
+export declare const FIcon: DefineComponent<{
+	name: string;
+	size?: number;
+	strokeWidth?: number;
+	strokeMode?: 'fixed' | 'scaled';
+}>;
 export declare const FInput: Component;
 export declare const FInputAutocomplete: Component;
 export declare const FLoader: Component;

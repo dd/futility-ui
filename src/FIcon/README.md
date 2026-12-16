@@ -19,4 +19,20 @@ Use it in your template:
 <FIcon name="archive_solid" />
 ```
 
-That's it!
+### Size and stroke width
+
+- `size` sets the icon size in pixels. When omitted, the theme size applies (24 px by default).
+- `stroke-width` sets the outline width. It defaults to `2` and applies to icons drawn with strokes.
+- `stroke-mode` defaults to `fixed`, which keeps the stroke width constant in pixels. Use `scaled` to scale the stroke with the icon. A fractional scale can produce softer edges.
+
+Compare both modes in the **Sizes** story.
+
+This example displays a 48 px icon with a 1.5 px stroke:
+
+```html
+<FIcon
+	name="cookie_outline"
+	:size="48"
+	:stroke-width="1.5"
+/>
+```

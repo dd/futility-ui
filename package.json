@@ -42,8 +42,14 @@
       "import": "./dist/FLoader/index.es.js"
     },
     "./FIcon": {
-      "require": "./dist/FIcon/index.cjs",
-      "import": "./dist/FIcon/index.es.js"
+      "require": {
+        "types": "./types/FIcon.d.cts",
+        "default": "./dist/FIcon/index.cjs"
+      },
+      "import": {
+        "types": "./types/FIcon.d.ts",
+        "default": "./dist/FIcon/index.es.js"
+      }
     },
     "./FIcon/constants": {
       "require": "./dist/FIcon/constants.cjs",

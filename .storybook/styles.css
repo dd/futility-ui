@@ -90,6 +90,19 @@ h1 {
 }
 
 
+.sbfui-icon-sizes {
+	th[scope="col"],
+	td {
+		text-align: center;
+	}
+
+	.fui-icon {
+		display: block;
+		margin-inline: auto;
+	}
+}
+
+
 /* Checkbox, radio and switch state matrices */
 .sbfui-choice-states {
 	th[scope="row"] {
