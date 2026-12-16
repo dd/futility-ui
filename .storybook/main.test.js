@@ -57,6 +57,10 @@ test('scheme stories keep their IDs and expose the Light/Dark name in the index'
 	const cases = [
 		['../src/FBooleanFlag/FBooleanFlag.stories.js', 'Data/FBooleanFlag', 'fbooleanflag--scheme'],
 		['../src/forms/select/FSelect/FSelect.stories.js', 'Forms/Select/FSelect', 'forms-select-fselect--scheme'],
+		['../src/table/Table.stories.js', 'Data/Tables & Pagination/Table', 'data-table--scheme'],
+		['../src/FPaginationNumbered/FPaginationNumbered.stories.js', 'Data/Tables & Pagination/FPaginationNumbered', 'layout-navigation-fpaginationnumbered--scheme'],
+		['../src/FPaginationMore/FPaginationMore.stories.js', 'Data/Tables & Pagination/FPaginationMore', 'layout-navigation-fpaginationmore--scheme'],
+		['../src/FPaginationMoreContainer/FPaginationMoreContainer.stories.js', 'Data/Tables & Pagination/FPaginationMoreContainer', 'layout-navigation-fpaginationmorecontainer--scheme'],
 	];
 	for (const [path, title, id] of cases) {
 		const source = await readCsf(fileURLToPath(new URL(path, import.meta.url)), { makeTitle: title => title });
@@ -84,6 +88,12 @@ test('sorts sidebar categories and component pages', async () => {
 		'Layout & Navigation/FTabs/FTab',
 		'Overlays/FModal',
 		'Overlays/FModal/Layouts/FMLayoutDefault',
+		'Data/Tables & Pagination/Table',
+		'Data/Tables & Pagination/FPaginationRow',
+		'Data/Tables & Pagination/FPaginationNumbered',
+		'Data/Tables & Pagination/FPaginationPrevNext',
+		'Data/Tables & Pagination/FPaginationMore',
+		'Data/Tables & Pagination/FPaginationMoreContainer',
 		'Data/FMpTree',
 		'Forms/FInput',
 		'Internal/Select kit/Overview',

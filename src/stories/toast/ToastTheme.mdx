@@ -1,0 +1,71 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './ToastTheme.stories';
+
+<Meta of={Stories} />
+
+
+# Vue Toastification theme
+
+Use a toast for brief feedback after an action or to show a status update. Futility UI provides the CSS theme, and Vue Toastification renders the notifications and manages their position, queue, timing, and dismissal.
+
+The `fui-toast` class enables the theme on a toast. The stylesheet uses Futility UI tokens for the card, typography, and status colors.
+
+
+## Setup
+
+With Vue Toastification v2 installed, load the plugin’s stylesheet first and the Futility UI theme second. Add both imports to your app’s main CSS.
+
+```css
+@import 'vue-toastification/dist/index.css';
+@import 'futility-ui/styles/vue-toastification.css';
+```
+
+If your app compiles Futility UI’s Tailwind source, use `futility-ui/styles/vue-toastification.tailwind.css` as the second import. The plugin’s stylesheet supplies positioning and animations, including the progress animation that dismisses timed toasts.
+
+When you register the Vue plugin, pass `fui-toast` as its `toastClassName` option to give every toast the theme.
+
+```js
+import Toast from 'vue-toastification';
+
+app.use(Toast, { toastClassName: 'fui-toast' });
+```
+
+In a Vue component, `useToast()` gives you the notification API. In this example, pressing the button shows a success toast.
+
+```vue
+<script setup>
+import { useToast } from 'vue-toastification';
+import { FButton } from 'futility-ui';
+
+const toast = useToast();
+const confirmSave = () => toast.success('Changes saved.');
+</script>
+
+<template>
+	<FButton @click="confirmSave">Show confirmation</FButton>
+</template>
+```
+
+If you create a standalone instance with `createToastInterface()`, pass the same `toastClassName` in its options. You can also pass it to a single notification, for example `toast.success('Changes saved.', { toastClassName: 'fui-toast' })`.
+
+
+## Variants
+
+Click each button to see its notification in the bottom-left corner. Hover over an open toast to pause its timer or use its close button to dismiss it.
+
+<Canvas of={Stories.Variants} />
+
+| Type | Call | When to use it |
+| --- | --- | --- |
+| Default | `toast(message)` | General feedback that needs no status color |
+| Info | `toast.info(message)` | An update the user may find relevant |
+| Success | `toast.success(message)` | An action completed successfully |
+| Warning | `toast.warning(message)` | A condition that may need attention soon |
+| Error | `toast.error(message)` | An action failed |
+
+
+## Light and dark schemes
+
+The theme follows the CSS `color-scheme` where the toast is mounted. Vue Toastification appends its container to `document.body` by default, so set `color-scheme` on `html` or `body` to match the app theme. In Storybook, use the toolbar’s scheme toggle to preview the same notifications on both surfaces.
+
+See the [Vue Toastification documentation](https://github.com/Maronato/vue-toastification) for options such as `position`, `timeout`, and `closeOnClick`.

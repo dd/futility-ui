@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './Table.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# Table
+
+Подключите стили компонентов и добавьте `fui-table` к HTML-таблице. Обёртка `fui-table-wrap` рисует скруглённую рамку и прокручивает широкую таблицу внутри доступной области. Для подписи используйте `<caption>` или свяжите таблицу с заголовком через `aria-labelledby`.
+
+```css
+@import 'futility-ui/styles/components.css';
+```
+
+```html
+<div class="fui-table-wrap">
+	<table class="fui-table">
+		<caption>Заказы</caption>
+		<thead>
+			<tr><th scope="col">Заказ</th><th scope="col">Сумма</th></tr>
+		</thead>
+		<tbody>
+			<tr><th scope="row">№ 1042</th><td>199 €</td></tr>
+		</tbody>
+	</table>
+</div>
+```
+
+<Canvas of={Stories.Default} sourceState="none" />
+
+
+## Table card
+
+Используйте `fui-table-card` для общей рамки вокруг таблицы и соседних блоков. Разместите `fui-table-card-header`, прокручиваемую обёртку `fui-table-wrap` и `fui-table-card-footer` на одном уровне. Для навигации поместите [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs#table-footer) в футер.
+
+<Canvas of={Stories.WithPagination} sourceState="none" />
+
+
+## Classes
+
+Добавляйте модификаторы к `<table class="fui-table">`. Выберите одну плотность и совместите её с нужными стилями. Например, `class="fui-table fui-table-density-dense fui-table-plain fui-table-striped"` задаёт сверхплотную таблицу без рамки с чередующимся фоном.
+
+| Что меняется | Класс | Результат |
+| --- | --- | --- |
+| Плотность | Без модификатора | 20 px по горизонтали и вертикали, текст 14 px |
+| Плотность | `fui-table-density-compact` | 16 px по горизонтали, 6 px по вертикали, текст 14 px |
+| Плотность | `fui-table-density-dense` | 8 px по горизонтали, 2 px по вертикали, текст 12 px |
+| Рамка | `fui-table-plain` | Убирает рамку и линию под шапкой. Скругляет края шапки и строк с заливкой |
+| Строки | Без модификатора | Горизонтальные разделители между строками данных |
+| Строки | `fui-table-striped` | Чередует фон строк данных вместо горизонтальных разделителей |
+| Строки | `fui-table-no-row-lines` | Убирает горизонтальные разделители между строками данных без чередования фона |
+| Колонки | `fui-table-column-lines` | Добавляет вертикальные разделители между ячейками |
+| Колонки | `fui-table-highlight-first` | Подсвечивает первую колонку данных. В сочетании с вертикальными разделителями убирает линию между первой и второй колонками |
+| Строки | `fui-table-hover` | Подсвечивает строку при наведении или при фокусе на элементе внутри строки |
+
+Плотность применяется к шапке, строкам данных и строкам итогов. Футер `fui-table-card-footer` получает такие же отступы от таблицы внутри карточки. В примере With Pagination настройка `paginationSize` передаёт [размер пагинатора](?path=/docs/data-tables-pagination-fpaginationrow--docs#sizes) через проп `size`. Классы `fui-table-compact` и `fui-table-dense` работают как прежние имена этих режимов.
+
+
+## Light and dark schemes
+
+Цвета рамки, фона и текста следуют CSS-свойству `color-scheme`.
+
+<Canvas of={Stories.Scheme} sourceState="none" />
+<Controls of={Stories.Scheme} />

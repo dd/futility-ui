@@ -60,6 +60,7 @@
 	position: relative;
 	display: flex;
 	align-items: center;
+	@apply fui:text-tree-text;
 
 	&:focus-visible { outline: none; }
 }

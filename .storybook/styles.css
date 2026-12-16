@@ -7,6 +7,7 @@
 @import 'tailwindcss';
 @import '@/styles/components.tailwind.css';
 @import '@/styles/base.tailwind.css';
+@import '@/styles/vue-toastification.tailwind.css';
 
 
 h1,
@@ -45,13 +46,13 @@ h1 {
 }
 /* In Docs the toolbar sets the scheme on each canvas. Floating panels teleport to body. */
 :where(:root:has(.docs-story.sbpst-dark)) :is(
-	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip, .fui-toast,
 	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
 ) {
 	color-scheme: only dark;
 }
 :where(:root:has(.docs-story.sbpst-light)) :is(
-	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip,
+	body > .sbfui-select-panel, .sbfui-dropdown-panel, body > .fui-tooltip, .fui-toast,
 	body > .fui-header-dropdown-appearance-auto, body > .fui-header-menu-layer.fui-header-appearance-auto
 ) {
 	color-scheme: only light;
@@ -85,6 +86,19 @@ h1 {
 	.sbfui-pt-left {
 		text-align: left;
 		@apply fui:p-2;
+	}
+}
+
+
+.sbfui-icon-sizes {
+	th[scope="col"],
+	td {
+		text-align: center;
+	}
+
+	.fui-icon {
+		display: block;
+		margin-inline: auto;
 	}
 }
 
@@ -180,6 +194,70 @@ h1 {
 }
 
 /* Stories *************************************/
+
+/* Pagination row */
+.sbfui-pagination-row-scheme-column > .fui-pagination-row {
+	inline-size: 380px;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+/* Incremental pagination */
+.sbfui-pagination-more-example {
+	display: grid;
+	inline-size: 271px;
+	@apply fui:gap-3;
+
+	> .fui-button {
+		justify-self: center;
+	}
+}
+
+.sbfui-pagination-more-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	@apply fui:gap-2;
+
+	> li {
+		display: grid;
+		width: 85px;
+		height: 110px;
+		align-content: end;
+		overflow-wrap: anywhere;
+		background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
+		@apply fui:rounded-lg;
+		@apply fui:p-2;
+		@apply fui:text-xs;
+		@apply fui:text-text;
+	}
+
+	strong {
+		@apply fui:font-medium;
+		@apply fui:text-text;
+	}
+}
+
+/* Table */
+.sbfui-table-schemes > .sbfui-table-scheme-column {
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: stretch;
+}
+
+@media (max-width: 42rem) {
+	.sbfui-table-schemes.sbpst-row {
+		flex-direction: column;
+	}
+
+	.sbfui-table-schemes > .sbfui-table-scheme-column {
+		min-width: 0;
+		width: 100%;
+		max-width: none;
+	}
+}
 
 /* FIcons */
 /*

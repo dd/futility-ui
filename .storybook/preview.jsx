@@ -61,7 +61,12 @@ const preview = {
 						'FTooltip',
 					],
 					'Data',
-					['FBooleanFlag', 'FMpTree'],
+					[
+						'Tables & Pagination',
+						['Table', 'FPaginationRow', 'FPaginationNumbered', 'FPaginationPrevNext', 'FPaginationMore', 'FPaginationMoreContainer'],
+						'FBooleanFlag',
+						'FMpTree',
+					],
 					'Forms',
 					[
 						'*',

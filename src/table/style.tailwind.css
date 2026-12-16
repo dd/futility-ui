@@ -1,0 +1,191 @@
+/* Table with a header or footer outside the scrolling area. */
+.fui-table-card {
+	min-inline-size: 0;
+	border: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	background-color: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
+	@apply fui:rounded-lg;
+
+	> .fui-table-wrap {
+		border: 0;
+		border-radius: 0;
+
+		&:first-child {
+			border-start-start-radius: inherit;
+			border-start-end-radius: inherit;
+		}
+
+		&:last-child {
+			border-end-start-radius: inherit;
+			border-end-end-radius: inherit;
+		}
+	}
+}
+
+.fui-table-card-header {
+	border-block-end: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	@apply fui:px-4;
+	@apply fui:py-3;
+}
+
+.fui-table-card-footer {
+	border-block-start: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	padding-inline: var(--fui-table-padding-inline);
+	padding-block: var(--fui-table-padding-block);
+}
+
+.fui-table,
+.fui-table-card-footer {
+	--fui-table-padding-inline: calc(var(--fui-spacing) * 5);
+	--fui-table-padding-block: calc(var(--fui-spacing) * 5);
+}
+
+.fui-table:is(.fui-table-density-compact, .fui-table-compact),
+.fui-table-card:has(> .fui-table-wrap > .fui-table:is(.fui-table-density-compact, .fui-table-compact)) > .fui-table-card-footer {
+	--fui-table-padding-inline: calc(var(--fui-spacing) * 4);
+	--fui-table-padding-block: calc(var(--fui-spacing) * 1.5);
+}
+
+.fui-table:is(.fui-table-density-dense, .fui-table-dense),
+.fui-table-card:has(> .fui-table-wrap > .fui-table:is(.fui-table-density-dense, .fui-table-dense)) > .fui-table-card-footer {
+	--fui-table-padding-inline: calc(var(--fui-spacing) * 2);
+	--fui-table-padding-block: calc(var(--fui-spacing) * 0.5);
+}
+
+/* Scroll container */
+.fui-table-wrap {
+	max-inline-size: 100%;
+	min-inline-size: 0;
+	overflow-x: auto;
+	border: 1px solid light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	@apply fui:rounded-lg;
+
+	&:has(> .fui-table-plain) {
+		border: 0;
+		border-radius: 0;
+	}
+}
+
+.fui-table {
+	--fui-table-border: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-700));
+	--fui-table-header-bg: light-dark(var(--fui-color-gray-50), var(--fui-color-gray-800));
+	--fui-table-row-bg: transparent;
+	--fui-table-row-radius: 0;
+	--fui-table-hover-bg: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
+
+	inline-size: 100%;
+	border-collapse: collapse;
+	background-color: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
+	@apply fui:text-sm;
+	@apply fui:text-text;
+
+	& > :where(thead, tbody, tfoot) > tr > :where(th, td) {
+		padding-inline: var(--fui-table-padding-inline);
+		padding-block: var(--fui-table-padding-block);
+		text-align: start;
+	}
+
+	/* Keep a single divider between rows and between table sections. */
+	& > :where(thead, tbody, tfoot) > tr + tr > *,
+	& > :where(thead, tbody, tfoot) + :where(thead, tbody, tfoot) > tr:first-child > * {
+		border-block-start: 1px solid var(--fui-table-border);
+	}
+
+	& > thead > tr > :where(th, td) {
+		@apply fui:font-normal;
+		background-color: var(--fui-table-header-bg);
+		color: light-dark(var(--fui-color-gray-600), var(--fui-color-gray-400));
+	}
+
+	& > tbody > tr > th,
+	& > tfoot > tr > :where(th, td) {
+		@apply fui:font-medium;
+		@apply fui:text-header;
+	}
+
+	&:is(.fui-table-density-dense, .fui-table-dense) {
+		@apply fui:text-xs;
+	}
+
+	/* Row styles */
+	& > tbody > tr > :where(th, td) {
+		background-color: var(--fui-table-row-bg);
+	}
+
+	&:is(.fui-table-striped, .fui-table-no-row-lines) {
+		& > tbody > tr + tr > *,
+		& > tbody + tbody > tr:first-child > * {
+			border-block-start: 0;
+		}
+	}
+
+	&.fui-table-striped > tbody > tr:nth-child(even) {
+		--fui-table-row-bg: var(--fui-table-header-bg);
+		--fui-table-row-radius: var(--fui-radius-lg);
+	}
+
+	/* Frameless edges */
+	&.fui-table-plain {
+		border-collapse: separate;
+		border-spacing: 0;
+		background-color: transparent;
+
+		& > thead + tbody > tr:first-child > * {
+			border-block-start: 0;
+		}
+
+		& > thead > tr:first-child > :first-child {
+			border-start-start-radius: var(--fui-radius-lg);
+		}
+
+		& > thead > tr:first-child > :last-child {
+			border-start-end-radius: var(--fui-radius-lg);
+		}
+
+		& > thead > tr:last-child > :first-child {
+			border-end-start-radius: var(--fui-radius-lg);
+		}
+
+		& > thead > tr:last-child > :last-child {
+			border-end-end-radius: var(--fui-radius-lg);
+		}
+
+		& > tbody > tr > :first-child {
+			border-start-start-radius: var(--fui-table-row-radius);
+			border-end-start-radius: var(--fui-table-row-radius);
+		}
+
+		& > tbody > tr > :last-child {
+			border-start-end-radius: var(--fui-table-row-radius);
+			border-end-end-radius: var(--fui-table-row-radius);
+		}
+	}
+
+	/* Columns */
+	&.fui-table-column-lines > :where(thead, tbody, tfoot) > tr > * + * {
+		border-inline-start: 1px solid var(--fui-table-border);
+	}
+
+	&.fui-table-highlight-first > :where(tbody, tfoot) > tr > :first-child {
+		background-color: light-dark(
+			color-mix(in oklab, var(--fui-color-gray-200) 45%, var(--fui-table-row-bg)),
+			color-mix(in oklab, var(--fui-color-gray-700) 45%, var(--fui-table-row-bg))
+		);
+	}
+
+	&.fui-table-column-lines.fui-table-highlight-first > :where(thead, tbody, tfoot) > tr > :nth-child(2) {
+		border-inline-start: 0;
+	}
+
+	/* Row highlighting can be combined with any appearance. */
+	&.fui-table-hover > tbody > tr:focus-within {
+		--fui-table-row-bg: var(--fui-table-hover-bg);
+		--fui-table-row-radius: var(--fui-radius-lg);
+	}
+
+	@media (hover: hover) {
+		&.fui-table-hover > tbody > tr:hover {
+			--fui-table-row-bg: var(--fui-table-hover-bg);
+			--fui-table-row-radius: var(--fui-radius-lg);
+		}
+	}
+}

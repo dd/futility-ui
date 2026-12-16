@@ -8,6 +8,6 @@ test('typography examples are docs-only stories', async () => {
 	const path = fileURLToPath(new URL('./Typography.stories.js', import.meta.url));
 	const source = await readCsf(path, { makeTitle: title => title });
 	const stories = source.parse().indexInputs;
-	assert.deepEqual(stories.map(story => story.exportName), ['Article', 'Headings', 'Inline', 'Blocks', 'Tables', 'Scheme']);
+	assert.deepEqual(stories.map(story => story.exportName), ['Article', 'Headings', 'Inline', 'Blocks', 'Scheme']);
 	assert.ok(stories.every(story => story.tags.includes('!dev')));
 });

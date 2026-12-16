@@ -18,6 +18,9 @@
 @import "../FModal/layouts/style.tailwind.css" layer(components);
 @import "../FTooltip/style.tailwind.css" layer(components);
 @import "../FTabs/style.tailwind.css" layer(components);
+@import "../FPaginationNumbered/style.tailwind.css" layer(components);
+@import "../FPaginationPrevNext/style.tailwind.css" layer(components);
+@import "../FPaginationRow/style.tailwind.css" layer(components);
 @import "../forms/FCheckbox/style.tailwind.css" layer(components);
 @import "../forms/FControlLabel/style.tailwind.css" layer(components);
 @import "../forms/FFormRow/style.tailwind.css" layer(components);
@@ -35,3 +38,4 @@
 @import "../forms/FTextarea/style.tailwind.css" layer(components);
 
 @import "../FMpTree/style.tailwind.css" layer(components);
+@import "../table/style.tailwind.css" layer(components);

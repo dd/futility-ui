@@ -1,4 +1,5 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import PreviewTable from '@storybook-internals/PreviewTable.vue';
 import { useToast } from 'vue-toastification';
 import { writeClipboardText } from '../composables/clipboard.js';
 
@@ -38,6 +39,13 @@ export default {
 				...ICON_LIST_SOLID,
 				...ICON_LIST_OUTLINE,
 				...ICON_LIST_OTHER,
+			],
+			control: { type: 'select' },
+		},
+		strokeMode: {
+			options: [
+				'fixed',
+				'scaled',
 			],
 			control: { type: 'select' },
 		},
@@ -97,9 +105,15 @@ export const Diversity = {
 	}),
 	argTypes: {
 		name: { control: { type: null }},
+		size: { control: { type: null } },
+		strokeWidth: { control: { type: null } },
+		strokeMode: { control: { type: null } },
 	},
 	args: {
 		name: '<name>',
+		size: '<size>',
+		strokeWidth: '<width>',
+		strokeMode: '<mode>',
 	},
 };
 
@@ -130,6 +144,55 @@ const SCHEME_TEMPLATE = `<div class="sbfui-icon_preview" >
 </div>`;
 
 
+const SIZES_TEMPLATE = `<PreviewTable class="sbfui-icon-sizes" :rows="rows" :columns="columns">
+	<template #default="{ row, column }">
+		<FIcon
+			:name="args.name"
+			:size="row.size"
+			:stroke-width="args.strokeWidth"
+			:stroke-mode="column.strokeMode"
+		/>
+		<div>{{ column.strokeMode === 'scaled' ? args.strokeWidth * row.size / 24 : args.strokeWidth }} px</div>
+	</template>
+</PreviewTable>`;
+
+export const Sizes = {
+	argTypes: {
+		size: { control: { type: null } },
+		strokeMode: { control: { type: null } },
+		strokeWidth: {
+			name: 'Stroke width at 24 px',
+			control: { type: 'range', min: 1, max: 4, step: 0.5 },
+		},
+	},
+	parameters: {
+		docs: {
+			description: {
+				story: 'Compare scaled and fixed strokes at 12, 24, and 48 px. Use the stroke width control to change both columns. In Scaled mode, sizes without a whole-number scale factor relative to 24 px can produce fractional stroke widths and softer edges.',
+			},
+		},
+	},
+	render: (args) => ({
+		components: { FIcon, PreviewTable },
+		setup() {
+			const rows = [12, 24, 48].map(size => ({ label: `${size} px`, size }));
+			const columns = [
+				{ label: 'Scaled', strokeMode: 'scaled' },
+				{ label: 'Fixed', strokeMode: 'fixed' },
+			];
+			return { args, rows, columns };
+		},
+		template: SIZES_TEMPLATE,
+	}),
+	args: {
+		name: 'cookie_outline',
+		strokeWidth: 2,
+		strokeMode: '<mode>',
+		size: '<size>',
+	},
+};
+
+
 export const Scheme = {
 	...makeAppearanceStories(FIcon, {
 		Scheme: {
@@ -147,9 +210,15 @@ export const Scheme = {
 			story: {
 				argTypes: {
 					name: { control: { type: null }},
+					size: { control: { type: null } },
+					strokeWidth: { control: { type: null } },
+					strokeMode: { control: { type: null } },
 				},
 				args: {
 					name: '<name>',
+					size: '<size>',
+					strokeWidth: '<width>',
+					strokeMode: '<mode>',
 				},
 			},
 		},

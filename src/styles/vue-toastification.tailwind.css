@@ -1,0 +1,89 @@
+@layer base, theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme) prefix(fui);
+@import "./theme.tailwind.css";
+
+/* Match the plugin's toast class so this theme can be used with its unlayered CSS. */
+.Vue-Toastification__toast.fui-toast {
+	--fui-toast-accent: light-dark(var(--fui-color-gray-600), var(--fui-color-gray-300));
+	--fui-toast-accent-bg: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
+
+	align-items: center;
+	gap: calc(var(--fui-spacing) * 3);
+	min-width: min(100%, var(--fui-container-xs));
+	min-height: 0;
+	@apply fui:max-w-sm;
+	@apply fui:p-3;
+	@apply fui:dropdown-wrapper;
+	@apply fui:font-sans;
+	@apply fui:text-header;
+
+	&.Vue-Toastification__toast--info {
+		--fui-toast-accent: light-dark(var(--fui-color-primary-700), var(--fui-color-primary-300));
+		--fui-toast-accent-bg: light-dark(var(--fui-color-primary-100), var(--fui-color-primary-900));
+	}
+
+	&.Vue-Toastification__toast--success {
+		--fui-toast-accent: light-dark(var(--fui-color-green-700), var(--fui-color-green-300));
+		--fui-toast-accent-bg: light-dark(var(--fui-color-green-100), var(--fui-color-green-900));
+	}
+
+	&.Vue-Toastification__toast--warning {
+		--fui-toast-accent: light-dark(var(--fui-color-amber-800), var(--fui-color-amber-300));
+		--fui-toast-accent-bg: light-dark(var(--fui-color-amber-100), var(--fui-color-amber-900));
+	}
+
+	&.Vue-Toastification__toast--error {
+		--fui-toast-accent: light-dark(var(--fui-color-red-700), var(--fui-color-red-300));
+		--fui-toast-accent-bg: light-dark(var(--fui-color-red-100), var(--fui-color-red-900));
+	}
+
+	/* The built-in icon is an SVG. Its padding doubles as the badge inset. */
+	.Vue-Toastification__icon {
+		box-sizing: border-box;
+		flex: none;
+		margin: 0;
+		@apply fui:size-8;
+		@apply fui:p-2;
+		@apply fui:rounded-lg;
+		color: var(--fui-toast-accent);
+		background-color: var(--fui-toast-accent-bg);
+	}
+
+	.Vue-Toastification__toast-body {
+		@apply fui:text-sm;
+	}
+
+	.Vue-Toastification__close-button {
+		flex: none;
+		padding: 0;
+		@apply fui:size-8;
+		@apply fui:rounded-lg;
+		@apply fui:text-xl;
+		color: inherit;
+		opacity: 0.65;
+
+		&:is(:hover, :focus) {
+			background-color: var(--fui-toast-accent-bg);
+			opacity: 1;
+		}
+
+		&:focus-visible {
+			@apply fui:outline-focus-secondary-prepear;
+			@apply fui:outline-focus-secondary;
+		}
+	}
+
+	.Vue-Toastification__progress-bar {
+		/* The plugin dismisses timed toasts when its progress animation ends. */
+		@apply fui:h-0.5;
+		background-color: var(--fui-toast-accent);
+	}
+
+	@media (max-width: 600px) {
+		/* Match the plugin's mobile breakpoint and leave room around the card. */
+		width: calc(100% - var(--fui-spacing) * 4);
+		min-width: 0;
+		margin-inline: auto;
+	}
+}

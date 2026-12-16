@@ -1,9 +1,100 @@
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { createBrowserFixture } from '../../scripts/browserFixture.js';
+import ficonSpritemap from '../../scripts/ficonSpritemap.js';
 
 const fixture = createBrowserFixture('/src/FIcon/FIcon.browser.fixture.js', 'mountIconStory', {
-	markup: '<style>.fui-icon { width: 24px; height: 24px; }</style><div id="app"></div>',
+	markup: '<style>.fui-icon { height: var(--fui-icon-size, 24px); aspect-ratio: 1; }</style><div id="app"></div>',
+	plugins: [ficonSpritemap()],
+});
+
+
+async function hitsCookieStroke(page, size, column, offset) {
+	const row = page.getByRole('row').filter({
+		has: page.getByRole('rowheader', { name: `${size} px`, exact: true }),
+	});
+	const use = row.getByRole('cell').nth(column).locator('.fui-icon-cookie_outline use');
+	await page.waitForFunction(element => element.getBBox().width > 0, await use.elementHandle());
+	const { width, height, hit } = await use.evaluate((element, offset) => {
+		const { x, y, width, height } = element.ownerSVGElement.getBoundingClientRect();
+		// The cookie's left edge crosses the middle of its viewBox near x=3.1.
+		const hit = document.elementFromPoint(x + width * 3.1 / 24 + offset, y + height / 2) === element;
+		return { width, height, hit };
+	}, offset);
+	assert.equal(width, size);
+	assert.equal(height, size);
+	return hit;
+}
+
+
+// Resizing the external symbol increases the visible stroke only in the scaling column.
+test('Sizes compares scaling and fixed strokes', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountIconStory('Sizes', '#app', { strokeWidth: 3 }));
+
+	assert.equal(await hitsCookieStroke(page, 24, 0, 2.5), false);
+	assert.equal(await hitsCookieStroke(page, 48, 0, 2.5), true);
+	assert.equal(await hitsCookieStroke(page, 24, 1, 0.5), true);
+	assert.equal(await hitsCookieStroke(page, 48, 1, 0.5), true);
+	assert.equal(await hitsCookieStroke(page, 24, 1, 2.5), false);
+	assert.equal(await hitsCookieStroke(page, 48, 1, 2.5), false);
+});
+
+
+// The strokeWidth prop changes the visible stroke even in fixed mode.
+test('Sizes applies the strokeWidth prop through the external sprite', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountIconStory('Sizes', '#app', { strokeWidth: 4 }));
+
+	assert.equal(await hitsCookieStroke(page, 24, 1, 1.5), true);
+	assert.equal(await hitsCookieStroke(page, 48, 1, 1.5), true);
+	assert.equal(await hitsCookieStroke(page, 48, 1, 2.5), false);
+});
+
+
+// The default stroke stays 2 px when the size prop resizes an existing sprite icon.
+test('FIcon defaults to 24 px with a fixed 2 px stroke', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => {
+		const resized = document.createElement('div');
+		document.body.append(resized);
+		window.mountIconStory('Default', '#app', { name: 'minus' });
+		window.mountIconStory('Default', resized, { name: 'minus', size: 48 });
+	});
+
+	const uses = page.locator('.fui-icon-minus use');
+	await page.waitForFunction(() => [...document.querySelectorAll('.fui-icon-minus use')]
+		.every(element => element.getBBox().width > 0));
+	const dimensions = await uses.evaluateAll(elements => elements.map(element => {
+		const { x, y, width, height } = element.ownerSVGElement.getBoundingClientRect();
+		const hitsStroke = offset => document.elementFromPoint(x + width / 2, y + height / 2 + offset) === element;
+		return [width, height, hitsStroke(0), hitsStroke(2)];
+	}));
+	assert.deepEqual(dimensions, [[24, 24, true, false], [48, 48, true, false]]);
+});
+
+
+// Every SVG source has exactly one gallery entry whose sprite symbol draws geometry.
+test('Diversity renders every icon in the sprite', async t => {
+	const page = await fixture(t);
+	const expectedIds = readdirSync(new URL('./icons/', import.meta.url))
+		.filter(file => file.endsWith('.svg'))
+		.map(file => `ficon-${file.slice(0, -4)}`)
+		.sort();
+	await page.evaluate(() => window.mountIconStory('Diversity'));
+
+	const selector = '#app .fui-icon use';
+	await page.waitForFunction(selector => [...document.querySelectorAll(selector)]
+		.some(use => use.getBBox().width > 0), selector);
+
+	const icons = await page.locator(selector).evaluateAll(uses => uses.map(use => {
+		const id = use.href.baseVal.split('#')[1];
+		const { width, height } = use.getBBox();
+		return { id, hasGeometry: width > 0 || height > 0 };
+	}));
+	assert.deepEqual(icons.map(icon => icon.id).sort(), expectedIds);
+	assert.deepEqual(icons.filter(icon => !icon.hasGeometry).map(icon => icon.id), []);
 });
 
 
