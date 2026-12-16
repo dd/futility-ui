@@ -35,9 +35,11 @@ export {
 	FPaginationMore,
 	FPaginationPrevNext,
 	FPaginationRow,
+	FPaginationMoreContainer,
 	usePaginationQuery,
 	type PaginationLabels,
 	type PaginationModel,
+	type PaginationMoreRequest,
 	type PaginationRange,
 	type PaginationSize,
 } from './paginationTypes.cjs';

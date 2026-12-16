@@ -63,7 +63,7 @@ const preview = {
 					'Data',
 					[
 						'Tables & Pagination',
-						['Table', 'FPaginationRow', 'FPaginationNumbered', 'FPaginationPrevNext', 'FPaginationMore'],
+						['Table', 'FPaginationRow', 'FPaginationNumbered', 'FPaginationPrevNext', 'FPaginationMore', 'FPaginationMoreContainer'],
 						'FBooleanFlag',
 						'FMpTree',
 					],

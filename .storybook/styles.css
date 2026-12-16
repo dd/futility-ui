@@ -202,6 +202,44 @@ h1 {
 	max-inline-size: 100%;
 }
 
+/* Incremental pagination */
+.sbfui-pagination-more-example {
+	display: grid;
+	inline-size: 271px;
+	@apply fui:gap-3;
+
+	> .fui-button {
+		justify-self: center;
+	}
+}
+
+.sbfui-pagination-more-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	@apply fui:gap-2;
+
+	> li {
+		display: grid;
+		width: 85px;
+		height: 110px;
+		align-content: end;
+		overflow-wrap: anywhere;
+		background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-800));
+		@apply fui:rounded-lg;
+		@apply fui:p-2;
+		@apply fui:text-xs;
+		@apply fui:text-text;
+	}
+
+	strong {
+		@apply fui:font-medium;
+		@apply fui:text-text;
+	}
+}
+
 /* Table */
 .sbfui-table-schemes > .sbfui-table-scheme-column {
 	flex-direction: column;

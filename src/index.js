@@ -33,6 +33,7 @@ import FPaginationNumbered from './FPaginationNumbered';
 import FPaginationMore from './FPaginationMore';
 import FPaginationPrevNext from './FPaginationPrevNext';
 import FPaginationRow from './FPaginationRow';
+import FPaginationMoreContainer from './FPaginationMoreContainer';
 import { usePaginationQuery } from './FPaginationNumbered/usePaginationQuery';
 
 
@@ -76,6 +77,7 @@ export {
 	FPaginationMore,
 	FPaginationPrevNext,
 	FPaginationRow,
+	FPaginationMoreContainer,
 	usePaginationQuery,
 };
 
@@ -117,6 +119,7 @@ const components = {
 	FPaginationMore,
 	FPaginationPrevNext,
 	FPaginationRow,
+	FPaginationMoreContainer,
 };
 
 /** Register the components provided by the root entry. */

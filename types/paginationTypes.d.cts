@@ -69,6 +69,23 @@ export declare const FPaginationMore: DefineComponent<{
 	onLoadMore?: () => void;
 }>;
 
+export interface PaginationMoreRequest {
+	page: number;
+	direction: 'previous' | 'gap' | 'next';
+}
+
+type PaginationMoreLabel = string | ((request: PaginationMoreRequest & { remaining?: number }) => string);
+
+export declare const FPaginationMoreContainer: DefineComponent<{
+	size?: PaginationSize;
+	pageCount: number;
+	loadedPages: readonly number[];
+	loadingPages?: readonly number[];
+	disabled?: boolean;
+	labels?: Partial<Record<PaginationMoreRequest['direction'], PaginationMoreLabel>>;
+	onLoadPage?: (request: PaginationMoreRequest) => void;
+}>;
+
 interface PaginationRoute {
 	path: string;
 	hash: string;
