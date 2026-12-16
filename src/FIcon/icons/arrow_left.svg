@@ -10,6 +10,6 @@
 		stroke-linecap="round"
 		stroke-linejoin="round"
 		stroke-width="2"
-		d="m15 19-7-7 7-7"
+		d="M5 12h14M5 12l4-4m-4 4 4 4"
 	/>
 </svg>

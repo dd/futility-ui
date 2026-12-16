@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { createBrowserFixture } from '../../scripts/browserFixture.js';
 import ficonSpritemap from '../../scripts/ficonSpritemap.js';
@@ -71,6 +72,29 @@ test('FIcon defaults to 24 px with a fixed 2 px stroke', async t => {
 		return [width, height, hitsStroke(0), hitsStroke(2)];
 	}));
 	assert.deepEqual(dimensions, [[24, 24, true, false], [48, 48, true, false]]);
+});
+
+
+// Every SVG source has exactly one gallery entry whose sprite symbol draws geometry.
+test('Diversity renders every icon in the sprite', async t => {
+	const page = await fixture(t);
+	const expectedIds = readdirSync(new URL('./icons/', import.meta.url))
+		.filter(file => file.endsWith('.svg'))
+		.map(file => `ficon-${file.slice(0, -4)}`)
+		.sort();
+	await page.evaluate(() => window.mountIconStory('Diversity'));
+
+	const selector = '#app .fui-icon use';
+	await page.waitForFunction(selector => [...document.querySelectorAll(selector)]
+		.some(use => use.getBBox().width > 0), selector);
+
+	const icons = await page.locator(selector).evaluateAll(uses => uses.map(use => {
+		const id = use.href.baseVal.split('#')[1];
+		const { width, height } = use.getBBox();
+		return { id, hasGeometry: width > 0 || height > 0 };
+	}));
+	assert.deepEqual(icons.map(icon => icon.id).sort(), expectedIds);
+	assert.deepEqual(icons.filter(icon => !icon.hasGeometry).map(icon => icon.id), []);
 });
 
 
