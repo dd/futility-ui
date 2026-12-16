@@ -42,6 +42,13 @@ export default {
 			],
 			control: { type: 'select' },
 		},
+		strokeMode: {
+			options: [
+				'fixed',
+				'scaled',
+			],
+			control: { type: 'select' },
+		},
 	},
 	args: {
 		name: 'archive_solid',
@@ -98,9 +105,15 @@ export const Diversity = {
 	}),
 	argTypes: {
 		name: { control: { type: null }},
+		size: { control: { type: null } },
+		strokeWidth: { control: { type: null } },
+		strokeMode: { control: { type: null } },
 	},
 	args: {
 		name: '<name>',
+		size: '<size>',
+		strokeWidth: '<width>',
+		strokeMode: '<mode>',
 	},
 };
 
@@ -145,8 +158,8 @@ const SIZES_TEMPLATE = `<PreviewTable class="sbfui-icon-sizes" :rows="rows" :col
 
 export const Sizes = {
 	argTypes: {
-		size: { table: { disable: true } },
-		strokeMode: { table: { disable: true } },
+		size: { control: { type: null } },
+		strokeMode: { control: { type: null } },
 		strokeWidth: {
 			name: 'Stroke width at 24 px',
 			control: { type: 'range', min: 1, max: 4, step: 0.5 },
@@ -197,9 +210,15 @@ export const Scheme = {
 			story: {
 				argTypes: {
 					name: { control: { type: null }},
+					size: { control: { type: null } },
+					strokeWidth: { control: { type: null } },
+					strokeMode: { control: { type: null } },
 				},
 				args: {
 					name: '<name>',
+					size: '<size>',
+					strokeWidth: '<width>',
+					strokeMode: '<mode>',
 				},
 			},
 		},
