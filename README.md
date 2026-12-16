@@ -133,19 +133,23 @@ field immediately followed by a button.)
 * [x] Form row (A component that renders a form row with a label, widget, help text, and error text.)
 * [x] Control label (A component that adds a label for widgets such as checkbox, radio button, etc.)
 * [x] Generic Form
-	- [x] Add searchable selects and text autocomplete. [Widget metadata](src/forms/FGenericForm/README.md#selects-and-autocomplete)
+	- [x] Add searchable selects and text autocomplete. [Widget metadata](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/README.md#selects-and-autocomplete)
 	- [ ] utils for make meta from DRF metadata
 * [x] Dropdown
 * [x] Textarea
 * [x] Modal
 * [x] Tabs
 * [x] Number picker
-* [x] Header panel **`<- you are here`**
+* [x] Header panel
 * [x] `FTagInput` for editing and creating tags
-* [ ] Tree Editor
+* [x] Tree Editor ([`FMpTree`](https://dd.github.io/futility-ui/?path=/docs/fmptree--docs))
+* [x] [Table styles and card layout](https://dd.github.io/futility-ui/?path=/docs/data-table--docs)
+* [x] [Pagination](https://dd.github.io/futility-ui/?path=/docs/data-tables-pagination-fpaginationrow--docs) with numbered, previous/next, and load-more controls
+	- [x] Synchronize page and page size with Vue Router using [`usePaginationQuery`](https://dd.github.io/futility-ui/?path=/docs/data-tables-pagination-fpaginationrow--docs#query-synchronization).
+	- [ ] Add an optional adapter for [Django REST framework `PageNumberPagination`](https://www.django-rest-framework.org/api-guide/pagination/#pagenumberpagination). Build API query parameters from `{ page, pageSize }` and map `results` to table rows and `count` to the paginator's `total`. Support configurable parameter names and endpoints with a fixed page size.
+	- [ ] Document a server-side table example that combines `usePaginationQuery` and the DRF adapter, with requests and loading state managed by the application.
 * [ ] FileSelect
 * [ ] FileSelectArea
-* [ ] Paginator
 * [ ] Popover
 * [ ] \[FGenericForm\] number range (from - to, inputs)
 * [ ] \[FGenericForm\] date range
@@ -154,7 +158,7 @@ field immediately followed by a button.)
 ### Refactor
 
 * [x] Split styles into base styles and theme-specific styles
-* [ ] Add support for scaling icons inside buttons
+* [x] [Scale icons with button size](https://dd.github.io/futility-ui/?path=/docs/fbutton--docs#custom-sizes)
 * [ ] Update button focus styles (especially for the dark theme)
 * [ ] Sizes for checkbox, radiobutton and switch
 
@@ -164,7 +168,7 @@ field immediately followed by a button.)
 * [ ] Tag panel
 * [ ] Custom DatePicker [???]
 * [ ] Custom TimePicker [???]
-* [ ] Custom MultiSelect with filters
+* [x] [Custom multiselect with local and remote filtering (`FMultiSelectCombo`)](https://dd.github.io/futility-ui/?path=/docs/forms-select-fmultiselectcombo--docs#search-and-selection)
 
 ### Dev
 
