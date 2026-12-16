@@ -1,0 +1,61 @@
+import type { ComputedRef, DefineComponent } from 'vue';
+
+export interface PaginationModel {
+	page: number;
+	pageSize: number;
+}
+
+export interface PaginationRange {
+	start: number;
+	end: number;
+	total: number;
+}
+
+export interface PaginationLabels {
+	navigation: string;
+	previous: string;
+	next: string;
+	pageSize: string;
+	loadMore: string;
+	page: (page: number) => string;
+	range: (range: PaginationRange) => string;
+}
+
+type PageNumbers = {
+	modelValue?: number;
+	pageCount: number;
+	disabled?: boolean;
+	'onUpdate:modelValue'?: (page: number) => void;
+};
+
+export declare const FPaginationNumbered: DefineComponent<PageNumbers & {
+	labels?: Partial<Pick<PaginationLabels, 'navigation' | 'previous' | 'next' | 'page'>>;
+}>;
+
+interface PaginationRoute {
+	path: string;
+	hash: string;
+	query: Record<string, string | null | (string | null)[] | undefined>;
+}
+
+interface PaginationRouter<Result> {
+	push(location: PaginationRoute): Result;
+	replace(location: PaginationRoute): Result;
+}
+
+interface PaginationQueryOptions {
+	pageKey?: string;
+	pageSizeKey?: string;
+	defaultPageSize?: number;
+	replace?: boolean;
+}
+
+/** Bind page and page size to a reactive Vue Router-compatible route. */
+export declare function usePaginationQuery<Result>(
+	route: PaginationRoute,
+	router: PaginationRouter<Result>,
+	options?: PaginationQueryOptions,
+): {
+	pagination: ComputedRef<PaginationModel>;
+	setPagination: (model: PaginationModel) => Result | undefined;
+};

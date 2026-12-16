@@ -57,6 +57,7 @@ test('scheme stories keep their IDs and expose the Light/Dark name in the index'
 	const cases = [
 		['../src/FBooleanFlag/FBooleanFlag.stories.js', 'Data/FBooleanFlag', 'fbooleanflag--scheme'],
 		['../src/forms/select/FSelect/FSelect.stories.js', 'Forms/Select/FSelect', 'forms-select-fselect--scheme'],
+		['../src/FPaginationNumbered/FPaginationNumbered.stories.js', 'Data/Tables & Pagination/FPaginationNumbered', 'layout-navigation-fpaginationnumbered--scheme'],
 	];
 	for (const [path, title, id] of cases) {
 		const source = await readCsf(fileURLToPath(new URL(path, import.meta.url)), { makeTitle: title => title });

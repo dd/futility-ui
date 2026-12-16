@@ -29,6 +29,8 @@ import FTab from './FTabs/FTab';
 import FNumberPicker from './forms/FNumberPicker';
 import FFormRow from './forms/FFormRow';
 import FBooleanFlag from './FBooleanFlag';
+import FPaginationNumbered from './FPaginationNumbered';
+import { usePaginationQuery } from './FPaginationNumbered/usePaginationQuery';
 
 
 const FSelectCustom = FSelect;
@@ -67,6 +69,8 @@ export {
 	FTab,
 	FFormRow,
 	FBooleanFlag,
+	FPaginationNumbered,
+	usePaginationQuery,
 };
 
 export const version = __VERSION__;
@@ -103,6 +107,7 @@ const components = {
 	FTab,
 	FFormRow,
 	FBooleanFlag,
+	FPaginationNumbered,
 };
 
 /** Register the components provided by the root entry. */

@@ -30,6 +30,13 @@ export declare const FLoader: Component;
 export declare const FMultiSelect: Component;
 export declare const FMultiSelectCombo: Component;
 export declare const FNumberPicker: Component;
+export {
+	FPaginationNumbered,
+	usePaginationQuery,
+	type PaginationLabels,
+	type PaginationModel,
+	type PaginationRange,
+} from './paginationTypes.cjs';
 export declare const FRadioButton: Component;
 export declare const FSelect: Component;
 export declare const FSelectCombo: Component;

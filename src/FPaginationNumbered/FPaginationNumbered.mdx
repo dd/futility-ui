@@ -1,0 +1,58 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FPaginationNumbered.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FPaginationNumbered
+
+Постраничная навигация с номерами страниц. Для строки с выбором размера и статистикой используйте [FPaginationRow](?path=/docs/data-tables-pagination-fpaginationrow--docs).
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FPaginationNumbered } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const page = ref(2);
+</script>
+
+<template>
+	<FPaginationNumbered v-model="page" :page-count="100" />
+</template>
+```
+
+Компонент также доступен как импорт по умолчанию из `futility-ui/FPaginationNumbered`. Стрелки и текущая страница занимают фиксированные позиции. Пустые места по краям сохраняют ширину ряда.
+
+<Canvas of={Stories.Default} sourceState="none" />
+
+
+## Props
+
+| Проп | Тип | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `modelValue` (`v-model`) | `number` | `1` | Номер текущей страницы, начиная с единицы. |
+| `pageCount` | `number` | Обязательный | Общее количество страниц. При одной странице или пустой выборке навигация скрыта. |
+| `disabled` | `boolean` | `false` | Блокирует навигацию. |
+| `labels` | `object` | `{}` | Переопределяет английские подписи `navigation`, `previous`, `next` и `page(number)`. |
+
+
+## Events
+
+| Событие | Данные | Когда срабатывает |
+| --- | --- | --- |
+| `update:modelValue` | Номер страницы | Пользователь выбирает другую страницу. |
+
+
+## Keyboard navigation
+
+Кнопки доступны через Tab, Enter и пробел. Текущая страница помечена `aria-current="page"`.
+
+
+## States
+
+<Canvas of={Stories.States} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

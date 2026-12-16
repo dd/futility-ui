@@ -103,6 +103,16 @@
       "require": "./dist/FHeader/useTranslatedNavigation.cjs",
       "import": "./dist/FHeader/useTranslatedNavigation.es.js"
     },
+    "./FPaginationNumbered": {
+      "require": {
+        "types": "./types/FPaginationNumbered.d.cts",
+        "default": "./dist/FPaginationNumbered/index.cjs"
+      },
+      "import": {
+        "types": "./types/FPaginationNumbered.d.ts",
+        "default": "./dist/FPaginationNumbered/index.es.js"
+      }
+    },
     "./FModal": {
       "require": {
         "types": "./types/modalComponent.d.cts",
