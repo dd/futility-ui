@@ -57,7 +57,7 @@ At minimum, each item in `meta` should define:
 	* `fieldName` - unique field key used in `modelValue` and `errors`
 	* `default` - explicit initial value; used as-is by `getFormDefaults` when present
 	* `disabled` - disables interaction with the field
-	* `readonly` - keeps the field visible but prevents editing
+	* `readonly` - prevents editing on widgets that support it
 	* `required` - marks the field as required for validation and UI purposes
 	* `allowNull` - when `true`, `null` is treated as a valid submitted value rather than "empty"; affects both default resolution (when `default` is absent) and widget behaviour
 
@@ -90,9 +90,30 @@ With `DEFAULT_WIDGETS`, `getFormDefaults` uses `null` for scalar selections, `[]
 For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. Pass `meta.createTagHandler` to create a tag through a separate form or an API. See [FTagInput](?path=/docs/forms-ftaginput--docs#create-with-a-form) for the handler contract and example.
 
 
+### File fields
+
+Use `type: 'file'` for [FFileSelect](?path=/docs/forms-ffileselect--docs) or `type: 'file_area'` for [FFileSelectArea](?path=/docs/forms-ffileselectarea--docs). Both store a `File[]` and default to an empty array, including in single-file mode. The field supports `disabled` and `required`.
+
+```js
+const meta = [{
+	type: 'file_area',
+	label: 'Attachments',
+	accept: '.pdf,image/*',
+	multiple: true,
+	fields: [{
+		fieldName: 'attachments',
+		required: true,
+		attrs: { browseColor: 'gray-200' },
+	}],
+}];
+```
+
+Use `fields[0].attrs` for component options and listeners such as `labels`, `hint` and `onRejected`. See the [file fields example](?path=/story/forms-fgenericform--file-fields).
+
+
 ### Form submission
 
-Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget uses its field name as the HTML control name. Disabled controls are omitted. Set `fields[i].readonly` to keep a field focusable and preserve its current value in submissions. In a read-only number picker both step buttons are locked. Read-only selects keep the list closed, including on touch devices.
+Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget uses its field name as the HTML control name. Disabled controls are omitted. On widgets that support read-only mode, `fields[i].readonly` keeps the field focusable and preserves its current value in submissions. In a read-only number picker both step buttons are locked. Read-only selects keep the list closed, including on touch devices.
 
 | Widget | Entries in `FormData` |
 | --- | --- |
@@ -103,10 +124,11 @@ Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget us
 | `FRadioButton` | The checked option's value. A group without a selection contributes no entry. |
 | `FSelect`, `FSelectCombo` | One serialized selection. An optional empty Combo submits `""`. An optional empty static select submits its serialized `emptyOptionValue` (normally `""`). |
 | `FMultiSelect`, `FMultiSelectCombo`, `FTagInput` | One entry per selected value under the same name. Read them with `formData.getAll(name)`. An empty array contributes no entries. Uncommitted tag input is excluded. |
+| `FFileSelect`, `FFileSelectArea` | One `File` entry per selected file under the same name. A successful empty file input contributes an empty `File` with an empty name. |
 
 Selects and tags serialize each selected value for HTML. By default, `null` and `undefined` become `""`, objects become JSON, and other values use `String(value)`. For example, both `[null]` and `[""]` submit one empty entry. Supply `fields[0].attrs.serializeValue` when the receiving endpoint needs a different encoding.
 
-For a JSON request, use the form model directly. For a partial update, compare it with the original server data using `getDiff` from `futility-ui/forms/FGenericForm/utils`:
+For uploads, submit the enclosing form with `enctype="multipart/form-data"` or send its `FormData`. For JSON requests with serializable values, use the form model directly. For a partial update, compare it with the original server data using `getDiff` from `futility-ui/forms/FGenericForm/utils`:
 
 ```js
 const changes = getDiff(meta, formData.value, originalData, DEFAULT_WIDGETS);

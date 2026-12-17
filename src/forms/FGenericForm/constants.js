@@ -9,6 +9,7 @@ const FSelectWidget = defineAsyncComponent(() => import('./widgets/FSelectWidget
 const FSelectComboWidget = defineAsyncComponent(() => import('./widgets/FSelectComboWidget.vue'));
 const FInputAutocompleteWidget = defineAsyncComponent(() => import('./widgets/FInputAutocompleteWidget.vue'));
 const FTagInputWidget = defineAsyncComponent(() => import('./widgets/FTagInputWidget.vue'));
+const FFileSelectWidget = defineAsyncComponent(() => import('./widgets/FFileSelectWidget.vue'));
 const FTextareaWidget = defineAsyncComponent(() => import('./widgets/FTextareaWidget.vue'));
 const FNumberPickerWidget = defineAsyncComponent(() => import('./widgets/FNumberPickerWidget.vue'));
 
@@ -129,6 +130,14 @@ const NUMBER_PICKER_WIDGETS = {
 	},
 };
 
+const FILE_WIDGET = {
+	component: FFileSelectWidget,
+	normalize: normalizeSelection,
+	// Compare actual File objects. Different files can share the same metadata.
+	isEqual: (current, original) => current.length === original.length
+		&& current.every((file, index) => file === original[index]),
+};
+
 /**
  * Built-in widget registry.
  * type → { component, normalize?, isEqual? }
@@ -144,4 +153,6 @@ export const DEFAULT_WIDGETS = {
 	...SELECT_WIDGETS,
 	...TEXTAREA_WIDGETS,
 	...NUMBER_PICKER_WIDGETS,
+	file: { ...FILE_WIDGET },
+	file_area: { ...FILE_WIDGET },
 };

@@ -23,6 +23,8 @@
 @import "../FPaginationRow/style.tailwind.css" layer(components);
 @import "../forms/FCheckbox/style.tailwind.css" layer(components);
 @import "../forms/FControlLabel/style.tailwind.css" layer(components);
+@import "../forms/FFileSelect/style.tailwind.css" layer(components);
+@import "../forms/FFileSelectArea/style.tailwind.css" layer(components);
 @import "../forms/FFormRow/style.tailwind.css" layer(components);
 @import "../forms/FGenericForm/style.tailwind.css" layer(components);
 @import "../forms/FInput/style.tailwind.css" layer(components);

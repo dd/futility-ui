@@ -148,8 +148,8 @@ field immediately followed by a button.)
 	- [x] Synchronize page and page size with Vue Router using [`usePaginationQuery`](https://dd.github.io/futility-ui/?path=/docs/data-tables-pagination-fpaginationrow--docs#query-synchronization).
 	- [ ] Add an optional adapter for [Django REST framework `PageNumberPagination`](https://www.django-rest-framework.org/api-guide/pagination/#pagenumberpagination). Build API query parameters from `{ page, pageSize }` and map `results` to table rows and `count` to the paginator's `total`. Support configurable parameter names and endpoints with a fixed page size.
 	- [ ] Document a server-side table example that combines `usePaginationQuery` and the DRF adapter, with requests and loading state managed by the application.
-* [ ] FileSelect
-* [ ] FileSelectArea
+* [x] File selector (`FFileSelect`)
+* [x] File drop area (`FFileSelectArea`)
 * [ ] Popover
 * [ ] \[FGenericForm\] number range (from - to, inputs)
 * [ ] \[FGenericForm\] date range

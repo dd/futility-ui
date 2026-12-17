@@ -1,0 +1,110 @@
+.fui-file-picker {
+	--fui-file-picker-border: var(--fui-file-picker-border-default, var(--fui-color-input-b));
+
+	position: relative;
+	box-sizing: border-box;
+	min-width: 0;
+	border: 1px solid var(--fui-file-picker-border);
+	@apply fui:rounded-lg;
+	@apply fui:font-sans;
+	@apply fui:text-sm;
+	color: var(--fui-file-picker-text-default, var(--fui-color-input-c));
+	@apply fui:bg-input-bg;
+
+	&[data-dragging]:not(.has-error):has(.fui-file-picker-input:enabled) {
+		--fui-file-picker-border: var(--fui-color-primary-600);
+		background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
+	}
+
+	&.has-error {
+		--fui-file-picker-border: var(--fui-color-input-be);
+		@apply fui:text-input-ce;
+		@apply fui:bg-input-bge;
+	}
+
+	&:has(.fui-file-picker-input:disabled) {
+		--fui-file-picker-border: var(--fui-color-input-bd);
+		@apply fui:text-input-cd;
+		@apply fui:bg-input-bgd;
+	}
+}
+
+/* The visible control and the native keyboard/pointer target share the same bounds. */
+.fui-file-picker-input {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+
+	&:disabled {
+		cursor: default;
+	}
+}
+
+.fui-file-select {
+	--fui-file-picker-border-default: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-600));
+	--fui-file-picker-text-default: var(--fui-color-input-p);
+
+	display: flex;
+	align-items: center;
+	overflow: clip;
+	font-weight: 400;
+	@apply fui:outline-focus-prepear;
+
+	&:has(.fui-file-picker-input:focus-visible) {
+		@apply fui:outline-focus;
+	}
+
+	&:not(.has-error):has(.fui-file-picker-input:focus) {
+		@apply fui:border-input-bf;
+	}
+
+	&:not(.has-error):has(.fui-file-picker-input:enabled):hover {
+		background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
+	}
+
+	.fui-file-select-choose {
+		flex: none;
+		white-space: nowrap;
+		border-inline-end: 1px solid var(--fui-file-picker-border);
+		background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
+		@apply fui:px-3;
+		@apply fui:py-2;
+	}
+
+	.fui-file-select-status {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		@apply fui:px-3;
+	}
+
+	&:has(.fui-file-picker-input:disabled) .fui-file-select-choose {
+		background-color: transparent;
+	}
+
+	&.has-error {
+		&:has(.fui-file-picker-input:focus-visible) {
+			@apply fui:outline-focus-error;
+		}
+
+		.fui-file-select-choose {
+			@apply fui:bg-np-btn-bge;
+		}
+
+		&:has(.fui-file-picker-input:disabled) {
+			--fui-file-picker-border: var(--fui-color-input-bed);
+			@apply fui:text-input-ced;
+			@apply fui:bg-input-bged;
+
+			.fui-file-select-choose {
+				@apply fui:bg-np-btn-bged;
+			}
+		}
+	}
+}

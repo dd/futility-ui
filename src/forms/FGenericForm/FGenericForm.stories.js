@@ -1,6 +1,6 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import PreviewData from '@storybook-internals/PreviewData.vue';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
 import { makeRenderer, makeUpdateArg } from '@/sb.stuff.js';
@@ -343,6 +343,45 @@ export const SelectWidgets = {
 			<div>
 				<FGenericForm v-bind="args" />
 				<PreviewData :value="args.modelValue" />
+			</div>
+		`,
+	}),
+};
+
+const FILE_META = [
+	{
+		type: 'file',
+		label: 'Document',
+		accept: '.pdf',
+		fields: [{ fieldName: 'document', required: true }],
+	},
+	{
+		type: 'file_area',
+		label: 'Images',
+		accept: 'image/*',
+		multiple: true,
+		fields: [{ fieldName: 'images', attrs: { browseColor: 'gray-200' } }],
+	},
+];
+
+export const FileFields = {
+	parameters: {
+		docs: { description: { story: 'Choose a PDF in the compact field or drop images onto the area. Selected filenames appear next to the form.' } },
+	},
+	argTypes: { meta: { control: false }, modelValue: { control: false } },
+	args: { meta: FILE_META, layout: 'one_column' },
+	render: args => ({
+		components: { FGenericForm, PreviewData },
+		setup() {
+			const model = ref(getFormDefaults(args.meta, DEFAULT_WIDGETS));
+			const names = computed(() => Object.fromEntries(Object.entries(model.value)
+				.map(([name, files]) => [name, files.map(file => file.name)])));
+			return { args, model, names };
+		},
+		template: `
+			<div class="sbfui-preview-columns">
+				<FGenericForm v-bind="args" v-model="model" />
+				<PreviewData :value="names" />
 			</div>
 		`,
 	}),

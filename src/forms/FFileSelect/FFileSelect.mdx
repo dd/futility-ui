@@ -1,0 +1,67 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FFileSelect.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FFileSelect
+
+A compact file field that shows the selected filename or the number of selected files. Use [FFileSelectArea](?path=/docs/forms-ffileselectarea--docs) for a dedicated drop zone.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FFileSelect } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const files = ref([]);
+</script>
+
+<template>
+	<FFileSelect v-model="files" name="attachment" accept=".pdf" aria-label="Attachment" />
+</template>
+```
+
+You can also import the component as the default export from `futility-ui/forms/FFileSelect`.
+
+
+## Story settings
+
+These controls apply to the Default story. The Multiple story starts with `multiple` enabled.
+
+<Canvas of={Stories.Default} />
+
+<Controls of={Stories.Default} include={['accept', 'multiple', 'disabled', 'error', 'labels']} />
+
+
+## Selection
+
+Drop a file onto the field or click to open the system file picker. With a keyboard, press Tab to focus the field and Space to open the picker. Each selection replaces the previous one. Enable `multiple` to select several files. In single-file mode, the field keeps the first dropped file that matches `accept`.
+
+Use `accept` to specify a comma-separated list of extensions, MIME types, or MIME groups, such as `.pdf,image/png,image/*`. The field checks both picked and dropped files against this list.
+
+<Canvas of={Stories.Multiple} />
+
+
+## Props and events
+
+| Prop | Behavior |
+| --- | --- |
+| `v-model` | A `File[]` in selection order. Set it to an empty array to clear the field. |
+| `accept` | Accepted extensions and MIME types. Defaults to accepting all types. |
+| `multiple` | Enables selecting more than one file. Defaults to `false`. |
+| `disabled` | Disables the file picker and drag and drop. Defaults to `false`. |
+| `error` | Applies error styling and sets `aria-invalid`. Defaults to `false`. |
+| `labels` | Overrides the `browse` and `empty` labels and the `count(number)` formatter. |
+
+`selected` emits the native `FileList` after a successful selection. `rejected` emits a `File[]` containing files that failed the `accept` check. If every incoming file is rejected, the field keeps the previous selection.
+
+The native input receives attributes such as `id`, `name`, `required`, `form`, and ARIA attributes. Apply `class` and `style` to customize the wrapper. Both picked and dropped files are available through `FormData`.
+
+## States
+
+<Canvas of={Stories.States} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />

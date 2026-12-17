@@ -1,0 +1,81 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FFileSelectArea.stories';
+
+<Meta of={Stories} name="Docs" />
+
+# FFileSelectArea
+
+A drop zone for choosing files. Click inside the area to open the system file picker, or press Tab to focus Browse and Space to open it. Use [FFileSelect](?path=/docs/forms-ffileselect--docs) for a compact field.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FFileSelectArea } from 'futility-ui';
+import 'futility-ui/styles/components.css';
+
+const files = ref([]);
+</script>
+
+<template>
+	<FFileSelectArea
+		v-model="files"
+		accept="image/*"
+		multiple
+		hint="Images only"
+	/>
+</template>
+```
+
+You can also import the component as the default export from `futility-ui/forms/FFileSelectArea`.
+
+
+## Story settings
+
+These controls apply to the Default story. Neutral Browse starts with `gray-200`, and Images sets the field state from the selection result.
+
+<Canvas of={Stories.Default} />
+
+<Controls of={Stories.Default} include={['accept', 'multiple', 'disabled', 'error', 'success', 'browseColor', 'browseSize', 'hint', 'labels']} />
+
+
+## Selection
+
+The `File[]` model, the `accept`, `multiple`, `disabled`, and `error` props, and the `selected` and `rejected` events work the same way as in [FFileSelect](?path=/docs/forms-ffileselect--docs#props-and-events). Each selection replaces the previous one. The application handles uploads and tracks their progress.
+
+<Canvas of={Stories.Images} />
+
+
+## Area props
+
+| Prop | Behavior |
+| --- | --- |
+| `hint` | Text below the prompt. Use it to list accepted formats or other requirements. |
+| `success` | Applies green styling after the application accepts the selection. Defaults to `false`. |
+| `browseColor` | The Browse button color from the `FButton` palette. Defaults to `primary`. Set `gray-200` for a neutral button. |
+| `browseSize` | The Browse button's `FButton` size. Defaults to `xs`. Set `browse-size="s"` for a larger button. |
+| `labels` | Overrides the `prompt` and `browse` labels and the `count(number)` formatter. |
+
+Set `browse-color="green"` for a green button or change `browseColor` in the story controls. `error` and `success` style the drop zone. When both are enabled, `error` takes precedence. The chosen button color determines the appearance of Browse and its focus ring.
+
+Tab focuses Browse when the field is enabled. Hovering over Browse highlights the button. Dragging files over the field highlights the drop zone.
+
+<Canvas of={Stories.NeutralBrowse} />
+
+
+## Custom actions
+
+The `actions` slot replaces the built-in button. It receives `openPicker` to open the system file picker and `disabled` to pass to the buttons. Bind `openPicker` directly to Browse's click event. Connect Library and Link to application handlers.
+
+`browseColor` and `browseSize` apply to the built-in button. Set the size, color, and accessible name of each custom button in the slot.
+
+<Canvas of={Stories.CustomActions} />
+
+
+## States
+
+<Canvas of={Stories.States} sourceState="none" />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} sourceState="none" />
