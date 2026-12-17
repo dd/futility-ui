@@ -57,16 +57,16 @@ export default {
 		choices: {
 			description: 'List of options: `[{ value, label, disabled? }]`.',
 			control: 'object',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		emptyOptionLabel: {
 			description: 'Text for the placeholder and, when available, the empty option.',
 			control: 'text',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		emptyOptionValue: {
 			description: 'Value emitted when the blank option is selected (defaults to `null`).',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

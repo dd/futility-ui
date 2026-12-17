@@ -17,7 +17,7 @@ const props = defineProps({
 	loadingPages: { type: Array, default: () => [] },
 	/** Disables all load controls, including those rendered through the control slot. */
 	disabled: Boolean,
-	/** Overrides the English labels for the three request directions. */
+	/** Overrides `previous`, `gap`, and `next` with strings or formatters receiving `{ page, direction, remaining }`. */
 	labels: { type: Object, default: () => ({}) },
 });
 

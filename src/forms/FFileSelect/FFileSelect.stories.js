@@ -32,6 +32,19 @@ export const Multiple = {
 	parameters: { docs: { description: { story: 'Select several files to see their count in the field.' } } },
 };
 
+export const LocalizedTexts = {
+	...Default,
+	args: {
+		multiple: true,
+		labels: {
+			browse: 'Choisir des fichiers',
+			empty: 'Aucun fichier sélectionné',
+			count: count => `${count} fichiers sélectionnés`,
+		},
+	},
+	parameters: { docs: { description: { story: 'Select at least two files to see the French selection count.' } } },
+};
+
 const appearance = makeAppearanceStories(FFileSelect, {
 	States: {
 		story: { parameters: { controls: { exclude: ['disabled', 'error'] } } },

@@ -51,11 +51,26 @@ Use `accept` to specify a comma-separated list of extensions, MIME types, or MIM
 | `multiple` | Enables selecting more than one file. Defaults to `false`. |
 | `disabled` | Disables the file picker and drag and drop. Defaults to `false`. |
 | `error` | Applies error styling and sets `aria-invalid`. Defaults to `false`. |
-| `labels` | Overrides the `browse` and `empty` labels and the `count(number)` formatter. |
+| `labels` | Overrides the file picker text. See [Localized labels](#localized-labels). |
 
 `selected` emits the native `FileList` after a successful selection. `rejected` emits a `File[]` containing files that failed the `accept` check. If every incoming file is rejected, the field keeps the previous selection.
 
 The native input receives attributes such as `id`, `name`, `required`, `form`, and ARIA attributes. Apply `class` and `style` to customize the wrapper. Both picked and dropped files are available through `FormData`.
+
+## Localized labels
+
+Pass any subset of the `labels` keys. Select at least two files in the example to try the count formatter.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `browse` | Text of the chooser. | `Choose file` or `Choose files` |
+| `empty` | Status text before a file is selected. | `No file chosen` |
+| `count` | Formatter `(count: number) => string` for the status when at least two files are selected. | `N files selected` |
+
+A single selection displays the file name.
+
+<Canvas of={Stories.LocalizedTexts} />
+
 
 ## States
 

@@ -76,6 +76,25 @@ With `hasNext: true`, the next page can be loaded by scrolling, with the down ar
 <Canvas of={Stories.RetryNextPage} />
 
 
+## Localized texts
+
+Pass any subset of the `texts` keys as strings. Omitted keys keep their defaults.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `noOptions` | Message when the search returns no options. | `No options` |
+| `loading` | Text while loading the first page and on the load-more button during a subsequent request. | `Loading…` |
+| `requestError` | Message when a request fails. One override covers both initial and later pages. | `Could not load options` or `Could not load more options` |
+| `retry` | Button text for retrying a failed request. | `Retry` |
+| `loadMore` | Button text when another page is available. | `Load more` |
+| `clearButtonAriaLabel` | Accessible name of the clear button. | `Clear input` |
+| `clearButtonTitle` | Tooltip of the clear button (its `title` attribute). | `Clear` |
+
+Set `placeholderLabel` and `placeholderFilter` separately.
+
+<Canvas of={Stories.LocalizedTexts} />
+
+
 ## Appearance
 
 ### States

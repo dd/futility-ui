@@ -345,15 +345,17 @@ Pass a `texts` object with the messages and control labels you want to override.
 />
 ```
 
-| Key | Purpose |
-| --- | --- |
-| `noItems` | Label in the empty state. |
-| `saving` | Visible saving message and screen reader announcement while busy. |
-| `invalidData` | Title of the validation error. |
-| `invalidDataMessage` | Optional replacement for the diagnostic message below the error title. |
-| `collapseBranch`, `expandBranch` | Accessible names of the branch toggle. |
-| `moveBranch` | Accessible name of the drag handle. Use `{label}` to insert the item label. |
-| `branchMoveRequested`, `externalDropRequested` | Screen reader announcements after a move or external drop is requested. |
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `noItems` | Label in the empty state. | `No items` |
+| `saving` | Visible saving message and screen reader announcement while busy. | `Saving changes…` on screen, `Saving changes.` in the announcement |
+| `invalidData` | Title of the validation error. | `Invalid tree data` |
+| `invalidDataMessage` | Diagnostic message below the error title. | The validation error message |
+| `collapseBranch` | Accessible name of the toggle for an expanded branch. | `Collapse branch` |
+| `expandBranch` | Accessible name of the toggle for a collapsed branch. | `Expand branch` |
+| `moveBranch` | Accessible name of the drag handle. Use `{label}` to insert the item label. | `Move {label}` |
+| `branchMoveRequested` | Screen reader announcement when a branch move is requested. | `Branch move requested.` |
+| `externalDropRequested` | Screen reader announcement when an external drop is requested. | `External drop requested.` |
 
 <Canvas of={Stories.LocalizedTexts} />
 

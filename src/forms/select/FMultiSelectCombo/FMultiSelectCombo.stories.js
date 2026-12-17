@@ -59,6 +59,17 @@ export const Local = {
 	parameters: storyDescription('Mark several cities. The list and the search text are kept after each selection.'),
 };
 
+export const LocalizedTexts = {
+	args: {
+		texts: {
+			noOptions: 'Aucun résultat',
+			clearButtonAriaLabel: 'Effacer la sélection',
+			clearButtonTitle: 'Effacer',
+		},
+	},
+	parameters: { docs: { description: { story: 'Type zzz to see the French empty message. Hover over the clear button to see its title.' } } },
+};
+
 const appearance = makeComboAppearanceStories(FMultiSelectCombo, () => [], () => [0, 1]);
 export const States = appearance.States;
 export const Sizes = appearance.Sizes;

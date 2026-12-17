@@ -49,7 +49,7 @@ export default {
 			description: 'Input type.',
 			options: INPUT_WIDGET_TYPES,
 			control: 'select',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

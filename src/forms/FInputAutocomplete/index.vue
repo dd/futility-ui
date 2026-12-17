@@ -104,6 +104,7 @@ const props = defineProps({
 	required: Boolean,
 	error: Boolean,
 	clearable: { type: Boolean, default: true },
+	/** Overrides `noOptions`, `loading`, `requestError`, `retry`, `loadMore`, `clearButtonAriaLabel` and `clearButtonTitle`. */
 	texts: { type: Object, default: () => ({}) },
 	dropdownClass: [String, Array, Object],
 	teleportTo: { type: [String, Object], default: 'body' },

@@ -207,6 +207,11 @@ export default {
 	component: FSelectDropdown,
 	argTypes: {
 		density: { options: [ 'default', 'compact' ], control: 'select' },
+		placeholder: {
+			description: 'Text shown in the example trigger when nothing is selected.',
+			control: 'text',
+			table: { category: 'Story settings' },
+		},
 		// Vue docgen does not extract defineModel; this story controls opening locally.
 		open: {
 			description: 'Whether the panel is open. Without v-model:open the component keeps this state itself.',

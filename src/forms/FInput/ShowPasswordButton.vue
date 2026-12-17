@@ -25,8 +25,8 @@ const props = defineProps({
 	/** Enables toggle behavior: click to show or hide the password instead of showing it only while pressed. */
 	toggleMode: Boolean,
 	/**
-	 * Custom text values for the password visibility button states.
-	 * Allows overriding default aria-label and title content.
+	 * Overrides the accessible name and title for the hidden (`show`),
+	 * toggled visible (`hide`), and held visible (`showing`) states.
 	 */
 	texts: {
 		type: Object,

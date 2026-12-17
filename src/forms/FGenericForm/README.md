@@ -68,6 +68,19 @@ At minimum, each item in `meta` should define:
 This means `allowNull` affects the starting value of a field only when no explicit `default` is provided.
 
 
+### Localized control texts
+
+Set these overrides on the form's metadata. Each control keeps its defaults for omitted keys.
+
+| Widget type | Where to pass overrides | Supported keys and defaults |
+| --- | --- | --- |
+| `number_picker` | `meta.texts` | [FNumberPicker](?path=/docs/forms-fnumberpicker--docs#localized-texts) |
+| `select_combo`, `multiselect_combo` | `meta.texts` | [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs#localized-texts), [FMultiSelectCombo](?path=/docs/forms-select-fmultiselectcombo--docs#localized-texts) |
+| `input_autocomplete` | `meta.texts` | [FInputAutocomplete](?path=/docs/forms-finputautocomplete--docs#localized-texts) |
+| `tags` | `meta.fields[0].attrs.texts` | [FTagInput](?path=/docs/forms-ftaginput--docs#localized-texts) |
+| `file`, `file_area` | `meta.fields[0].attrs.labels` | [FFileSelect](?path=/docs/forms-ffileselect--docs#localized-labels), [FFileSelectArea](?path=/docs/forms-ffileselectarea--docs#localized-labels) |
+
+
 ### Selects and autocomplete
 
 | `meta.type` | Component | Form value | Options |

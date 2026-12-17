@@ -97,6 +97,18 @@ export const Images = {
 	}),
 };
 
+export const LocalizedTexts = {
+	args: {
+		multiple: true,
+		labels: {
+			prompt: 'Glissez vos fichiers ici',
+			browse: 'Parcourir les fichiers',
+			count: count => `${count} fichiers sélectionnés`,
+		},
+	},
+	parameters: { docs: { description: { story: 'Select at least two files to see the French selection count.' } } },
+};
+
 const appearance = makeAppearanceStories(FFileSelectArea, {
 	States: {
 		story: { parameters: { controls: { exclude: ['disabled', 'error', 'success'] } } },

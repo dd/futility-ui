@@ -14,7 +14,7 @@ defineProps({
 	disabled: Boolean,
 	/** Displays the field in its error state. */
 	error: Boolean,
-	/** Overrides the chooser text, empty text, or selected-count formatter. */
+	/** Overrides the chooser text (`browse`), empty status (`empty`), or selection status (`count(number)`). */
 	labels: Object,
 });
 </script>

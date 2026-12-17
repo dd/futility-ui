@@ -33,7 +33,7 @@ defineProps({
 		default: 'xs',
 		validator: size => SIZE_CHOICES.includes(size),
 	},
-	/** Overrides the prompt, browse button text, or selected-count formatter. */
+	/** Overrides the instructions (`prompt`), built-in button label (`browse`), or selection status (`count(number)`). */
 	labels: Object,
 });
 </script>

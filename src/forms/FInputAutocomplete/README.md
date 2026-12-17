@@ -36,6 +36,23 @@ The arrow keys move the highlight. Enter on a highlighted row inserts its label 
 If a next page exists, load it by scrolling, with the **Load more** button, or with the down arrow on the last enabled row. After an error, **Retry** repeats the request.
 
 
+## Localized texts
+
+Pass any subset of the `texts` keys as strings. Omitted keys keep their defaults.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `noOptions` | Message when the search returns no suggestions. | `No suggestions` |
+| `loading` | Text while loading the first page and on the load-more button during a subsequent request. | `Loading…` |
+| `requestError` | Message when a request fails. One override covers both initial and later pages. | `Could not load options` or `Could not load more options` |
+| `retry` | Button text for retrying a failed request. | `Retry` |
+| `loadMore` | Button text when another page is available. | `Load more` |
+| `clearButtonAriaLabel` | Accessible name of the clear button. | `Clear input` |
+| `clearButtonTitle` | Tooltip of the clear button (its `title` attribute). | `Clear` |
+
+Set `placeholder` separately. Try the **French suggestion texts** story to see the empty-suggestions message.
+
+
 ## Forms and appearance
 
 The visible text field submits its value under `name`. `required` requires a non-empty string. Enter without a highlighted suggestion keeps the regular behavior of a form field. An external form can be linked through `form`. Reset restores the initial text.

@@ -53,13 +53,28 @@ The `File[]` model, the `accept`, `multiple`, `disabled`, and `error` props, and
 | `success` | Applies green styling after the application accepts the selection. Defaults to `false`. |
 | `browseColor` | The Browse button color from the `FButton` palette. Defaults to `primary`. Set `gray-200` for a neutral button. |
 | `browseSize` | The Browse button's `FButton` size. Defaults to `xs`. Set `browse-size="s"` for a larger button. |
-| `labels` | Overrides the `prompt` and `browse` labels and the `count(number)` formatter. |
+| `labels` | Overrides the file picker text. See [Localized labels](#localized-labels). |
 
 Set `browse-color="green"` for a green button or change `browseColor` in the story controls. `error` and `success` style the drop zone. When both are enabled, `error` takes precedence. The chosen button color determines the appearance of Browse and its focus ring.
 
 Tab focuses Browse when the field is enabled. Hovering over Browse highlights the button. Dragging files over the field highlights the drop zone.
 
 <Canvas of={Stories.NeutralBrowse} />
+
+
+## Localized labels
+
+Pass any subset of the `labels` keys. Select at least two files in the example to try the count formatter.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `prompt` | Instruction above the browse button. | `Click to browse or drag and drop` |
+| `browse` | Text of the built-in browse button. | `Browse file` or `Browse files` |
+| `count` | Formatter `(count: number) => string` for the status when at least two files are selected. | `N files selected` |
+
+A single selection displays the file name. With the `actions` slot, provide the browse button text in your own slot content.
+
+<Canvas of={Stories.LocalizedTexts} />
 
 
 ## Custom actions

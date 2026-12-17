@@ -95,27 +95,27 @@ export default {
 		requestHandler: {
 			description: '`(query, page, { signal }) => Promise<{ options, hasNext }>` - fetches option pages.',
 			control: false,
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		requestCurrentHandler: {
 			description: '`(value) => Promise<{ value, label }>` - resolves display label for an existing value.',
 			control: false,
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		placeholderLabel: {
 			description: 'Placeholder text shown in the value display area when nothing is selected.',
 			control: 'text',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		placeholderFilter: {
 			description: 'Placeholder text shown inside the filter input.',
 			control: 'text',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		texts: {
-			description: 'Override UI text strings (loading, empty, error messages).',
+			description: 'Overrides the interface text through `meta.texts`. See [Localized texts](?path=/docs/forms-select-fselectcombo--docs#localized-texts) for keys and defaults.',
 			control: 'object',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

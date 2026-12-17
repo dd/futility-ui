@@ -16,6 +16,17 @@ export default {
 
 export const Default = {};
 
+export const LocalizedTexts = {
+	args: {
+		labels: {
+			navigation: 'Pages de résultats',
+			previous: 'Précédent',
+			next: 'Suivant',
+		},
+	},
+	parameters: { docs: { description: { story: 'Navigate with the French previous and next labels.' } } },
+};
+
 export const Accented = { args: { appearance: 'accented' } };
 
 const appearance = makeAppearanceStories(FPaginationPrevNext, {

@@ -48,7 +48,22 @@ Select "Load page 4" in the example. Three order cards appear between the loaded
 | `loadedPages` | `readonly number[]` | Required | Loaded page numbers, starting at 1. You can pass them in any order. |
 | `loadingPages` | `readonly number[]` | `[]` | Pages with requests in progress. Disables the corresponding buttons. |
 | `disabled` | `boolean` | `false` | Disables all load buttons and keeps the loaded pages visible. |
-| `labels` | `object` | `previous` → `Load previous`, `gap` → `Load page N` (where `N` is the page number), `next` → `Load next` | Overrides any of the labels with a string or function. |
+| `labels` | `object` | `{}` | Overrides the three types of load buttons. See [Localized labels](#localized-labels). |
+
+
+## Localized labels
+
+Each `labels` key accepts a string or a formatter `({ page, direction, remaining }) => string`. Omitted keys keep their defaults.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `previous` | Button that loads the page immediately before the first loaded page. | `Load previous` |
+| `gap` | Button that loads the first missing page between two loaded runs. | `Load page N` |
+| `next` | Button that loads the page immediately after the last loaded page. | `Load next` |
+
+`page` is the one-based number that will be requested. `direction` is the key from the table. `remaining` is the number of missing pages in the gap and is `undefined` for the other directions.
+
+<Canvas of={Stories.LocalizedTexts} />
 
 
 ## Events
@@ -71,7 +86,7 @@ Select "Load page 4" in the example. Three order cards appear between the loaded
 
 With a positive `pageCount` and an empty `loadedPages` array, the container offers to load page 1. If a request fails, remove the page number from `loadingPages` so the user can retry. When inserting results above the visible rows, the application can preserve the scroll position relative to a visible row.
 
-Functions in `labels` receive `page` and `direction`. For a gap, they also receive `remaining`, the number of missing pages. The `control` slot receives the resolved `label`. Its `buttonProps` include the click handler and current button state.
+The `control` slot receives the resolved `label`. Its `buttonProps` include the click handler and current button state.
 
 <Canvas of={Stories.LoadingGap} sourceState="none" />
 <Canvas of={Stories.Disabled} sourceState="none" />
