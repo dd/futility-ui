@@ -339,28 +339,28 @@ export const AttributesPassthrough = {
 		id: {
 			control: 'text',
 			table: {
-				category: 'Standard Props',
+				category: 'attributes',
 				type: { summary: 'text' },
 			},
 		},
 		name: {
 			control: 'text',
 			table: {
-				category: 'Standard Props',
+				category: 'attributes',
 				type: { summary: 'text' },
 			},
 		},
 		placeholder: {
 			control: 'text',
 			table: {
-				category: 'Standard Props',
+				category: 'attributes',
 				type: { summary: 'text' },
 			},
 		},
 		disabled: {
 			control: 'boolean',
 			table: {
-				category: 'Standard Props',
+				category: 'attributes',
 				type: { summary: 'boolean' },
 			},
 		},

@@ -44,6 +44,17 @@ export const Local = {
 	parameters: { docs: { description: { story: 'Type part of a city name and choose a row with the arrow keys and Enter.' } } },
 };
 
+export const LocalizedTexts = {
+	args: {
+		texts: {
+			noOptions: 'Aucun résultat',
+			clearButtonAriaLabel: 'Effacer la sélection',
+			clearButtonTitle: 'Effacer',
+		},
+	},
+	parameters: { docs: { description: { story: 'Type zzz to see the French empty message. Hover over the clear button to see its title.' } } },
+};
+
 export const SelectedFirst = {
 	parameters: storyDescription('With an empty search, Paris is shown first. Type r to see the original order of matches: Belgrade, Berlin, Paris, Rome.'),
 	args: { modelValue: 2, selectedFirst: true },

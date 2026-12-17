@@ -12,6 +12,7 @@ const sharedProps = Object.fromEntries(Object.entries(comboProps).map(([name, pr
 
 export const comboArgTypes = {
 	...sharedProps,
+	texts: { ...sharedProps.texts, control: 'object', table: { category: 'props', subcategory: 'Text' } },
 	query: {
 		type: 'string',
 		table: { category: 'props', type: { summary: 'string' }, defaultValue: { summary: "''" } },

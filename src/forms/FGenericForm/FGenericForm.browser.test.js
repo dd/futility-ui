@@ -121,6 +121,59 @@ test('generic form tags accepts local suggestions', async t => {
 	assert.deepEqual(await page.evaluate(() => window.getValue()), { labels: ['vue'] });
 });
 
+// Compact file fields forward metadata and store a real file in the model and native form.
+test('generic form file field stores and submits the selected file', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'file',
+		label: 'Document',
+		accept: '.txt',
+		fields: [{ fieldName: 'document', required: true }],
+	}]));
+	const input = page.getByLabel('Document');
+	assert.equal(await input.getAttribute('accept'), '.txt');
+	assert.equal(await input.evaluate(element => element.validity.valueMissing), true);
+	await input.setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('Notes') });
+
+	const result = await input.evaluate(async element => {
+		const [selected] = window.getValue().document;
+		const submitted = new FormData(element.form).get('document');
+		return {
+			selected: selected instanceof File && selected.name,
+			submitted: await submitted.text(),
+			valid: element.validity.valid,
+		};
+	});
+	assert.deepEqual(result, { selected: 'notes.txt', submitted: 'Notes', valid: true });
+});
+
+// The file area forwards component options and submits each dropped file under the field name.
+test('generic form file area stores multiple dropped files', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'file_area',
+		label: 'Attachments',
+		accept: 'image/*',
+		multiple: true,
+		fields: [{ fieldName: 'attachments', attrs: { browseColor: 'gray-200' } }],
+	}]));
+	const area = page.locator('.fui-file-select-area');
+	await area.locator('.fui-b-color-gray-200').waitFor();
+	const dataTransfer = await page.evaluateHandle(() => {
+		const transfer = new DataTransfer();
+		for (const name of ['first.png', 'second.png']) {
+			transfer.items.add(new File(['image'], name, { type: 'image/png' }));
+		}
+		return transfer;
+	});
+	await area.dispatchEvent('drop', { dataTransfer, bubbles: true, cancelable: true });
+	const result = await area.locator('input[type=file]').evaluate(element => ({
+		selected: window.getValue().attachments.map(file => file.name),
+		submitted: new FormData(element.form).getAll('attachments').map(file => file.name),
+	}));
+	assert.deepEqual(result, { selected: ['first.png', 'second.png'], submitted: ['first.png', 'second.png'] });
+});
+
 
 // Form widget metadata controls whether Enter accepts a differently cased label.
 test('generic form tags forwards case-sensitive matching', async t => {

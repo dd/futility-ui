@@ -1,4 +1,4 @@
-import type { Component, DefineComponent } from 'vue';
+import type { Component, DefineComponent, DefineSetupFnComponent, Slot, SlotsType } from 'vue';
 
 export type {
 	SelectOption,
@@ -13,6 +13,36 @@ export declare const FCheckbox: Component;
 export declare const FControlLabel: Component;
 export declare const FCopyButton: Component;
 export declare const FDropdown: Component;
+interface FileSelectProps {
+	modelValue?: File[];
+	accept?: string;
+	multiple?: boolean;
+	disabled?: boolean;
+	error?: boolean;
+	'onUpdate:modelValue'?: (files: File[]) => void;
+	onSelected?: (files: FileList) => void;
+	onRejected?: (files: File[]) => void;
+}
+
+interface FileSelectLabels {
+	browse?: string;
+	count?: (count: number) => string;
+}
+
+export declare const FFileSelect: DefineComponent<FileSelectProps & {
+	labels?: FileSelectLabels & { empty?: string };
+}>;
+
+export declare const FFileSelectArea: DefineSetupFnComponent<FileSelectProps & {
+	hint?: string;
+	success?: boolean;
+	browseColor?: string;
+	browseSize?: '3xs' | '2xs' | 'xs' | 's' | 'm' | 'l' | 'xl';
+	labels?: FileSelectLabels & { prompt?: string };
+}, {}, SlotsType<{
+	actions?: Slot<{ openPicker: () => void; disabled: boolean }>;
+}>>;
+
 export declare const FFormRow: Component;
 export declare const FGenericForm: Component;
 export declare const FHeader: Component;

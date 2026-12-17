@@ -4,9 +4,9 @@ import FSelectWidgetComponent from './FSelectWidget.vue';
 import { getFormDefaults } from '../utils';
 
 
-const DEFAULT_DESCRIPTION = `\`FSelectWidget\` is the built-in widget for \`type: 'select'\`.
+const DEFAULT_DESCRIPTION = `Use \`type: 'select'\` for one value or [\`type: 'multiselect'\`](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectwidget--docs) for an array of values.
 
-It renders \`FSelect\` inside \`FFormRow\`, driven by \`meta.choices\` - the same shape used by
+The widget renders \`FSelect\` or \`FMultiSelect\` inside \`FFormRow\`, driven by \`meta.choices\` - the same shape used by
 \`FRadioButtonWidget\`: \`[{ value, label, disabled? }]\`.
 
 Set \`meta.emptyOptionLabel\` to customize the placeholder and add an empty option.
@@ -57,16 +57,16 @@ export default {
 		choices: {
 			description: 'List of options: `[{ value, label, disabled? }]`.',
 			control: 'object',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		emptyOptionLabel: {
 			description: 'Text for the placeholder and, when available, the empty option.',
 			control: 'text',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		emptyOptionValue: {
 			description: 'Value emitted when the blank option is selected (defaults to `null`).',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

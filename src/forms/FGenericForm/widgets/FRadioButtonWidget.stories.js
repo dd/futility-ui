@@ -50,7 +50,7 @@ export default {
 		choices: {
 			description: 'List of options: `[{ value, label, disabled? }]`.',
 			control: 'object',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

@@ -46,7 +46,7 @@ Typing resets the current choice in the list. Once the options load, pressing <k
 
 <Canvas of={Stories.WithSuggestions} />
 
-The create row shows an <kbd>Enter</kbd> hint when that key would create a tag. Change the label with `texts.createHint` or pass an empty string to hide it.
+The create row can show an <kbd>Enter</kbd> hint. See [Localized texts](#localized-texts) to change it.
 
 `requestCurrentHandler(values, { signal })` resolves labels for selected values. Until a label is known, the chip displays the value itself.
 
@@ -85,6 +85,24 @@ This example shows how a tag appears in the option list and in the field, and wh
 <Canvas of={Stories.Customization} />
 
 For object-valued tags, `createValue(text)` can return an object, and `isValueEqual(a, b)` can compare those values by ID.
+
+
+## Localized texts
+
+Pass any subset of the `texts` keys as strings. Omitted keys keep their defaults.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `noOptions` | Message when the search returns no options. | `No options` |
+| `loading` | Text while loading the first page and on the load-more button during a subsequent request. | `Loading…` |
+| `requestError` | Message when a request fails. One override covers both initial and later pages. | `Could not load options` or `Could not load more options` |
+| `retry` | Button text for retrying a failed request. | `Retry` |
+| `loadMore` | Button text when another page is available. | `Load more` |
+| `createHint` | Keyboard hint on the create row when Enter would create a tag. Use an empty string to hide the hint. | `Enter` |
+
+Set `placeholder` and the clear button’s accessible name (`clearLabel`) separately. The `create` slot customizes the create row content.
+
+<Canvas of={Stories.LocalizedTexts} />
 
 
 ## Appearance

@@ -20,7 +20,7 @@ const props = defineProps({
 		default: null,
 		validator: value => ['previous', 'next'].includes(value),
 	},
-	/** Overrides the navigation and button labels. */
+	/** Overrides the navigation landmark name (`navigation`) and the `previous` and `next` button text. */
 	labels: { type: Object, default: () => ({}) },
 	/** Uses matching outline buttons or emphasizes the next button. */
 	appearance: {

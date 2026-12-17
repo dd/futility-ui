@@ -149,6 +149,14 @@ export default {
 export const Default = {};
 
 
+export const LocalizedTexts = {
+	name: 'French step button titles',
+	args: {
+		texts: { decrease: 'Diminuer la quantité', increase: 'Augmenter la quantité' },
+	},
+	parameters: { docs: { description: { story: 'Hover over either step button to see its French title.' } } },
+};
+
 export const States = makeAppearanceStories(FNumberPicker, {
 	States: {
 		...fieldStates({

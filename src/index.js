@@ -6,6 +6,8 @@ import FCopyButton from './FCopyButton';
 import FStack from './FStack';
 import FSwitch from './forms/FSwitch';
 import FCheckbox from './forms/FCheckbox';
+import FFileSelect from './forms/FFileSelect';
+import FFileSelectArea from './forms/FFileSelectArea';
 import FInput from './forms/FInput';
 import FInputAutocomplete from './forms/FInputAutocomplete';
 import FTagInput from './forms/FTagInput';
@@ -48,6 +50,8 @@ export {
 	FCopyButton,
 	FSwitch,
 	FCheckbox,
+	FFileSelect,
+	FFileSelectArea,
 	FInput,
 	FInputAutocomplete,
 	FTagInput,
@@ -92,6 +96,8 @@ const components = {
 	FCopyButton,
 	FSwitch,
 	FCheckbox,
+	FFileSelect,
+	FFileSelectArea,
 	FInput,
 	FInputAutocomplete,
 	FTagInput,

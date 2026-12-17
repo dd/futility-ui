@@ -40,7 +40,20 @@ Set `appearance="accented"` to give the Next button a fill and an accent text co
 | `disabled` | `boolean` | `false` | Disables both buttons. |
 | `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Replaces the arrow in the selected direction with a spinner and disables both buttons. |
 | `appearance` | `'uniform'`, `'accented'` | `'uniform'` | `uniform` outlines both buttons. `accented` highlights Next. |
-| `labels` | `object` | `{}` | Overrides the English labels for `navigation`, `previous`, and `next`. |
+| `labels` | `object` | `{}` | Overrides the navigation name and button text. See [Localized labels](#localized-labels). |
+
+
+## Localized labels
+
+Pass any subset of the `labels` keys. The navigation name is available to assistive technology.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `navigation` | Accessible name of the pagination navigation landmark. | `Pagination` |
+| `previous` | Visible label of the previous-page button. | `Previous` |
+| `next` | Visible label of the next-page button. | `Next` |
+
+<Canvas of={Stories.LocalizedTexts} />
 
 
 ## Events

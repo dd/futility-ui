@@ -29,11 +29,11 @@ export default {
 		items: {
 			control: 'object',
 			description: 'Demo item tree rendered inside the mobile menu.',
-			table: { category: 'story' },
+			table: { category: 'Story settings' },
 		},
 		itemClick: {
 			action: 'item-click',
-			table: { category: 'story events' },
+			table: { category: 'Story settings', subcategory: 'Events' },
 		},
 		menuOpenEvent: {
 			action: 'menu-open',

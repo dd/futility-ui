@@ -8,6 +8,10 @@ import inline from './inline.html?raw';
 export default {
 	title: 'Foundations/Typography',
 	tags: ['!dev'],
+	argTypes: {
+		title: { table: { category: 'Story settings' } },
+		markup: { table: { category: 'Story settings' } },
+	},
 	parameters: {
 		layout: 'fullscreen',
 		docs: { toc: { headingSelector: 'h2' } },

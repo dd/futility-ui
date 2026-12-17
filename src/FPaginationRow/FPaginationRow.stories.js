@@ -27,6 +27,22 @@ export default {
 
 export const Default = {};
 
+export const LocalizedTexts = {
+	args: {
+		variant: 'prev-next',
+		labels: {
+			pageSize: 'Lignes par page',
+			range: ({ start, end, total }) => `${start}–${end} sur ${total}`,
+			navigation: 'Pages de résultats',
+			previous: 'Précédent',
+			next: 'Suivant',
+			page: page => `Aller à la page ${page}`,
+			loadMore: 'Charger plus',
+		},
+	},
+	parameters: { docs: { description: { story: 'Change the page size or switch the variant in Controls to see the French summary and navigation.' } } },
+};
+
 export const BelowTable = {
 	name: 'Table Footer',
 	args: {

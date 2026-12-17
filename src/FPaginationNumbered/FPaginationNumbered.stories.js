@@ -16,6 +16,18 @@ export default {
 
 export const Default = {};
 
+export const LocalizedTexts = {
+	args: {
+		labels: {
+			navigation: 'Pages de résultats',
+			previous: 'Page précédente',
+			next: 'Page suivante',
+			page: page => `Aller à la page ${page}`,
+		},
+	},
+	parameters: { docs: { description: { story: 'Use the accessibility inspector to see the French navigation and button names.' } } },
+};
+
 const appearance = makeAppearanceStories(FPaginationNumbered, {
 	States: {
 		rows: [

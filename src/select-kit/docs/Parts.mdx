@@ -17,6 +17,17 @@ The components, composables and utilities of the select kit. The data format and
 - [FSelectOptions](?path=/docs/internal-select-kit-parts-fselectoptions--docs) renders groups, option rows, loading and the empty state.
 - [FSelectOption](?path=/docs/internal-select-kit-parts-fselectoption--docs) renders a single row and reports the option choice.
 
+### FOptionLoadStatus
+
+The request footer used by the combo selects, autocomplete and tag input. It takes the four string overrides below through the parent component's `texts` prop.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `requestError` | Status message after a request fails. | `Could not load options` when there are no options, or `Could not load more options` when options are already present |
+| `retry` | Button text in the error state. | `Retry` |
+| `loadMore` | Button text when a next page is available. | `Load more` |
+| `loading` | Text of the disabled load-more button while a request is in progress. | `Loading…` |
+
 
 ## Composables
 

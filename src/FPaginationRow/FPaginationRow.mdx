@@ -107,7 +107,26 @@ Set `size` on the row. To match the controls to the table density, derive `size`
 | `loading` | `boolean` | `false` | Shows a spinner on the load-more button in `more` mode. |
 | `loadingDirection` | `'previous'`, `'next'`, `null` | `null` | Chooses which button shows a spinner in `prev-next` mode. |
 | `hasMore` | `boolean` | `undefined` | Controls whether another batch is available in `more` mode. |
-| `labels` | `object` | `{}` | Overrides the navigation labels, `pageSize`, `loadMore`, and `range({ start, end, total })`. |
+| `labels` | `object` | `{}` | Overrides the labels used by this row and its navigator. See [Localized labels](#localized-labels). |
+
+
+## Localized labels
+
+Pass any subset of the `labels` keys. Change `variant` in the example to see which keys each navigator uses.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `pageSize` | Label of the page-size picker when it is shown. | `Rows per page` |
+| `range` | Summary formatter `({ start, end, total }) => string`. Positions are one-based, and both are zero for an empty result. In `more` mode, a non-empty range starts at 1. | `Showing start–end of total` or `0 items` |
+| `navigation` | Accessible name of the navigation landmark in `numbered` and `prev-next`. | `Pagination` |
+| `previous` | Accessible name in `numbered`, visible button text in `prev-next`. | `Previous page` or `Previous` |
+| `next` | Accessible name in `numbered`, visible button text in `prev-next`. | `Next page` or `Next` |
+| `page` | Formatter `(page: number) => string` for the accessible name of a numbered button in `numbered`. | `Page N` |
+| `loadMore` | Label of the load button in `more`. | `Load more` |
+
+The `summary` slot takes precedence over `labels.range`.
+
+<Canvas of={Stories.LocalizedTexts} />
 
 
 ## Events

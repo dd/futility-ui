@@ -34,7 +34,7 @@ export default {
 		items: {
 			control: 'object',
 			description: 'Demo item tree passed to the FHeaderNav instances.',
-			table: { category: 'story' },
+			table: { category: 'Story settings' },
 		},
 		'slot:left': {
 			control: { type: null },
@@ -73,7 +73,7 @@ export default {
 		},
 		itemClick: {
 			action: 'item-click',
-			table: { category: 'story events' },
+			table: { category: 'Story settings', subcategory: 'Events' },
 		},
 		menuOpenEvent: {
 			action: 'menu-open',

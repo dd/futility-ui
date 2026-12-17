@@ -29,6 +29,7 @@ export default {
 		dropdownClass: 'sbfui-select-panel',
 	},
 	argTypes: {
+		style: { description: 'Styles of the outer container.', table: { category: 'attributes' } },
 		modelValue: { control: 'text', description: 'Text in the field. Updated on input and when a suggestion is chosen.' },
 		requestHandler: { control: false, description: 'Receives the text, the page number and an abort signal. Returns suggestions.' },
 		getSuggestionText: { control: false, description: 'Builds the text to insert. By default the suggestion label is used.' },
@@ -49,6 +50,18 @@ export default {
 
 export const Default = {
 	parameters: storyDescription('Type any city. You can choose a suggestion or keep your own text, for example Tbilisi.'),
+};
+
+export const LocalizedTexts = {
+	name: 'French suggestion texts',
+	args: {
+		texts: {
+			noOptions: 'Aucune suggestion',
+			clearButtonAriaLabel: 'Effacer la saisie',
+			clearButtonTitle: 'Effacer',
+		},
+	},
+	parameters: { docs: { description: { story: 'Type zzz to see the French empty message. Hover over the clear button to see its title.' } } },
 };
 
 export const RequestOptions = {

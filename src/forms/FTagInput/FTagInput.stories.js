@@ -76,6 +76,7 @@ export default {
 			control: false,
 			table: { category: 'slots', type: { summary: '{ text }' } },
 		},
+		onInvalid: { control: false, table: { category: 'Story settings', subcategory: 'Events' } },
 		invalid: {
 			control: false,
 			description: 'Reports the input text and the reason a tag was rejected.',
@@ -120,6 +121,15 @@ export const WithSuggestions = {
 	name: 'Options and creation',
 	args: { modelValue: ['cicada'], ...tagHandlers },
 	parameters: { docs: { description: { story: 'Type `ladybug` and press <kbd>Enter</kbd> to select `Ladybug`.' } } },
+};
+
+export const LocalizedTexts = {
+	args: {
+		...tagHandlers,
+		modelValue: [],
+		texts: { noOptions: 'Aucun résultat', createHint: 'Entrée' },
+	},
+	parameters: { docs: { description: { story: 'Type Blue Morpho to see the custom keyboard hint. Turn off allowCreate to see the French empty-results message.' } } },
 };
 
 export const SelectionOnly = {

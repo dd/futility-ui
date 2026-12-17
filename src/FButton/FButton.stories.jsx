@@ -57,12 +57,12 @@ export default {
 			},
 		},
 		iconName: {
-			name: 'icon',
-			description: 'Icon used in the preview for icon buttons. This is a Storybook-only helper, not a real slot.',
+			name: 'Preview icon',
+			description: 'Icon used in the preview for icon buttons.',
 			control: { type: 'select' },
 			options: [ ...ICON_LIST_SOLID, ...ICON_LIST_OUTLINE, ...ICON_LIST_OTHER ],
 			table: {
-				category: 'slots',
+				category: 'Story settings',
 				type: { summary: 'text' },
 				defaultValue: { summary: null },
 			},

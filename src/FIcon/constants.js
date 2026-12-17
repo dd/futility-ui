@@ -195,6 +195,7 @@ export const ICON_LIST_OTHER = Object.freeze([
 	'close',
 	'dots_horizontal',
 	'dots_vertical',
+	'grip_vertical',
 	'infinity',
 	'link',
 	'maximize',

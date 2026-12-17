@@ -14,7 +14,7 @@
     "frontend",
     "component-library"
   ],
-  "version": "0.10.0",
+  "version": "0.10.1",
   "author": "Dmitry Dobrynin <dd@tovarisch.engineer>",
   "license": "MPL-2.0",
   "repository": {
@@ -244,6 +244,26 @@
     "./forms/FCheckbox": {
       "require": "./dist/forms/FCheckbox/index.cjs",
       "import": "./dist/forms/FCheckbox/index.es.js"
+    },
+    "./forms/FFileSelect": {
+      "require": {
+        "types": "./types/FFileSelect.d.cts",
+        "default": "./dist/forms/FFileSelect/index.cjs"
+      },
+      "import": {
+        "types": "./types/FFileSelect.d.ts",
+        "default": "./dist/forms/FFileSelect/index.es.js"
+      }
+    },
+    "./forms/FFileSelectArea": {
+      "require": {
+        "types": "./types/FFileSelectArea.d.cts",
+        "default": "./dist/forms/FFileSelectArea/index.cjs"
+      },
+      "import": {
+        "types": "./types/FFileSelectArea.d.ts",
+        "default": "./dist/forms/FFileSelectArea/index.es.js"
+      }
     },
     "./forms/FInput": {
       "require": "./dist/forms/FInput/index.cjs",

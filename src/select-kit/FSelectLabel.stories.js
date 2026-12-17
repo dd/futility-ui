@@ -4,6 +4,7 @@ export default {
 	title: 'Internal/Select kit/Parts/FSelectLabel',
 	component: FSelectLabel,
 	argTypes: {
+		style: { description: 'CSS styles of the outer label.', table: { category: 'attributes' } },
 		default: {
 			name: '#default',
 			description: 'Replaces the label, the counter or the placeholder. Called without arguments.',
