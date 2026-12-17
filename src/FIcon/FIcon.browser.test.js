@@ -75,6 +75,26 @@ test('FIcon defaults to 24 px with a fixed 2 px stroke', async t => {
 });
 
 
+// A thicker stroke increases the visible diameter of the grip dots.
+test('grip_vertical applies strokeWidth to its dots', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => {
+		const thicker = document.createElement('div');
+		document.body.append(thicker);
+		window.mountIconStory('Default', '#app', { name: 'grip_vertical' });
+		window.mountIconStory('Default', thicker, { name: 'grip_vertical', strokeWidth: 4 });
+	});
+
+	const selector = '.fui-icon-grip_vertical use';
+	await page.waitForFunction(selector => [...document.querySelectorAll(selector)]
+		.every(use => use.getBBox().width > 0), selector);
+	const hits = await page.locator(selector).evaluateAll(uses => uses.map(use => {
+		const { x, y } = use.ownerSVGElement.getBoundingClientRect();
+		return document.elementFromPoint(x + 10.5, y + 6) === use;
+	}));
+	assert.deepEqual(hits, [false, true]);
+});
+
 // Every SVG source has exactly one gallery entry whose sprite symbol draws geometry.
 test('Diversity renders every icon in the sprite', async t => {
 	const page = await fixture(t);
