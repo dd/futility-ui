@@ -215,10 +215,11 @@
 }
 
 .fui-mptree-grip {
-	display: inline-block;
+	/* Center the SVG view box without adding its blank margins to the row layout. */
+	display: grid;
+	place-content: center;
 	@apply fui:w-2;
 	@apply fui:h-3;
-	background: radial-gradient(circle at center, currentColor 1px, transparent 1.25px) 0 0 / 4px 4px;
 }
 
 /* Row content *********************************/

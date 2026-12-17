@@ -1,6 +1,6 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import PreviewData from '@storybook-internals/PreviewData.vue';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
 import { makeRenderer, makeUpdateArg } from '@/sb.stuff.js';
@@ -171,30 +171,25 @@ export const Utilities = {
 	parameters: {
 		docs: { description: { story: UTILITIES_DESCRIPTION }},
 	},
-	render: (args) => {
-		const [ , updateArgs ] = useArgs();
-		const modelValueArg = makeUpdateArg('modelValue', updateArgs);
+	render: (args, context) => {
+		const story = makeRenderer(['modelValue'])(args, context);
 		return {
+			...story,
 			name: 'FGenericFormUtilitiesStory',
 			components: { FGenericForm, PreviewData },
 			setup() {
-				const newArgs = computed(() => {
-					const result = { ...args };
-					delete result[modelValueArg[1]];
-					result[modelValueArg[0]] = modelValueArg[2];
-					return result;
-				});
+				const { args: formArgs } = story.setup();
 				const initialData = { last_name: 'Doe' };
 
 				const defaultData = computed(() => getFormDefaults(args.meta, DEFAULT_WIDGETS));
 				const diff = computed(() => getDiff(
-					args.meta, args.modelValue, initialData, DEFAULT_WIDGETS
+					args.meta, formArgs.value.modelValue, initialData, DEFAULT_WIDGETS
 				));
 				const queryData = computed(() => getDataForQuery(
-					args.meta, args.modelValue, DEFAULT_WIDGETS
+					args.meta, formArgs.value.modelValue, DEFAULT_WIDGETS
 				));
 
-				return { args: newArgs, initialData, defaultData, diff, queryData };
+				return { args: formArgs, initialData, defaultData, diff, queryData };
 			},
 			template: UTILITIES_TEMPLATE,
 		};
@@ -335,14 +330,60 @@ export const SelectWidgets = {
 	args: {
 		meta: SELECT_META,
 		modelValue: getFormDefaults(SELECT_META, DEFAULT_WIDGETS),
+		layout: 'one_column',
 	},
 	render: (args, context) => ({
 		...makeRenderer(['modelValue'])(args, context),
 		components: { FGenericForm, PreviewData },
 		template: `
-			<div>
-				<FGenericForm v-bind="args" />
-				<PreviewData :value="args.modelValue" />
+			<div class="sbfui-preview-columns">
+				<div>
+					<p class="sbfui-label">Form fields</p>
+					<FGenericForm v-bind="args" />
+				</div>
+				<div>
+					<p class="sbfui-label">Form model</p>
+					<PreviewData :value="args.modelValue" />
+				</div>
+			</div>
+		`,
+	}),
+};
+
+const FILE_META = [
+	{
+		type: 'file',
+		label: 'Document',
+		accept: '.pdf',
+		fields: [{ fieldName: 'document', required: true }],
+	},
+	{
+		type: 'file_area',
+		label: 'Images',
+		accept: 'image/*',
+		multiple: true,
+		fields: [{ fieldName: 'images', attrs: { browseColor: 'gray-200' } }],
+	},
+];
+
+export const FileFields = {
+	parameters: {
+		docs: { description: { story: 'Choose a PDF in the compact field or drop images onto the area. Selected filenames appear next to the form.' } },
+	},
+	argTypes: { meta: { control: false }, modelValue: { control: false } },
+	args: { meta: FILE_META, layout: 'one_column' },
+	render: args => ({
+		components: { FGenericForm, PreviewData },
+		setup() {
+			const model = ref(getFormDefaults(args.meta, DEFAULT_WIDGETS));
+			const names = computed(() => Object.fromEntries(Object.entries(model.value)
+				.map(([name, files]) => [name, files.map(file => file.name)])));
+			return { args, model, names };
+		},
+		template: `
+			<div class="sbfui-preview-columns">
+				<FGenericForm v-bind="args" v-model="model" />
+				<PreviewData :value="names" />
 			</div>
 		`,
 	}),

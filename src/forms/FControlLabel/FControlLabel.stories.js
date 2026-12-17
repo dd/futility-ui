@@ -40,16 +40,17 @@ export default {
 			},
 		},
 		default: {
-			description: 'Slot for the form control.',
+			name: 'Preview control',
+			description: 'Selects the form control rendered in the default slot.',
 			control: 'text',
 			table: {
-				category: 'slots',
-				type: { summary: 'vnode' },
+				category: 'Story settings',
+				type: { summary: 'string' },
 				defaultValue: { summary: null },
 			},
 		},
 		labelSlot: {
-			name: 'label',
+			name: 'Label slot',
 			description: 'Slot for the label. Use when the label requires HTML or rich markup.',
 			control: 'text',
 			table: {

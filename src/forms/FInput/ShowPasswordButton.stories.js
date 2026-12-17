@@ -1,6 +1,5 @@
 import FInput from './index.vue';
 import ShowPasswordButton from './ShowPasswordButton.vue';
-import { SHOW_PASSWORD_DEFAULT_TEXTS } from './constants';
 
 const usage = `
 ### Usage
@@ -25,7 +24,17 @@ Example:
 </FInput>
 \`\`\`
 
-That's it!`;
+### Localized texts
+
+Pass a \`texts\` object. Each key sets both the accessible name and the tooltip (the button's \`title\`).
+
+| Key | When it is used | Default |
+| --- | --- | --- |
+| \`show\` | While the password is hidden, in either mode. | \`Show password\` |
+| \`hide\` | While the password is visible in click-to-toggle mode (\`toggleMode: true\`). | \`Hide password\` |
+| \`showing\` | While the button is held down to reveal the password. | \`Showing password\` |
+
+Omitted keys keep their defaults. Try **French visibility button titles** to see the tooltip change when you click the button.`;
 
 
 export default {
@@ -63,14 +72,23 @@ export default {
 		},
 		texts: {
 			table: {
-				defaultValue: { summary: JSON.stringify(SHOW_PASSWORD_DEFAULT_TEXTS) },
+				defaultValue: { summary: '{}' },
 			},
 		},
 	},
 	args: {
 		toggleMode: false,
-		texts: SHOW_PASSWORD_DEFAULT_TEXTS,
+		texts: {},
 	},
 };
 
 export const Default = {};
+
+export const LocalizedTexts = {
+	name: 'French visibility button titles',
+	args: {
+		toggleMode: true,
+		texts: { show: 'Afficher le mot de passe', hide: 'Masquer le mot de passe' },
+	},
+	parameters: { docs: { description: { story: 'Hover over the button and click it to switch between the French show and hide titles.' } } },
+};

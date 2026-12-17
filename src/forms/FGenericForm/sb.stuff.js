@@ -11,29 +11,29 @@ import { INPUT_WIDGET_TYPES, SIZE_CHOICES } from './constants.js';
 /**
  * Base meta argTypes shared by every built-in widget.
  * Spread into a story's argTypes alongside widget-specific meta fields.
- * The renderer collects all args with table.category === 'props' && table.subcategory === 'meta'
+ * The renderer collects all args with table.category === 'Story settings' && table.subcategory === 'Field metadata'
  * into the meta object.
  */
 export const META_BASE_ARG_TYPES = {
 	type: {
 		description: 'Widget type identifier - used by FGenericForm to route to the correct widget.',
 		control: false,
-		table: { category: 'props', subcategory: 'meta' },
+		table: { category: 'Story settings', subcategory: 'Field metadata' },
 	},
 	label: {
 		description: 'Field label text.',
 		control: 'text',
-		table: { category: 'props', subcategory: 'meta' },
+		table: { category: 'Story settings', subcategory: 'Field metadata' },
 	},
 	helpText: {
 		description: 'Help text shown below the field.',
 		control: 'text',
-		table: { category: 'props', subcategory: 'meta' },
+		table: { category: 'Story settings', subcategory: 'Field metadata' },
 	},
 	fields: {
 		description: 'Field definitions: `[{ fieldName, default, disabled?, readonly?, required?, allowNull?, attrs? }]`.',
 		control: 'object',
-		table: { category: 'props', subcategory: 'meta' },
+		table: { category: 'Story settings', subcategory: 'Field metadata' },
 	},
 };
 
@@ -139,8 +139,8 @@ const RENDERER_TEMPLATE = '<FGenericForm v-bind="formArgs" :widgets="widgets" />
 /**
  * Render function for single-widget stories inside FGenericForm.
  *
- * Collects all args whose argType has `table.category === 'meta'` and assembles them
- * into the single meta entry object, then wraps it in an array for FGenericForm.
+ * Builds a single metadata entry from the Field metadata group, then wraps it in an array for FGenericForm.
+ * Also accepts the original props/meta grouping used by existing widget stories.
  * Forwards `layout`, `size → widgetSize`, `fieldErrors → errors`, and `widgets`.
  * The `modelValue` arg is kept in sync with Storybook controls via `makeUpdateArg`.
  *
@@ -151,9 +151,9 @@ export const makeFGFWidgetRenderer = (widgets, template) => {
 	return (args, { argTypes }) => {
 		const [ , updateArgs ] = useArgs();
 		const metaKeys = Object.keys(argTypes).filter((k) => {
-			const categoryOk = argTypes[k]?.table?.category === 'props';
-			const subcategoryOk = argTypes[k]?.table?.subcategory === 'meta';
-			return categoryOk && subcategoryOk;
+			const { category, subcategory } = argTypes[k].table ?? {};
+			return (category === 'Story settings' && subcategory === 'Field metadata')
+				|| (category === 'props' && subcategory === 'meta');
 		});
 		return {
 			components: { FGenericForm },

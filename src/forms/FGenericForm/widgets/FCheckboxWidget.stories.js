@@ -48,7 +48,7 @@ export default {
 			description: 'Inline label layout via `FControlLabel`. Omit to use `FFormRow`\'s label slot.',
 			options: [undefined, 'control_first', 'label_first'],
 			control: 'select',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

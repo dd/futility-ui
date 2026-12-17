@@ -9,7 +9,7 @@ const DEFAULT_DESCRIPTION = `\`FNumberPickerWidget\` is the built-in widget for 
 It renders \`FNumberPicker\` — a numeric input with increment and decrement buttons.
 
 Supports \`min\`, \`max\`, \`disableInput\`, \`allowExtremeClicks\`, \`focusableButtons\`,
-and \`texts\` options via field meta. Field-level flags \`disabled\` and per-field
+and \`texts\` options via field meta. See [Localized texts](?path=/docs/forms-fnumberpicker--docs#localized-texts) for the supported keys. Field-level flags \`disabled\` and per-field
 \`fieldErrors\` are forwarded automatically from the meta.
 
 ### Basic usage
@@ -46,12 +46,12 @@ export default {
 		min: {
 			description: 'Minimum allowed value.',
 			control: 'number',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		max: {
 			description: 'Maximum allowed value.',
 			control: 'number',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

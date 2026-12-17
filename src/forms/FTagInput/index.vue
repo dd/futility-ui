@@ -197,7 +197,7 @@ const props = defineProps({
 	clearLabel: { type: String, default: 'Clear tags' },
 	/** Converts a tag value to a string for HTML form submission. */
 	serializeValue: { type: Function, default: serializeOptionValue },
-	/** Text overrides for empty results, loading, errors, and buttons. `createHint` labels the shortcut for creating a tag. */
+	/** Overrides `noOptions`, `loading`, `requestError`, `retry`, `loadMore`, and the `createHint` keyboard label. */
 	texts: { type: Object, default: () => ({}) },
 	/** CSS classes for the dropdown. */
 	dropdownClass: [String, Array, Object],

@@ -64,6 +64,7 @@ export default {
 	},
 	argTypes: {
 		density: {
+			table: { category: 'Story settings', subcategory: 'Table' },
 			options: ['', 'fui-table-density-compact', 'fui-table-density-dense'],
 			control: {
 				type: 'select',
@@ -74,8 +75,9 @@ export default {
 				},
 			},
 		},
-		frameless: { control: 'boolean' },
+		frameless: { control: 'boolean', table: { category: 'Story settings', subcategory: 'Table' } },
 		rowStyle: {
+			table: { category: 'Story settings', subcategory: 'Table' },
 			options: ['', 'fui-table-striped', 'fui-table-no-row-lines'],
 			control: {
 				type: 'select',
@@ -86,9 +88,9 @@ export default {
 				},
 			},
 		},
-		columnLines: { control: 'boolean' },
-		highlightFirstColumn: { control: 'boolean' },
-		highlightRows: { control: 'boolean' },
+		columnLines: { control: 'boolean', table: { category: 'Story settings', subcategory: 'Table' } },
+		highlightFirstColumn: { control: 'boolean', table: { category: 'Story settings', subcategory: 'Table' } },
+		highlightRows: { control: 'boolean', table: { category: 'Story settings', subcategory: 'Table' } },
 	},
 	render: args => ({
 		components: { Example },
@@ -122,8 +124,8 @@ export const Columns = {
 export const WithPagination = {
 	args: { variant: 'prev-next', paginationSize: 's' },
 	argTypes: {
-		variant: { control: 'select', options: ['numbered', 'prev-next'] },
-		paginationSize: { control: 'select', options: paginationSizes },
+		variant: { control: 'select', options: ['numbered', 'prev-next'], table: { category: 'Story settings', subcategory: 'Pagination' } },
+		paginationSize: { control: 'select', options: paginationSizes, table: { category: 'Story settings', subcategory: 'Pagination' } },
 	},
 	render: args => ({
 		components: { Example, FPaginationRow },

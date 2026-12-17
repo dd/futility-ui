@@ -38,6 +38,17 @@ export default {
 
 export const Default = {};
 
+export const LocalizedTexts = {
+	args: {
+		labels: {
+			previous: 'Charger la page précédente',
+			gap: ({ page, remaining }) => `Charger la page ${page} (${remaining} à charger)`,
+			next: 'Charger la page suivante',
+		},
+	},
+	parameters: { docs: { description: { story: 'Load a missing page to see the gap label update its page number and remaining count.' } } },
+};
+
 const orderDetails = [
 	{ customer: 'Emma Wilson', date: '14 Dec 2026', status: 'Shipped', total: '$128.00' },
 	{ customer: 'Noah Park', date: '14 Dec 2026', status: 'Paid', total: '$74.50' },

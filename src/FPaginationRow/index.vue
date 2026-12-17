@@ -44,7 +44,7 @@ const props = defineProps({
 	},
 	/** Overrides whether another batch is available in more mode. */
 	hasMore: { type: Boolean, default: undefined },
-	/** Overrides the labels for the picker, summary and navigation. */
+	/** Overrides `pageSize`, `range({ start, end, total })`, and the active navigator’s labels. */
 	labels: { type: Object, default: () => ({}) },
 });
 

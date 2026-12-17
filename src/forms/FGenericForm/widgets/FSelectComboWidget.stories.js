@@ -4,15 +4,16 @@ import FSelectComboWidgetComponent from './FSelectComboWidget.vue';
 import { getFormDefaults } from '../utils';
 
 
-const DEFAULT_DESCRIPTION = `\`FSelectComboWidget\` is the built-in widget for \`type: 'select_combo'\`.
+const DEFAULT_DESCRIPTION = `Use \`type: 'select_combo'\` for one value or [\`type: 'multiselect_combo'\`](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) for an array of values.
 
-It renders \`FSelectCombo\` inside \`FFormRow\`, driven by two handler functions that
+The widget renders \`FSelectCombo\` or \`FMultiSelectCombo\` inside \`FFormRow\`, driven by two handler functions that
 you provide on the meta entry:
 
 - **\`meta.requestHandler(query, page, { signal })\`** - called on every query change and page load.
   Must return a Promise resolving to \`{ options: [{ value, label }], hasNext: boolean }\`.
-- **\`meta.requestCurrentHandler(value)\`** - called to resolve the display label for an
-  externally set value. Must return a Promise resolving to \`{ value, label }\`.
+- **\`meta.requestCurrentHandler(value)\`** - resolves the display labels for existing selections.
+  For a single select it receives one value and returns a Promise resolving to \`{ value, label }\`.
+  For a multiselect it receives an array of values and returns a Promise resolving to an array of options.
 
 For REST APIs, you can use the [createRestHandlers](?path=/docs/forms-select-request-handlers-rest--docs)
 utility from \`futility-ui/forms/select/requestHandlers\` to generate both handlers from a URL and
@@ -95,27 +96,27 @@ export default {
 		requestHandler: {
 			description: '`(query, page, { signal }) => Promise<{ options, hasNext }>` - fetches option pages.',
 			control: false,
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		requestCurrentHandler: {
 			description: '`(value) => Promise<{ value, label }>` - resolves display label for an existing value.',
 			control: false,
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		placeholderLabel: {
 			description: 'Placeholder text shown in the value display area when nothing is selected.',
 			control: 'text',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		placeholderFilter: {
 			description: 'Placeholder text shown inside the filter input.',
 			control: 'text',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 		texts: {
-			description: 'Override UI text strings (loading, empty, error messages).',
+			description: 'Overrides the interface text through `meta.texts`. See [Localized texts](?path=/docs/forms-select-fselectcombo--docs#localized-texts) for keys and defaults.',
 			control: 'object',
-			table: { category: 'props', subcategory: 'meta' },
+			table: { category: 'Story settings', subcategory: 'Field metadata' },
 		},
 	},
 	render: makeFGFWidgetRenderer(),

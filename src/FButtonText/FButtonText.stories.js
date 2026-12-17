@@ -69,7 +69,7 @@ export default {
 		},
 
 		iconName: {
-			name: 'icon',
+			name: 'Preview icon',
 			control: {
 				type: 'select',
 				labels: {
@@ -82,7 +82,7 @@ export default {
 			options: [ undefined, ...ICON_LIST_SOLID, ...ICON_LIST_OUTLINE, ...ICON_LIST_OTHER ],
 			description: 'Icon rendered inside the button content in the preview.',
 			table: {
-				category: 'slots',
+				category: 'Story settings',
 				type: { summary: 'text' },
 				defaultValue: { summary: null },
 			},

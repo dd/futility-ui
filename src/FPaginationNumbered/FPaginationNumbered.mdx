@@ -34,7 +34,21 @@ You can also import the component as the default export from `futility-ui/FPagin
 | `pageCount` | `number` | Required | Total number of pages. Navigation is hidden when there is one page or no results. |
 | `size` | `'s'`, `'xs'`, `'2xs'` | `'s'` | Button height of 36, 34, or 28 px, respectively. |
 | `disabled` | `boolean` | `false` | Disables navigation. |
-| `labels` | `object` | `{}` | Overrides the English labels for `navigation`, `previous`, `next`, and `page(number)`. |
+| `labels` | `object` | `{}` | Overrides the accessible navigation labels. See [Localized labels](#localized-labels). |
+
+
+## Localized labels
+
+Pass any subset of the `labels` keys. Inspect the accessible names in the example. The page numbers remain visible.
+
+| Key | What it changes | Default |
+| --- | --- | --- |
+| `navigation` | Accessible name of the pagination navigation landmark. | `Pagination` |
+| `previous` | Accessible name of the previous-page button. | `Previous page` |
+| `next` | Accessible name of the next-page button. | `Next page` |
+| `page` | Formatter `(page: number) => string` for the accessible name of a numbered button. The page number starts at 1. | `Page N` |
+
+<Canvas of={Stories.LocalizedTexts} />
 
 
 ## Events

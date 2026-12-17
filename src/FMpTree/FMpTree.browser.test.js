@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import tailwindcss from '@tailwindcss/vite';
 import { createBrowserFixture } from '../../scripts/browserFixture.js';
+import ficonSpritemap from '../../scripts/ficonSpritemap.js';
 
-const fixture = createBrowserFixture('/src/FMpTree/FMpTree.browser.fixture.js', 'mountTree', { plugins: [tailwindcss()] });
+const fixture = createBrowserFixture('/src/FMpTree/FMpTree.browser.fixture.js', 'mountTree', {
+	plugins: [tailwindcss(), ficonSpritemap()],
+});
 async function mount(t, options = {}) {
 	const page = await fixture(t);
 	await page.evaluate(options => window.mountTree(options), options);
@@ -574,6 +577,16 @@ test('keeps the branch caret aligned with the connectors and close to the label'
 	assert.equal((await labelText.boundingBox()).x, label.x);
 });
 
+// The built-in handle renders the grip symbol inside its labeled button.
+test('renders the grip sprite in the built-in handle', async t => {
+	const page = await mount(t);
+	const handle = page.getByRole('button', { name: 'Move Catalog', exact: true });
+	const icon = handle.locator('svg.fui-icon-grip_vertical');
+	assert.equal(await icon.getAttribute('aria-hidden'), 'true');
+	const use = icon.locator('use');
+	await page.waitForFunction(element => element.getBBox().width > 0, await use.elementHandle());
+});
+
 // The built-in grip leaves less space after a caret and the same space before either label.
 test('places the built-in handle before the label and after the caret', async t => {
 	const page = await mount(t, { items: branchingItems });
@@ -633,14 +646,15 @@ for (const [scheme, idleColor, hoverColor] of [
 		const handle = catalog.getByRole('button', { name: 'Move Catalog', exact: true });
 		const appearance = () => handle.evaluate(element => {
 			const { color, opacity } = getComputedStyle(element);
-			return [color, opacity];
+			const iconColor = getComputedStyle(element.querySelector('.fui-icon-grip_vertical')).color;
+			return [color, opacity, iconColor];
 		});
 		await page.locator('#outside').hover();
-		assert.deepEqual(await appearance(), [idleColor, '1']);
+		assert.deepEqual(await appearance(), [idleColor, '1', idleColor]);
 		await handle.hover();
-		assert.deepEqual(await appearance(), [hoverColor, '1']);
+		assert.deepEqual(await appearance(), [hoverColor, '1', hoverColor]);
 		await catalog.getByText('Catalog', { exact: true }).hover();
-		assert.deepEqual(await appearance(), [idleColor, '1']);
+		assert.deepEqual(await appearance(), [idleColor, '1', idleColor]);
 	});
 }
 

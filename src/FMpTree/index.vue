@@ -106,7 +106,7 @@
 						class="fui-mptree-handle"
 						v-bind="dragHandleBindings(row)"
 					>
-						<span class="fui-mptree-grip" aria-hidden="true" />
+						<span class="fui-mptree-grip"><FIcon name="grip_vertical" :size="16" /></span>
 					</button>
 					<div class="fui-mptree-content fui-mpt-row-item">
 						<slot name="row" v-bind="rowContext(row)">

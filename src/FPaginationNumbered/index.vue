@@ -13,7 +13,7 @@ const props = defineProps({
 	size: { type: String, default: 's', validator: value => paginationSizes.includes(value) },
 	/** Disables navigation while data is unavailable. */
 	disabled: Boolean,
-	/** Overrides the English labels shown by this instance. */
+	/** Overrides accessible names with `navigation`, `previous`, `next`, or `page(pageNumber)`. */
 	labels: { type: Object, default: () => ({}) },
 });
 
