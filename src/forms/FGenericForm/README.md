@@ -68,6 +68,28 @@ At minimum, each item in `meta` should define:
 This means `allowNull` affects the starting value of a field only when no explicit `default` is provided.
 
 
+### Built-in widgets
+
+Set `type` on each entry in `meta` to one of the codes below. `FGenericForm` looks it up in `DEFAULT_WIDGETS` and renders the corresponding widget. Use `number` for a native number input or `number_picker` for a field with step buttons.
+
+| `meta.type` | Widget | Rendered control |
+| --- | --- | --- |
+| `text`, `search`, `url`, `tel`, `email`, `number`, `password`, `date`, `time`, `datetime-local`, `month`, `week` | [FInputWidget](?path=/docs/forms-fgenericform-widgets-built-in-finputwidget--docs) | `FInput` with the matching HTML input type |
+| `checkbox` | [FCheckboxWidget](?path=/docs/forms-fgenericform-widgets-built-in-fcheckboxwidget--docs) | `FCheckbox` |
+| `radio` | [FRadioButtonWidget](?path=/docs/forms-fgenericform-widgets-built-in-fradiobuttonwidget--docs) | A group of `FRadioButton` controls |
+| `switch` | [FSwitchWidget](?path=/docs/forms-fgenericform-widgets-built-in-fswitchwidget--docs) | `FSwitch` |
+| `select` | [FSelectWidget](?path=/docs/forms-fgenericform-widgets-built-in-fselectwidget--docs) | `FSelect` |
+| `multiselect` | `FSelectWidget` | [FMultiSelect](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectwidget--docs) |
+| `select_combo` | [FSelectComboWidget](?path=/docs/forms-fgenericform-widgets-built-in-fselectcombowidget--docs) | `FSelectCombo` |
+| `multiselect_combo` | `FSelectComboWidget` | [FMultiSelectCombo](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) |
+| `input_autocomplete` | [FInputAutocompleteWidget](?path=/docs/forms-fgenericform-widgets-built-in-finputautocompletewidget--docs) | `FInputAutocomplete` |
+| `tags` | [FTagInputWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftaginputwidget--docs) | `FTagInput` |
+| `textarea` | [FTextareaWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftextareawidget--docs) | `FTextarea` |
+| `number_picker` | [FNumberPickerWidget](?path=/docs/forms-fgenericform-widgets-built-in-fnumberpickerwidget--docs) | `FNumberPicker` |
+| `file` | [FFileSelectWidget](?path=/docs/forms-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelect` |
+| `file_area` | [FFileSelectWidget](?path=/docs/forms-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelectArea` |
+
+
 ### Localized control texts
 
 Set these overrides on the form's metadata. Each control keeps its defaults for omitted keys.
