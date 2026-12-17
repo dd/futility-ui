@@ -3,6 +3,7 @@ import PreviewData from '@storybook-internals/PreviewData.vue';
 import { computed, ref } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
+import FButton from '@/FButton';
 import { makeRenderer, makeUpdateArg } from '@/sb.stuff.js';
 
 import { createLocalHandlers } from '../select/requestHandlers/index.js';
@@ -57,6 +58,66 @@ export default {
 
 
 export const Default = {};
+
+
+const ERROR_META = [
+	{
+		type: 'text',
+		label: 'Project name',
+		fields: [{ fieldName: 'projectName', required: true }],
+	},
+	{
+		type: 'textarea',
+		label: 'Description',
+		fields: [{ fieldName: 'description' }],
+	},
+];
+
+
+export const Errors = {
+	parameters: {
+		docs: {
+			description: {
+				story: 'Click Save with Project name empty, then hover over the error icon to read the field error. Enter a name and click Save again to see a simulated form-level error. The surrounding form reserves space for that message above the Save button.',
+			},
+		},
+	},
+	argTypes: {
+		meta: { control: false },
+		modelValue: { control: false },
+		errors: { control: false },
+	},
+	args: {
+		meta: ERROR_META,
+		modelValue: getFormDefaults(ERROR_META, DEFAULT_WIDGETS),
+		layout: 'one_column',
+	},
+	render: args => ({
+		components: { FButton, FGenericForm },
+		setup() {
+			const model = ref({ ...args.modelValue });
+			const fieldErrors = ref({});
+			const formError = ref('');
+
+			function save() {
+				const hasProjectName = model.value.projectName.trim() !== '';
+				fieldErrors.value = hasProjectName ? {} : { projectName: 'Enter a project name.' };
+				formError.value = hasProjectName ? 'This project changed on the server. Reload it before saving.' : '';
+			}
+
+			return { args, model, fieldErrors, formError, save };
+		},
+		template: `
+			<form novalidate style="inline-size: 24rem; max-inline-size: 100%;" @submit.prevent="save">
+				<FGenericForm v-bind="args" v-model="model" :errors="fieldErrors" />
+				<p role="status" style="min-block-size: 3em; margin-block: 0.75rem 0.5rem; color: var(--fui-color-error);">
+					{{ formError }}
+				</p>
+				<FButton type="submit">Save</FButton>
+			</form>
+		`,
+	}),
+};
 
 
 const SIZES_DESCRIPTION = `The \`widgetSize\` prop is forwarded to each widget's \`FFormRow\` as the
