@@ -2,6 +2,7 @@ import { markRaw, onBeforeUnmount, ref, watch } from 'vue';
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import PreviewData from '@storybook-internals/PreviewData.vue';
 import FButtonText from '../FButtonText';
+import FIcon from '../FIcon';
 import FMpTree from './index.vue';
 import DiagnosticRow from './DiagnosticRow.vue';
 
@@ -421,12 +422,14 @@ export const CustomDragHandle = {
 	args: { dragHandle: true },
 	parameters: { docs: { description: { story: 'This six-dot button uses the drag-handle slot and the built-in event handlers.' } } },
 	render: args => ({
-		components: { FMpTree },
+		components: { FMpTree, FIcon },
 		setup: () => ({ args, items: ref(solarSystemItems()) }),
 		template: `<div style="max-width: 640px">
 			<FMpTree v-bind="args" :items="items" @move="items = $event.items">
 				<template #drag-handle="{ bindings }">
-					<button type="button" v-bind="bindings" class="fui-mptree-handle"><span class="fui-mptree-grip" aria-hidden="true"></span></button>
+					<button type="button" v-bind="bindings" class="fui-mptree-handle">
+						<span class="fui-mptree-grip"><FIcon name="grip_vertical" :size="16" /></span>
+					</button>
 				</template>
 			</FMpTree>
 		</div>`,
