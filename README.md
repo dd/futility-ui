@@ -115,66 +115,93 @@ For more details about stylesheet selection and integration options, see the [Us
 
 ## Roadmap
 
-* [x] Icons
-* [x] Loader
-* [x] Buttons
-* [x] Text button
-* [x] Switch
-* [x] Checkbox
-* [x] Input
-* [x] Widgets group (A component that visually merges widgets without spacing, such as an input
-field immediately followed by a button.)
-* [x] Radio button
-* [x] `FSelect` for single selection with a custom dropdown
-* [x] `FMultiSelect` for multiple selection
-* [x] `FSelectCombo` and `FMultiSelectCombo` for searching and selecting local or remote options
-* [x] `FInputAutocomplete` for free-text input with suggestions
-* [x] Tooltip
-* [x] Form row (A component that renders a form row with a label, widget, help text, and error text.)
-* [x] Control label (A component that adds a label for widgets such as checkbox, radio button, etc.)
-* [x] Generic Form
-	- [x] Add searchable selects and text autocomplete. [Widget metadata](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/README.md#selects-and-autocomplete)
-	- [ ] utils for make meta from DRF metadata
-* [x] Dropdown
-* [x] Textarea
-* [x] Modal
-* [x] Tabs
-* [x] Number picker
-* [x] Header panel
-* [x] `FTagInput` for editing and creating tags
-* [x] Tree Editor ([`FMpTree`](https://dd.github.io/futility-ui/?path=/docs/fmptree--docs))
-* [x] [Table styles and card layout](https://dd.github.io/futility-ui/?path=/docs/data-table--docs)
-* [x] [Pagination](https://dd.github.io/futility-ui/?path=/docs/data-tables-pagination-fpaginationrow--docs) with numbered, previous/next, and load-more controls
-	- [x] Synchronize page and page size with Vue Router using [`usePaginationQuery`](https://dd.github.io/futility-ui/?path=/docs/data-tables-pagination-fpaginationrow--docs#query-synchronization).
-	- [ ] Add an optional adapter for [Django REST framework `PageNumberPagination`](https://www.django-rest-framework.org/api-guide/pagination/#pagenumberpagination). Build API query parameters from `{ page, pageSize }` and map `results` to table rows and `count` to the paginator's `total`. Support configurable parameter names and endpoints with a fixed page size.
-	- [ ] Document a server-side table example that combines `usePaginationQuery` and the DRF adapter, with requests and loading state managed by the application.
-* [x] File selector (`FFileSelect`)
-* [x] File drop area (`FFileSelectArea`)
-* [ ] Popover
-* [ ] \[FGenericForm\] number range (from - to, inputs)
-* [ ] \[FGenericForm\] date range
-* etc.
+This plan uses 0.11 as the baseline. Tasks within each milestone are listed in planned implementation order.
 
-### Refactor
+### 0.11 - Baseline
 
-* [x] Split styles into base styles and theme-specific styles
-* [x] [Scale icons with button size](https://dd.github.io/futility-ui/?path=/docs/fbutton--docs#custom-sizes)
-* [ ] Update button focus styles (especially for the dark theme)
-* [ ] Sizes for checkbox, radiobutton and switch
+#### Interface components
 
-### Extended
+- [x] Icons, loader, buttons, and text buttons.
+- [x] Control groups that join adjacent controls, such as a search input and its button.
+- [x] Site header (`FHeader`), tabs, dropdown, tooltip, and modal.
 
-* [x] Integrate Tailwind configuration and theming (seems implemented, but needs verification)
-* [ ] Tag panel
-* [ ] Custom DatePicker [???]
-* [ ] Custom TimePicker [???]
-* [x] [Custom multiselect with local and remote filtering (`FMultiSelectCombo`)](https://dd.github.io/futility-ui/?path=/docs/forms-select-fmultiselectcombo--docs#search-and-selection)
+#### Form controls and selection widgets
 
-### Dev
+- [x] Input, textarea, number picker, checkbox, radio button, and switch.
+- [x] Form row and control label.
+- [x] `FSelect` and `FMultiSelect` for predefined choices.
+- [x] `FSelectCombo` and [`FMultiSelectCombo`](https://dd.github.io/futility-ui/?path=/docs/forms-select-fmultiselectcombo--docs#search-and-selection) for searching and selecting local or remote options.
+- [x] `FInputAutocomplete` for free text with suggestions and `FTagInput` for editing and creating tags.
+- [x] File selector (`FFileSelect`) and file drop area (`FFileSelectArea`).
 
-* [x] Storybook on GitHub Pages
-* [x] npm publishing
-* [ ] Web interface for customizing styles
+#### Forms generated from metadata (`FGenericForm`)
+
+- [x] [`FGenericForm`](src/forms/FGenericForm/README.md) with built-in widgets, including searchable selects and autocomplete.
+- [x] [Form data helpers](src/forms/FGenericForm/utils.js) with `getFormDefaults` to initialize a form, `getDiff` to find fields changed since loading a record, and `getDataForQuery` to find filter values that differ from their defaults.
+
+#### Data lists and tables
+
+- [x] [Table styles and card layout](https://dd.github.io/futility-ui/?path=/docs/data-table--docs).
+- [x] [Pagination](https://dd.github.io/futility-ui/?path=/docs/data-tables-pagination-fpaginationrow--docs) with numbered, previous/next, and load-more controls.
+- [x] Vue Router synchronization for page and page size with [`usePaginationQuery`](https://dd.github.io/futility-ui/?path=/docs/data-tables-pagination-fpaginationrow--docs#query-synchronization).
+- [x] [Tree editor (`FMpTree`)](https://dd.github.io/futility-ui/?path=/docs/fmptree--docs).
+
+#### Styling and accessibility
+
+- [x] Split base styles from theme-specific styles.
+- [x] [Scale icons with button size](https://dd.github.io/futility-ui/?path=/docs/fbutton--docs#custom-sizes).
+- [x] Integrate Tailwind configuration and theming.
+
+#### Documentation and tooling
+
+- [x] Publish Storybook on GitHub Pages.
+- [x] Publish the package on npm.
+
+### 0.12 - Admin widgets and form foundations
+
+- [ ] Port `FTagPanel` from the admin app. Show available tags directly on the page in groups, with controls to select all, clear the selection, and collapse long lists.
+- [ ] Port the admin app's `ContentControlPanel` as a reusable toolbar above lists and tables. Include search, refresh, a filter button with an active-filter count, and slots for settings and bulk actions. The page decides where to show the filter form and handles requests and actions.
+- [ ] Support form-level errors in `FGenericForm`, such as a server validation error that applies to the whole form. Accept them separately from field errors and let the surrounding layout choose where to display them. Show a persistent message area near the submit button that reserves space before an error appears, so field rows stay in place.
+- [ ] Add an optional form adapter that converts Django REST framework (DRF) field metadata into `FGenericForm` widget types, field names, choices, and flags such as required and read-only.
+- [ ] Make the keyboard focus indicator on buttons easier to see, especially in the dark theme.
+- [ ] Make `createRestHandlers` load labels for multiple saved values. When `FMultiSelectCombo` opens an existing record, it should display the labels for the saved IDs. [Select kit TODO](src/select-kit/TODO.md)
+- [ ] Verify that the `FGenericForm` helpers initialize and compare values correctly for every built-in widget. For a partial update, `getDiff` should keep changes such as clearing a selection, entering `0`, or switching a field to `false`. For a filter request, `getDataForQuery` should return values that differ from their defaults, including multiple selections.
+- [ ] Add a number range widget to `FGenericForm`. Render two inputs in one row and store them under separate keys such as `price_min` and `price_max`. Allow either field to be left empty.
+- [ ] Add a date range widget to `FGenericForm`. Render start and end date inputs in one row and store them under separate keys such as `created_from` and `created_to`. Allow either field to be left empty.
+- [ ] Style native `<fieldset>` and `<legend>` elements for grouping form rows. Use the same spacing, typography, and theme tokens as `FFormRow`. Show a section with an optional description and several form rows.
+
+### 0.13 - Form sections and translations
+
+- [ ] Support Django admin-style fieldsets in `FGenericForm` metadata. Let each section define a title, an optional description, and an ordered group of existing widget entries. Render the sections as fieldsets within one form and keep field values and validation errors keyed by their original names.
+- [ ] Let form metadata group explicitly mapped fields such as `name_en` and `name_ru` into a single row with language tabs. Preserve the original field names in values and validation errors, and mark the language tab when one of its fields has an error. Extend the DRF form adapter to accept these language and field mappings.
+
+### 0.14 - Selection widgets and interface components
+
+- [ ] Add size options for checkboxes, radio buttons, and switches.
+- [ ] Add a color picker widget based on the native HTML color input and register it in `FGenericForm`.
+- [ ] Decide whether to offer custom date, time, and color pickers alongside the native HTML inputs.
+- [ ] Add a ready-to-use wrapper for `FFileSelect` and `FFileSelectArea` that displays the selected files, lets users remove individual files, and shows which files were rejected. Provide shared utilities for adding, replacing, and removing files in the `File[]` model and handling rejected selections. Show how to use those utilities to build a custom wrapper in Storybook.
+- [ ] Add a two-list selection widget for tasks such as assigning permissions. Give the available and selected lists their own search fields and let users move items between the lists.
+- [ ] Add `FBadge` for short labels such as statuses and categories. Show a text badge next to a title and inside a table cell. Explore a compact status marker for dense tables, such as a colored bar at the start of a row, and make the status understandable without relying on color alone.
+- [ ] Add a popover that opens a small panel anchored to a trigger, for example to show a few settings beside a button.
+
+### 0.15 - Table behavior and DRF pagination
+
+- [ ] Add a pagination adapter for [DRF `PageNumberPagination`](https://www.django-rest-framework.org/api-guide/pagination/#pagenumberpagination). Convert the paginator's `{ page, pageSize }` to API query parameters and read table rows and the total count from the response's `results` and `count`. Support configurable parameter names and endpoints with a fixed page size.
+- [ ] Show how to lay out loading, empty, and error states in the list or table body. Display `FLoader` while data loads, a message when there are no records, a message and a clear-filters button when nothing matches, and an error message with a retry button when a request fails.
+- [ ] Show how to make a table header change the sort order and how to select rows with checkboxes. Include a mixed state for the checkbox in the header when only some rows on the page are selected. Show how bulk actions distinguish selecting the current page from selecting all records matching the current filters.
+- [ ] Add one Storybook demo that combines the list toolbar, filter form, table, and paginator. Use sample orders to demonstrate search, date filtering, sorting, row selection, and a bulk action. Simulate the API to demonstrate list states and server-side pagination with `usePaginationQuery` and the DRF pagination adapter.
+
+### 1.0 - Release verification
+
+Validate the existing public API and installation paths before publishing the stable release.
+
+- [ ] Verify that the compiled CSS and Tailwind source both style components correctly in light and dark themes.
+
+### After 1.0 - Exploratory work
+
+- [ ] Explore a web interface for previewing changes to theme settings such as colors and spacing.
+- [ ] Explore a separate Vue admin starter built with Futility UI. Reuse the Storybook list example for one API resource, add an edit form, then try the same setup with a second resource. Use both examples to identify what can be shared across list and edit pages, API requests, routes, and permission checks.
 
 
 ## Oh great, another UI library.
