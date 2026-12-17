@@ -1,3 +1,16 @@
+# v0.11.0 (Thu Dec 17 2026)
+
+#### 🚀 Enhancement
+
+- Dev [#81](https://github.com/dd/futility-ui/pull/81) ([@github-actions[bot]](https://github.com/github-actions[bot]) [@dd](https://github.com/dd))
+
+#### Authors: 2
+
+- [@github-actions[bot]](https://github.com/github-actions[bot])
+- Dmitry Dobrynin ([@dd](https://github.com/dd))
+
+---
+
 # v0.10.1 (Thu Dec 17 2026)
 
 #### 🐛 Bug Fix

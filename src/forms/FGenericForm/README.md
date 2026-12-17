@@ -146,6 +146,13 @@ const meta = [{
 Use `fields[0].attrs` for component options and listeners such as `labels`, `hint` and `onRejected`. See the [file fields example](?path=/story/forms-fgenericform--file-fields).
 
 
+### Form errors
+
+Pass field errors through `errors` as an object keyed by `fieldName`, for example `{ projectName: 'Enter a project name.' }`. Built-in widgets highlight the affected field and show its message in a tooltip next to the control.
+
+The surrounding form can display a form-level error in a reserved area above the submit button. The [Errors story](?path=/story/forms-fgenericform--errors) shows both cases using simulated responses.
+
+
 ### Form submission
 
 Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget uses its field name as the HTML control name. Disabled controls are omitted. On widgets that support read-only mode, `fields[i].readonly` keeps the field focusable and preserves its current value in submissions. In a read-only number picker both step buttons are locked. Read-only selects keep the list closed, including on touch devices.
