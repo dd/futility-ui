@@ -85,11 +85,11 @@ Pass the same option to `createToastInterface()` for a standalone instance. The 
 
 ## Usage
 
-You can register the core components globally:
+You can register the standard components globally:
 
 ```js
 import { createApp } from 'vue';
-import { install } from 'futility-ui';
+import { install } from 'futility-ui/plugin';
 
 createApp(App)
 	.use(install)
@@ -100,14 +100,31 @@ createApp(App)
 Or import only the components you need:
 
 ```js
-import { FButton, FInput } from 'futility-ui';
+import { FButton } from 'futility-ui';
+import { FInput } from 'futility-ui/forms';
 ```
 
-Import the tree editor and modal components from their own entry points:
+The package provides focused entry points for named imports.
+
+| Entry point | Components and helpers |
+| --- | --- |
+| `futility-ui` | Buttons, icons, loader, stack, boolean flag |
+| `futility-ui/forms` | Input controls, selects, tag widgets, form rows and labels |
+| `futility-ui/forms/generic` | FGenericForm, widget registry, custom widget and form data helpers |
+| `futility-ui/forms/requestHandlers` | REST and local option request handlers |
+| `futility-ui/tables` | Pagination components and query helper |
+| `futility-ui/navigation` | Header, tabs and translated navigation |
+| `futility-ui/overlays` | Dropdown, tooltip and tooltip directive |
+| `futility-ui/overlays/modal` | Modal, layouts and modal helpers |
+| `futility-ui/plugin` | Global registration of the standard components |
+
+The root entry contains basic components and the package version. Import forms, navigation, tables and overlays from their respective groups. Individual component entry points support targeted imports. Named ESM imports allow bundlers to remove unused exports. All entry points share the same component stylesheet.
+
+The tree editor has its own entry point. Modal features require `vue-final-modal` and are registered explicitly when needed.
 
 ```js
 import FMpTree from 'futility-ui/FMpTree';
-import FModal from 'futility-ui/FModal';
+import { FModal, FMLayoutDefault, useFModal } from 'futility-ui/overlays/modal';
 ```
 
 For more details about stylesheet selection and integration options, see the [Usage page](https://dd.github.io/futility-ui/?path=/docs/getting-started-usage--docs) in the documentation.
@@ -159,15 +176,14 @@ This plan uses 0.11 as the baseline. Tasks within each milestone are listed in p
 
 ### 0.12 - Admin widgets and form foundations
 
-- [ ] Port `FTagPanel` from the admin app. Show available tags directly on the page in groups, with controls to select all, clear the selection, and collapse long lists.
+- [x] Port `FTagPanel` from the admin app. Show grouped, color-coded tags with controls to select all, clear the selection, and collapse long lists. Include a form widget for including or excluding the selected tags.
 - [ ] Port the admin app's `ContentControlPanel` as a reusable toolbar above lists and tables. Include search, refresh, a filter button with an active-filter count, and slots for settings and bulk actions. The page decides where to show the filter form and handles requests and actions.
 - [ ] Support form-level errors in `FGenericForm`, such as a server validation error that applies to the whole form. Accept them separately from field errors and let the surrounding layout choose where to display them. Show a persistent message area near the submit button that reserves space before an error appears, so field rows stay in place.
 - [ ] Add an optional form adapter that converts Django REST framework (DRF) field metadata into `FGenericForm` widget types, field names, choices, and flags such as required and read-only.
-- [ ] Make the keyboard focus indicator on buttons easier to see, especially in the dark theme.
 - [ ] Make `createRestHandlers` load labels for multiple saved values. When `FMultiSelectCombo` opens an existing record, it should display the labels for the saved IDs. [Select kit TODO](src/select-kit/TODO.md)
-- [ ] Verify that the `FGenericForm` helpers initialize and compare values correctly for every built-in widget. For a partial update, `getDiff` should keep changes such as clearing a selection, entering `0`, or switching a field to `false`. For a filter request, `getDataForQuery` should return values that differ from their defaults, including multiple selections.
-- [ ] Add a number range widget to `FGenericForm`. Render two inputs in one row and store them under separate keys such as `price_min` and `price_max`. Allow either field to be left empty.
-- [ ] Add a date range widget to `FGenericForm`. Render start and end date inputs in one row and store them under separate keys such as `created_from` and `created_to`. Allow either field to be left empty.
+- [x] Verify that the `FGenericForm` helpers initialize and compare values correctly for every built-in widget. For a partial update, `getDiff` should keep changes such as clearing a selection, entering `0`, or switching a field to `false`. For a filter request, `getDataForQuery` should return values that differ from their defaults, including multiple selections.
+- [x] Add a number range widget to `FGenericForm`. Render two inputs in one row and store them under separate keys such as `price_min` and `price_max`. Allow either field to be left empty.
+- [x] Add a date range widget to `FGenericForm`. Render start and end date inputs in one row and store them under separate keys such as `created_from` and `created_to`. Allow either field to be left empty.
 - [ ] Style native `<fieldset>` and `<legend>` elements for grouping form rows. Use the same spacing, typography, and theme tokens as `FFormRow`. Show a section with an optional description and several form rows.
 
 ### 0.13 - Form sections and translations
@@ -202,6 +218,7 @@ Validate the existing public API and installation paths before publishing the st
 
 - [ ] Explore a web interface for previewing changes to theme settings such as colors and spacing.
 - [ ] Explore a separate Vue admin starter built with Futility UI. Reuse the Storybook list example for one API resource, add an edit form, then try the same setup with a second resource. Use both examples to identify what can be shared across list and edit pages, API requests, routes, and permission checks.
+- [ ] Make the keyboard focus indicator on buttons easier to see, especially in the dark theme.
 
 
 ## Oh great, another UI library.

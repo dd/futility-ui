@@ -1,0 +1,44 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FChip.stories';
+
+<Meta of={Stories} />
+
+# FChip
+
+The internal visual chip is shared by [FTagInput](?path=/docs/forms-tag-widgets-ftaginput--docs) and [FTagPanel](?path=/docs/forms-tag-widgets-ftagpanel--docs). It provides the label, icon or avatar, color, size, shape and trailing content. The parent control manages selection, removal and keyboard interaction.
+
+Use the chip through either public tag control.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FTagInput, FTagPanel } from 'futility-ui/forms';
+
+const tags = ref(['review']);
+const selected = ref(['review']);
+const options = [{ value: 'review', label: 'Awaiting review', color: 'yellow' }];
+</script>
+
+<template>
+	<FTagInput v-model="tags" chip-color="yellow" />
+	<FTagPanel v-model="selected" :option-list="options" />
+</template>
+```
+
+<Canvas of={Stories.Basic} />
+
+## States
+
+`filled` applies the palette's text and background colors. `disabled` dims the chip.
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## Light and dark schemes
+
+Both tag controls use the same palette. See [Custom colors](?path=/docs/forms-tag-widgets-ftaginput-chip--docs#custom-colors) for the CSS variables used to define additional colors.
+
+<Canvas of={Stories.Scheme} />

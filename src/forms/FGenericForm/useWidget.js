@@ -1,4 +1,4 @@
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 
 export { DEFAULT_WIDGETS } from './constants';
 
@@ -79,22 +79,22 @@ export function useWidget(model, props) {
  *                                          or `getFieldMeta(name)` from useWidget for multi-field ones.
  *
  * Returns:
- *  - `id`        - fieldName; pass to FFormRow :id and the input's :id
+ *  - `id`        - unique DOM id or explicit attrs.id; pass to FFormRow :id and the input's :id
  *  - `name`      - fieldName; pass to the input's :name
  *  - `value`     - writable computed; bind with v-model on the input element
  *  - `disabled`  - from field meta
  *  - `readonly`  - from field meta
  *  - `required`  - from field meta
  *  - `allowNull` - from field meta
- *  - `attrs`     - extra HTML attributes from field meta (aria-*, data-*, placeholder, etc.)
+ *  - `attrs`     - extra HTML attributes from field meta (except id, which is returned separately)
  *  - `error`     - true when this specific field has an error; pass to the input's :error
  *  - `errorText` - this field's error message
  */
 export function useWidgetField(model, props, meta) {
 	const fieldName = computed(() => meta.value?.fieldName);
 
-	// Convenient aliases - both equal fieldName.
-	const id = fieldName;
+	const generatedId = useId();
+	const id = computed(() => String(meta.value?.attrs?.id ?? generatedId));
 	const name = fieldName;
 
 	const value = computed({
@@ -107,7 +107,10 @@ export function useWidgetField(model, props, meta) {
 	const required = computed(() => meta.value?.required ?? false);
 	const allowNull = computed(() => meta.value?.allowNull ?? false);
 
-	const attrs = computed(() => meta.value?.attrs ?? {});
+	const attrs = computed(() => {
+		const { id: _id, ...attributes } = meta.value?.attrs ?? {};
+		return attributes;
+	});
 
 	const errorMsg = computed(() => {
 		const msg = (props.fieldErrors ?? {})[fieldName.value];

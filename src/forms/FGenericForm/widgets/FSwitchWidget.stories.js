@@ -18,11 +18,11 @@ automatically from the meta.
 
 ### Basic usage
 
-Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs).
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
+import { FGenericForm } from 'futility-ui/forms/generic';
 
 const meta = [{
 	type: 'switch',
@@ -38,7 +38,7 @@ const formData = ref({ notifications: false });
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FSwitchWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FSwitchWidget',
 	component: FSwitchWidgetComponent,
 	parameters: {
 		layout: 'centered',
@@ -139,7 +139,7 @@ inline via \`FControlLabel\`, with the switch and label side by side.
 
 > **Note:** when \`labelLayout: "label_first"\` is used inside a two-column \`FFormRow\`,
 > the inline label width is governed by the same \`--spacing-formrow-label\` CSS custom property
-> that [FFormRow](?path=/docs/forms-fformrow--docs) uses for its own label column - so the two
+> that [FFormRow](?path=/docs/forms-form-composition-fformrow--docs) uses for its own label column - so the two
 > stay visually aligned.`;
 
 const LAYOUTS_META = [

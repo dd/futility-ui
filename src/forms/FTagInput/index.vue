@@ -22,7 +22,7 @@
 					:icon="option.icon"
 					:avatar="option.avatar"
 					:icon-only="option.iconOnly === true"
-					:color="CHIP_COLORS.includes(option.color) ? option.color : chipColor"
+					:color="typeof option.color === 'string' && option.color ? option.color : chipColor"
 					:shape="CHIP_SHAPES.includes(option.shape) ? option.shape : chipShape"
 					:size="size === 's' || size === 'm' ? 's' : 'l'"
 					:active="index === activeTagIndex"
@@ -135,7 +135,7 @@ import { useOptionSource } from '@/select-kit/useOptionSource.js';
 import { useResolvedOptions } from '@/select-kit/useResolvedOptions.js';
 import { useSearchListbox } from '@/select-kit/useSearchListbox.js';
 import { useSelectForm } from '@/select-kit/useSelectForm.js';
-import { CHIP_COLORS, CHIP_SHAPES, SIZE_CHOICES } from './constants.js';
+import { CHIP_SHAPES, SIZE_CHOICES } from './constants.js';
 import { useTagEditing } from './useTagEditing.js';
 
 defineOptions({ name: 'FTagInput', inheritAttrs: false });
@@ -178,7 +178,7 @@ const props = defineProps({
 	/** Field size. */
 	size: { type: String, default: 'm', validator: size => SIZE_CHOICES.includes(size) },
 	/** Default color for chips whose options do not provide a color. */
-	chipColor: { type: String, default: 'surface', validator: color => CHIP_COLORS.includes(color) },
+	chipColor: { type: String, default: 'surface' },
 	/** Chip shape. `auto` rounds chips with a single visible character or icon. */
 	chipShape: { type: String, default: 'auto', validator: shape => CHIP_SHAPES.includes(shape) },
 	/** Disables the field and excludes its tags from form submission. */

@@ -1,0 +1,60 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FDateRangeWidget.stories';
+
+<Meta of={Stories} />
+
+# FDateRangeWidget
+
+Use `date_range` for a period, such as order creation dates. The start and end date inputs share one form row and bind to separate field names. Each populated endpoint stores a date string in `YYYY-MM-DD` format.
+
+The date range and [number range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberrangewidget--docs) use the shared internal [FRangeWidget.vue](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/widgets/FRangeWidget.vue).
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui/forms/generic';
+
+const meta = [{
+	type: 'date_range',
+	label: 'Created',
+	fields: [
+		{ fieldName: 'created_from' },
+		{ fieldName: 'created_to' },
+	],
+}];
+const formData = ref({ created_from: '', created_to: '2026-12-31' });
+</script>
+
+<template>
+	<FGenericForm v-model="formData" :meta="meta" />
+</template>
+```
+
+<Canvas of={Stories.Basic} />
+
+
+## Open-ended ranges
+
+Either endpoint can be empty. The default for each bound is an empty string, or `null` if its field has `allowNull: true`. For a filter request, `getDataForQuery` with `DEFAULT_WIDGETS` omits endpoints that match their defaults.
+
+```js
+import { DEFAULT_WIDGETS, getDataForQuery } from 'futility-ui/forms/generic';
+
+const query = getDataForQuery(meta, formData.value, DEFAULT_WIDGETS);
+// { created_to: '2026-12-31' }
+```
+
+
+## Field attributes and errors
+
+Each endpoint accepts `attrs` for native input attributes, including date constraints and accessible labels. The default accessible labels are From and To. Localize them using `attrs['aria-label']` on each field.
+
+The `required`, `readonly` and `disabled` flags apply independently. Pass field errors using the two field names. Range ordering and any additional domain validation are handled by the application through the form's `errors`.
+
+<Canvas of={Stories.States} />
+
+<Canvas of={Stories.Errors} />
+
+An error for either field highlights that input and the row label. Pass errors for both field names to highlight both inputs. The row's error tooltip shows the first available error message.
+
+<Canvas of={Stories.BothFieldsError} />

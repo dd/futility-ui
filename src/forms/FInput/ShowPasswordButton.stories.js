@@ -10,7 +10,7 @@ You can place it into a slot of an [FInput](?path=/docs/forms-finput--docs) fiel
 
 \`\`\`js
 import { ref } from 'vue';
-import { FInput } from 'futility-ui';
+import { FInput } from 'futility-ui/forms';
 import FInputShowPasswordButton from 'futility-ui/forms/FInput/ShowPasswordButton';
 
 const password = ref('');

@@ -8,12 +8,14 @@ import * as Stories from './FTagInputChip.stories';
 
 This internal component displays one tag in `FTagInput`. When it emits `remove`, the field updates the selected values and returns focus to the input.
 
-Use chips through [FTagInput](?path=/docs/forms-ftaginput--docs). Pass the selected tags to its `v-model` to show one chip per value.
+Use chips through [FTagInput](?path=/docs/forms-tag-widgets-ftaginput--docs). Pass the selected tags to its `v-model` to show one chip per value.
+
+The visual chip uses the shared [FChip](?path=/docs/forms-tag-widgets-fchip--docs) component.
 
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { FTagInput } from 'futility-ui';
+import { FTagInput } from 'futility-ui/forms';
 
 const tags = ref(['Cicada']);
 </script>
@@ -53,6 +55,19 @@ A removable round chip acts as a button. Its accessible name includes the label 
 
 <Canvas of={Stories.Colors} />
 
+### Custom colors
+
+Pass a custom name such as `teal` in the option's `color`, or set `chip-color="teal"` as the default for all chips. Add a CSS rule for the chip's `data-color` attribute. Scope it to a class on the input or an ancestor and provide colors for both schemes.
+
+```css
+.order-tags [data-color="teal"] {
+	--fui-chip-color: light-dark(#115e59, #99f6e4);
+	--fui-chip-bg: light-dark(#ccfbf1, #134e4a);
+}
+```
+
+<Canvas of={Stories.CustomColor} />
+
 
 ## States
 
@@ -79,7 +94,7 @@ A removable round chip acts as a button. Its accessible name includes the label 
 - In an option, `icon` names an `FIcon` icon and `avatar` takes an image URL. With `iconOnly: true`, the chip displays just the icon or avatar. Use the `#chip-icon` slot for custom markup. It receives `{ option, index }`.
 - Field sizes `s` and `m` use small chips. Sizes `l`, `xl` and `2xl` use large chips.
 
-See [Customization](?path=/docs/forms-ftaginput--docs#customization) for an example of setting the color of a new tag with `createOption`.
+See [Customization](?path=/docs/forms-tag-widgets-ftaginput--docs#customization) for an example of setting the color of a new tag with `createOption`.
 
 
 ## Playground

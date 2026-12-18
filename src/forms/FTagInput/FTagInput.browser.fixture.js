@@ -1,5 +1,6 @@
 import { createApp, h, nextTick, ref } from 'vue';
 import FTagInput from './index.vue';
+import '@/FChip/style.tailwind.css';
 import './style.tailwind.css';
 
 let app;

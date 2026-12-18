@@ -8,7 +8,7 @@ A field for editing tags. Selected tags appear as chips, and `v-model` stores an
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { FTagInput } from 'futility-ui';
+import { FTagInput } from 'futility-ui/forms';
 
 const tags = ref(['Cicada']);
 </script>

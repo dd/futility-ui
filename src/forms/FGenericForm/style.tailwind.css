@@ -13,3 +13,19 @@
 
 	@apply fui:gap-2;
 }
+
+
+.fui-gf-range_widget {
+	display: flex;
+	align-items: center;
+	@apply fui:gap-2;
+
+	> .fui-input {
+		flex: 1;
+		min-width: 0;
+	}
+
+	> span {
+		@apply fui:text-gray-400;
+	}
+}

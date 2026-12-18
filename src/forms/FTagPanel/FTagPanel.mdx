@@ -1,0 +1,94 @@
+import { Canvas, Description, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagPanel.stories';
+
+<Meta of={Stories} />
+
+# FTagPanel
+
+Use `FTagPanel` to choose multiple values from a fixed set of tags, such as order statuses. All visible choices can be toggled directly. The model holds the values in selection order. The panel fits its contents by default, up to the available container width. Set an explicit width to stretch it when needed. For a selection with an include/exclude mode, use [FTagFilter](?path=/docs/forms-tag-widgets-ftagfilter--docs).
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FTagPanel } from 'futility-ui/forms';
+
+const selected = ref(['draft']);
+const options = [
+	{ value: 'draft', label: 'Draft', color: 'gray' },
+	{ value: 'processing', label: 'Processing', color: 'blue' },
+];
+</script>
+
+<template>
+	<FTagPanel v-model="selected" label="Order statuses" :option-list="options" />
+</template>
+```
+
+<Canvas of={Stories.Basic} />
+
+
+## Groups and colors
+
+`optionList` accepts options `{ value, label, color?, disabled? }` and groups `{ key?, label, color?, options }`. Supply a unique value for each option and a unique key for each group. An option's color takes precedence over its group's color and the panel's `chipColor` (default `surface`). See [Chip](?path=/docs/forms-tag-widgets-ftagpanel-chip--docs#colors) for the palette and custom colors.
+
+<Canvas of={Stories.GroupsAndColors} />
+
+
+## Collapsing and keyboard interaction
+
+Set `maxVisiblePx` to the maximum height of the collapsed options area in CSS pixels, including padding and any group headings. The default is 82 px. The panel may show a clipped preview of the next row; partially visible tags remain interactive. Fully hidden tags cannot be selected or focused until expanded. Pass `null` to keep the whole list visible. **Show all** below the options reveals the rest. The tooltip counts options that are not fully visible and any selections among them. Short lists display in full.
+
+Tab enters the tags at the last focused tag, or at the first visible selected tag if there has been no focus yet. Arrow keys move between visible, enabled tags, Home and End go to the first and last tag, and Space toggles the focused tag. Tab moves on to the next control. Opening the full list from the keyboard moves focus to the first newly visible enabled tag.
+
+<Description of={Stories.Collapsed} />
+
+<Canvas of={Stories.Collapsed} />
+
+
+## Controls and filter modes
+
+The default actions are Select all and Clear. Select all adds every enabled option, including those below the collapsed limit, while keeping existing selections. Clear resets the selection.
+
+The `control` slot replaces these two actions and receives `{ selected, selectAll, clear, actionColor, actionSize }`. The expand button stays available. Custom slot controls retain their own component styles. To match the built-in actions, use `FButton` with `design="transparent"`, `:size="actionSize"` and `:color="actionColor"`. The slot supplies `gray-100` in the default state and `red` in the error state. Apply `class="fui-tag-panel-action"` to match the built-in corner treatment.
+
+<Canvas of={Stories.CustomControls} />
+
+In FGenericForm, use [FTagPanelWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagpanelwidget--docs) with `type: "tag_panel"`. For a filter mode, use [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs).
+
+
+## Localized texts
+
+Pass a `texts` object to override these labels. The button text also provides its accessible name.
+
+| Key | Where it appears | Default |
+| --- | --- | --- |
+| `selectAll` | Select-all button | `Select all` |
+| `clear` | Clear button | `Clear` |
+| `expand` | Expand button. Accepts text or a formatter `(count) => string` | `Show all` |
+| `collapse` | Collapse button | `Show less` |
+| `hiddenOptions` | Tooltip and accessible name when there are hidden options | `(count) => count === 1 ? '1 hidden option' : count + ' hidden options'` |
+| `hiddenSelected` | Tooltip and accessible name when hidden options are selected | `(count) => count + ' selected among hidden options'` |
+| `empty` | Empty panel | `No options` |
+
+Expand and collapse the list to see the custom labels. Hover over the expand button to see its tooltip.
+
+<Canvas of={Stories.CustomTexts} />
+
+
+## States
+
+Use `readonly` to keep choices focusable while preventing changes. Use `disabled` to remove the choices from the tab order. People can still expand the list to inspect its contents. Set `error` to highlight the full panel and report it as invalid to assistive technology.
+
+<Canvas of={Stories.States} />
+
+
+## Sizes
+
+The `size` prop supports `s`, `m` (default) and `xl`. It controls the size of the built-in action buttons (`2xs`, `s` or `m`), the corresponding chip size (`xs`, `s` or `m`) and the panel spacing. The pixel limit set by `maxVisiblePx` continues to apply at every size.
+
+<Canvas of={Stories.Sizes} />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} />

@@ -312,3 +312,263 @@ for (const type of ['select', 'multiselect', 'select_combo', 'multiselect_combo'
 		assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice')), ['3']);
 	});
 }
+
+
+// The tag filter can change its mode independently of the selected statuses.
+test('generic form tag filter updates its two metadata fields', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_filter',
+		label: 'Order status',
+		choices: [
+			{ value: 'draft', label: 'Draft' },
+			{ value: 'blocked', label: 'Blocked' },
+		],
+		fields: [
+			{ fieldName: 'statuses', default: ['draft'], attrs: { maxVisiblePx: null } },
+			{ fieldName: 'exclude_statuses', default: false },
+		],
+	}]));
+	const panel = page.getByRole('group', { name: 'Order status' });
+	const mode = panel.getByRole('switch', { name: 'Exclude selected options' });
+	assert.equal(await mode.isChecked(), false);
+	assert.ok(await panel.evaluate(el => el.classList.contains('fui-tag-panel-size-m')));
+	assert.ok(await panel.getByRole('button', { name: 'Clear' }).evaluate(el => el.classList.contains('fui-b-size-s')));
+	await mode.press('Space');
+	assert.equal(await mode.isChecked(), true);
+	assert.deepEqual(await page.evaluate(() => window.getValue()), {
+		statuses: ['draft'],
+		exclude_statuses: true,
+	});
+	await panel.getByRole('checkbox', { name: 'Blocked' }).press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), {
+		statuses: ['draft', 'blocked'],
+		exclude_statuses: true,
+	});
+	await panel.getByRole('button', { name: 'Clear' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), {
+		statuses: [],
+		exclude_statuses: true,
+	});
+});
+
+
+// Without explicit defaults, a filter starts with an empty array and inclusion mode.
+test('generic form initializes tag filter fields without explicit defaults', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_filter',
+		label: 'Order status',
+		choices: [{ value: 'draft', label: 'Draft' }],
+		fields: [{ fieldName: 'statuses', attrs: { maxVisiblePx: null } }, { fieldName: 'exclude' }],
+	}]));
+	const panel = page.getByRole('group', { name: 'Order status' });
+	const mode = panel.getByRole('switch', { name: 'Exclude selected options' });
+	await mode.waitFor();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: [], exclude: false });
+	assert.equal(await mode.isChecked(), false);
+	await panel.getByRole('checkbox', { name: 'Draft' }).press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft'], exclude: false });
+});
+
+
+// A field error marks the entire tag filter panel as invalid.
+test('generic form forwards a tag filter error to its panel', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_filter',
+		label: 'Order status',
+		choices: [{ value: 'draft', label: 'Draft' }],
+		fields: [
+			{ fieldName: 'statuses', default: [] },
+			{ fieldName: 'exclude_statuses', default: false },
+		],
+	}], { exclude_statuses: 'Choose another filter mode.' }));
+	const panel = page.getByRole('group', { name: 'Order status' });
+	await panel.waitFor();
+	assert.equal(await panel.getAttribute('aria-invalid'), 'true');
+	assert.equal(await panel.evaluate(el => el.classList.contains('has-error')), true);
+});
+
+
+// A tag panel writes one array field and accepts grouped options, colors and panel attributes.
+test('generic form tag panel saves selected values and supports panel actions', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_panel',
+		label: 'Order status',
+		choices: [
+			{ value: 'draft', label: 'Draft' },
+			{ label: 'Issues', color: 'red', options: [{ value: 'blocked', label: 'Blocked' }] },
+		],
+		fields: [{
+			fieldName: 'statuses',
+			default: ['draft'],
+			attrs: { maxVisiblePx: null, chipColor: 'blue', texts: { clear: 'Reset' } },
+		}],
+	}]));
+
+	const panel = page.getByRole('group', { name: 'Order status' });
+	await panel.getByRole('checkbox', { name: 'Draft' }).waitFor();
+	assert.equal(await panel.getByRole('checkbox', { name: 'Draft' }).isChecked(), true);
+	assert.equal(await panel.locator('[data-color="blue"]').count(), 1);
+	assert.equal(await panel.locator('[data-color="red"]').count(), 1);
+	await panel.getByRole('checkbox', { name: 'Blocked' }).press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft', 'blocked'] });
+	await panel.getByRole('button', { name: 'Reset' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: [] });
+	await panel.getByRole('button', { name: 'Select all' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft', 'blocked'] });
+});
+
+
+// Field errors and read-only metadata are applied to the tag panel.
+test('generic form tag panel forwards error and readonly states', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_panel',
+		label: 'Order status',
+		choices: [{ value: 'draft', label: 'Draft' }],
+		fields: [{ fieldName: 'statuses', default: ['draft'], readonly: true, attrs: { maxVisiblePx: null } }],
+	}], { statuses: 'Choose another status.' }));
+
+	const panel = page.getByRole('group', { name: 'Order status' });
+	await panel.waitFor();
+	assert.equal(await panel.getAttribute('aria-invalid'), 'true');
+	const tag = panel.getByRole('checkbox', { name: 'Draft' });
+	assert.equal(await tag.getAttribute('aria-readonly'), 'true');
+	await tag.press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft'] });
+	assert.equal(await panel.getByRole('button', { name: 'Clear' }).isDisabled(), true);
+});
+
+
+// Number ranges store numeric bounds independently and allow either bound to be cleared.
+test('number range supports zero and open-ended numeric bounds', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_range',
+		label: 'Price range',
+		fields: [
+			{ fieldName: 'price_min', attrs: { min: 0, step: 0.01, 'aria-label': 'Minimum price' } },
+			{ fieldName: 'price_max', allowNull: true, attrs: { 'aria-label': 'Maximum price' } },
+		],
+	}]));
+	const range = page.getByRole('group', { name: 'Price range' });
+	const min = range.getByRole('spinbutton', { name: 'Minimum price' });
+	const max = range.getByRole('spinbutton', { name: 'Maximum price' });
+	await min.waitFor();
+	assert.equal(await min.getAttribute('step'), '0.01');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: '', price_max: null });
+	await min.fill('0');
+	await max.fill('42.5');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: 0, price_max: 42.5 });
+	await max.fill('');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: 0, price_max: null });
+	await min.fill('');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: '', price_max: null });
+});
+
+// Date ranges accept either bound and submit the ISO date under its own field name.
+test('date range stores independent ISO dates and supports clearing', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'date_range',
+		label: 'Created',
+		fields: [
+			{ fieldName: 'created_from' },
+			{ fieldName: 'created_to', default: '2026-12-31' },
+		],
+	}]));
+	const range = page.getByRole('group', { name: 'Created' });
+	const from = range.getByLabel('From', { exact: true });
+	const to = range.getByLabel('To', { exact: true });
+	await from.waitFor();
+	assert.equal(await from.getAttribute('type'), 'date');
+	assert.equal(await to.inputValue(), '2026-12-31');
+	await from.fill('2026-12-01');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { created_from: '2026-12-01', created_to: '2026-12-31' });
+	await to.fill('');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { created_from: '2026-12-01', created_to: '' });
+	assert.deepEqual(await page.evaluate(() => Object.fromEntries(new FormData(document.querySelector('form')))), {
+		created_from: '2026-12-01', created_to: '',
+	});
+});
+
+// Field flags and validation errors are applied to the corresponding endpoint.
+test('range field flags and errors are independent', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_range',
+		label: 'Price range',
+		fields: [
+			{ fieldName: 'price_min', readonly: true, default: 0 },
+			{ fieldName: 'price_max', required: true, disabled: true },
+		],
+	}], { price_max: 'Choose a maximum.' }));
+	const range = page.getByRole('group', { name: 'Price range' });
+	const min = range.getByRole('spinbutton', { name: 'Minimum' });
+	const max = range.getByRole('spinbutton', { name: 'Maximum' });
+	await min.waitFor();
+	assert.equal(await min.getAttribute('readonly'), '');
+	assert.equal(await min.getAttribute('aria-invalid'), null);
+	assert.equal(await max.isDisabled(), true);
+	assert.equal(await max.getAttribute('required'), '');
+	assert.equal(await max.getAttribute('aria-invalid'), 'true');
+	assert.equal(await range.locator('..').locator('.has-error').count() > 0, true);
+});
+
+
+// A validation error on each endpoint highlights both inputs in the same row.
+test('range highlights both endpoints when both fields have errors', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_range',
+		label: 'Price range',
+		fields: [{ fieldName: 'price_min', default: 100 }, { fieldName: 'price_max', default: 10 }],
+	}], { price_min: 'Invalid range.', price_max: 'Invalid range.' }));
+	const range = page.getByRole('group', { name: 'Price range' });
+	await range.getByRole('spinbutton', { name: 'Minimum' }).waitFor();
+	assert.equal(await range.locator('input[aria-invalid="true"]').count(), 2);
+	assert.equal(await range.locator('.fui-input.has-error').count(), 2);
+});
+
+
+// Repeated forms have unique DOM identifiers while retaining independently submitted field names.
+test('repeated generic forms keep their IDs, labels and models independent', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountRepeatedForms([
+		{ type: 'text', label: 'Title', fields: [{ fieldName: 'title' }] },
+		{ type: 'number_range', label: 'Price', fields: [{ fieldName: 'price_min' }, { fieldName: 'price_max' }] },
+	]));
+	const first = page.locator('form').first();
+	const second = page.locator('form').last();
+	await second.getByRole('spinbutton', { name: 'Maximum' }).waitFor();
+	const ids = await page.locator('form input[id]').evaluateAll(inputs => inputs.map(input => input.id));
+	assert.equal(ids.length, 6);
+	assert.equal(new Set(ids).size, ids.length);
+	for (const form of [first, second]) {
+		const title = form.getByLabel('Title');
+		assert.equal(await title.getAttribute('name'), 'title');
+		assert.equal(await form.locator('label.fui-fr-label').first().getAttribute('for'), await title.getAttribute('id'));
+	}
+	await second.getByRole('spinbutton', { name: 'Minimum' }).fill('0');
+	assert.deepEqual(await page.evaluate(() => window.getRepeatedValues()), [
+		{ title: '', price_min: '', price_max: '' },
+		{ title: '', price_min: 0, price_max: '' },
+	]);
+	assert.deepEqual(await page.locator('form input[id]').evaluateAll(inputs => inputs.map(input => input.id)), ids);
+});
+
+
+// An explicitly configured ID associates the field label with its input and leaves the name intact.
+test('generic form honors explicit field IDs', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'text', label: 'Title', fields: [{ fieldName: 'title', attrs: { id: 'custom-title' } }],
+	}]));
+	const input = page.getByLabel('Title');
+	assert.equal(await input.getAttribute('id'), 'custom-title');
+	assert.equal(await input.getAttribute('name'), 'title');
+	assert.equal(await page.locator('label.fui-fr-label').getAttribute('for'), 'custom-title');
+});

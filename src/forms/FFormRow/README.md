@@ -7,7 +7,7 @@
 
 ```js
 import { ref } from 'vue';
-import { FFormRow, FInput } from 'futility-ui';
+import { FFormRow, FInput } from 'futility-ui/forms';
 
 const value = ref('');
 ```

@@ -4,7 +4,7 @@ import FSelectComboWidgetComponent from './FSelectComboWidget.vue';
 import { getFormDefaults } from '../utils';
 
 
-const DEFAULT_DESCRIPTION = `Use \`type: 'select_combo'\` for one value or [\`type: 'multiselect_combo'\`](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) for an array of values.
+const DEFAULT_DESCRIPTION = `Use \`type: 'select_combo'\` for one value or [\`type: 'multiselect_combo'\`](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) for an array of values.
 
 The widget renders \`FSelectCombo\` or \`FMultiSelectCombo\` inside \`FFormRow\`, driven by two handler functions that
 you provide on the meta entry:
@@ -16,7 +16,7 @@ you provide on the meta entry:
   For a multiselect it receives an array of values and returns a Promise resolving to an array of options.
 
 For REST APIs, you can use the [createRestHandlers](?path=/docs/forms-select-request-handlers-rest--docs)
-utility from \`futility-ui/forms/select/requestHandlers\` to generate both handlers from a URL and
+utility from \`futility-ui/forms/requestHandlers\` to generate both handlers from a URL and
 a mapping function - no boilerplate required.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded
@@ -24,12 +24,12 @@ automatically from the meta.
 
 ### Basic usage
 
-Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs).
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
-import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
+import { FGenericForm } from 'futility-ui/forms/generic';
+import { createLocalHandlers } from 'futility-ui/forms/requestHandlers';
 
 const handlers = createLocalHandlers({
 	options: [{ value: 'berlin', label: 'Berlin' }, { value: 'oslo', label: 'Oslo' }],
@@ -84,7 +84,7 @@ const mockRequestCurrentHandler = (value) => {
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FSelectComboWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FSelectComboWidget',
 	component: FSelectComboWidgetComponent,
 	parameters: {
 		layout: 'centered',

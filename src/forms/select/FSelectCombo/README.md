@@ -8,8 +8,8 @@ Single selection from a list with search. `v-model` stores the option value, and
 ```vue
 <script setup>
 import { ref } from 'vue';
-import FSelectCombo from 'futility-ui/forms/select/FSelectCombo';
-import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
+import FSelectCombo from 'futility-ui/forms/FSelectCombo';
+import { createLocalHandlers } from 'futility-ui/forms/requestHandlers';
 
 const cityId = ref(null);
 const { requestHandler, requestCurrentHandler } = createLocalHandlers({

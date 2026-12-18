@@ -10,7 +10,7 @@ A pagination row for a table or list. The page-size selector and results summary
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { FPaginationRow } from 'futility-ui';
+import { FPaginationRow } from 'futility-ui/tables';
 import 'futility-ui/styles/components.css';
 
 const pagination = ref({ page: 1, pageSize: 10 });
@@ -162,7 +162,7 @@ The utility omits the first page and default page size from the URL and preserve
 ```vue
 <script setup>
 import { useRoute, useRouter } from 'vue-router';
-import { FPaginationRow, usePaginationQuery } from 'futility-ui';
+import { FPaginationRow, usePaginationQuery } from 'futility-ui/tables';
 import 'futility-ui/styles/components.css';
 
 const { pagination, setPagination } = usePaginationQuery(useRoute(), useRouter(), {

@@ -7,7 +7,7 @@ Site header shell with explicit placement. The header knows nothing about logos 
 
 ```vue
 <script setup>
-import { FHeader, FHeaderBurger, FHeaderNav } from 'futility-ui';
+import { FHeader, FHeaderBurger, FHeaderNav } from 'futility-ui/navigation';
 
 const items = [
 	{ label: 'Documentation', url: '/docs' },
@@ -241,8 +241,7 @@ In the source tree, `label` and `description` contain translation keys. Optional
 ```js
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useTranslatedNavigation } from 'futility-ui';
-// or: futility-ui/FHeader/useTranslatedNavigation
+import { useTranslatedNavigation } from 'futility-ui/navigation';
 
 const sourceItems = [
 	{ label: 'navigation.docs', url: '/docs' },

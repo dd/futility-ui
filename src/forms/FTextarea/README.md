@@ -9,7 +9,7 @@ Import the component:
 
 ```js
 import { ref } from 'vue';
-import { FTextarea } from 'futility-ui';
+import { FTextarea } from 'futility-ui/forms';
 
 const value = ref('');
 ```

@@ -32,7 +32,7 @@ const optionList = [
 
 Selection and navigation need a sequence of individual options in the same order in which they are shown in the list. It can be obtained from the original array with the kit function `normalizeOptionList(optionList)`. The `options` field of its result contains all the original option objects in a row. In the example these are Design, Frontend and Backend. This is the array accepted by the `useSelectionModel` and `useListboxNavigation` composables. Preparing groups and rows for rendering is described in [FSelectOptions](?path=/docs/internal-select-kit-parts-fselectoptions--docs), and both results of the function in [normalizeOptionList](?path=/docs/internal-select-kit-parts-helpers--docs#normalizeoptionlist).
 
-> **TypeScript note.** An option, a group and a list are described by the public types `SelectOption<TValue>`, `SelectOptionGroup<TValue>` and `SelectOptionList<TValue>`. They can be imported with `import type` from `futility-ui`. [Usage example](?path=/docs/forms-select-fselect--docs).
+> **TypeScript note.** An option, a group and a list are described by the public types `SelectOption<TValue>`, `SelectOptionGroup<TValue>` and `SelectOptionList<TValue>`. They can be imported with `import type` from `futility-ui/forms`. [Usage example](?path=/docs/forms-select-fselect--docs).
 
 
 ## Selected values and options

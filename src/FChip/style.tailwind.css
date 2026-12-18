@@ -1,0 +1,135 @@
+/* Base and colors */
+
+.fui-chip {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	@apply fui:gap-1;
+	@apply fui:font-sans;
+	color: var(--fui-chip-color);
+	background-color: var(--fui-chip-bg);
+
+	&.is-plain {
+		color: inherit;
+		background-color: transparent;
+	}
+
+	&.is-disabled {
+		opacity: 0.6;
+	}
+}
+
+
+/* Sizes */
+
+.fui-chip-size-xs,
+.fui-chip-size-s,
+.fui-chip-size-l {
+	--fui-icon-stroke-width: 1;
+	--fui-icon-vector-effect: non-scaling-stroke;
+
+	min-height: var(--tag-chip-height);
+	padding: 2px var(--tag-chip-padding-inline);
+	@apply fui:rounded-md;
+	@apply fui:font-medium;
+}
+
+.fui-chip-size-xs {
+	--tag-chip-height: 20px;
+	--tag-chip-compact-height: 18px;
+	--tag-chip-padding-inline: 8px;
+	--tag-chip-avatar-size: 14px;
+
+	@apply fui:text-xs;
+	line-height: 16px;
+}
+
+.fui-chip-size-s {
+	--tag-chip-height: 22px;
+	--tag-chip-compact-height: 20px;
+	--tag-chip-padding-inline: 10px;
+	--tag-chip-avatar-size: 16px;
+
+	@apply fui:text-xs;
+	line-height: 18px;
+}
+
+.fui-chip-size-l {
+	--tag-chip-height: 26px;
+	--tag-chip-compact-height: 24px;
+	--tag-chip-padding-inline: 12px;
+	--tag-chip-avatar-size: 18px;
+
+	@apply fui:text-sm;
+	line-height: 22px;
+}
+
+.fui-chip-size-m {
+	--tag-chip-compact-height: 25px;
+	--tag-chip-avatar-size: 18px;
+
+	padding-block: calc(var(--fui-spacing) * 0.5);
+	padding-inline: calc(var(--fui-spacing) * 2) var(--fui-spacing);
+	@apply fui:rounded-sm;
+	@apply fui:text-sm;
+	line-height: 1.5;
+}
+
+
+/* Shapes */
+
+.fui-chip {
+	&.is-pill,
+	&.is-compact {
+		@apply fui:rounded-full;
+	}
+
+	&.is-compact {
+		min-height: var(--tag-chip-compact-height);
+		min-width: var(--tag-chip-compact-height);
+		padding: 0 4px;
+	}
+
+	&.is-round {
+		justify-content: center;
+		width: var(--tag-chip-compact-height);
+		height: var(--tag-chip-compact-height);
+		padding: 0;
+	}
+}
+
+
+/* Content */
+
+.fui-chip {
+	&.is-icon-only .fui-chip-label {
+		@apply fui:sr-only;
+	}
+
+	&.is-wrap .fui-chip-label {
+		overflow: visible;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	> .fui-icon,
+	.fui-chip-avatar {
+		flex: none;
+		width: var(--tag-chip-avatar-size);
+		height: var(--tag-chip-avatar-size);
+	}
+}
+
+.fui-chip-avatar {
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.fui-chip-label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

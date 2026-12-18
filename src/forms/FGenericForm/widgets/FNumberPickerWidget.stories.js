@@ -14,11 +14,11 @@ and \`texts\` options via field meta. See [Localized texts](?path=/docs/forms-fn
 
 ### Basic usage
 
-Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs).
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
+import { FGenericForm } from 'futility-ui/forms/generic';
 
 const meta = [{
 	type: 'number_picker',
@@ -34,7 +34,7 @@ const formData = ref({ quantity: 1 });
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FNumberPickerWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FNumberPickerWidget',
 	component: FNumberPickerWidgetComponent,
 	parameters: {
 		layout: 'centered',

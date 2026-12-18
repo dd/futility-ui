@@ -60,6 +60,15 @@ Keep the opening tag on one line when it has only a few short attributes. If it 
 ```
 
 
+## Vue Component Organization
+
+- Keep imports and the component's public contract (`defineOptions`, `defineProps`, `defineModel`, `defineEmits`) near the top of `<script setup>`.
+- Organize substantial components by responsibility, with short English section comments such as `Selection and actions`, `Collapse and disclosure`, and `Keyboard navigation`. Keep the state, derived values, handlers and watchers for each responsibility together. Separate these sections with blank lines.
+- Keep state in one place and derive values with `computed` when appropriate. Reuse existing composables and utilities. Extract a local composable for a cohesive independent responsibility (such as measuring a collapsible option list) when it makes the component easier to follow. Keep simple handlers in their component.
+- Keep comments focused on non-obvious constraints and decisions. Use consistent, descriptive names for props, state and related handlers.
+- Keep templates easy to scan. Group related markup and use the multiline attribute format above for longer opening tags.
+
+
 ## Storybook Examples
 
 - Ship each new component with a Storybook documentation page (`<Component>.mdx`) and stories (`<Component>.stories.*`) alongside its implementation. Update both in the same change when component behavior or its public API changes.
@@ -71,8 +80,9 @@ Keep the opening tag on one line when it has only a few short attributes. If it 
 - Use `States` to compare meaningful component states at a glance. Put states in rows and use columns for the variants being compared, such as default and error styling. Only show `Read only` when the component supports it. Keep component-specific rows such as `Input disabled` for `FNumberPicker`.
 - Use `Sizes` to compare the supported sizes and `Scheme (Light/Dark)` to show the same example in both themes. Storybook places the applicable standard stories last, in the order `States`, `Sizes`, then `Scheme (Light/Dark)`.
 - Use the existing [appearance helpers](https://github.com/dd/futility-ui/blob/master/.storybook/internals/makeAppearanceStories.js) for shared tables and theme previews. Describe what to look at or try next to each example. Document props on the component so their descriptions appear in the generated API table.
+- Use Vue `useId()` for form field identifiers in stories, with a distinct suffix for each input in a multi-field or appearance example. Storybook Docs can mount multiple examples in one document, and the preview assigns each Vue app a unique ID prefix. Keep the input ID and its label's `for` attribute in sync.
 - When a story shows live model data, an event payload or a computed result, place the output beside the interactive example. Use the [shared Storybook styles](https://github.com/dd/futility-ui/blob/master/.storybook/styles.css) with `sbfui-preview-columns` for the wrapping layout, `sbfui-label` for section headings and `sbfui-preview-caption` for short descriptions. Let the columns stack on narrow screens.
-- Render objects with [PreviewData](https://github.com/dd/futility-ui/blob/master/.storybook/internals/PreviewData.vue). Import it from `@storybook-internals/PreviewData.vue` and pass the object directly, as in `<PreviewData :value="lastMove" empty-text="No move yet" />`. Use `undefined` for the empty state. For circular data, show a summary with IDs. See [FMpTree / Diagnostics](https://dd.github.io/futility-ui/?path=/story/fmptree--diagnostics) and [FGenericForm / Utilities](https://dd.github.io/futility-ui/?path=/story/forms-fgenericform--utilities).
+- Render objects with [PreviewData](https://github.com/dd/futility-ui/blob/master/.storybook/internals/PreviewData.vue). Import it from `@storybook-internals/PreviewData.vue` and pass the object directly, as in `<PreviewData :value="lastMove" empty-text="No move yet" />`. Use `undefined` for the empty state. For circular data, show a summary with IDs. See [FMpTree / Diagnostics](https://dd.github.io/futility-ui/?path=/story/fmptree--diagnostics) and [FGenericForm / Utilities](https://dd.github.io/futility-ui/?path=/story/forms-form-composition-fgenericform--utilities).
 - Prefer Russian for component documentation during development. Before releasing the component or publishing its documentation, translate the public-facing text into English, including MDX prose, story descriptions, and descriptions in the generated API table.
 
 
@@ -85,9 +95,13 @@ Keep each component's styles in its local `style.tailwind.css` and import it fro
 
 ### Organizing component styles
 
-Group rules into sections within the component's `style.tailwind.css`. Use short English comments to label parts such as row content, connectors, and drag and drop. Keep related selectors, states, and media queries together, with base rules before their overrides.
+Group rules by responsibility within the component's `style.tailwind.css`. Use short English section comments for areas such as layout, controls, options and interaction states. Keep related selectors, states, and media queries together, with base rules before their overrides.
 
-Use comments to explain constraints that the CSS does not make obvious, such as spacing that keeps separate pieces aligned.
+- Use CSS nesting for related descendant selectors, pseudo-classes and state overrides within the parent rule when specificity is preserved. Avoid repeating the parent selector throughout the stylesheet.
+- Keep properties shared by every state in the base rule. State selectors should contain only the properties that actually change. Put component-local theme variables together and override them for a state where appropriate.
+- Give a substantial internal component its own local stylesheet (for example, `chip.tailwind.css`) imported by the parent stylesheet. When several components use the same palette, keep it in a shared stylesheet and import it once from `src/styles/components.tailwind.css`.
+- Scope styles for custom slot content to explicit opt-in classes, so application-provided controls keep their own appearance by default.
+- Use comments to explain constraints that the CSS does not make obvious, such as spacing that keeps separate pieces aligned.
 
 
 ## Tailwind CSS Guidelines
@@ -97,6 +111,7 @@ Use comments to explain constraints that the CSS does not make obvious, such as 
 * Define public theme settings in `@theme {}` and document supported overrides. Use `@theme inline` for internal values that need a named utility. Reuse existing tokens for the same purpose and place shared tokens in `src/styles/theme.tailwind.css`.
 * Use `@theme static` when a public variable must be emitted even if no generated style references it.
 * Write one utility per `@apply` directive. Keep each directive on its own line.
+* Prefer utilities already generated from theme tokens. Only define a custom utility when it adds behavior beyond the generated utility. For secondary focus indicators use `fui:outline-focus-secondary-prepear` on the base element and `fui:outline-focus-secondary` in its focus-visible state. Keep the indicator on the element that should visibly receive focus.
 * **Avoid inline utility classes in Vue templates.**
 * Atomic classes are acceptable only in Storybook demos or temporary dev scaffolding, not in production components.
 

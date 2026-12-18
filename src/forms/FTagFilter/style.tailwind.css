@@ -1,0 +1,34 @@
+/* Exclusion mode */
+
+.fui-tag-filter-exclude {
+	--fui-tag-panel-selected-color: light-dark(var(--fui-color-red-800), var(--fui-color-red-200));
+	--fui-tag-panel-selected-bg: light-dark(var(--fui-color-red-100), var(--fui-color-red-900));
+}
+
+
+/* Mode control */
+
+.fui-tag-filter-mode {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--fui-tag-panel-spacing);
+	padding-inline: var(--fui-tag-panel-spacing);
+	@apply fui:text-sm;
+	cursor: pointer;
+
+	.fui-switch {
+		--fui-color-switch-pf: var(--fui-color-white);
+		--fui-color-binary_switch-bf: var(--fui-color-green-700);
+		--fui-color-binary_switch-bt: var(--fui-color-red-700);
+		--fui-color-binary_switch-bdf: light-dark(var(--fui-color-green-200), var(--fui-color-green-900));
+		--fui-color-binary_switch-bdt: light-dark(var(--fui-color-red-200), var(--fui-color-red-900));
+	}
+
+	&:has(.fui-switch:is(:disabled, [aria-readonly="true"])) {
+		cursor: default;
+	}
+}
+
+.fui-tag-panel-size-s .fui-tag-filter-mode {
+	@apply fui:text-xs;
+}

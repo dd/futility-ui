@@ -20,32 +20,38 @@ test('builds an entry for every published JavaScript import', async () => {
 	}
 });
 
-// The core entry supports global registration without loading the optional components.
-test('keeps the tree editor and modals outside the core module graph', async () => {
+// The root and global plugin keep optional features outside their module graphs.
+test('keeps optional features outside the root and plugin module graphs', async () => {
 	const source = new URL('./', import.meta.url);
-	const result = await build({
-		configFile: false,
-		logLevel: 'silent',
-		plugins: [vue(), {
-			name: 'core-entry-test',
-			resolveId: id => id === './__spritemap' ? '\0test-sprite' : undefined,
-			load: id => id === '\0test-sprite' ? 'export default "";' : undefined,
-		}],
-		resolve: {
-			alias: { '@': fileURLToPath(source) },
-			extensions: ['.js', '.vue', '.json'],
-		},
-		build: {
-			write: false,
-			lib: { entry: fileURLToPath(new URL('index.js', source)), formats: ['es'] },
-			rollupOptions: { external: ['vue', 'vue-final-modal'] },
-		},
-	});
-	const chunks = [result].flat().flatMap(bundle => bundle.output).filter(entry => entry.type === 'chunk');
-	const entry = chunks.find(chunk => chunk.isEntry);
-	assert.ok(entry.exports.includes('install'));
-	assert.ok(entry.exports.includes('FButton'));
-	assert.deepEqual(entry.exports.filter(name => /^(FMpTree|FModal|FMLayout|useFModal)/.test(name)), []);
-	assert.deepEqual(chunks.flatMap(chunk => chunk.imports).filter(id => id === 'vue-final-modal'), []);
-	assert.deepEqual(chunks.flatMap(chunk => chunk.moduleIds).filter(id => /\/(FMpTree|FModal)\//.test(id)), []);
+	for (const path of ['index.js', 'entries/plugin.js']) {
+		const result = await build({
+			configFile: false,
+			logLevel: 'silent',
+			plugins: [vue(), {
+				name: 'core-entry-test',
+				resolveId: id => id === './__spritemap' ? '\0test-sprite' : undefined,
+				load: id => id === '\0test-sprite' ? 'export default "";' : undefined,
+			}],
+			resolve: {
+				alias: { '@': fileURLToPath(source) },
+				extensions: ['.js', '.vue', '.json'],
+			},
+			build: {
+				write: false,
+				lib: { entry: fileURLToPath(new URL(path, source)), formats: ['es'] },
+				rollupOptions: { external: ['vue', 'vue-final-modal'] },
+			},
+		});
+		const chunks = [result].flat().flatMap(bundle => bundle.output).filter(entry => entry.type === 'chunk');
+		const entry = chunks.find(chunk => chunk.isEntry);
+		if (path === 'index.js') {
+			assert.deepEqual(entry.exports.sort(), ['FBooleanFlag', 'FButton', 'FButtonText', 'FCopyButton', 'FIcon', 'FLoader', 'FStack', 'version'].sort());
+			assert.deepEqual(chunks.flatMap(chunk => chunk.moduleIds).filter(id => /\/(forms|FPagination\w+|FHeader)\//.test(id)), []);
+		} else {
+			assert.deepEqual(entry.exports, ['install']);
+		}
+		assert.deepEqual(entry.exports.filter(name => /^(FMpTree|FModal|FMLayout|useFModal)/.test(name)), []);
+		assert.deepEqual(chunks.flatMap(chunk => chunk.imports).filter(id => id === 'vue-final-modal'), []);
+		assert.deepEqual(chunks.flatMap(chunk => chunk.moduleIds).filter(id => /\/(FMpTree|FModal)\//.test(id)), []);
+	}
 });

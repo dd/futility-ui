@@ -1,5 +1,5 @@
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 
 import Readme from './README.md?raw';
 import FInput from '@/forms/FInput';
@@ -11,7 +11,7 @@ const DEFAULT_TEMPLATE = `<div class="sbfui-fformrow" >
 	<FFormRow v-bind="clearArgs" >
 		<template #label ><span v-html="args.label" /></template>
 		<FInput
-			:id="args.id"
+			:id="fieldId"
 			:error="args.errorHighlight"
 			:disabled="args.disabled"
 			placeholder="Placeholder"
@@ -22,7 +22,7 @@ const DEFAULT_TEMPLATE = `<div class="sbfui-fformrow" >
 
 
 export default {
-	title: 'Forms/FFormRow',
+	title: 'Forms/Form Composition/FFormRow',
 	component: FFormRow,
 	tags: [ 'autodocs' ],
 	parameters: {
@@ -80,11 +80,13 @@ export default {
 		props: Object.keys(argTypes),
 		components: { FFormRow, FInput },
 		setup() {
+			const storyId = useId();
+			const fieldId = computed(() => args.id ? storyId + "-" + args.id : storyId);
 			const clearArgs = computed(() => {
 				const { 'default': _a, 'label': _b, 'help': _c, ...filteredArgs } = args;
-				return filteredArgs;
+				return { ...filteredArgs, id: fieldId.value };
 			});
-			return { args, clearArgs };
+			return { args, clearArgs, fieldId };
 		},
 		template: DEFAULT_TEMPLATE,
 	}),
@@ -158,20 +160,20 @@ you can pass any custom value and target it with a \`.fui-fr-layout-{value}\` CS
 
 
 const LAYOUT_ONE_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fformrow" style="gap:20px;" >
-	<FFormRow v-bind="clearArgs" id="layout_one_column-input-1" layout="one_column" >
+	<FFormRow v-bind="clearArgs" :id="storyId + '-layout_one_column-input-1'" layout="one_column" >
 		<template #label >Field 1</template>
 		<FInput
-			id="layout_one_column-input-1"
+			:id="storyId + '-layout_one_column-input-1'"
 			:error="args.errorHighlight"
 			:disabled="args.disabled"
 			placeholder="Placeholder"
 		/>
 		<template #help >Help text for field 1</template>
 	</FFormRow>
-	<FFormRow v-bind="clearArgs" id="layout_one_column-input-2" layout="one_column" >
+	<FFormRow v-bind="clearArgs" :id="storyId + '-layout_one_column-input-2'" layout="one_column" >
 		<template #label >Field 2</template>
 		<FInput
-			id="layout_one_column-input-2"
+			:id="storyId + '-layout_one_column-input-2'"
 			:error="args.errorHighlight"
 			:disabled="args.disabled"
 			placeholder="Placeholder"
@@ -193,11 +195,12 @@ export const layoutOneColumn = {
 		props: Object.keys(argTypes),
 		components: { FFormRow, FInput },
 		setup() {
+			const storyId = useId();
 			const clearArgs = computed(() => {
 				const { 'label': _a, 'help': _b, 'id': _c, 'layout': _d, ...filteredArgs } = args;
 				return filteredArgs;
 			});
-			return { args, clearArgs };
+			return { args, clearArgs, storyId };
 		},
 		template: LAYOUT_ONE_TEMPLATE,
 	}),
@@ -222,20 +225,20 @@ baseline based on the \`size\` prop.`;
 
 
 const LAYOUT_TWO_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fformrow" style="gap:20px;" >
-	<FFormRow v-bind="clearArgs" id="layout_two_columns-input-1" layout="two_columns" >
+	<FFormRow v-bind="clearArgs" :id="storyId + '-layout_two_columns-input-1'" layout="two_columns" >
 		<template #label >Field 1</template>
 		<FInput
-			id="layout_two_columns-input-1"
+			:id="storyId + '-layout_two_columns-input-1'"
 			:error="args.errorHighlight"
 			:disabled="args.disabled"
 			placeholder="Placeholder"
 		/>
 		<template #help >Help text for field 1</template>
 	</FFormRow>
-	<FFormRow v-bind="clearArgs" id="layout_two_columns-input-2" layout="two_columns" >
+	<FFormRow v-bind="clearArgs" :id="storyId + '-layout_two_columns-input-2'" layout="two_columns" >
 		<template #label >Field 2</template>
 		<FInput
-			id="layout_two_columns-input-2"
+			:id="storyId + '-layout_two_columns-input-2'"
 			:error="args.errorHighlight"
 			:disabled="args.disabled"
 			placeholder="Placeholder"
@@ -257,11 +260,12 @@ export const layoutTwoColumns = {
 		props: Object.keys(argTypes),
 		components: { FFormRow, FInput },
 		setup() {
+			const storyId = useId();
 			const clearArgs = computed(() => {
 				const { 'label': _a, 'help': _b, 'id': _c, 'layout': _d, ...filteredArgs } = args;
 				return filteredArgs;
 			});
-			return { args, clearArgs };
+			return { args, clearArgs, storyId };
 		},
 		template: LAYOUT_TWO_TEMPLATE,
 	}),
@@ -293,11 +297,11 @@ const SIZES_TEMPLATE = `<div class="sbfui-preview-flex-y sbfui-fformrow-size" >
 		:key="size[0]"
 		v-bind="clearArgs"
 		:size="size"
-		:id="\`size-input-\${size}\`"
+		:id="storyId + '-size-input-' + size"
 	>
 		<template #label >Size {{ size.toUpperCase() }}</template>
 		<FInput
-			:id="\`size-input-\${size}\`"
+			:id="storyId + '-size-input-' + size"
 			:size="size"
 			:error="args.errorHighlight"
 			:disabled="args.disabled"
@@ -315,11 +319,12 @@ export const Sizes = makeAppearanceStories(FFormRow, {
 			props: Object.keys(argTypes),
 			components: { FFormRow, FInput },
 			setup() {
+				const storyId = useId();
 				const clearArgs = computed(() => {
 					const { 'label': _a, 'help': _b, 'id': _c, 'size': _d, ...filteredArgs } = args;
 					return filteredArgs;
 				});
-				return { args, clearArgs, SIZE_CHOICES };
+				return { args, clearArgs, SIZE_CHOICES, storyId };
 			},
 			template: SIZES_TEMPLATE,
 		}),
@@ -351,10 +356,10 @@ const SCHEME_TEMPLATE = `
 <PreviewTable><tbody>
 	<tr>
 		<td>
-			<FFormRow v-bind="clearArgs" :id="'scheme-input_def-' + scheme" >
+			<FFormRow v-bind="clearArgs" :id="storyId + '-scheme-input_def-' + scheme" >
 				<template #label >Default field</template>
 				<FInput
-					:id="'scheme-input_def-' + scheme"
+					:id="storyId + '-scheme-input_def-' + scheme"
 					:size="args.size"
 					placeholder="Placeholder"
 				/>
@@ -368,13 +373,13 @@ const SCHEME_TEMPLATE = `
 		<td>
 			<FFormRow
 				v-bind="clearArgs"
-				:id="'scheme-input_error-' + scheme"
+				:id="storyId + '-scheme-input_error-' + scheme"
 				errorHighlight
 				errorText="Error text example"
 			>
 				<template #label >Field with Error</template>
 				<FInput
-					:id="'scheme-input_error-' + scheme"
+					:id="storyId + '-scheme-input_error-' + scheme"
 					:size="args.size"
 					placeholder="Placeholder"
 					error
@@ -389,12 +394,12 @@ const SCHEME_TEMPLATE = `
 		<td>
 			<FFormRow
 				v-bind="clearArgs"
-				id="scheme-input_disabled-1"
+				:id="storyId + '-scheme-input_disabled-' + scheme"
 				disabled
 			>
 				<template #label >Field with Error</template>
 				<FInput
-					id="scheme-input_disabled-1"
+					:id="storyId + '-scheme-input_disabled-' + scheme"
 					:size="args.size"
 					placeholder="Placeholder"
 					disabled
@@ -417,6 +422,7 @@ export const Scheme = {
 				props: Object.keys(argTypes),
 				components: { FFormRow, FInput },
 				setup() {
+					const storyId = useId();
 					const clearArgs = computed(() => {
 						const {
 							'label': _a,
@@ -429,7 +435,7 @@ export const Scheme = {
 						} = args;
 						return filteredArgs;
 					});
-					return { args, clearArgs };
+					return { args, clearArgs, storyId };
 				},
 				template: SCHEME_TEMPLATE,
 			}),

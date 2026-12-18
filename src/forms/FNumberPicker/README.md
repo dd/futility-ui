@@ -9,7 +9,7 @@ Import the component:
 
 ```js
 import { ref } from 'vue';
-import { FNumberPicker } from 'futility-ui';
+import { FNumberPicker } from 'futility-ui/forms';
 
 const quantity = ref(1);
 ```

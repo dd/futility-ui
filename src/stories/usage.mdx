@@ -79,11 +79,11 @@ You can customize the design tokens using standard Tailwind CSS techniques in yo
 
 ## Using the components
 
-Register the core components as a plugin:
+Register the standard components as a plugin:
 
 ```javascript
 import { createApp } from 'vue';
-import { install } from 'futility-ui';
+import { install } from 'futility-ui/plugin';
 
 createApp(App)
 	.use(install)
@@ -94,23 +94,34 @@ createApp(App)
 Alternatively, import only the components you need:
 
 ```javascript
-import { FButton, FInput } from 'futility-ui';
+import { FButton } from 'futility-ui';
+import { FInput } from 'futility-ui/forms';
 // or
 import FButton from 'futility-ui/FButton';
 import FInput from 'futility-ui/forms/FInput';
 ```
 
-Named ESM imports allow bundlers to remove unused exports. Use `install` to register all core components at once.
+The package provides focused entry points for named imports.
 
-### Tree editor and modals
+| Entry point | Components and helpers |
+| --- | --- |
+| `futility-ui` | Buttons, icons, loader, stack, boolean flag |
+| `futility-ui/forms` | Input controls, selects, tag widgets, form rows and labels |
+| `futility-ui/forms/generic` | FGenericForm, widget registry, custom widget and form data helpers |
+| `futility-ui/forms/requestHandlers` | REST and local option request handlers |
+| `futility-ui/tables` | Pagination components and query helper |
+| `futility-ui/navigation` | Header, tabs and translated navigation |
+| `futility-ui/overlays` | Dropdown, tooltip and tooltip directive |
+| `futility-ui/overlays/modal` | Modal, layouts and modal helpers |
+| `futility-ui/plugin` | Global registration of the standard components |
 
-Import these components and modal helpers from their individual entry points. Register the components explicitly if you want to use them globally.
+The root entry contains basic components and the package version. Import forms, navigation, tables and overlays from their respective groups. Individual component entry points support targeted imports. Named ESM imports allow bundlers to remove unused exports. All entry points share the same component stylesheet.
+
+The tree editor has its own entry point. Modal features require `vue-final-modal` and are registered explicitly when needed.
 
 ```js
 import FMpTree from 'futility-ui/FMpTree';
-import FModal from 'futility-ui/FModal';
-import FMLayoutDefault from 'futility-ui/FModal/layouts/FMLayoutDefault';
-import { useFModal } from 'futility-ui/FModal/useFModal';
+import { FModal, FMLayoutDefault, useFModal } from 'futility-ui/overlays/modal';
 ```
 
-Modal features require `vue-final-modal`. See the [modal setup](?path=/docs/fmodal--docs) for details.
+See the [modal setup](?path=/docs/fmodal--docs) for details.

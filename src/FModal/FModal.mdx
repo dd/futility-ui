@@ -63,7 +63,7 @@ The modal open state is synchronized through `v-model`.
 import { h } from 'vue';
 import { FButton } from 'futility-ui';
 import FMLayoutDefault from 'futility-ui/FModal/layouts/FMLayoutDefault';
-import { useFModal } from 'futility-ui/FModal/useFModal';
+import { useFModal } from 'futility-ui/overlays/modal';
 
 const { open } = useFModal(FMLayoutDefault, {
 	props: { title: 'Programmatic opening' },

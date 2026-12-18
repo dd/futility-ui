@@ -1,6 +1,6 @@
 import { fieldStates, makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
 import PreviewTable from '@storybook-internals/PreviewTable.vue';
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useArgs } from 'storybook/preview-api';
 
 import { makeUpdateArg } from '@/sb.stuff.js';
@@ -322,8 +322,9 @@ export const AttributesPassthrough = {
 		return {
 			components: { FInput },
 			setup() {
+				const storyId = useId();
 				const newArgs = computed(() => {
-					const result = { ...args };
+					const result = { ...args, id: args.id ? storyId + "-" + args.id : storyId };
 					delete result['start'];
 					delete result['end'];
 					delete result[modelValueArg[1]];

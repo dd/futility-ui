@@ -77,9 +77,6 @@
 	outline-offset: -2px;
 	outline-color: transparent;
 }
-@utility outline-focus-secondary {
-	outline-color: var(--fui-color-focus-secondary);
-}
 /* End of Focus */
 
 

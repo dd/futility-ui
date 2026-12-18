@@ -7,7 +7,11 @@ import { installStorybookToast } from './internals/toast.js';
 import './styles.css';
 
 
+let storyAppCount = 0;
+
 setup((app) => {
+	// Docs can mount several story apps in the same document.
+	app.config.idPrefix = `sb-${++storyAppCount}`;
 	app.use(createVfm());
 	app.use(installStorybookToast);
 });
@@ -73,6 +77,8 @@ const preview = {
 						'FRadioButton',
 						'FCheckbox',
 						'FSwitch',
+						'FFileSelect',
+						'FFileSelectArea',
 						'Select',
 						[
 							'FSelect',
@@ -82,14 +88,22 @@ const preview = {
 							'Request Handlers',
 							['Overview', 'Local', 'REST'],
 						],
-						'FTagInput',
+						'Tag Widgets',
 						[
-							'*',
-							'Chip',
+							'FChip',
+							'FTagInput',
+							['*', 'Chip'],
+							'FTagPanel',
+							['*', 'Chip'],
+							'FTagFilter',
 						],
-						'FControlLabel',
-						'FFormRow',
-						'FGenericForm',
+						'Form Composition',
+						[
+							'FControlLabel',
+							'FFormRow',
+							'FGenericForm',
+							['*', 'Widgets', ['*', 'Built-in', ['*', 'FNumberRangeWidget', 'FDateRangeWidget', 'FTagInputWidget', 'FTagPanelWidget', 'FTagFilterWidget']]],
+						],
 					],
 					'Internal',
 					[

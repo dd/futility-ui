@@ -13,7 +13,7 @@ import { DEFAULT_WIDGETS, LAYOUT_CHOICES, SIZE_CHOICES } from '../constants.js';
 
 const DESCRIPTION = `
 Every custom widget is built around two composables and three constants exported from
-\`futility-ui/forms/FGenericForm/useWidget\`.
+\`futility-ui/forms/generic\`.
 
 **\`WIDGET_PROPS\`** / **\`WIDGET_EMITS\`** - spread into \`defineProps\` / \`defineEmits\`.
 Provide \`meta\`, \`layout\`, \`size\`, and \`fieldErrors\` to the widget.
@@ -27,7 +27,8 @@ Provide \`meta\`, \`layout\`, \`size\`, and \`fieldErrors\` to the widget.
 **\`useWidgetField(model, props, meta)\`** - field-level state. Call once per rendered input.
 \`meta\` is a computed ref to a field meta object.
 
-- \`id\`, \`name\` - equal to \`fieldName\`; pass to FFormRow \`:id\` and the input's \`:id\`/\`:name\`
+- \`id\` - generated DOM identifier or explicit \`attrs.id\`; pass to FFormRow \`:id\` and the input's \`:id\`
+- \`name\` - equal to \`fieldName\`; pass to the input's \`:name\`
 - \`value\` - writable computed; bind with \`v-model\`
 - \`disabled\`, \`readonly\`, \`required\` - from field meta
 - \`error\` - this field has an error; pass to the input's \`:error\`
@@ -84,8 +85,7 @@ const { id, name, value, disabled, readonly, required, error, errorText } = useW
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
-import { DEFAULT_WIDGETS } from 'futility-ui/forms/FGenericForm/constants';
+import { FGenericForm, DEFAULT_WIDGETS } from 'futility-ui/forms/generic';
 import MyColorWidget from './MyColorWidget.vue';
 
 const widgets = {
@@ -100,18 +100,23 @@ const meta = [{ type: 'color', label: 'Accent color', fields: [{ fieldName: 'col
 const formData = ref({ color: '#2563eb' });
 \`\`\`
 
-**normalize** - is a optional; coerces values for \`getDiff\` / \`getDataForQuery\`.
+**normalize** - optional comparison and default-value function. It receives the value, field metadata and containing entry. The optional \`isEqual\` callback receives the two normalized values, field metadata and entry.
 
 
 \`\`\`html
 <FGenericForm v-model="formData" :widgets="widgets" :meta="meta" />
 \`\`\`
 
+### Built-in examples
+
+- [Number range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberrangewidget--docs) and [date range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fdaterangewidget--docs) share [FRangeWidget.vue](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/widgets/FRangeWidget.vue).
+- [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs) uses two field bindings for the tag values and the filter mode. See [FTagFilterWidget.vue](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/widgets/FTagFilterWidget.vue).
+
 The live example below registers a minimal \`color\` widget - a native \`<input type="color">\`.`;
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Custom',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Custom',
 	component: FGenericForm,
 	parameters: {
 		layout: 'centered',
@@ -287,7 +292,7 @@ const rowErrorText = computed(() => from.errorText.value ?? to.errorText.value ?
 </script>
 \`\`\`
 
-The live example below registers a \`range\` widget with two number inputs.`;
+The live example below registers a \`range\` widget with two number inputs. For production examples, see the built-in [number range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberrangewidget--docs), [date range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fdaterangewidget--docs) and [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs).`;
 
 
 const MULTI_FIELD_META = [

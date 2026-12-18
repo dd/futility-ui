@@ -13,11 +13,11 @@ automatically from the meta.
 
 ### Basic usage
 
-Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs).
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
+import { FGenericForm } from 'futility-ui/forms/generic';
 
 const meta = [{
 	type: 'textarea',
@@ -33,7 +33,7 @@ const formData = ref({ description: '' });
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FTextareaWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FTextareaWidget',
 	component: FTextareaWidgetComponent,
 	parameters: {
 		layout: 'centered',

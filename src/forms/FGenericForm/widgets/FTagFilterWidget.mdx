@@ -1,0 +1,66 @@
+import { Canvas, Description, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagFilterWidget.stories';
+
+<Meta of={Stories} />
+
+# FTagFilterWidget
+
+FTagFilterWidget is the internal form adapter registered under the `tag_filter` metadata type. For standalone use, import [FTagFilter](?path=/docs/forms-tag-widgets-ftagfilter--docs) from `futility-ui/forms`. The order of `fields` matters. The first field stores the selected values and the second stores whether to exclude them.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui/forms/generic';
+
+const meta = [{
+	type: 'tag_filter',
+	label: 'Order status',
+	choices: [{ value: 'draft', label: 'Draft' }],
+	fields: [
+		{ fieldName: 'status_choice', default: [] },
+		{ fieldName: 'status_action', default: false },
+	],
+}];
+
+const formData = ref({ status_choice: ['draft'], status_action: true });
+</script>
+
+<template>
+	<FGenericForm v-model="formData" :meta="meta" />
+</template>
+```
+
+
+## Filtering orders
+
+Use the form model to build the request. Send both fields whenever the selection is nonempty. For this endpoint, an empty selection means all statuses, so omit both fields.
+
+```js
+const { status_choice, status_action } = formData.value;
+const query = status_choice.length ? { status_choice, status_action } : {};
+```
+
+<Description of={Stories.OrderStatuses} />
+
+<Canvas of={Stories.OrderStatuses} />
+
+
+## Choices and localized texts
+
+`choices` accepts the same options, groups and colors as [FTagPanel](?path=/docs/forms-tag-widgets-ftagpanel--docs#groups-and-colors). Use `fields[0].attrs` to forward panel props such as `maxVisiblePx`, `chipColor` and the panel's `texts`.
+
+Use `meta.texts` for the widget controls. Omitted keys keep their defaults.
+
+| Key | Where it appears | Default |
+| --- | --- | --- |
+| `modeLabel` | Accessible name of the mode switch | `Exclude selected options` |
+| `include` | Visible label with mode value `false` | `Only selected` |
+| `exclude` | Visible label with mode value `true` | `Except selected` |
+| `clear` | Clear button | `Clear` |
+
+
+## Error state
+
+An error on either metadata field highlights the entire filter panel. Pass the message to FGenericForm through `errors`, keyed by the field name. The form row displays the first available message.
+
+<Canvas of={Stories.Error} />

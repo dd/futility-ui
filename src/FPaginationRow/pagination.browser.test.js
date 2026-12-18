@@ -4,9 +4,16 @@ import tailwindcss from '@tailwindcss/vite';
 import { createBrowserFixture } from '../../scripts/browserFixture.js';
 import ficonSpritemap from '../../scripts/ficonSpritemap.js';
 
-const fixture = createBrowserFixture('/src/FPaginationRow/pagination.browser.fixture.js', 'paginationFixture', {
+const openFixture = createBrowserFixture('/src/FPaginationRow/pagination.browser.fixture.js', 'paginationFixture', {
 	plugins: [tailwindcss(), ficonSpritemap()],
 });
+
+async function fixture(t, options) {
+	const page = await openFixture(t, options);
+	await page.getByRole('button', { name: 'Rows per page' }).or(page.getByRole('combobox', { name: 'Rows per page' })).waitFor();
+	return page;
+}
+
 
 // All three navigators share the height of the page-size selector on the same row.
 test('pagination controls are 36 px high across navigation modes', async t => {
@@ -431,6 +438,9 @@ test('the row can hide its summary and size picker independently', async t => {
 	await page.evaluate(() => window.paginationFixture({ showSummary: true, showPageSize: false }));
 	assert.equal(await summary.isVisible(), true);
 	assert.equal(await picker.count(), 0);
+	await page.evaluate(() => window.paginationFixture({ showPageSize: true }));
+	await picker.waitFor();
+	assert.equal(await picker.isVisible(), true);
 });
 
 // A pending request locks the row and gives only its own direction an accessible loading state.

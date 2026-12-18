@@ -3,11 +3,11 @@ import FFileSelectWidget from './FFileSelectWidget.vue';
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FFileSelectWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FFileSelectWidget',
 	component: FFileSelectWidget,
 	parameters: {
 		layout: 'centered',
-		docs: { description: { component: 'Use `type: "file"` for a compact file picker or `type: "file_area"` for a drop area. Both store a `File[]` in the form model. See [FGenericForm](?path=/docs/forms-fgenericform--docs#file-fields) for setup.' } },
+		docs: { description: { component: 'Use `type: "file"` for a compact file picker or `type: "file_area"` for a drop area. Both store a `File[]` in the form model. See [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs#file-fields) for setup.' } },
 	},
 	tags: [ 'autodocs' ],
 	argTypes: {

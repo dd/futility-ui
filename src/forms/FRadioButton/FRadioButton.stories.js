@@ -15,7 +15,7 @@ Import the component:
 
 \`\`\`js
 import { ref } from 'vue';
-import { FRadioButton } from 'futility-ui';
+import { FRadioButton } from 'futility-ui/forms';
 
 const plan = ref('free');
 \`\`\`

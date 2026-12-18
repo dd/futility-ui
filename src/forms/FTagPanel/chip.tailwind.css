@@ -1,0 +1,82 @@
+/* Layout and content */
+
+.fui-tag-panel-chip {
+	position: relative;
+	display: inline-flex;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	cursor: pointer;
+
+	> input {
+		@apply fui:sr-only;
+	}
+}
+
+.fui-tag-panel-chip-content {
+	@apply fui:outline-focus-secondary-prepear;
+	outline-offset: 2px;
+
+	&.is-plain {
+		color: var(--fui-tag-panel-text, light-dark(var(--fui-color-gray-900), var(--fui-color-gray-100)));
+	}
+}
+
+.fui-tag-panel-chip-content[data-color="surface"] {
+	--fui-chip-color: var(--fui-tag-panel-selected-color, light-dark(var(--fui-color-green-800), var(--fui-color-green-200)));
+	--fui-chip-bg: var(--fui-tag-panel-selected-bg, light-dark(var(--fui-color-green-100), var(--fui-color-green-900)));
+}
+
+.fui-tag-panel-chip-indicator {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	inline-size: 1.3em;
+	block-size: 1.3em;
+
+	.fui-icon {
+		grid-area: 1 / 1;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	:is(.fui-icon-plus, .fui-icon-close) {
+		visibility: hidden;
+	}
+}
+
+
+/* Selection and interaction */
+
+.fui-tag-panel-chip {
+	&:has(> input:focus-visible) .fui-tag-panel-chip-content {
+		@apply fui:outline-focus-secondary;
+	}
+
+	&:has(> input:is(:disabled, [aria-readonly="true"])) {
+		cursor: default;
+	}
+
+	&:has(> input:not(:checked, :disabled, [aria-readonly="true"])):is(:hover, :focus-within) {
+		.fui-tag-panel-chip-content {
+			background-color: var(--fui-tag-panel-hover, light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700)));
+		}
+
+		.fui-icon-plus {
+			visibility: visible;
+		}
+	}
+
+	&:has(> input:checked:not(:disabled, [aria-readonly="true"])):hover {
+		.fui-tag-panel-chip-content {
+			background-color: color-mix(in oklab, var(--fui-chip-bg), currentColor 10%);
+		}
+
+		.fui-icon-check {
+			visibility: hidden;
+		}
+
+		.fui-icon-close {
+			visibility: visible;
+		}
+	}
+}

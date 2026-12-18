@@ -8,7 +8,7 @@ Single selection from a list of options. Supports groups, keyboard navigation an
 ```vue
 <script setup>
 import { ref } from 'vue';
-import FSelect from 'futility-ui/forms/select/FSelect';
+import FSelect from 'futility-ui/forms/FSelect';
 
 const department = ref(null);
 const options = [

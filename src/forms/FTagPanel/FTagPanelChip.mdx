@@ -1,0 +1,67 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagPanelChip.stories';
+
+<Meta of={Stories} />
+
+# FTagPanel chip
+
+This internal component is the checkbox for one option in [FTagPanel](?path=/docs/forms-tag-widgets-ftagpanel--docs). The chip shows a tinted background and a check mark when checked. Hovering an editable checked chip shows a remove icon. Click it or focus it and press Space to toggle.
+
+The visual chip uses the shared [FChip](?path=/docs/forms-tag-widgets-fchip--docs) component.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FTagPanel } from 'futility-ui/forms';
+
+const selected = ref([]);
+const options = [{ value: 'review', label: 'Awaiting review', color: 'yellow' }];
+</script>
+
+<template>
+	<FTagPanel v-model="selected" label="Order status" :option-list="options" />
+</template>
+```
+
+<Canvas of={Stories.Basic} />
+
+
+## Colors
+
+Use the same named colors as [FTagInput](?path=/docs/forms-tag-widgets-ftaginput-chip--docs#colors). `surface` is the default and uses a green highlight when checked. Custom and built-in colors are visible on checked options. Set `color` on an option or group, or use `chipColor` for the whole panel.
+
+<Canvas of={Stories.Colors} />
+
+### Custom colors
+
+Give the option a new color name, such as `{ value: 'dispatched', label: 'Dispatched', color: 'teal' }`. Add a CSS rule that targets the chip's `data-color` attribute and set both the text and background colors. Scope the rule to a class on your panel or a container.
+
+```css
+.order-tags [data-color="teal"] {
+	--fui-chip-color: light-dark(#115e59, #99f6e4);
+	--fui-chip-bg: light-dark(#ccfbf1, #134e4a);
+}
+```
+
+The example below applies that rule to a teal chip. Switch the Storybook scheme to preview its dark colors.
+
+<Canvas of={Stories.CustomColor} />
+
+
+## States
+
+Compare unchecked, checked, read-only and disabled chips in the same color.
+
+<Canvas of={Stories.States} />
+
+
+## Sizes
+
+The parent panel forwards the chip size from its own `size` setting.
+
+<Canvas of={Stories.Sizes} />
+
+
+## Light and dark schemes
+
+<Canvas of={Stories.Scheme} />

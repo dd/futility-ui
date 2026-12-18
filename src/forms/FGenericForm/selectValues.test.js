@@ -27,3 +27,11 @@ test('compares multiple selections by their values and order', () => {
 		regions: ['as', 'eu'], countries: [],
 	});
 });
+
+// Tag panels start with an empty selection and compare arrays by value and order.
+test('tag panel defaults and diffs use the selection array contract', () => {
+	const meta = [{ type: 'tag_panel', fields: [{ fieldName: 'statuses' }] }];
+	assert.deepEqual(getFormDefaults(meta, DEFAULT_WIDGETS), { statuses: [] });
+	assert.deepEqual(getDiff(meta, { statuses: ['draft'] }, { statuses: ['draft'] }, DEFAULT_WIDGETS), {});
+	assert.deepEqual(getDiff(meta, { statuses: [] }, { statuses: ['draft'] }, DEFAULT_WIDGETS), { statuses: [] });
+});
