@@ -6,7 +6,7 @@ import { createLocalHandlers } from '@/forms/select/requestHandlers/index.js';
 
 let app;
 
-window.mountGenericForm = async (meta) => {
+window.mountGenericForm = async (meta, errors) => {
 	app?.unmount();
 	const formData = ref(getFormDefaults(meta, DEFAULT_WIDGETS));
 	window.getValue = () => formData.value;
@@ -14,6 +14,7 @@ window.mountGenericForm = async (meta) => {
 		render: () => h('form', [
 			h(FGenericForm, {
 				meta,
+				errors,
 				modelValue: formData.value,
 				'onUpdate:modelValue': next => { formData.value = next; },
 			}),

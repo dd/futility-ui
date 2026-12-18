@@ -312,3 +312,57 @@ for (const type of ['select', 'multiselect', 'select_combo', 'multiselect_combo'
 		assert.deepEqual(await page.evaluate(() => new FormData(document.querySelector('form')).getAll('choice')), ['3']);
 	});
 }
+
+
+// The tag filter can change its mode independently of the selected statuses.
+test('generic form tag filter updates its two metadata fields', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_filter',
+		label: 'Order status',
+		choices: [
+			{ value: 'draft', label: 'Draft' },
+			{ value: 'blocked', label: 'Blocked' },
+		],
+		fields: [
+			{ fieldName: 'statuses', default: ['draft'], attrs: { maxVisiblePx: null } },
+			{ fieldName: 'exclude_statuses', default: false },
+		],
+	}]));
+	const panel = page.getByRole('group', { name: 'Order status' });
+	assert.equal(await panel.getByRole('radio', { name: 'Only selected' }).isChecked(), true);
+	await panel.getByRole('radio', { name: 'Except selected' }).press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), {
+		statuses: ['draft'],
+		exclude_statuses: true,
+	});
+	await panel.getByRole('checkbox', { name: 'Blocked' }).press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), {
+		statuses: ['draft', 'blocked'],
+		exclude_statuses: true,
+	});
+	await panel.getByRole('button', { name: 'Clear' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), {
+		statuses: [],
+		exclude_statuses: true,
+	});
+});
+
+
+// A field error marks the entire tag filter panel as invalid.
+test('generic form forwards a tag filter error to its panel', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_filter',
+		label: 'Order status',
+		choices: [{ value: 'draft', label: 'Draft' }],
+		fields: [
+			{ fieldName: 'statuses', default: [] },
+			{ fieldName: 'exclude_statuses', default: false },
+		],
+	}], { exclude_statuses: 'Choose another filter mode.' }));
+	const panel = page.getByRole('group', { name: 'Order status' });
+	await panel.waitFor();
+	assert.equal(await panel.getAttribute('aria-invalid'), 'true');
+	assert.equal(await panel.evaluate(el => el.classList.contains('has-error')), true);
+});

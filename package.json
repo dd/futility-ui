@@ -293,6 +293,16 @@
       "require": "./dist/forms/FInputAutocomplete/constants.cjs",
       "import": "./dist/forms/FInputAutocomplete/constants.es.js"
     },
+    "./forms/FTagPanel": {
+      "require": {
+        "types": "./types/FTagPanel.d.cts",
+        "default": "./dist/forms/FTagPanel/index.cjs"
+      },
+      "import": {
+        "types": "./types/FTagPanel.d.ts",
+        "default": "./dist/forms/FTagPanel/index.es.js"
+      }
+    },
     "./forms/select/requestHandlers": {
       "require": "./dist/forms/select/requestHandlers/index.cjs",
       "import": "./dist/forms/select/requestHandlers/index.es.js"

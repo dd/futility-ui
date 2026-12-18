@@ -9,6 +9,7 @@ const FSelectWidget = defineAsyncComponent(() => import('./widgets/FSelectWidget
 const FSelectComboWidget = defineAsyncComponent(() => import('./widgets/FSelectComboWidget.vue'));
 const FInputAutocompleteWidget = defineAsyncComponent(() => import('./widgets/FInputAutocompleteWidget.vue'));
 const FTagInputWidget = defineAsyncComponent(() => import('./widgets/FTagInputWidget.vue'));
+const FTagFilterWidget = defineAsyncComponent(() => import('./widgets/FTagFilterWidget.vue'));
 const FFileSelectWidget = defineAsyncComponent(() => import('./widgets/FFileSelectWidget.vue'));
 const FTextareaWidget = defineAsyncComponent(() => import('./widgets/FTextareaWidget.vue'));
 const FNumberPickerWidget = defineAsyncComponent(() => import('./widgets/FNumberPickerWidget.vue'));
@@ -151,6 +152,13 @@ export const DEFAULT_WIDGETS = {
 	...RADIO_WIDGETS,
 	...SWITCH_WIDGETS,
 	...SELECT_WIDGETS,
+	tag_filter: {
+		component: FTagFilterWidget,
+		normalize: (value, field) => value ?? field?.default ?? null,
+		isEqual: (current, original, field) => Array.isArray(current) && Array.isArray(original)
+			? isSameSelection(current, original, field)
+			: current === original,
+	},
 	...TEXTAREA_WIDGETS,
 	...NUMBER_PICKER_WIDGETS,
 	file: { ...FILE_WIDGET },

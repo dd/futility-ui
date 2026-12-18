@@ -11,6 +11,7 @@ import FFileSelectArea from './forms/FFileSelectArea';
 import FInput from './forms/FInput';
 import FInputAutocomplete from './forms/FInputAutocomplete';
 import FTagInput from './forms/FTagInput';
+import FTagPanel from './forms/FTagPanel';
 import FMultiSelect from './forms/select/FMultiSelect';
 import FMultiSelectCombo from './forms/select/FMultiSelectCombo';
 import FSelect from './forms/select/FSelect';
@@ -55,6 +56,7 @@ export {
 	FInput,
 	FInputAutocomplete,
 	FTagInput,
+	FTagPanel,
 	FMultiSelect,
 	FMultiSelectCombo,
 	FRadioButton,
@@ -101,6 +103,7 @@ const components = {
 	FInput,
 	FInputAutocomplete,
 	FTagInput,
+	FTagPanel,
 	FMultiSelect,
 	FMultiSelectCombo,
 	FRadioButton,

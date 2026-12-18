@@ -773,3 +773,8 @@ body:has(.sbfui-fheader-mobile-preview) > .fui-header-menu-layer {
 	--fui-chip-color: light-dark(#115e59, #99f6e4);
 	--fui-chip-bg: light-dark(#ccfbf1, #134e4a);
 }
+
+.sbfui-tag-panel-scheme {
+	display: grid;
+	gap: 1rem;
+}

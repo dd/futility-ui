@@ -159,7 +159,7 @@ This plan uses 0.11 as the baseline. Tasks within each milestone are listed in p
 
 ### 0.12 - Admin widgets and form foundations
 
-- [ ] Port `FTagPanel` from the admin app. Show available tags directly on the page in groups, with controls to select all, clear the selection, and collapse long lists.
+- [x] Port `FTagPanel` from the admin app. Show grouped, color-coded tags with controls to select all, clear the selection, and collapse long lists. Include a form widget for including or excluding the selected tags.
 - [ ] Port the admin app's `ContentControlPanel` as a reusable toolbar above lists and tables. Include search, refresh, a filter button with an active-filter count, and slots for settings and bulk actions. The page decides where to show the filter form and handles requests and actions.
 - [ ] Support form-level errors in `FGenericForm`, such as a server validation error that applies to the whole form. Accept them separately from field errors and let the surrounding layout choose where to display them. Show a persistent message area near the submit button that reserves space before an error appears, so field rows stay in place.
 - [ ] Add an optional form adapter that converts Django REST framework (DRF) field metadata into `FGenericForm` widget types, field names, choices, and flags such as required and read-only.

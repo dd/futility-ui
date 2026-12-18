@@ -13,3 +13,53 @@
 
 	@apply fui:gap-2;
 }
+
+
+/* Tag filter */
+
+.fui-tag-filter-exclude {
+	--fui-tag-panel-selected-color: light-dark(var(--fui-color-red-800), var(--fui-color-red-200));
+	--fui-tag-panel-selected-bg: light-dark(var(--fui-color-red-100), var(--fui-color-red-900));
+	--fui-tag-filter-mode-bg: light-dark(var(--fui-color-red-700), var(--fui-color-red-800));
+}
+
+.fui-tag-filter-modes {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	@apply fui:gap-1;
+	@apply fui:ps-2;
+	@apply fui:text-sm;
+
+	label {
+		position: relative;
+		display: inline-flex;
+	}
+
+	input {
+		@apply fui:sr-only;
+	}
+
+	span {
+		@apply fui:px-2;
+		@apply fui:py-1;
+		@apply fui:rounded-md;
+		@apply fui:text-header;
+		@apply fui:outline-focus-secondary-prepear;
+		outline-offset: 2px;
+		cursor: pointer;
+	}
+
+	input:checked + span {
+		background-color: var(--fui-tag-filter-mode-bg, light-dark(var(--fui-color-green-700), var(--fui-color-green-800)));
+		color: var(--fui-color-white);
+	}
+
+	input:focus-visible + span {
+		@apply fui:outline-focus-secondary;
+	}
+
+	input:is(:disabled, [aria-readonly="true"]) + span {
+		cursor: default;
+	}
+}

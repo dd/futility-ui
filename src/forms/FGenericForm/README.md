@@ -84,6 +84,7 @@ Set `type` on each entry in `meta` to one of the codes below. `FGenericForm` loo
 | `multiselect_combo` | `FSelectComboWidget` | [FMultiSelectCombo](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) |
 | `input_autocomplete` | [FInputAutocompleteWidget](?path=/docs/forms-fgenericform-widgets-built-in-finputautocompletewidget--docs) | `FInputAutocomplete` |
 | `tags` | [FTagInputWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftaginputwidget--docs) | `FTagInput` |
+| `tag_filter` | [FTagFilterWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftagfilterwidget--docs) | `FTagPanel` and a mode radio group |
 | `textarea` | [FTextareaWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftextareawidget--docs) | `FTextarea` |
 | `number_picker` | [FNumberPickerWidget](?path=/docs/forms-fgenericform-widgets-built-in-fnumberpickerwidget--docs) | `FNumberPicker` |
 | `file` | [FFileSelectWidget](?path=/docs/forms-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelect` |
@@ -113,6 +114,7 @@ Set these overrides on the form's metadata. Each control keeps its defaults for 
 | `multiselect_combo` | `FMultiSelectCombo` | Array of option values | `meta.requestHandler` |
 | `input_autocomplete` | `FInputAutocomplete` | Editable text | `meta.requestHandler` |
 | `tags` | `FTagInput` | Array of tag values | Optional `meta.choices` or `meta.requestHandler` |
+| `tag_filter` | `FTagPanel` | Array of tag values and an exclude boolean | Options and groups in `meta.choices` |
 
 Both Combo widgets accept `requestCurrentHandler` to resolve labels for existing values, `placeholderLabel` for the closed field, `placeholderFilter` for the search input, and `selectedFirst` to pin the selection. The handler receives one value for `select_combo` and an array for `multiselect_combo`. Both multiselects accept `formatCount`. Use the [request handler factories](?path=/docs/forms-select-request-handlers-overview--docs) for local or remote options.
 

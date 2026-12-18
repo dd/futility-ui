@@ -82,6 +82,28 @@ export declare const FStack: Component;
 export declare const FSwitch: Component;
 export declare const FTab: Component;
 export declare const FTagInput: Component;
+export declare const FTagPanel: DefineSetupFnComponent<{
+	modelValue?: unknown[];
+	optionList?: import('./selectOptionTypes.cjs').SelectOptionList;
+	label?: string;
+	chipColor?: string;
+	maxVisiblePx?: number | null;
+	error?: boolean;
+	disabled?: boolean;
+	readonly?: boolean;
+	texts?: {
+		selectAll?: string;
+		clear?: string;
+		expand?: string | ((count: number) => string);
+		collapse?: string;
+		hiddenOptions?: (count: number) => string;
+		hiddenSelected?: (count: number) => string;
+		empty?: string;
+	};
+	'onUpdate:modelValue'?: (values: unknown[]) => void;
+}, {}, SlotsType<{
+	control?: Slot<{ selected: unknown[]; selectAll: () => void; clear: () => void }>;
+}>>;
 export declare const FTabsContainer: Component;
 export declare const FTextarea: Component;
 export declare const FTooltip: Component;
