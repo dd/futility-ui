@@ -42,7 +42,7 @@
 <script setup>
 import { computed, useSlots } from 'vue';
 import FIcon from '@/FIcon';
-import { CHIP_COLORS, CHIP_SHAPES, CHIP_SIZES } from './constants.js';
+import { CHIP_SHAPES, CHIP_SIZES } from './constants.js';
 
 const props = defineProps({
 	/** Tag label. It remains available to screen readers on icon-only chips. */
@@ -57,8 +57,8 @@ const props = defineProps({
 	size: { type: String, default: 's', validator: value => CHIP_SIZES.includes(value) },
 	/** `pill` rounds the ends, and `compact` also reduces padding. */
 	shape: { type: String, default: 'auto', validator: value => CHIP_SHAPES.includes(value) },
-	/** Chip color. */
-	color: { type: String, default: 'gray', validator: value => CHIP_COLORS.includes(value) },
+	/** Built-in or custom chip color name. */
+	color: { type: String, default: 'gray' },
 	/** Marks the chip currently selected for keyboard removal. */
 	active: Boolean,
 	/** Dims the chip and disables removal. */

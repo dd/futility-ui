@@ -136,45 +136,6 @@ button.fui-tag-input-chip {
 /* Colors */
 
 .fui-tag-input-chip {
-	color: light-dark(var(--fui-color-gray-800), var(--fui-color-gray-200));
-	background-color: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
-}
-
-.fui-tag-input-chip[data-color="surface"] {
-	background-color: light-dark(var(--fui-color-white), var(--fui-color-gray-900));
-}
-
-.fui-tag-input-chip[data-color="red"] {
-	color: light-dark(var(--fui-color-red-800), var(--fui-color-red-200));
-	background-color: light-dark(var(--fui-color-red-100), var(--fui-color-red-900));
-}
-
-.fui-tag-input-chip[data-color="yellow"] {
-	color: light-dark(var(--fui-color-yellow-800), var(--fui-color-yellow-200));
-	background-color: light-dark(var(--fui-color-yellow-100), var(--fui-color-yellow-900));
-}
-
-.fui-tag-input-chip[data-color="green"] {
-	color: light-dark(var(--fui-color-green-800), var(--fui-color-green-200));
-	background-color: light-dark(var(--fui-color-green-100), var(--fui-color-green-900));
-}
-
-.fui-tag-input-chip[data-color="blue"] {
-	color: light-dark(var(--fui-color-blue-800), var(--fui-color-blue-200));
-	background-color: light-dark(var(--fui-color-blue-100), var(--fui-color-blue-950));
-}
-
-.fui-tag-input-chip[data-color="indigo"] {
-	color: light-dark(var(--fui-color-indigo-800), var(--fui-color-indigo-200));
-	background-color: light-dark(var(--fui-color-indigo-100), var(--fui-color-indigo-900));
-}
-
-.fui-tag-input-chip[data-color="purple"] {
-	color: light-dark(var(--fui-color-purple-800), var(--fui-color-purple-200));
-	background-color: light-dark(var(--fui-color-purple-100), var(--fui-color-purple-900));
-}
-
-.fui-tag-input-chip[data-color="pink"] {
-	color: light-dark(var(--fui-color-pink-800), var(--fui-color-pink-200));
-	background-color: light-dark(var(--fui-color-pink-100), var(--fui-color-pink-900));
+	color: var(--fui-chip-color);
+	background-color: var(--fui-chip-bg);
 }

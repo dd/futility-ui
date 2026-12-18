@@ -106,6 +106,14 @@ export const Colors = {
 	render: renderChips(palette),
 };
 
+export const CustomColor = {
+	render: args => ({
+		render: () => h('div', { class: 'sbfui-teal-chips' },
+			h(FTagInputChip, { ...args, color: 'teal', label: 'Dispatched' }),
+		),
+	}),
+};
+
 export const Scheme = {
 	...appearance.Scheme,
 	name: 'Scheme (Light/Dark)',

@@ -768,3 +768,8 @@ body:has(.sbfui-fheader-mobile-preview) > .fui-header-menu-layer {
 .sbfui-combo-paged {
 	max-height: min(240px, var(--fui-dropdown-available-height, 100vh));
 }
+
+.sbfui-teal-chips [data-color="teal"] {
+	--fui-chip-color: light-dark(#115e59, #99f6e4);
+	--fui-chip-bg: light-dark(#ccfbf1, #134e4a);
+}

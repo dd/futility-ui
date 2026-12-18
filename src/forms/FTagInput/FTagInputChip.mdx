@@ -53,6 +53,19 @@ A removable round chip acts as a button. Its accessible name includes the label 
 
 <Canvas of={Stories.Colors} />
 
+### Custom colors
+
+Pass a custom name such as `teal` in the option's `color`, or set `chip-color="teal"` as the default for all chips. Add a CSS rule for the chip's `data-color` attribute. Scope it to a class on the input or an ancestor and provide colors for both schemes.
+
+```css
+.order-tags [data-color="teal"] {
+	--fui-chip-color: light-dark(#115e59, #99f6e4);
+	--fui-chip-bg: light-dark(#ccfbf1, #134e4a);
+}
+```
+
+<Canvas of={Stories.CustomColor} />
+
 
 ## States
 
