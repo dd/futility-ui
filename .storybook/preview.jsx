@@ -73,6 +73,8 @@ const preview = {
 						'FRadioButton',
 						'FCheckbox',
 						'FSwitch',
+						'FFileSelect',
+						'FFileSelectArea',
 						'Select',
 						[
 							'FSelect',

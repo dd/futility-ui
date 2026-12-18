@@ -1,32 +1,42 @@
 <template>
 	<div
-		class="fui-tag-panel"
-		:class="{ 'has-error': error }"
+		:class="['fui-tag-panel', `fui-tag-panel-size-${size}`, { 'has-error': error }]"
 		role="group"
 		:aria-label="label || undefined"
 		:aria-invalid="error || undefined"
 	>
 		<div class="fui-tag-panel-controls">
-			<div class="fui-tag-panel-controls-start">
-				<slot name="control" :select-all="selectAll" :clear="clear" :selected="selected">
-					<FButtonText
-						class="fui-tag-panel-action"
-						type="button"
-						:disabled="!canSelectAll"
-						@click="selectAll"
-					>
-						{{ text('selectAll') }}
-					</FButtonText>
-					<FButtonText
-						class="fui-tag-panel-action"
-						type="button"
-						:disabled="!canClear"
-						@click="clear"
-					>
-						{{ text('clear') }}
-					</FButtonText>
-				</slot>
-			</div>
+			<slot
+				name="control"
+				:select-all="selectAll"
+				:clear="clear"
+				:selected="selected"
+				:action-color="actionColor"
+				:action-size="actionSize"
+			>
+				<FButton
+					class="fui-tag-panel-action"
+					design="transparent"
+					:size="actionSize"
+					:color="actionColor"
+					type="button"
+					:disabled="!canSelectAll"
+					@click="selectAll"
+				>
+					{{ text('selectAll') }}
+				</FButton>
+				<FButton
+					class="fui-tag-panel-action"
+					design="transparent"
+					:size="actionSize"
+					:color="actionColor"
+					type="button"
+					:disabled="!canClear"
+					@click="clear"
+				>
+					{{ text('clear') }}
+				</FButton>
+			</slot>
 		</div>
 		<div class="fui-tag-panel-content" :class="{ 'is-collapsed': collapsed }" :style="contentStyle">
 			<div class="fui-tag-panel-viewport">
@@ -47,6 +57,7 @@
 							:model-value="isSelected(item.option.value)"
 							:label="getOptionText(item.option)"
 							:color="item.option.color ?? item.group?.color ?? chipColor"
+							:size="chipSize"
 							:disabled="disabled || item.option.disabled"
 							:readonly="readonly"
 							:tab-index="item.key === tabStopKey ? 0 : -1"
@@ -80,6 +91,7 @@
 
 <script setup>
 import { computed, nextTick, ref, toRef, useId } from 'vue';
+import FButton from '@/FButton';
 import FButtonText from '@/FButtonText';
 import FIcon from '@/FIcon';
 import {
@@ -90,6 +102,7 @@ import {
 } from '@/select-kit/optionList.js';
 import { useListboxNavigation } from '@/select-kit/useListboxNavigation.js';
 import FTagPanelChip from './FTagPanelChip.vue';
+import { BUTTON_SIZE_BY_PANEL_SIZE, CHIP_SIZE_BY_PANEL_SIZE, SIZE_CHOICES } from './constants.js';
 import { useTagPanelCollapse } from './useTagPanelCollapse.js';
 
 defineOptions({ name: 'FTagPanel' });
@@ -102,6 +115,8 @@ const props = defineProps({
 	optionList: { type: Array, default: () => [] },
 	/** Accessible name when the panel is used on its own. */
 	label: String,
+	/** Size of the panel's actions, chips and spacing. */
+	size: { type: String, default: 'm', validator: value => SIZE_CHOICES.includes(value) },
 	/** Default chip color. An option color takes precedence over its group color. */
 	chipColor: { type: String, default: 'surface' },
 	/** Maximum height of the collapsed option area in CSS pixels. Partially visible tags remain editable. Pass null to show all tags. */
@@ -167,6 +182,9 @@ const editable = computed(() => !props.disabled && !props.readonly);
 const enabledOptions = computed(() => options.value.filter(option => !option.disabled));
 const canSelectAll = computed(() => editable.value && enabledOptions.value.some(option => !isSelected(option.value)));
 const canClear = computed(() => editable.value && selected.value.length > 0);
+const actionColor = computed(() => props.error ? 'red' : 'gray-100');
+const actionSize = computed(() => BUTTON_SIZE_BY_PANEL_SIZE[props.size]);
+const chipSize = computed(() => CHIP_SIZE_BY_PANEL_SIZE[props.size]);
 
 function isSelected(value) {
 	return selected.value.some(current => isSelectValueEqual(current, value));

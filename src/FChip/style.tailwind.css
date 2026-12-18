@@ -1,6 +1,7 @@
 /* Base and colors */
 
 .fui-chip {
+	box-sizing: border-box;
 	display: inline-flex;
 	align-items: center;
 	min-inline-size: 0;
@@ -23,6 +24,7 @@
 
 /* Sizes */
 
+.fui-chip-size-xs,
 .fui-chip-size-s,
 .fui-chip-size-l {
 	--fui-icon-stroke-width: 1;
@@ -32,6 +34,16 @@
 	padding: 2px var(--tag-chip-padding-inline);
 	@apply fui:rounded-md;
 	@apply fui:font-medium;
+}
+
+.fui-chip-size-xs {
+	--tag-chip-height: 20px;
+	--tag-chip-compact-height: 18px;
+	--tag-chip-padding-inline: 8px;
+	--tag-chip-avatar-size: 14px;
+
+	@apply fui:text-xs;
+	line-height: 16px;
 }
 
 .fui-chip-size-s {

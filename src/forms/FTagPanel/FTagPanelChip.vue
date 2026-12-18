@@ -15,7 +15,7 @@
 			:color="color"
 			:filled="checked"
 			:disabled="disabled"
-			size="m"
+			:size="size"
 			shape="default"
 			wrap
 			label-class="fui-tag-panel-chip-label"
@@ -34,6 +34,7 @@
 <script setup>
 import FChip from '@/FChip/FChip.vue';
 import FIcon from '@/FIcon';
+import { CHIP_SIZES } from '@/FChip/constants.js';
 
 defineOptions({ name: 'FTagPanelChip' });
 
@@ -45,6 +46,8 @@ defineProps({
 	label: { type: String, required: true },
 	/** Built-in or custom chip color name. */
 	color: { type: String, default: 'surface' },
+	/** Visual size of the chip. */
+	size: { type: String, default: 'm', validator: value => CHIP_SIZES.includes(value) },
 	/** Disables selection and removes the checkbox from the tab order. */
 	disabled: Boolean,
 	/** The panel uses a single tab stop across its tags. */

@@ -46,7 +46,12 @@ test('select all selects enabled options across groups', async t => {
 			] },
 		],
 	}, []));
-	await page.getByRole('button', { name: 'Select all' }).click();
+	const selectAll = page.getByRole('button', { name: 'Select all' });
+	assert.equal((await selectAll.boundingBox()).height, 36);
+	assert.equal((await page.locator('.fui-tag-panel-controls').boundingBox()).height, 37);
+	assert.equal(await selectAll.evaluate(el => getComputedStyle(el).borderRadius), '7px 0px 0px');
+	assert.equal(await page.getByRole('button', { name: 'Clear' }).evaluate(el => getComputedStyle(el).borderRadius), '0px');
+	await selectAll.click();
 	assert.deepEqual(await page.evaluate(() => window.getSelected()), ['draft', 'complete']);
 	const clear = page.getByRole('button', { name: 'Clear' });
 	const normalColor = await clear.evaluate(el => getComputedStyle(el).color);
@@ -189,10 +194,13 @@ test('show all fills the footer and uses the panel text color', async t => {
 	assert.equal(await style(footer, 'position'), 'relative');
 	assert.equal(await style(footer, 'backdropFilter'), 'blur(5px)');
 	const viewport = panel.locator('.fui-tag-panel-viewport');
+	const content = panel.locator('.fui-tag-panel-content');
 	for (const scheme of ['light', 'dark']) {
 		await page.evaluate(scheme => { document.documentElement.style.colorScheme = scheme; }, scheme);
 		assert.equal(await style(options, 'borderTopLeftRadius'), '0px');
 		assert.equal(await style(viewport, 'borderTopLeftRadius'), '0px');
+		assert.equal(await style(panel, 'borderTopLeftRadius'), '8px');
+		assert.equal(await style(content, 'borderBottomLeftRadius'), '7px');
 	}
 	const label = expand.locator('.fui-tag-panel-expand-label');
 	assert.equal(await style(expand, 'outlineStyle'), 'none');
@@ -211,7 +219,8 @@ test('show all fills the footer and uses the panel text color', async t => {
 	assert.equal(await style(footer, 'backgroundColor'), 'rgba(0, 0, 0, 0)');
 	assert.equal(await style(footer, 'position'), 'relative');
 	assert.equal(await style(footer, 'backdropFilter'), 'blur(5px)');
-	assert.equal(await style(panel.locator('.fui-tag-panel-content'), 'backgroundColor'), await style(options, 'backgroundColor'));
+	assert.equal(await style(options, 'backgroundColor'), 'rgba(0, 0, 0, 0)');
+	assert.notEqual(await style(content, 'backgroundColor'), 'rgba(0, 0, 0, 0)');
 });
 
 
@@ -323,9 +332,67 @@ test('control slot actions opt in to panel error styling', async t => {
 	assert.notEqual(error, normal);
 	assert.equal(await color('Select all'), error);
 
+	const selectAll = page.getByRole('button', { name: 'Select all', exact: true });
+	for (const scheme of ['light', 'dark']) {
+		await page.evaluate(scheme => { document.documentElement.style.colorScheme = scheme; }, scheme);
+		await selectAll.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+		const restingColor = await color('Select all');
+		await selectAll.hover();
+		await selectAll.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+		assert.equal(await color('Select all'), restingColor);
+		assert.match(await selectAll.evaluate(el => getComputedStyle(el).backgroundColor), /^color\(srgb/);
+		await page.mouse.move(0, 0);
+	}
+
+	await page.evaluate(() => { document.documentElement.style.colorScheme = 'light'; });
 	await mount(false, 'custom-control');
 	const customColor = await color('Custom');
 	await mount(true, 'custom-control');
 	assert.equal(await color('Custom'), customColor);
 	assert.equal(await color('Styled'), error);
+});
+
+
+// The panel uses its contents' intrinsic width without exceeding the available width.
+test('panel fits its content and wraps within its parent', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => {
+		document.querySelector('#app').style.width = '600px';
+		window.mountTagPanel({ optionList: [{ value: 'draft', label: 'Draft' }] }, []);
+	});
+	const panel = page.locator('.fui-tag-panel');
+	const small = (await panel.boundingBox()).width;
+	assert.ok(small < 600);
+
+	await page.evaluate(() => window.mountTagPanel({
+		optionList: [{ value: 'draft', label: 'Draft with a considerably longer option label' }],
+	}, []));
+	assert.ok((await panel.boundingBox()).width > small);
+	await page.evaluate(() => { document.querySelector('#app').style.width = '140px'; });
+	assert.ok((await panel.boundingBox()).width <= 140);
+});
+
+
+// Panel sizes apply consistently to control buttons, selectable chips and internal spacing.
+test('panel sizes scale controls, chips and spacing', async t => {
+	const page = await fixture(t);
+	const expected = [
+		{ size: 's', chip: 'xs', chipHeight: 20, buttonHeight: 28, spacing: 6 },
+		{ size: 'm', chip: 's', chipHeight: 22, buttonHeight: 36, spacing: 8 },
+		{ size: 'xl', chip: 'm', chipHeight: 25, buttonHeight: 42, spacing: 10 },
+	];
+	const button = page.getByRole('button', { name: 'Select all' });
+	const chip = page.locator('.fui-tag-panel-chip-content');
+	const options = page.locator('.fui-tag-panel-options');
+	for (const { size, chip: chipSize, chipHeight, buttonHeight, spacing } of expected) {
+		await page.evaluate(size => window.mountTagPanel({
+			size,
+			optionList: [{ value: 'draft', label: 'Draft' }],
+		}, []), size);
+		assert.equal((await button.boundingBox()).height, buttonHeight);
+		assert.ok(await chip.evaluate((el, value) => el.classList.contains(`fui-chip-size-${value}`), chipSize));
+		assert.equal((await chip.boundingBox()).height, chipHeight);
+		assert.equal(await options.evaluate(el => getComputedStyle(el).padding), `${spacing}px`);
+		assert.equal(await options.evaluate(el => getComputedStyle(el).gap), `${spacing}px`);
+	}
 });

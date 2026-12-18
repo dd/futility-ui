@@ -1,4 +1,5 @@
 import { createApp, h, ref } from 'vue';
+import FButton from '@/FButton';
 import FButtonText from '@/FButtonText';
 import FTagInput from '../FTagInput/index.vue';
 import FTagPanel from './index.vue';
@@ -16,9 +17,9 @@ window.mountTagPanel = (props, initial, component = 'panel') => {
 			modelValue: selected.value,
 			'onUpdate:modelValue': value => { selected.value = value; },
 		}, component === 'custom-control' ? {
-			control: ({ clear }) => [
+			control: ({ clear, actionColor, actionSize }) => [
 				h(FButtonText, {}, () => 'Custom'),
-				h(FButtonText, { class: 'fui-tag-panel-action', onClick: clear }, () => 'Styled'),
+				h(FButton, { class: 'fui-tag-panel-action', design: 'transparent', size: actionSize, color: actionColor, onClick: clear }, () => 'Styled'),
 			],
 		} : undefined),
 	});

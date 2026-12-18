@@ -4,59 +4,60 @@
 /* Panel and theme */
 
 .fui-tag-panel {
+	--fui-tag-panel-spacing: calc(var(--fui-spacing) * 2);
 	--fui-tag-panel-text: var(--fui-color-np-c);
-	--fui-tag-panel-action-text: var(--fui-tag-panel-text);
 	--fui-tag-panel-border: var(--fui-color-np-b);
 	--fui-tag-panel-fill: var(--fui-color-np-i-bg);
 	--fui-tag-panel-bar: var(--fui-color-np-btn-bg);
-	--fui-tag-panel-bar-hover: light-dark(var(--fui-color-gray-200), var(--fui-color-gray-500));
 	--fui-tag-panel-hover: light-dark(var(--fui-color-gray-100), var(--fui-color-gray-700));
 
+	inline-size: fit-content;
 	min-inline-size: 0;
+	max-inline-size: 100%;
 	box-sizing: border-box;
 	border: 1px solid var(--fui-tag-panel-border);
-	@apply fui:rounded-md;
+	@apply fui:rounded-lg;
 	background-color: var(--fui-tag-panel-bar);
 	color: var(--fui-tag-panel-text);
 	@apply fui:font-sans;
 
 	&.has-error {
 		--fui-tag-panel-border: var(--fui-color-np-be);
-		--fui-tag-panel-action-text: var(--fui-color-np-ce);
 		--fui-tag-panel-fill: var(--fui-color-np-i-bge);
 		--fui-tag-panel-bar: var(--fui-color-np-btn-bge);
-		--fui-tag-panel-bar-hover: var(--fui-color-np-btn-bge-h);
+
+		.fui-tag-panel-action {
+			--fui-b-bgcolor-active: color-mix(in srgb, var(--fui-tag-panel-bar) 78%, var(--fui-color-red-500));
+			--fui-b-textcolor-active: var(--fui-b-bgcolor);
+		}
 	}
+}
+
+
+/* Sizes */
+
+.fui-tag-panel-size-s {
+	--fui-tag-panel-spacing: calc(var(--fui-spacing) * 1.5);
+}
+
+.fui-tag-panel-size-xl {
+	--fui-tag-panel-spacing: calc(var(--fui-spacing) * 2.5);
 }
 
 
 /* Controls and actions */
 
-.fui-tag-panel-controls,
-.fui-tag-panel-controls-start {
+.fui-tag-panel-controls {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	min-block-size: 38px;
-}
-
-.fui-tag-panel-controls {
-	justify-content: space-between;
 	border-block-end: 1px solid var(--fui-tag-panel-border);
 
 	.fui-tag-panel-action {
-		--fui-bt-textcolor: var(--fui-tag-panel-action-text);
-		--fui-bt-textcolor-active: var(--fui-tag-panel-action-text);
+		border-radius: 0;
 
-		display: inline-flex;
-		align-items: center;
-		min-block-size: 38px;
-		margin: 0;
-		padding-inline: calc(var(--fui-spacing) * 3);
-		@apply fui:text-sm;
-
-		&:hover:enabled {
-			background-color: var(--fui-tag-panel-bar-hover);
+		&:first-child {
+			border-start-start-radius: calc(var(--fui-radius-lg) - 1px);
 		}
 	}
 }
@@ -65,25 +66,26 @@
 /* Options and groups */
 
 .fui-tag-panel-content {
+	overflow: clip;
+	border-end-start-radius: calc(var(--fui-radius-lg) - 1px);
+	border-end-end-radius: calc(var(--fui-radius-lg) - 1px);
 	background-color: var(--fui-tag-panel-fill);
-	@apply fui:rounded-b-sm;
 }
 
 .fui-tag-panel-options {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	@apply fui:gap-2;
-	@apply fui:p-2;
-	background-color: var(--fui-tag-panel-fill);
+	gap: var(--fui-tag-panel-spacing);
+	padding: var(--fui-tag-panel-spacing);
 }
 
 .fui-tag-panel-group {
 	flex-basis: 100%;
-	@apply fui:ps-2;
-	@apply fui:mt-1;
+	padding-inline-start: var(--fui-tag-panel-spacing);
+	margin-block-start: calc(var(--fui-tag-panel-spacing) / 2);
 	/* Keep the usual separation above each group and bring its tags closer. */
-	@apply fui:-mb-1;
+	margin-block-end: calc(var(--fui-tag-panel-spacing) / -2);
 	@apply fui:text-xs;
 	@apply fui:text-gray-400;
 }
@@ -94,24 +96,14 @@
 	@apply fui:text-text;
 }
 
-.fui-tag-panel-viewport {
-	overflow: clip;
-	@apply fui:rounded-b-sm;
-}
-
-.fui-tag-panel-content:not(.is-collapsed) .fui-tag-panel-viewport:has(+ .fui-tag-panel-footer) {
-	border-end-start-radius: 0;
-	border-end-end-radius: 0;
-}
-
 
 /* Expand and collapse */
 
 .fui-tag-panel-footer {
 	position: relative;
-	display: flex;
 	backdrop-filter: blur(5px);
-	@apply fui:rounded-b-sm;
+	@apply fui:rounded-b-md;
+	overflow: hidden;
 
 	.fui-tag-panel-expand {
 		--fui-bt-textcolor: var(--fui-tag-panel-text);
@@ -123,8 +115,9 @@
 		width: 100%;
 		margin: 0;
 		outline: none;
-		@apply fui:px-3;
-		@apply fui:py-1;
+		padding-inline: calc(var(--fui-tag-panel-spacing) * 1.5);
+		padding-block: calc(var(--fui-tag-panel-spacing) / 2);
+		border-radius: 0;
 		@apply fui:text-sm;
 
 		&:hover {
@@ -150,12 +143,9 @@
 }
 
 .fui-tag-panel-content.is-collapsed {
-	overflow: clip;
-
 	/* The natural option flow continues behind the footer without changing the panel width. */
 	.fui-tag-panel-viewport {
 		block-size: var(--fui-tag-panel-visible-height);
-		overflow: visible;
 	}
 
 	.fui-tag-panel-expand:hover {

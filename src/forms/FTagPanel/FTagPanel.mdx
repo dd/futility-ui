@@ -5,7 +5,7 @@ import * as Stories from './FTagPanel.stories';
 
 # FTagPanel
 
-Use `FTagPanel` to choose multiple values from a fixed set of tags, such as order statuses. All visible choices can be toggled directly. The model holds the values in selection order.
+Use `FTagPanel` to choose multiple values from a fixed set of tags, such as order statuses. All visible choices can be toggled directly. The model holds the values in selection order. The panel fits its contents by default, up to the available container width. Set an explicit width to stretch it when needed.
 
 ```vue
 <script setup>
@@ -49,7 +49,7 @@ Tab enters the tags at the last focused tag, or at the first visible selected ta
 
 The default actions are Select all and Clear. Select all adds every enabled option, including those below the collapsed limit, while keeping existing selections. Clear resets the selection.
 
-The `control` slot replaces these two actions and receives `{ selected, selectAll, clear }`. The expand button stays available. Custom slot controls retain their own component styles. To match the built-in actions, add `class="fui-tag-panel-action"` to an `FButtonText`. The class applies the panel's spacing, hover background and error text color.
+The `control` slot replaces these two actions and receives `{ selected, selectAll, clear, actionColor, actionSize }`. The expand button stays available. Custom slot controls retain their own component styles. To match the built-in actions, use `FButton` with `design="transparent"`, `:size="actionSize"` and `:color="actionColor"`. The slot supplies `gray-100` in the default state and `red` in the error state. Apply `class="fui-tag-panel-action"` to match the built-in corner treatment.
 
 <Canvas of={Stories.CustomControls} />
 
@@ -80,6 +80,13 @@ Expand and collapse the list to see the custom labels. Hover over the expand but
 Use `readonly` to keep choices focusable while preventing changes. Use `disabled` to remove the choices from the tab order. People can still expand the list to inspect its contents. Set `error` to highlight the full panel and report it as invalid to assistive technology.
 
 <Canvas of={Stories.States} />
+
+
+## Sizes
+
+The `size` prop supports `s`, `m` (default) and `xl`. It controls the size of the built-in action buttons (`2xs`, `s` or `m`), the corresponding chip size (`xs`, `s` or `m`) and the panel spacing. The pixel limit set by `maxVisiblePx` continues to apply at every size.
+
+<Canvas of={Stories.Sizes} />
 
 
 ## Light and dark schemes

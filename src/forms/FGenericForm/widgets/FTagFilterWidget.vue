@@ -11,13 +11,14 @@
 			v-bind="attrs"
 			v-model="value"
 			:option-list="meta.choices"
+			:size="size"
 			:class="{ 'fui-tag-filter-exclude': mode === 'exclude' }"
 			:aria-labelledby="meta.label ? labelId : undefined"
 			:error="error"
 			:disabled="disabled"
 			:readonly="readonly"
 		>
-			<template #control="{ clear }">
+			<template #control="{ clear, actionColor, actionSize }">
 				<div class="fui-tag-filter-modes" role="radiogroup" :aria-label="texts.modeLabel">
 					<label v-for="option in modes" :key="option">
 						<FRadioButton
@@ -31,14 +32,17 @@
 						<span>{{ texts[option] }}</span>
 					</label>
 				</div>
-				<FButtonText
+				<FButton
 					class="fui-tag-panel-action"
+					design="transparent"
+					:size="actionSize"
+					:color="actionColor"
 					type="button"
 					:disabled="disabled || readonly || !value?.length"
 					@click="clear"
 				>
 					{{ texts.clear }}
-				</FButtonText>
+				</FButton>
 			</template>
 		</FTagPanel>
 		<template v-if="meta.helpText" #help>{{ meta.helpText }}</template>
@@ -47,7 +51,7 @@
 
 <script setup>
 import { computed, useId } from 'vue';
-import FButtonText from '@/FButtonText';
+import FButton from '@/FButton';
 import FFormRow from '@/forms/FFormRow';
 import FRadioButton from '@/forms/FRadioButton';
 import FTagPanel from '@/forms/FTagPanel';

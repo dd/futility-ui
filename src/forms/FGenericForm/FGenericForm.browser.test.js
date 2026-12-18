@@ -331,6 +331,8 @@ test('generic form tag filter updates its two metadata fields', async t => {
 	}]));
 	const panel = page.getByRole('group', { name: 'Order status' });
 	assert.equal(await panel.getByRole('radio', { name: 'Only selected' }).isChecked(), true);
+	assert.ok(await panel.evaluate(el => el.classList.contains('fui-tag-panel-size-m')));
+	assert.ok(await panel.getByRole('button', { name: 'Clear' }).evaluate(el => el.classList.contains('fui-b-size-s')));
 	await panel.getByRole('radio', { name: 'Except selected' }).press('Space');
 	assert.deepEqual(await page.evaluate(() => window.getValue()), {
 		statuses: ['draft'],

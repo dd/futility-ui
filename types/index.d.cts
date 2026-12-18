@@ -86,6 +86,7 @@ export declare const FTagPanel: DefineSetupFnComponent<{
 	modelValue?: unknown[];
 	optionList?: import('./selectOptionTypes.cjs').SelectOptionList;
 	label?: string;
+	size?: 's' | 'm' | 'xl';
 	chipColor?: string;
 	maxVisiblePx?: number | null;
 	error?: boolean;
@@ -102,7 +103,7 @@ export declare const FTagPanel: DefineSetupFnComponent<{
 	};
 	'onUpdate:modelValue'?: (values: unknown[]) => void;
 }, {}, SlotsType<{
-	control?: Slot<{ selected: unknown[]; selectAll: () => void; clear: () => void }>;
+	control?: Slot<{ selected: unknown[]; selectAll: () => void; clear: () => void; actionColor: 'gray-100' | 'red'; actionSize: '2xs' | 's' | 'm' }>;
 }>>;
 export declare const FTabsContainer: Component;
 export declare const FTextarea: Component;

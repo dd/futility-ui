@@ -1,6 +1,6 @@
 import { h } from 'vue';
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
-import { CHIP_COLORS } from '@/FChip/constants.js';
+import { CHIP_COLORS, CHIP_SIZES } from '@/FChip/constants.js';
 import FTagPanelChip from './FTagPanelChip.vue';
 
 const palette = CHIP_COLORS.map(color => ({ color, label: color[0].toUpperCase() + color.slice(1) }));
@@ -9,6 +9,7 @@ export default {
 	title: 'Forms/Tag Widgets/FTagPanel/Chip',
 	component: FTagPanelChip,
 	args: { label: 'Awaiting review' },
+	argTypes: { size: { options: CHIP_SIZES, control: 'select' } },
 };
 
 export const Basic = {};
@@ -39,10 +40,15 @@ const appearance = makeAppearanceStories(FTagPanelChip, {
 			parameters: { controls: { exclude: ['modelValue', 'readonly', 'disabled'] } },
 		},
 	},
+	Sizes: {
+		sizes: CHIP_SIZES.map(size => ({ size })),
+		story: { args: { modelValue: true } },
+	},
 	Scheme: {
 		renderCell: ({ props }) => renderChips([...palette, { label: 'Teal', color: 'teal' }], { ...props, modelValue: true }),
 	},
 });
 
 export const States = appearance.States;
+export const Sizes = appearance.Sizes;
 export const Scheme = { ...appearance.Scheme, name: 'Scheme (Light/Dark)' };

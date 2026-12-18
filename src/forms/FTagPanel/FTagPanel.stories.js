@@ -1,7 +1,9 @@
 import { h, ref } from 'vue';
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
+import FButton from '@/FButton';
 import FButtonText from '@/FButtonText';
 import FTagPanel from './index.vue';
+import { SIZE_CHOICES } from './constants.js';
 
 const groups = [
 	{ value: 'draft', label: 'Draft' },
@@ -30,6 +32,7 @@ export default {
 	title: 'Forms/Tag Widgets/FTagPanel',
 	component: FTagPanel,
 	args: { label: 'Order statuses' },
+	argTypes: { size: { options: SIZE_CHOICES, control: 'select' } },
 };
 
 function renderPanel(args) {
@@ -78,13 +81,13 @@ export const CustomTexts = {
 export const CustomControls = {
 	args: { optionList: groups.slice(0, 2), modelValue: ['draft'], error: true },
 	render: args => ({
-		components: { FTagPanel, FButtonText },
+		components: { FTagPanel, FButton, FButtonText },
 		setup: () => ({ args, selected: ref([...args.modelValue]) }),
 		template: `
 			<FTagPanel v-bind="args" v-model="selected">
-				<template #control="{ clear }">
+				<template #control="{ clear, actionColor, actionSize }">
 					<FButtonText @click="selected = ['draft']">Select draft</FButtonText>
-					<FButtonText class="fui-tag-panel-action" @click="clear">Clear</FButtonText>
+					<FButton class="fui-tag-panel-action" design="transparent" :size="actionSize" :color="actionColor" @click="clear">Clear</FButton>
 				</template>
 			</FTagPanel>
 		`,
@@ -102,6 +105,14 @@ const appearance = makeAppearanceStories(FTagPanel, {
 		],
 		story: { args: { optionList: groups.slice(0, 2), modelValue: ['draft'] } },
 	},
+	Sizes: {
+		model: 'modelValue',
+		sizes: SIZE_CHOICES.map(size => ({ size })),
+		story: {
+			args: { optionList: groups.slice(0, 2), modelValue: ['draft'] },
+			parameters: { docs: { description: { story: 'Compare the control buttons, tag sizes and spacing at each panel size.' } } },
+		},
+	},
 	Scheme: {
 		renderCell: ({ props }) => h('div', { class: 'sbfui-tag-panel-scheme' }, [
 			h(FTagPanel, { optionList: groups, modelValue: ['review'], ...props }),
@@ -111,4 +122,5 @@ const appearance = makeAppearanceStories(FTagPanel, {
 });
 
 export const States = appearance.States;
+export const Sizes = appearance.Sizes;
 export const Scheme = { ...appearance.Scheme, name: 'Scheme (Light/Dark)' };
