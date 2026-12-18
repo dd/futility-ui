@@ -57,3 +57,10 @@ Use `meta.texts` for the widget controls. Omitted keys keep their defaults.
 | `include` | Visible label with mode value `false` | `Only selected` |
 | `exclude` | Visible label with mode value `true` | `Except selected` |
 | `clear` | Clear button | `Clear` |
+
+
+## Error state
+
+An error on either metadata field highlights the entire filter panel. Pass the message to FGenericForm through `errors`, keyed by the field name. The form row displays the first available message.
+
+<Canvas of={Stories.Error} />

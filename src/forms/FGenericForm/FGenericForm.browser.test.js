@@ -500,6 +500,21 @@ test('range field flags and errors are independent', async t => {
 });
 
 
+// A validation error on each endpoint highlights both inputs in the same row.
+test('range highlights both endpoints when both fields have errors', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_range',
+		label: 'Price range',
+		fields: [{ fieldName: 'price_min', default: 100 }, { fieldName: 'price_max', default: 10 }],
+	}], { price_min: 'Invalid range.', price_max: 'Invalid range.' }));
+	const range = page.getByRole('group', { name: 'Price range' });
+	await range.getByRole('spinbutton', { name: 'Minimum' }).waitFor();
+	assert.equal(await range.locator('input[aria-invalid="true"]').count(), 2);
+	assert.equal(await range.locator('.fui-input.has-error').count(), 2);
+});
+
+
 // Repeated forms have unique DOM identifiers while retaining independently submitted field names.
 test('repeated generic forms keep their IDs, labels and models independent', async t => {
 	const page = await fixture(t);

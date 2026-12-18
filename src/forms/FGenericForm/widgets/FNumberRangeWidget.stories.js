@@ -38,3 +38,13 @@ export const Errors = {
 		fieldErrors: { price_max: 'Maximum must be greater than or equal to minimum.' },
 	},
 };
+
+export const BothFieldsError = {
+	args: {
+		modelValue: { price_min: 100, price_max: 10 },
+		fieldErrors: {
+			price_min: 'Minimum must be less than or equal to maximum.',
+			price_max: 'Minimum must be less than or equal to maximum.',
+		},
+	},
+};

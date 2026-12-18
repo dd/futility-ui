@@ -34,3 +34,13 @@ export const Errors = {
 		fieldErrors: { created_to: 'End date must be on or after the start date.' },
 	},
 };
+
+export const BothFieldsError = {
+	args: {
+		modelValue: { created_from: '2026-12-31', created_to: '2026-12-01' },
+		fieldErrors: {
+			created_from: 'Start date must be on or before the end date.',
+			created_to: 'Start date must be on or before the end date.',
+		},
+	},
+};

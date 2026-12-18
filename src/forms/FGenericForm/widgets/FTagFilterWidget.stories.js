@@ -55,3 +55,18 @@ export const OrderStatuses = {
 		docs: { description: { story: 'The initial filter excludes Draft. Clear the selection, choose Blocked and Awaiting review, then switch to Only selected. Clearing all tags omits both query parameters.' } },
 	},
 };
+
+export const Error = {
+	render: () => ({
+		components: { FGenericForm },
+		setup() {
+			const model = ref({ status_choice: ['draft'], status_action: true });
+			const errors = { status_choice: 'Choose a different status.' };
+			return { meta, model, errors };
+		},
+		template: '<FGenericForm v-model="model" :meta="meta" :errors="errors" layout="one_column" />',
+	}),
+	parameters: {
+		docs: { description: { story: 'An error on either the selection or the filter mode highlights the entire panel and displays the error on the form row.' } },
+	},
+};
