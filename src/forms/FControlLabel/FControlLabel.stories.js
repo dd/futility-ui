@@ -18,7 +18,7 @@ const DEFAULT_TEMPLATE = `<FControlLabel v-bind="args" >
 
 
 export default {
-	title: 'Forms/FControlLabel',
+	title: 'Forms/Form Composition/FControlLabel',
 	component: FControlLabel,
 	parameters: {
 		layout: 'centered',

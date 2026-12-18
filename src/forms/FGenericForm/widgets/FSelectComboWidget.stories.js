@@ -4,7 +4,7 @@ import FSelectComboWidgetComponent from './FSelectComboWidget.vue';
 import { getFormDefaults } from '../utils';
 
 
-const DEFAULT_DESCRIPTION = `Use \`type: 'select_combo'\` for one value or [\`type: 'multiselect_combo'\`](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) for an array of values.
+const DEFAULT_DESCRIPTION = `Use \`type: 'select_combo'\` for one value or [\`type: 'multiselect_combo'\`](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) for an array of values.
 
 The widget renders \`FSelectCombo\` or \`FMultiSelectCombo\` inside \`FFormRow\`, driven by two handler functions that
 you provide on the meta entry:
@@ -24,7 +24,7 @@ automatically from the meta.
 
 ### Basic usage
 
-Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs).
 
 \`\`\`js
 import { ref } from 'vue';
@@ -84,7 +84,7 @@ const mockRequestCurrentHandler = (value) => {
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FSelectComboWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FSelectComboWidget',
 	component: FSelectComboWidgetComponent,
 	parameters: {
 		layout: 'centered',

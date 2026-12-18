@@ -7,7 +7,7 @@ const palette = CHIP_COLORS.map(color => ({ color, label: color[0].toUpperCase()
 const CHIP_HEIGHTS = { s: 22, l: 26 };
 
 export default {
-	title: 'Forms/FTagInput/Chip',
+	title: 'Forms/Tag Widgets/FTagInput/Chip',
 	component: FTagInputChip,
 	parameters: { layout: 'centered' },
 	args: { label: 'Design' },

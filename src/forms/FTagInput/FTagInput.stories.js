@@ -42,7 +42,7 @@ const groupedProps = Object.fromEntries(Object.entries(propGroups).flatMap(([sub
 ));
 
 export default {
-	title: 'Forms/FTagInput',
+	title: 'Forms/Tag Widgets/FTagInput',
 	component: FTagInput,
 	parameters: { layout: 'centered' },
 	argTypes: {
@@ -272,7 +272,7 @@ export const Validation = {
 		validateText: text => text.length < 12 || 'A tag must contain at most 11 characters.',
 		onInvalid: action('invalid'),
 	},
-	parameters: { docs: { description: { story: 'Try adding `Madagascar Moth`, then `Moth`. In the [Text validation story](?path=/story/forms-ftaginput--validation), open **Actions** to see which text was rejected and why.' } } },
+	parameters: { docs: { description: { story: 'Try adding `Madagascar Moth`, then `Moth`. In the [Text validation story](?path=/story/forms-tag-widgets-ftaginput--validation), open **Actions** to see which text was rejected and why.' } } },
 };
 
 const SAMPLE_TAGS = ['Cicada', 'Firefly', 'Ladybug'];

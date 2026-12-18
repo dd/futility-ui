@@ -1,12 +1,12 @@
 import { h } from 'vue';
 import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStories.js';
-import { CHIP_COLORS } from '../FTagInput/constants.js';
+import { CHIP_COLORS } from '@/FChip/constants.js';
 import FTagPanelChip from './FTagPanelChip.vue';
 
 const palette = CHIP_COLORS.map(color => ({ color, label: color[0].toUpperCase() + color.slice(1) }));
 
 export default {
-	title: 'Forms/FTagPanel/Chip',
+	title: 'Forms/Tag Widgets/FTagPanel/Chip',
 	component: FTagPanelChip,
 	args: { label: 'Awaiting review' },
 };

@@ -8,7 +8,9 @@ import * as Stories from './FTagInputChip.stories';
 
 This internal component displays one tag in `FTagInput`. When it emits `remove`, the field updates the selected values and returns focus to the input.
 
-Use chips through [FTagInput](?path=/docs/forms-ftaginput--docs). Pass the selected tags to its `v-model` to show one chip per value.
+Use chips through [FTagInput](?path=/docs/forms-tag-widgets-ftaginput--docs). Pass the selected tags to its `v-model` to show one chip per value.
+
+The visual chip uses the shared [FChip](?path=/docs/forms-tag-widgets-fchip--docs) component.
 
 ```vue
 <script setup>
@@ -92,7 +94,7 @@ Pass a custom name such as `teal` in the option's `color`, or set `chip-color="t
 - In an option, `icon` names an `FIcon` icon and `avatar` takes an image URL. With `iconOnly: true`, the chip displays just the icon or avatar. Use the `#chip-icon` slot for custom markup. It receives `{ option, index }`.
 - Field sizes `s` and `m` use small chips. Sizes `l`, `xl` and `2xl` use large chips.
 
-See [Customization](?path=/docs/forms-ftaginput--docs#customization) for an example of setting the color of a new tag with `createOption`.
+See [Customization](?path=/docs/forms-tag-widgets-ftaginput--docs#customization) for an example of setting the color of a new tag with `createOption`.
 
 
 ## Playground

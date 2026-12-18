@@ -74,21 +74,21 @@ Set `type` on each entry in `meta` to one of the codes below. `FGenericForm` loo
 
 | `meta.type` | Widget | Rendered control |
 | --- | --- | --- |
-| `text`, `search`, `url`, `tel`, `email`, `number`, `password`, `date`, `time`, `datetime-local`, `month`, `week` | [FInputWidget](?path=/docs/forms-fgenericform-widgets-built-in-finputwidget--docs) | `FInput` with the matching HTML input type |
-| `checkbox` | [FCheckboxWidget](?path=/docs/forms-fgenericform-widgets-built-in-fcheckboxwidget--docs) | `FCheckbox` |
-| `radio` | [FRadioButtonWidget](?path=/docs/forms-fgenericform-widgets-built-in-fradiobuttonwidget--docs) | A group of `FRadioButton` controls |
-| `switch` | [FSwitchWidget](?path=/docs/forms-fgenericform-widgets-built-in-fswitchwidget--docs) | `FSwitch` |
-| `select` | [FSelectWidget](?path=/docs/forms-fgenericform-widgets-built-in-fselectwidget--docs) | `FSelect` |
-| `multiselect` | `FSelectWidget` | [FMultiSelect](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectwidget--docs) |
-| `select_combo` | [FSelectComboWidget](?path=/docs/forms-fgenericform-widgets-built-in-fselectcombowidget--docs) | `FSelectCombo` |
-| `multiselect_combo` | `FSelectComboWidget` | [FMultiSelectCombo](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) |
-| `input_autocomplete` | [FInputAutocompleteWidget](?path=/docs/forms-fgenericform-widgets-built-in-finputautocompletewidget--docs) | `FInputAutocomplete` |
-| `tags` | [FTagInputWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftaginputwidget--docs) | `FTagInput` |
-| `tag_filter` | [FTagFilterWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftagfilterwidget--docs) | `FTagPanel` and a mode radio group |
-| `textarea` | [FTextareaWidget](?path=/docs/forms-fgenericform-widgets-built-in-ftextareawidget--docs) | `FTextarea` |
-| `number_picker` | [FNumberPickerWidget](?path=/docs/forms-fgenericform-widgets-built-in-fnumberpickerwidget--docs) | `FNumberPicker` |
-| `file` | [FFileSelectWidget](?path=/docs/forms-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelect` |
-| `file_area` | [FFileSelectWidget](?path=/docs/forms-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelectArea` |
+| `text`, `search`, `url`, `tel`, `email`, `number`, `password`, `date`, `time`, `datetime-local`, `month`, `week` | [FInputWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-finputwidget--docs) | `FInput` with the matching HTML input type |
+| `checkbox` | [FCheckboxWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fcheckboxwidget--docs) | `FCheckbox` |
+| `radio` | [FRadioButtonWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fradiobuttonwidget--docs) | A group of `FRadioButton` controls |
+| `switch` | [FSwitchWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fswitchwidget--docs) | `FSwitch` |
+| `select` | [FSelectWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fselectwidget--docs) | `FSelect` |
+| `multiselect` | `FSelectWidget` | [FMultiSelect](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fmultiselectwidget--docs) |
+| `select_combo` | [FSelectComboWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fselectcombowidget--docs) | `FSelectCombo` |
+| `multiselect_combo` | `FSelectComboWidget` | [FMultiSelectCombo](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fmultiselectcombowidget--docs) |
+| `input_autocomplete` | [FInputAutocompleteWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-finputautocompletewidget--docs) | `FInputAutocomplete` |
+| `tags` | [FTagInputWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftaginputwidget--docs) | `FTagInput` |
+| `tag_filter` | [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs) | `FTagPanel` and a mode radio group |
+| `textarea` | [FTextareaWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftextareawidget--docs) | `FTextarea` |
+| `number_picker` | [FNumberPickerWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberpickerwidget--docs) | `FNumberPicker` |
+| `file` | [FFileSelectWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelect` |
+| `file_area` | [FFileSelectWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelectArea` |
 
 
 ### Localized control texts
@@ -100,7 +100,7 @@ Set these overrides on the form's metadata. Each control keeps its defaults for 
 | `number_picker` | `meta.texts` | [FNumberPicker](?path=/docs/forms-fnumberpicker--docs#localized-texts) |
 | `select_combo`, `multiselect_combo` | `meta.texts` | [FSelectCombo](?path=/docs/forms-select-fselectcombo--docs#localized-texts), [FMultiSelectCombo](?path=/docs/forms-select-fmultiselectcombo--docs#localized-texts) |
 | `input_autocomplete` | `meta.texts` | [FInputAutocomplete](?path=/docs/forms-finputautocomplete--docs#localized-texts) |
-| `tags` | `meta.fields[0].attrs.texts` | [FTagInput](?path=/docs/forms-ftaginput--docs#localized-texts) |
+| `tags` | `meta.fields[0].attrs.texts` | [FTagInput](?path=/docs/forms-tag-widgets-ftaginput--docs#localized-texts) |
 | `file`, `file_area` | `meta.fields[0].attrs.labels` | [FFileSelect](?path=/docs/forms-ffileselect--docs#localized-labels), [FFileSelectArea](?path=/docs/forms-ffileselectarea--docs#localized-labels) |
 
 
@@ -124,7 +124,7 @@ Use `fields[0].attrs` to pass extra component props or listeners, such as `dropd
 
 With `DEFAULT_WIDGETS`, `getFormDefaults` uses `null` for scalar selections, `[]` for multiple selections, and `''` for text autocomplete unless `allowNull` is set. `getDiff` compares multiple selections by value and order.
 
-For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. Pass `meta.createTagHandler` to create a tag through a separate form or an API. See [FTagInput](?path=/docs/forms-ftaginput--docs#create-with-a-form) for the handler contract and example.
+For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. Pass `meta.createTagHandler` to create a tag through a separate form or an API. See [FTagInput](?path=/docs/forms-tag-widgets-ftaginput--docs#create-with-a-form) for the handler contract and example.
 
 
 ### File fields
@@ -145,14 +145,14 @@ const meta = [{
 }];
 ```
 
-Use `fields[0].attrs` for component options and listeners such as `labels`, `hint` and `onRejected`. See the [file fields example](?path=/story/forms-fgenericform--file-fields).
+Use `fields[0].attrs` for component options and listeners such as `labels`, `hint` and `onRejected`. See the [file fields example](?path=/story/forms-form-composition-fgenericform--file-fields).
 
 
 ### Form errors
 
 Pass field errors through `errors` as an object keyed by `fieldName`, for example `{ projectName: 'Enter a project name.' }`. Built-in widgets highlight the affected field and show its message in a tooltip next to the control.
 
-The surrounding form can display a form-level error in a reserved area above the submit button. The [Errors story](?path=/story/forms-fgenericform--errors) shows both cases using simulated responses.
+The surrounding form can display a form-level error in a reserved area above the submit button. The [Errors story](?path=/story/forms-form-composition-fgenericform--errors) shows both cases using simulated responses.
 
 
 ### Form submission

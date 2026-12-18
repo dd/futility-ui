@@ -13,29 +13,17 @@
 }
 
 .fui-tag-panel-chip-content {
-	display: inline-flex;
-	align-items: center;
-	min-inline-size: 0;
-	max-inline-size: 100%;
-	padding-block: calc(var(--fui-spacing) * 0.5);
-	padding-inline: calc(var(--fui-spacing) * 2) var(--fui-spacing);
-	@apply fui:gap-1;
-	@apply fui:rounded-sm;
-	@apply fui:text-sm;
-	line-height: 1.5;
 	@apply fui:outline-focus-secondary-prepear;
 	outline-offset: 2px;
-	color: var(--fui-tag-panel-text, light-dark(var(--fui-color-gray-900), var(--fui-color-gray-100)));
+
+	&.is-plain {
+		color: var(--fui-tag-panel-text, light-dark(var(--fui-color-gray-900), var(--fui-color-gray-100)));
+	}
 }
 
 .fui-tag-panel-chip-content[data-color="surface"] {
 	--fui-chip-color: var(--fui-tag-panel-selected-color, light-dark(var(--fui-color-green-800), var(--fui-color-green-200)));
 	--fui-chip-bg: var(--fui-tag-panel-selected-bg, light-dark(var(--fui-color-green-100), var(--fui-color-green-900)));
-}
-
-.fui-tag-panel-chip-label {
-	min-inline-size: 0;
-	overflow-wrap: anywhere;
 }
 
 .fui-tag-panel-chip-indicator {
@@ -60,21 +48,12 @@
 /* Selection and interaction */
 
 .fui-tag-panel-chip {
-	&:has(> input:checked) .fui-tag-panel-chip-content {
-		color: var(--fui-chip-color);
-		background-color: var(--fui-chip-bg);
-	}
-
 	&:has(> input:focus-visible) .fui-tag-panel-chip-content {
 		@apply fui:outline-focus-secondary;
 	}
 
 	&:has(> input:is(:disabled, [aria-readonly="true"])) {
 		cursor: default;
-	}
-
-	&:has(> input:disabled) .fui-tag-panel-chip-content {
-		opacity: 0.6;
 	}
 
 	&:has(> input:not(:checked, :disabled, [aria-readonly="true"])):is(:hover, :focus-within) {

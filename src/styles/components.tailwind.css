@@ -30,6 +30,7 @@
 @import "../forms/FInput/style.tailwind.css" layer(components);
 @import "../forms/FInputAutocomplete/style.tailwind.css" layer(components);
 @import "./chip-colors.tailwind.css" layer(components);
+@import "../FChip/style.tailwind.css" layer(components);
 @import "../forms/FTagInput/style.tailwind.css" layer(components);
 @import "../forms/FTagPanel/style.tailwind.css" layer(components);
 @import "../forms/select/FMultiSelect/style.tailwind.css" layer(components);

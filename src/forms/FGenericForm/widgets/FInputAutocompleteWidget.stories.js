@@ -13,11 +13,11 @@ const { requestHandler } = createLocalHandlers({
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FInputAutocompleteWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FInputAutocompleteWidget',
 	component: FInputAutocompleteWidget,
 	parameters: {
 		layout: 'centered',
-		docs: { description: { component: 'Use `type: "input_autocomplete"` and provide `meta.requestHandler` for suggestions. The form stores editable text. See [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete) for setup.' } },
+		docs: { description: { component: 'Use `type: "input_autocomplete"` and provide `meta.requestHandler` for suggestions. The form stores editable text. See [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs#selects-and-autocomplete) for setup.' } },
 	},
 	tags: [ 'autodocs' ],
 	argTypes: {

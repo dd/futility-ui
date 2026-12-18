@@ -111,7 +111,7 @@ The live example below registers a minimal \`color\` widget - a native \`<input 
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Custom',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Custom',
 	component: FGenericForm,
 	parameters: {
 		layout: 'centered',

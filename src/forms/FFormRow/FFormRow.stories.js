@@ -22,7 +22,7 @@ const DEFAULT_TEMPLATE = `<div class="sbfui-fformrow" >
 
 
 export default {
-	title: 'Forms/FFormRow',
+	title: 'Forms/Form Composition/FFormRow',
 	component: FFormRow,
 	tags: [ 'autodocs' ],
 	parameters: {

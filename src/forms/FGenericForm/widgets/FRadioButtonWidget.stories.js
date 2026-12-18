@@ -10,7 +10,7 @@ The field value is the selected choice's \`value\`.
 
 ### Basic usage
 
-Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs).
 
 \`\`\`js
 import { ref } from 'vue';
@@ -38,7 +38,7 @@ const PLAN_CHOICES = [
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FRadioButtonWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FRadioButtonWidget',
 	component: FRadioButtonWidgetComponent,
 	parameters: {
 		layout: 'centered',

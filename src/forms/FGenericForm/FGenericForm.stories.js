@@ -15,7 +15,7 @@ import { DEFAULT_WIDGETS, LAYOUT_CHOICES, SIZE_CHOICES } from './constants.js';
 
 
 export default {
-	title: 'Forms/FGenericForm',
+	title: 'Forms/Form Composition/FGenericForm',
 	component: FGenericForm,
 	parameters: {
 		layout: 'centered',
@@ -266,7 +266,7 @@ export const Utilities = {
 
 const LAYOUT_DESCRIPTION = `
 Each built-in widget uses \`FFormRow\` internally - \`two_columns\`, \`one_column\` and custom
-layouts are documented in [FFormRow](?path=/docs/forms-fformrow--docs).
+layouts are documented in [FFormRow](?path=/docs/forms-form-composition-fformrow--docs).
 
 \`FGenericForm\` adds a single layout on top: \`auto\`. It measures its own container width
 and switches between \`two_columns\` and \`one_column\` at the \`autoLayoutBreakpoint\` threshold.

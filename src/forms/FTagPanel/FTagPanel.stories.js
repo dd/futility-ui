@@ -27,7 +27,7 @@ const groups = [
 ];
 
 export default {
-	title: 'Forms/FTagPanel',
+	title: 'Forms/Tag Widgets/FTagPanel',
 	component: FTagPanel,
 	args: { label: 'Order statuses' },
 };

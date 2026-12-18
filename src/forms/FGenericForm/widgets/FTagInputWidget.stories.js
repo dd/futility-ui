@@ -3,11 +3,11 @@ import FTagInputWidget from './FTagInputWidget.vue';
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FTagInputWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FTagInputWidget',
 	component: FTagInputWidget,
 	parameters: {
 		layout: 'centered',
-		docs: { description: { component: 'Use `type: "tags"` for an array of tag values. Supply `meta.choices` for local suggestions and set `meta.allowCreate` to control whether users can create tags. See [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete) for setup.' } },
+		docs: { description: { component: 'Use `type: "tags"` for an array of tag values. Supply `meta.choices` for local suggestions and set `meta.allowCreate` to control whether users can create tags. See [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs#selects-and-autocomplete) for setup.' } },
 	},
 	tags: [ 'autodocs' ],
 	argTypes: {

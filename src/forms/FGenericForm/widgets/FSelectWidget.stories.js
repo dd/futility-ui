@@ -4,7 +4,7 @@ import FSelectWidgetComponent from './FSelectWidget.vue';
 import { getFormDefaults } from '../utils';
 
 
-const DEFAULT_DESCRIPTION = `Use \`type: 'select'\` for one value or [\`type: 'multiselect'\`](?path=/docs/forms-fgenericform-widgets-built-in-fmultiselectwidget--docs) for an array of values.
+const DEFAULT_DESCRIPTION = `Use \`type: 'select'\` for one value or [\`type: 'multiselect'\`](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fmultiselectwidget--docs) for an array of values.
 
 The widget renders \`FSelect\` or \`FMultiSelect\` inside \`FFormRow\`, driven by \`meta.choices\` - the same shape used by
 \`FRadioButtonWidget\`: \`[{ value, label, disabled? }]\`.
@@ -17,7 +17,7 @@ automatically from the meta.
 
 ### Basic usage
 
-Select this widget through the metadata on [FGenericForm](?path=/docs/forms-fgenericform--docs).
+Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs).
 
 \`\`\`js
 import { ref } from 'vue';
@@ -45,7 +45,7 @@ const PLAN_CHOICES = [
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FSelectWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FSelectWidget',
 	component: FSelectWidgetComponent,
 	parameters: {
 		layout: 'centered',

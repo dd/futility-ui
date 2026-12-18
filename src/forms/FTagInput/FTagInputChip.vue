@@ -1,46 +1,44 @@
 <template>
-	<component
-		:is="removeFromChip ? 'button' : 'span'"
-		:class="[
-			'fui-tag-input-chip',
-			`fui-tag-input-chip-size-${size}`,
-			{
-				'is-active': active,
-				'is-disabled': disabled,
-				'is-icon-only': showIconOnly,
-				'is-pill': resolvedShape === 'pill',
-				'is-compact': resolvedShape === 'compact',
-				'is-round': resolvedShape === 'compact' && singleContent,
-			},
-		]"
-		:data-color="color"
+	<FChip
+		:as="removeFromChip ? 'button' : 'span'"
+		:class="['fui-tag-input-chip', `fui-tag-input-chip-size-${size}`, { 'is-active': active }]"
+		:label="label"
+		:icon="icon"
+		:avatar="avatar"
+		:icon-only="iconOnly"
+		:size="size"
+		:shape="shape"
+		:color="color"
+		:disabled="disabled"
+		label-class="fui-tag-input-chip-label"
+		avatar-class="fui-tag-input-chip-avatar"
 		:type="removeFromChip ? 'button' : undefined"
 		:tabindex="removeFromChip ? removeTabindex : undefined"
 		:aria-label="removeFromChip ? removeLabel : undefined"
-		:title="showIconOnly ? label : undefined"
 		@mousedown="event => { if (removeFromChip) event.preventDefault(); }"
 		@click="removeFromChip && emit('remove')"
 	>
-		<slot name="icon">
-			<img v-if="avatar" class="fui-tag-input-chip-avatar" :src="avatar" alt="">
-			<FIcon v-else-if="icon" :name="icon" />
-		</slot>
-		<span class="fui-tag-input-chip-label">{{ label }}</span>
-		<button
-			v-if="canRemove && !removeFromChip"
-			type="button"
-			:tabindex="removeTabindex"
-			:aria-label="removeLabel"
-			@mousedown.prevent
-			@click="emit('remove')"
-		>
-			<FIcon name="close" />
-		</button>
-	</component>
+		<template v-if="$slots.icon" #icon>
+			<slot name="icon" />
+		</template>
+		<template v-if="canRemove && !removeFromChip" #end>
+			<button
+				type="button"
+				:tabindex="removeTabindex"
+				:aria-label="removeLabel"
+				@mousedown.prevent
+				@click="emit('remove')"
+			>
+				<FIcon name="close" />
+			</button>
+		</template>
+	</FChip>
 </template>
 
 <script setup>
-import { computed, useSlots } from 'vue';
+import { computed } from 'vue';
+import FChip from '@/FChip/FChip.vue';
+import { useChipAppearance } from '@/FChip/useChipAppearance.js';
 import FIcon from '@/FIcon';
 import { CHIP_SHAPES, CHIP_SIZES } from './constants.js';
 
@@ -70,16 +68,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['remove']);
-const slots = useSlots();
-const showIconOnly = computed(() => props.iconOnly && Boolean(props.icon || props.avatar || slots.icon));
-const singleContent = computed(() => {
-	if (showIconOnly.value) return true;
-	if (props.icon || props.avatar || slots.icon) return false;
-	const text = props.label.trim();
-	const characters = Intl.Segmenter ? new Intl.Segmenter().segment(text) : text;
-	return [...characters].length === 1;
-});
-const resolvedShape = computed(() => props.shape === 'auto' ? (singleContent.value ? 'compact' : 'default') : props.shape);
+const { showIconOnly, singleContent, resolvedShape } = useChipAppearance(props);
 const canRemove = computed(() => props.removable && !props.disabled);
 const removeFromChip = computed(() => canRemove.value && (showIconOnly.value || (resolvedShape.value === 'compact' && singleContent.value)));
 const removeLabel = computed(() => `Remove ${props.label}`);

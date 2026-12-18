@@ -26,7 +26,7 @@ const meta = [{
 }];
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FTagFilterWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FTagFilterWidget',
 	component: FTagFilterWidget,
 };
 

@@ -96,6 +96,16 @@ test('sorts sidebar categories and component pages', async () => {
 		'Data/Tables & Pagination/FPaginationMoreContainer',
 		'Data/FMpTree',
 		'Forms/FInput',
+		'Forms/Select/FSelect',
+		'Forms/Tag Widgets/FChip',
+		'Forms/Tag Widgets/FTagInput',
+		'Forms/Tag Widgets/FTagInput/Chip',
+		'Forms/Tag Widgets/FTagPanel',
+		'Forms/Tag Widgets/FTagPanel/Chip',
+		'Forms/Form Composition/FControlLabel',
+		'Forms/Form Composition/FFormRow',
+		'Forms/Form Composition/FGenericForm',
+		'Forms/Form Composition/FGenericForm/Widgets/Built-in/FTagFilterWidget',
 		'Internal/Select kit/Overview',
 	];
 	const entries = titles.slice().reverse().map(title => ({ title, type: 'docs' }));

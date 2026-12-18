@@ -9,18 +9,30 @@
 			@click="readonly && $event.preventDefault()"
 			@change="checked = $event.target.checked"
 		/>
-		<span class="fui-tag-panel-chip-content" :data-color="color">
-			<span class="fui-tag-panel-chip-label">{{ label }}</span>
-			<span class="fui-tag-panel-chip-indicator" aria-hidden="true">
-				<FIcon v-if="checked" name="check" />
-				<FIcon v-if="checked && !readonly && !disabled" name="close" />
-				<FIcon v-if="!checked && !readonly && !disabled" name="plus" />
-			</span>
-		</span>
+		<FChip
+			class="fui-tag-panel-chip-content"
+			:label="label"
+			:color="color"
+			:filled="checked"
+			:disabled="disabled"
+			size="m"
+			shape="default"
+			wrap
+			label-class="fui-tag-panel-chip-label"
+		>
+			<template #end>
+				<span class="fui-tag-panel-chip-indicator" aria-hidden="true">
+					<FIcon v-if="checked" name="check" />
+					<FIcon v-if="checked && !readonly && !disabled" name="close" />
+					<FIcon v-if="!checked && !readonly && !disabled" name="plus" />
+				</span>
+			</template>
+		</FChip>
 	</label>
 </template>
 
 <script setup>
+import FChip from '@/FChip/FChip.vue';
 import FIcon from '@/FIcon';
 
 defineOptions({ name: 'FTagPanelChip' });

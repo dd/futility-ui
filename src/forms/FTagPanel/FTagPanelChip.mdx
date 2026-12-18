@@ -5,7 +5,9 @@ import * as Stories from './FTagPanelChip.stories';
 
 # FTagPanel chip
 
-This internal component is the checkbox for one option in [FTagPanel](?path=/docs/forms-ftagpanel--docs). The chip shows a tinted background and a check mark when checked. Hovering an editable checked chip shows a remove icon. Click it or focus it and press Space to toggle.
+This internal component is the checkbox for one option in [FTagPanel](?path=/docs/forms-tag-widgets-ftagpanel--docs). The chip shows a tinted background and a check mark when checked. Hovering an editable checked chip shows a remove icon. Click it or focus it and press Space to toggle.
+
+The visual chip uses the shared [FChip](?path=/docs/forms-tag-widgets-fchip--docs) component.
 
 ```vue
 <script setup>
@@ -26,7 +28,7 @@ const options = [{ value: 'review', label: 'Awaiting review', color: 'yellow' }]
 
 ## Colors
 
-Use the same named colors as [FTagInput](?path=/docs/forms-ftaginput-chip--docs#colors). `surface` is the default and uses a green highlight when checked. Custom and built-in colors are visible on checked options. Set `color` on an option or group, or use `chipColor` for the whole panel.
+Use the same named colors as [FTagInput](?path=/docs/forms-tag-widgets-ftaginput-chip--docs#colors). `surface` is the default and uses a green highlight when checked. Custom and built-in colors are visible on checked options. Set `color` on an option or group, or use `chipColor` for the whole panel.
 
 <Canvas of={Stories.Colors} />
 

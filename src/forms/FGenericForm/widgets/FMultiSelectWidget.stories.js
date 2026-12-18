@@ -2,14 +2,14 @@ import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer } from '../sb.stuff.js';
 import FSelectWidget from './FSelectWidget.vue';
 
 
-const DESCRIPTION = `Set \`type: 'multiselect'\` on an entry in [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete).
+const DESCRIPTION = `Set \`type: 'multiselect'\` on an entry in [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs#selects-and-autocomplete).
 It renders \`FMultiSelect\` through \`FSelectWidget\` and stores an array of selected values.
 
 Supply \`meta.choices\` as an array of options with \`value\` and \`label\`.`;
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FMultiSelectWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FMultiSelectWidget',
 	component: FSelectWidget,
 	parameters: {
 		layout: 'centered',

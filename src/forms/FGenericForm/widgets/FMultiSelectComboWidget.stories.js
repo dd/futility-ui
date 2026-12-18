@@ -3,7 +3,7 @@ import { WIDGET_BASE_ARG_TYPES, makeFGFWidgetRenderer } from '../sb.stuff.js';
 import FSelectComboWidget from './FSelectComboWidget.vue';
 
 
-const DESCRIPTION = `Set \`type: 'multiselect_combo'\` on an entry in [FGenericForm](?path=/docs/forms-fgenericform--docs#selects-and-autocomplete).
+const DESCRIPTION = `Set \`type: 'multiselect_combo'\` on an entry in [FGenericForm](?path=/docs/forms-form-composition-fgenericform--docs#selects-and-autocomplete).
 It renders \`FMultiSelectCombo\` through \`FSelectComboWidget\` and stores an array of selected values.
 
 Provide \`meta.requestHandler\` to search options and \`meta.requestCurrentHandler\` to resolve labels for an array of selected values.
@@ -20,7 +20,7 @@ const handlers = createLocalHandlers({
 
 
 export default {
-	title: 'Forms/FGenericForm/Widgets/Built-in/FMultiSelectComboWidget',
+	title: 'Forms/Form Composition/FGenericForm/Widgets/Built-in/FMultiSelectComboWidget',
 	component: FSelectComboWidget,
 	parameters: {
 		layout: 'centered',
