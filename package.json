@@ -349,6 +349,16 @@
         "default": "./dist/forms/FTagPanel/index.es.js"
       }
     },
+    "./forms/FTagFilter": {
+      "require": {
+        "types": "./types/FTagFilter.d.cts",
+        "default": "./dist/forms/FTagFilter/index.cjs"
+      },
+      "import": {
+        "types": "./types/FTagFilter.d.ts",
+        "default": "./dist/forms/FTagFilter/index.es.js"
+      }
+    },
     "./forms/FMultiSelect": {
       "require": "./dist/forms/select/FMultiSelect/index.cjs",
       "import": "./dist/forms/select/FMultiSelect/index.es.js"

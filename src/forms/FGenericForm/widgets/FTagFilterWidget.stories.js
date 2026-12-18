@@ -7,7 +7,7 @@ const meta = [{
 	type: 'tag_filter',
 	label: 'Order status',
 	choices: [
-		{ value: 'draft', label: 'Draft', color: 'gray' },
+		{ value: 'draft', label: 'Draft' },
 		{ value: 'processing', label: 'Processing', color: 'blue' },
 		{
 			key: 'issues',

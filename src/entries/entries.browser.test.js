@@ -13,7 +13,7 @@ const components = [
 	'FMultiSelect', 'FMultiSelectCombo', 'FNumberPicker', 'FPaginationMore',
 	'FPaginationMoreContainer', 'FPaginationNumbered', 'FPaginationPrevNext', 'FPaginationRow',
 	'FRadioButton', 'FSelect', 'FSelectCombo', 'FStack', 'FSwitch', 'FTab',
-	'FTagInput', 'FTagPanel', 'FTabsContainer', 'FTextarea', 'FTooltip',
+	'FTagFilter', 'FTagInput', 'FTagPanel', 'FTabsContainer', 'FTextarea', 'FTooltip',
 ].sort();
 
 // The root entry provides core components; the plugin registers components from all standard groups.

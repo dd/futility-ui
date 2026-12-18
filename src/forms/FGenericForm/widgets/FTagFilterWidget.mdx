@@ -5,7 +5,7 @@ import * as Stories from './FTagFilterWidget.stories';
 
 # FTagFilterWidget
 
-Use the `tag_filter` widget in `FGenericForm` to match only the selected values or everything except those values. The order of `fields` matters. The first field stores the selected values and the second stores whether to exclude them.
+FTagFilterWidget is the internal form adapter registered under the `tag_filter` metadata type. For standalone use, import [FTagFilter](?path=/docs/forms-tag-widgets-ftagfilter--docs) from `futility-ui/forms`. The order of `fields` matters. The first field stores the selected values and the second stores whether to exclude them.
 
 ```vue
 <script setup>
@@ -15,7 +15,7 @@ import { FGenericForm } from 'futility-ui/forms/generic';
 const meta = [{
 	type: 'tag_filter',
 	label: 'Order status',
-	choices: [{ value: 'draft', label: 'Draft', color: 'gray' }],
+	choices: [{ value: 'draft', label: 'Draft' }],
 	fields: [
 		{ fieldName: 'status_choice', default: [] },
 		{ fieldName: 'status_action', default: false },
@@ -53,7 +53,7 @@ Use `meta.texts` for the widget controls. Omitted keys keep their defaults.
 
 | Key | Where it appears | Default |
 | --- | --- | --- |
-| `modeLabel` | Accessible name of the mode radio group | `Match options` |
-| `include` | Radio label with mode value `false` | `Only selected` |
-| `exclude` | Radio label with mode value `true` | `Except selected` |
+| `modeLabel` | Accessible name of the mode switch | `Exclude selected options` |
+| `include` | Visible label with mode value `false` | `Only selected` |
+| `exclude` | Visible label with mode value `true` | `Except selected` |
 | `clear` | Clear button | `Clear` |

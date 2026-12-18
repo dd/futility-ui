@@ -6,6 +6,7 @@ export { default as FInput } from '../forms/FInput';
 export { default as FInputAutocomplete } from '../forms/FInputAutocomplete';
 export { default as FTagInput } from '../forms/FTagInput';
 export { default as FTagPanel } from '../forms/FTagPanel';
+export { default as FTagFilter } from '../forms/FTagFilter';
 export { default as FMultiSelect } from '../forms/select/FMultiSelect';
 export { default as FMultiSelectCombo } from '../forms/select/FMultiSelectCombo';
 export { default as FRadioButton } from '../forms/FRadioButton';

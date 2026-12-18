@@ -49,7 +49,7 @@ export declare const FSelect: Component;
 export declare const FSelectCombo: Component;
 export declare const FSwitch: Component;
 export declare const FTagInput: Component;
-export declare const FTagPanel: DefineSetupFnComponent<{
+interface TagPanelProps {
 	modelValue?: unknown[];
 	optionList?: import('./selectOptionTypes.cjs').SelectOptionList;
 	label?: string;
@@ -69,7 +69,21 @@ export declare const FTagPanel: DefineSetupFnComponent<{
 		empty?: string;
 	};
 	'onUpdate:modelValue'?: (values: unknown[]) => void;
-}, {}, SlotsType<{
+}
+
+export declare const FTagPanel: DefineSetupFnComponent<TagPanelProps, {}, SlotsType<{
 	control?: Slot<{ selected: unknown[]; selectAll: () => void; clear: () => void; actionColor: 'gray-100' | 'red'; actionSize: '2xs' | 's' | 'm' }>;
 }>>;
+export declare const FTagFilter: DefineSetupFnComponent<TagPanelProps & {
+	exclude?: boolean;
+	modeDisabled?: boolean;
+	modeReadonly?: boolean;
+	modeTexts?: {
+		modeLabel?: string;
+		include?: string;
+		exclude?: string;
+		clear?: string;
+	};
+	'onUpdate:exclude'?: (exclude: boolean) => void;
+}>;
 export declare const FTextarea: Component;

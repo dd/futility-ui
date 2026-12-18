@@ -9,6 +9,7 @@ const FSelectWidget = defineAsyncComponent(() => import('./widgets/FSelectWidget
 const FSelectComboWidget = defineAsyncComponent(() => import('./widgets/FSelectComboWidget.vue'));
 const FInputAutocompleteWidget = defineAsyncComponent(() => import('./widgets/FInputAutocompleteWidget.vue'));
 const FTagInputWidget = defineAsyncComponent(() => import('./widgets/FTagInputWidget.vue'));
+const FTagPanelWidget = defineAsyncComponent(() => import('./widgets/FTagPanelWidget.vue'));
 const FTagFilterWidget = defineAsyncComponent(() => import('./widgets/FTagFilterWidget.vue'));
 const FFileSelectWidget = defineAsyncComponent(() => import('./widgets/FFileSelectWidget.vue'));
 const FTextareaWidget = defineAsyncComponent(() => import('./widgets/FTextareaWidget.vue'));
@@ -108,6 +109,11 @@ const SELECT_WIDGETS = {
 	},
 	tags: {
 		component: FTagInputWidget,
+		normalize: normalizeSelection,
+		isEqual: isSameSelection,
+	},
+	tag_panel: {
+		component: FTagPanelWidget,
 		normalize: normalizeSelection,
 		isEqual: isSameSelection,
 	},

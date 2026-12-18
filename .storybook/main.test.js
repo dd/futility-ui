@@ -102,9 +102,12 @@ test('sorts sidebar categories and component pages', async () => {
 		'Forms/Tag Widgets/FTagInput/Chip',
 		'Forms/Tag Widgets/FTagPanel',
 		'Forms/Tag Widgets/FTagPanel/Chip',
+		'Forms/Tag Widgets/FTagFilter',
 		'Forms/Form Composition/FControlLabel',
 		'Forms/Form Composition/FFormRow',
 		'Forms/Form Composition/FGenericForm',
+		'Forms/Form Composition/FGenericForm/Widgets/Built-in/FTagInputWidget',
+		'Forms/Form Composition/FGenericForm/Widgets/Built-in/FTagPanelWidget',
 		'Forms/Form Composition/FGenericForm/Widgets/Built-in/FTagFilterWidget',
 		'Internal/Select kit/Overview',
 	];

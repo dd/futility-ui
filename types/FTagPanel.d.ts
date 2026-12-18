@@ -1,1 +1,1 @@
-export { FTagPanel as default } from './index.cjs';
+export { FTagPanel as default } from './forms.cjs';

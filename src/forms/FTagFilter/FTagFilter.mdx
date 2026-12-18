@@ -1,0 +1,119 @@
+import { Canvas, Description, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagFilter.stories';
+
+<Meta of={Stories} />
+
+# FTagFilter
+
+Use FTagFilter to select a set of values and decide whether to include or exclude those values. This is suitable for filtering orders, product categories and other lists.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FTagFilter } from 'futility-ui/forms';
+
+const statuses = ref(['draft']);
+const exclude = ref(true);
+const options = [
+	{ value: 'draft', label: 'Draft' },
+	{ value: 'blocked', label: 'Blocked' },
+];
+</script>
+
+<template>
+	<FTagFilter
+		v-model="statuses"
+		v-model:exclude="exclude"
+		:option-list="options"
+		label="Order status"
+	/>
+</template>
+```
+
+<Description of={Stories.Basic} />
+
+<Canvas of={Stories.Basic} />
+
+
+## Models and modes
+
+- `modelValue` (default `[]`) stores the selected option values.
+- `exclude` (default `false`) stores a boolean. When false, match only the selected values. When true, match everything except those values.
+
+Changing the mode preserves the selected values. Clear empties the selection and preserves the mode. The application can choose how to interpret an empty selection when building its API query. The example omits both parameters.
+
+The switch has a stable accessible name. Use Space or click the switch or its label to toggle the mode. Use the arrow keys to navigate between tags and Space to toggle a tag.
+
+
+## Props
+
+The filter accepts the option list, groups, chip colors, size, collapsed height, disabled, readonly, error and label props of [FTagPanel](?path=/docs/forms-tag-widgets-ftagpanel--docs). The toolbar contains the mode switch and Clear. Surface-colored selected chips are green in include mode and red in exclude mode. Explicit option and group colors retain their palette.
+
+Use `modeDisabled` or `modeReadonly` to prevent changes to the switch independently of the tag selection. Both default to false.
+
+
+## Custom colors
+
+Assign a `color` to each option or to a group. The option color takes precedence over the group color, followed by the filter's `chipColor`. Selected tags using the default `surface` palette follow the inclusion or exclusion mode. Named and custom palettes remain consistent in both modes.
+
+```vue
+<template>
+	<FTagFilter
+		v-model="statuses"
+		v-model:exclude="exclude"
+		class="order-filter"
+		:option-list="[
+			{ value: 'draft', label: 'Draft' },
+			{ value: 'dispatched', label: 'Dispatched', color: 'teal' },
+			{ value: 'blocked', label: 'Blocked', color: 'red' },
+		]"
+	/>
+</template>
+
+<style>
+.order-filter [data-color="teal"] {
+	--fui-chip-color: light-dark(#115e59, #99f6e4);
+	--fui-chip-bg: light-dark(#ccfbf1, #134e4a);
+}
+</style>
+```
+
+See [FTagPanel chip colors](?path=/docs/forms-tag-widgets-ftagpanel-chip--docs#colors) for additional named palettes and group examples.
+
+<Canvas of={Stories.CustomColors} />
+
+
+## Localized texts
+
+Use `modeTexts` to customize the toolbar.
+
+| Key | Where it appears | Default |
+| --- | --- | --- |
+| `modeLabel` | Accessible switch name | Exclude selected options |
+| `include` | Visible text when the switch is off | Only selected |
+| `exclude` | Visible text when the switch is on | Except selected |
+| `clear` | Clear button | Clear |
+
+Use the inherited `texts` prop for the panel's expand, collapse and empty-state labels.
+
+<Canvas of={Stories.CustomTexts} />
+
+
+## Generic form
+
+FTagFilter is the public control. The internal [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs) adapts it to two metadata fields of FGenericForm under the `tag_filter` type. Set options and their colors through `meta.choices`.
+
+
+## States
+
+<Canvas of={Stories.States} />
+
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+
+## Scheme
+
+<Canvas of={Stories.Scheme} />

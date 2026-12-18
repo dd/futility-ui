@@ -5,7 +5,7 @@ import * as Stories from './FTagPanel.stories';
 
 # FTagPanel
 
-Use `FTagPanel` to choose multiple values from a fixed set of tags, such as order statuses. All visible choices can be toggled directly. The model holds the values in selection order. The panel fits its contents by default, up to the available container width. Set an explicit width to stretch it when needed.
+Use `FTagPanel` to choose multiple values from a fixed set of tags, such as order statuses. All visible choices can be toggled directly. The model holds the values in selection order. The panel fits its contents by default, up to the available container width. Set an explicit width to stretch it when needed. For a selection with an include/exclude mode, use [FTagFilter](?path=/docs/forms-tag-widgets-ftagfilter--docs).
 
 ```vue
 <script setup>
@@ -53,7 +53,7 @@ The `control` slot replaces these two actions and receives `{ selected, selectAl
 
 <Canvas of={Stories.CustomControls} />
 
-See [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs) for an example that adds a filter mode.
+In FGenericForm, use [FTagPanelWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagpanelwidget--docs) with `type: "tag_panel"`. For a filter mode, use [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs).
 
 
 ## Localized texts

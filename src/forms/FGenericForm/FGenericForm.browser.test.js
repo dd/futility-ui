@@ -330,10 +330,12 @@ test('generic form tag filter updates its two metadata fields', async t => {
 		],
 	}]));
 	const panel = page.getByRole('group', { name: 'Order status' });
-	assert.equal(await panel.getByRole('radio', { name: 'Only selected' }).isChecked(), true);
+	const mode = panel.getByRole('switch', { name: 'Exclude selected options' });
+	assert.equal(await mode.isChecked(), false);
 	assert.ok(await panel.evaluate(el => el.classList.contains('fui-tag-panel-size-m')));
 	assert.ok(await panel.getByRole('button', { name: 'Clear' }).evaluate(el => el.classList.contains('fui-b-size-s')));
-	await panel.getByRole('radio', { name: 'Except selected' }).press('Space');
+	await mode.press('Space');
+	assert.equal(await mode.isChecked(), true);
 	assert.deepEqual(await page.evaluate(() => window.getValue()), {
 		statuses: ['draft'],
 		exclude_statuses: true,
@@ -367,4 +369,56 @@ test('generic form forwards a tag filter error to its panel', async t => {
 	await panel.waitFor();
 	assert.equal(await panel.getAttribute('aria-invalid'), 'true');
 	assert.equal(await panel.evaluate(el => el.classList.contains('has-error')), true);
+});
+
+
+// A tag panel writes one array field and accepts grouped options, colors and panel attributes.
+test('generic form tag panel saves selected values and supports panel actions', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_panel',
+		label: 'Order status',
+		choices: [
+			{ value: 'draft', label: 'Draft' },
+			{ label: 'Issues', color: 'red', options: [{ value: 'blocked', label: 'Blocked' }] },
+		],
+		fields: [{
+			fieldName: 'statuses',
+			default: ['draft'],
+			attrs: { maxVisiblePx: null, chipColor: 'blue', texts: { clear: 'Reset' } },
+		}],
+	}]));
+
+	const panel = page.getByRole('group', { name: 'Order status' });
+	await panel.getByRole('checkbox', { name: 'Draft' }).waitFor();
+	assert.equal(await panel.getByRole('checkbox', { name: 'Draft' }).isChecked(), true);
+	assert.equal(await panel.locator('[data-color="blue"]').count(), 1);
+	assert.equal(await panel.locator('[data-color="red"]').count(), 1);
+	await panel.getByRole('checkbox', { name: 'Blocked' }).press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft', 'blocked'] });
+	await panel.getByRole('button', { name: 'Reset' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: [] });
+	await panel.getByRole('button', { name: 'Select all' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft', 'blocked'] });
+});
+
+
+// Field errors and read-only metadata are applied to the tag panel.
+test('generic form tag panel forwards error and readonly states', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_panel',
+		label: 'Order status',
+		choices: [{ value: 'draft', label: 'Draft' }],
+		fields: [{ fieldName: 'statuses', default: ['draft'], readonly: true, attrs: { maxVisiblePx: null } }],
+	}], { statuses: 'Choose another status.' }));
+
+	const panel = page.getByRole('group', { name: 'Order status' });
+	await panel.waitFor();
+	assert.equal(await panel.getAttribute('aria-invalid'), 'true');
+	const tag = panel.getByRole('checkbox', { name: 'Draft' });
+	assert.equal(await tag.getAttribute('aria-readonly'), 'true');
+	await tag.press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft'] });
+	assert.equal(await panel.getByRole('button', { name: 'Clear' }).isDisabled(), true);
 });

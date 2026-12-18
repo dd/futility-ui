@@ -91,9 +91,15 @@ const preview = {
 							['*', 'Chip'],
 							'FTagPanel',
 							['*', 'Chip'],
+							'FTagFilter',
 						],
 						'Form Composition',
-						['FControlLabel', 'FFormRow', 'FGenericForm'],
+						[
+							'FControlLabel',
+							'FFormRow',
+							'FGenericForm',
+							['*', 'Widgets', ['*', 'Built-in', ['*', 'FTagInputWidget', 'FTagPanelWidget', 'FTagFilterWidget']]],
+						],
 					],
 					'Internal',
 					[

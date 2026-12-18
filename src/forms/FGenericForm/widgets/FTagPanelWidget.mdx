@@ -1,0 +1,51 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FTagPanelWidget.stories';
+
+<Meta of={Stories} />
+
+# FTagPanelWidget
+
+Use the `tag_panel` metadata type in FGenericForm to select multiple values from a fixed set of tags. The internal widget wraps [FTagPanel](?path=/docs/forms-tag-widgets-ftagpanel--docs) and writes an array of selected values to a single form field.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui/forms/generic';
+
+const meta = [{
+	type: 'tag_panel',
+	label: 'Order statuses',
+	choices: [
+		{ value: 'draft', label: 'Draft' },
+		{ value: 'processing', label: 'Processing', color: 'blue' },
+	],
+	fields: [{ fieldName: 'statuses', default: [] }],
+}];
+
+const formData = ref({ statuses: ['draft'] });
+</script>
+
+<template>
+	<FGenericForm v-model="formData" :meta="meta" />
+</template>
+```
+
+<Canvas of={Stories.Basic} />
+
+
+## Options and field metadata
+
+The `choices` property accepts the same options, groups and colors as FTagPanel. Use `fields[0].attrs` to pass panel props such as `chipColor`, `maxVisiblePx` and localized `texts`. The form's widget size is passed to the panel.
+
+The form model stores the selected values in selection order. Its default is an empty array when using `getFormDefaults` with `DEFAULT_WIDGETS`.
+
+Use [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs) when the API also needs an include/exclude boolean.
+
+
+## Error and read-only states
+
+FGenericForm forwards field errors, disabled and readonly states to the panel. Use the form's errors object to report validation errors.
+
+<Canvas of={Stories.Error} />
+
+<Canvas of={Stories.ReadOnly} />
