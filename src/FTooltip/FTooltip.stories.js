@@ -518,7 +518,7 @@ you do not need a wrapper component.
 All the main props are available through the directive as well.
 
 \`\`\`js
-import { vTooltip } from 'futility-ui'
+import { vTooltip } from 'futility-ui/overlays'
 // or register globally: app.directive('tooltip', vTooltip)
 \`\`\`
 

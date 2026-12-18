@@ -14,7 +14,7 @@ For select-like controls, `match-trigger-width` can keep the panel aligned with 
 ## Basic usage
 
 ```js
-import { FDropdown } from 'futility-ui';
+import { FDropdown } from 'futility-ui/overlays';
 // or
 import FDropdown from 'futility-ui/FDropdown';
 ```

@@ -16,7 +16,7 @@ you provide on the meta entry:
   For a multiselect it receives an array of values and returns a Promise resolving to an array of options.
 
 For REST APIs, you can use the [createRestHandlers](?path=/docs/forms-select-request-handlers-rest--docs)
-utility from \`futility-ui/forms/select/requestHandlers\` to generate both handlers from a URL and
+utility from \`futility-ui/forms/requestHandlers\` to generate both handlers from a URL and
 a mapping function - no boilerplate required.
 
 Field-level flags \`disabled\`, \`required\`, and per-field \`fieldErrors\` are forwarded
@@ -28,8 +28,8 @@ Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
-import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
+import { FGenericForm } from 'futility-ui/forms/generic';
+import { createLocalHandlers } from 'futility-ui/forms/requestHandlers';
 
 const handlers = createLocalHandlers({
 	options: [{ value: 'berlin', label: 'Berlin' }, { value: 'oslo', label: 'Oslo' }],

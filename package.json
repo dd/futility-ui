@@ -37,6 +37,80 @@
         "default": "./dist/index.es.js"
       }
     },
+    "./forms": {
+      "require": {
+        "types": "./types/forms.d.cts",
+        "default": "./dist/forms/index.cjs"
+      },
+      "import": {
+        "types": "./types/forms.d.ts",
+        "default": "./dist/forms/index.es.js"
+      }
+    },
+    "./forms/generic": {
+      "require": {
+        "types": "./types/formsGeneric.d.cts",
+        "default": "./dist/forms/generic/index.cjs"
+      },
+      "import": {
+        "types": "./types/formsGeneric.d.ts",
+        "default": "./dist/forms/generic/index.es.js"
+      }
+    },
+    "./forms/requestHandlers": {
+      "require": "./dist/forms/select/requestHandlers/index.cjs",
+      "import": "./dist/forms/select/requestHandlers/index.es.js"
+    },
+    "./tables": {
+      "require": {
+        "types": "./types/tables.d.cts",
+        "default": "./dist/tables/index.cjs"
+      },
+      "import": {
+        "types": "./types/tables.d.ts",
+        "default": "./dist/tables/index.es.js"
+      }
+    },
+    "./navigation": {
+      "require": {
+        "types": "./types/navigation.d.cts",
+        "default": "./dist/navigation/index.cjs"
+      },
+      "import": {
+        "types": "./types/navigation.d.ts",
+        "default": "./dist/navigation/index.es.js"
+      }
+    },
+    "./overlays": {
+      "require": {
+        "types": "./types/overlays.d.cts",
+        "default": "./dist/overlays/index.cjs"
+      },
+      "import": {
+        "types": "./types/overlays.d.ts",
+        "default": "./dist/overlays/index.es.js"
+      }
+    },
+    "./overlays/modal": {
+      "require": {
+        "types": "./types/overlaysModal.d.cts",
+        "default": "./dist/overlays/modal/index.cjs"
+      },
+      "import": {
+        "types": "./types/overlaysModal.d.ts",
+        "default": "./dist/overlays/modal/index.es.js"
+      }
+    },
+    "./plugin": {
+      "require": {
+        "types": "./types/plugin.d.cts",
+        "default": "./dist/plugin/index.cjs"
+      },
+      "import": {
+        "types": "./types/plugin.d.ts",
+        "default": "./dist/plugin/index.es.js"
+      }
+    },
     "./FLoader": {
       "require": "./dist/FLoader/index.cjs",
       "import": "./dist/FLoader/index.es.js"
@@ -98,10 +172,6 @@
     "./FHeader/FHeaderBurger": {
       "require": "./dist/FHeader/FHeaderBurger.cjs",
       "import": "./dist/FHeader/FHeaderBurger.es.js"
-    },
-    "./FHeader/useTranslatedNavigation": {
-      "require": "./dist/FHeader/useTranslatedNavigation.cjs",
-      "import": "./dist/FHeader/useTranslatedNavigation.es.js"
     },
     "./FPaginationNumbered": {
       "require": {
@@ -197,26 +267,6 @@
         "default": "./dist/FModal/layouts/FMLayoutDialog/index.es.js"
       }
     },
-    "./FModal/useFModal": {
-      "require": {
-        "types": "./types/useFModal.d.cts",
-        "default": "./dist/FModal/useFModal.cjs"
-      },
-      "import": {
-        "types": "./types/useFModal.d.ts",
-        "default": "./dist/FModal/useFModal.es.js"
-      }
-    },
-    "./FModal/useFModalDialog": {
-      "require": {
-        "types": "./types/useFModalDialog.d.cts",
-        "default": "./dist/FModal/useFModalDialog.cjs"
-      },
-      "import": {
-        "types": "./types/useFModalDialog.d.ts",
-        "default": "./dist/FModal/useFModalDialog.es.js"
-      }
-    },
     "./FTabs/FTabsContainer": {
       "require": "./dist/FTabs/FTabsContainer.cjs",
       "import": "./dist/FTabs/FTabsContainer.es.js"
@@ -228,10 +278,6 @@
     "./FTooltip": {
       "require": "./dist/FTooltip/index.cjs",
       "import": "./dist/FTooltip/index.es.js"
-    },
-    "./FTooltip/directive": {
-      "require": "./dist/FTooltip/directive.cjs",
-      "import": "./dist/FTooltip/directive.es.js"
     },
     "./FTooltip/constants": {
       "require": "./dist/FTooltip/constants.cjs",
@@ -303,61 +349,21 @@
         "default": "./dist/forms/FTagPanel/index.es.js"
       }
     },
-    "./forms/select/requestHandlers": {
-      "require": "./dist/forms/select/requestHandlers/index.cjs",
-      "import": "./dist/forms/select/requestHandlers/index.es.js"
-    },
-    "./forms/requestHandlers": {
-      "require": "./dist/forms/select/requestHandlers/index.cjs",
-      "import": "./dist/forms/select/requestHandlers/index.es.js"
-    },
-    "./forms/FInputAutocomplete/requestHandlers": {
-      "require": "./dist/forms/select/requestHandlers/index.cjs",
-      "import": "./dist/forms/select/requestHandlers/index.es.js"
-    },
-    "./forms/select/FMultiSelect": {
-      "require": "./dist/forms/select/FMultiSelect/index.cjs",
-      "import": "./dist/forms/select/FMultiSelect/index.es.js"
-    },
-    "./forms/select/FMultiSelectCombo": {
-      "require": "./dist/forms/select/FMultiSelectCombo/index.cjs",
-      "import": "./dist/forms/select/FMultiSelectCombo/index.es.js"
-    },
     "./forms/FMultiSelect": {
       "require": "./dist/forms/select/FMultiSelect/index.cjs",
       "import": "./dist/forms/select/FMultiSelect/index.es.js"
     },
-    "./forms/select/FSelect": {
-      "require": "./dist/forms/select/FSelect/index.cjs",
-      "import": "./dist/forms/select/FSelect/index.es.js"
+    "./forms/FMultiSelectCombo": {
+      "require": "./dist/forms/select/FMultiSelectCombo/index.cjs",
+      "import": "./dist/forms/select/FMultiSelectCombo/index.es.js"
     },
     "./forms/FSelect": {
       "require": "./dist/forms/select/FSelect/index.cjs",
       "import": "./dist/forms/select/FSelect/index.es.js"
     },
-    "./forms/select/FSelectCombo": {
-      "require": "./dist/forms/select/FSelectCombo/index.cjs",
-      "import": "./dist/forms/select/FSelectCombo/index.es.js"
-    },
     "./forms/FSelectCombo": {
       "require": "./dist/forms/select/FSelectCombo/index.cjs",
       "import": "./dist/forms/select/FSelectCombo/index.es.js"
-    },
-    "./forms/FSelectCombo/requestHandlers": {
-      "require": "./dist/forms/select/requestHandlers/index.cjs",
-      "import": "./dist/forms/select/requestHandlers/index.es.js"
-    },
-    "./forms/select/FSelectCustom": {
-      "require": "./dist/forms/select/FSelect/index.cjs",
-      "import": "./dist/forms/select/FSelect/index.es.js"
-    },
-    "./forms/FSelectCustom": {
-      "require": "./dist/forms/select/FSelect/index.cjs",
-      "import": "./dist/forms/select/FSelect/index.es.js"
-    },
-    "./forms/select/FSelect/constants": {
-      "require": "./dist/forms/select/FSelect/constants.cjs",
-      "import": "./dist/forms/select/FSelect/constants.es.js"
     },
     "./forms/FSelect/constants": {
       "require": "./dist/forms/select/FSelect/constants.cjs",
@@ -383,18 +389,6 @@
       "require": "./dist/forms/FGenericForm/index.cjs",
       "import": "./dist/forms/FGenericForm/index.es.js"
     },
-    "./forms/FGenericForm/constants": {
-      "require": "./dist/forms/FGenericForm/constants.cjs",
-      "import": "./dist/forms/FGenericForm/constants.es.js"
-    },
-    "./forms/FGenericForm/utils": {
-      "require": "./dist/forms/FGenericForm/utils.cjs",
-      "import": "./dist/forms/FGenericForm/utils.es.js"
-    },
-    "./forms/FGenericForm/useWidget": {
-      "require": "./dist/forms/FGenericForm/useWidget.cjs",
-      "import": "./dist/forms/FGenericForm/useWidget.es.js"
-    },
     "./forms/FTextarea": {
       "require": "./dist/forms/FTextarea/index.cjs",
       "import": "./dist/forms/FTextarea/index.es.js"
@@ -402,14 +396,6 @@
     "./forms/FTextarea/constants": {
       "require": "./dist/forms/FTextarea/constants.cjs",
       "import": "./dist/forms/FTextarea/constants.es.js"
-    },
-    "./sb.stuff": {
-      "require": "./dist/sb.stuff.cjs",
-      "import": "./dist/sb.stuff.es.js"
-    },
-    "./forms/FGenericForm/sb.stuff": {
-      "require": "./dist/forms/FGenericForm/sb.stuff.cjs",
-      "import": "./dist/forms/FGenericForm/sb.stuff.es.js"
     },
     "./styles/theme.tailwind.css": "./dist/styles/theme.tailwind.css",
     "./styles/components.css": "./dist/styles/components.css",

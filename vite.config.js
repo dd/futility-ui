@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import { fileURLToPath, URL } from 'node:url';
 import { resolve, join, relative } from 'path';
 import ficonSpritemap from './scripts/ficonSpritemap.js';
-import { version } from './package.json';
+import { version, exports as packageExports } from './package.json';
 import { readdirSync } from 'node:fs';
 import tailwindcss from "@tailwindcss/vite";
 import fs from 'node:fs';
@@ -115,21 +115,24 @@ function findBundleEntries(dir) {
 			const rel = relative('src', fullPath).replace(/\.js$/, '');
 			entries[rel] = resolve(fullPath);
 
-		} else if (item.isFile() && item.name === 'directive.js') {
-			const rel = relative('src', fullPath).replace(/\.js$/, '');
-			entries[rel] = resolve(fullPath);
-
-		} else if (item.isFile() && item.name === 'utils.js') {
-			const rel = relative('src', fullPath).replace(/\.js$/, '');
-			entries[rel] = resolve(fullPath);
-
-		} else if (item.isFile() && item.name === 'sb.stuff.js') {
-			const rel = relative('src', fullPath).replace(/\.js$/, '');
-			entries[rel] = resolve(fullPath);
 		}
 	}
 
 	return entries;
+}
+
+
+/** Only expose discovered modules that have a public JavaScript package export. */
+function publicBundleEntries() {
+	const paths = new Set(Object.values(packageExports).flatMap(entry => {
+		const target = typeof entry === 'object' ? entry.import : undefined;
+		const path = typeof target === 'string' ? target : target?.default;
+		return path?.endsWith('.es.js') ? [path.slice('./dist/'.length, -'.es.js'.length)] : [];
+	}));
+
+	return Object.fromEntries(
+		Object.entries(findBundleEntries(resolve('src'))).filter(([name]) => paths.has(name)),
+	);
 }
 
 
@@ -202,16 +205,20 @@ export default defineConfig({
 			name: 'Futility UI',
 			entry: {
 				'index': resolve(__dirname, 'src/index.js'),
-				...findBundleEntries(resolve('src')),
+				'forms/index': resolve(__dirname, 'src/entries/forms.js'),
+				'tables/index': resolve(__dirname, 'src/entries/tables.js'),
+				'navigation/index': resolve(__dirname, 'src/entries/navigation.js'),
+				'overlays/index': resolve(__dirname, 'src/entries/overlays.js'),
+				'forms/generic/index': resolve(__dirname, 'src/entries/generic.js'),
+				'overlays/modal/index': resolve(__dirname, 'src/entries/modal.js'),
+				'plugin/index': resolve(__dirname, 'src/entries/plugin.js'),
+				...publicBundleEntries(),
 				'forms/FInput/ClearButton': resolve(__dirname, 'src/forms/FInput/ClearButton.vue'),
 				'forms/FInput/ShowPasswordButton': resolve(__dirname, 'src/forms/FInput/ShowPasswordButton.vue'),
 				'forms/select/requestHandlers/index': resolve(
 					__dirname,
 					'src/forms/select/requestHandlers/index.js',
 				),
-				'forms/FGenericForm/useWidget': resolve(__dirname, 'src/forms/FGenericForm/useWidget.js'),
-				'FModal/useFModal': resolve(__dirname, 'src/FModal/useFModal.js'),
-				'FModal/useFModalDialog': resolve(__dirname, 'src/FModal/useFModalDialog.js'),
 				'FModal/layouts/FMLayoutDefault/index': resolve(__dirname, 'src/FModal/layouts/FMLayoutDefault.vue'),
 				'FModal/layouts/FMLayoutForm/index': resolve(__dirname, 'src/FModal/layouts/FMLayoutForm.vue'),
 				'FModal/layouts/FMLayoutDialog/index': resolve(__dirname, 'src/FModal/layouts/FMLayoutDialog.vue'),
@@ -219,8 +226,6 @@ export default defineConfig({
 				'FTabs/FTabsContainer': resolve(__dirname, 'src/FTabs/FTabsContainer.vue'),
 				'FHeader/FHeaderNav': resolve(__dirname, 'src/FHeader/FHeaderNav.vue'),
 				'FHeader/FHeaderBurger': resolve(__dirname, 'src/FHeader/FHeaderBurger.vue'),
-				'FHeader/useTranslatedNavigation': resolve(__dirname, 'src/FHeader/useTranslatedNavigation.js'),
-				'forms/FGenericForm/widgets/FInputWidget': resolve(__dirname, 'src/forms/FGenericForm/widgets/FInputWidget.vue'),
 				'styles/base.css': resolve(__dirname, 'src/styles/base.tailwind.css'),
 				'styles/components.css': resolve(__dirname, 'src/styles/components.tailwind.css'),
 				'styles/vue-toastification.css': resolve(__dirname, 'src/styles/vue-toastification.tailwind.css'),

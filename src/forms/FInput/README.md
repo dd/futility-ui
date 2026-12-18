@@ -9,7 +9,7 @@ Import the component:
 
 ```js
 import { ref } from 'vue';
-import { FInput } from 'futility-ui';
+import { FInput } from 'futility-ui/forms';
 
 const value = ref('');
 ```

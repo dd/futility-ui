@@ -85,11 +85,11 @@ Pass the same option to `createToastInterface()` for a standalone instance. The 
 
 ## Usage
 
-You can register the core components globally:
+You can register the standard components globally:
 
 ```js
 import { createApp } from 'vue';
-import { install } from 'futility-ui';
+import { install } from 'futility-ui/plugin';
 
 createApp(App)
 	.use(install)
@@ -100,14 +100,31 @@ createApp(App)
 Or import only the components you need:
 
 ```js
-import { FButton, FInput } from 'futility-ui';
+import { FButton } from 'futility-ui';
+import { FInput } from 'futility-ui/forms';
 ```
 
-Import the tree editor and modal components from their own entry points:
+The package provides focused entry points for named imports.
+
+| Entry point | Components and helpers |
+| --- | --- |
+| `futility-ui` | Buttons, icons, loader, stack, boolean flag |
+| `futility-ui/forms` | Input controls, selects, tag widgets, form rows and labels |
+| `futility-ui/forms/generic` | FGenericForm, widget registry, custom widget and form data helpers |
+| `futility-ui/forms/requestHandlers` | REST and local option request handlers |
+| `futility-ui/tables` | Pagination components and query helper |
+| `futility-ui/navigation` | Header, tabs and translated navigation |
+| `futility-ui/overlays` | Dropdown, tooltip and tooltip directive |
+| `futility-ui/overlays/modal` | Modal, layouts and modal helpers |
+| `futility-ui/plugin` | Global registration of the standard components |
+
+The root entry contains basic components and the package version. Import forms, navigation, tables and overlays from their respective groups. Individual component entry points support targeted imports. Named ESM imports allow bundlers to remove unused exports. All entry points share the same component stylesheet.
+
+The tree editor has its own entry point. Modal features require `vue-final-modal` and are registered explicitly when needed.
 
 ```js
 import FMpTree from 'futility-ui/FMpTree';
-import FModal from 'futility-ui/FModal';
+import { FModal, FMLayoutDefault, useFModal } from 'futility-ui/overlays/modal';
 ```
 
 For more details about stylesheet selection and integration options, see the [Usage page](https://dd.github.io/futility-ui/?path=/docs/getting-started-usage--docs) in the documentation.

@@ -1,1 +1,1 @@
-export { FFileSelect as default } from './index.cjs';
+export { FFileSelect as default } from './forms.cjs';

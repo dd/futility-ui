@@ -15,7 +15,7 @@ Import the component:
 
 \`\`\`js
 import { ref } from 'vue';
-import { FCheckbox } from 'futility-ui';
+import { FCheckbox } from 'futility-ui/forms';
 
 const accepted = ref(false);
 \`\`\`

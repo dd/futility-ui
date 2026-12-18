@@ -15,7 +15,7 @@ Import the component:
 
 \`\`\`js
 import { ref } from 'vue';
-import { FSwitch } from 'futility-ui';
+import { FSwitch } from 'futility-ui/forms';
 
 const notifications = ref(false);
 \`\`\`

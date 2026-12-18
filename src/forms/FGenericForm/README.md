@@ -21,11 +21,7 @@ Each entry in `meta` is dispatched to the matching widget from the `widgets` map
 
 ```js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
-// or
-// import FGenericForm from 'futility-ui/forms/FGenericForm';
-import { getFormDefaults } from 'futility-ui/forms/FGenericForm/utils';
-import { DEFAULT_WIDGETS } from 'futility-ui/forms/FGenericForm/constants';
+import { FGenericForm, getFormDefaults, DEFAULT_WIDGETS } from 'futility-ui/forms/generic';
 
 
 const meta = [
@@ -172,7 +168,7 @@ Wrap `FGenericForm` in a `<form>` for native submission. Each built-in widget us
 
 Selects and tags serialize each selected value for HTML. By default, `null` and `undefined` become `""`, objects become JSON, and other values use `String(value)`. For example, both `[null]` and `[""]` submit one empty entry. Supply `fields[0].attrs.serializeValue` when the receiving endpoint needs a different encoding.
 
-For uploads, submit the enclosing form with `enctype="multipart/form-data"` or send its `FormData`. For JSON requests with serializable values, use the form model directly. For a partial update, compare it with the original server data using `getDiff` from `futility-ui/forms/FGenericForm/utils`:
+For uploads, submit the enclosing form with `enctype="multipart/form-data"` or send its `FormData`. For JSON requests with serializable values, use the form model directly. For a partial update, compare it with the original server data using `getDiff` from `futility-ui/forms/generic`:
 
 ```js
 const changes = getDiff(meta, formData.value, originalData, DEFAULT_WIDGETS);

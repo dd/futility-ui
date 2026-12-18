@@ -9,7 +9,7 @@ Import the component:
 
 ```js
 import { ref } from 'vue';
-import { FCheckbox, FControlLabel } from 'futility-ui';
+import { FCheckbox, FControlLabel } from 'futility-ui/forms';
 
 const value = ref(false);
 ```

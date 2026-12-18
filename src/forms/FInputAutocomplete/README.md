@@ -9,7 +9,7 @@ A text field with suggestions. `v-model` stores a string and is updated as the u
 <script setup>
 import { ref } from 'vue';
 import FInputAutocomplete from 'futility-ui/forms/FInputAutocomplete';
-import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
+import { createLocalHandlers } from 'futility-ui/forms/requestHandlers';
 
 const city = ref('');
 const { requestHandler } = createLocalHandlers({

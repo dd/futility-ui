@@ -10,7 +10,7 @@ The \`FInputClearButton\` component provides a convenient way to add a clear but
 
 \`\`\`js
 import { ref } from 'vue';
-import { FInput } from 'futility-ui';
+import { FInput } from 'futility-ui/forms';
 import FInputClearButton from 'futility-ui/forms/FInput/ClearButton';
 
 const value = ref('Sample text');

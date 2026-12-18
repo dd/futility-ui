@@ -1,11 +1,12 @@
 <script setup>
 import { useResizeObserver } from '@vueuse/core';
-import { computed, ref, useId } from 'vue';
+import { computed, defineAsyncComponent, ref, useId } from 'vue';
 import FPaginationNumbered from '../FPaginationNumbered';
 import FPaginationPrevNext from '../FPaginationPrevNext';
 import FPaginationMore from '../FPaginationMore';
-import FSelect from '../forms/select/FSelect';
 import { paginationSizes, positiveInteger } from '../FPaginationNumbered/pagination.js';
+
+const FSelect = defineAsyncComponent(() => import('../forms/select/FSelect/index.vue'));
 
 defineOptions({ name: 'FPaginationRow' });
 

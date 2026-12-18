@@ -14,7 +14,7 @@ Select this widget through the metadata on [FGenericForm](?path=/docs/forms-form
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
+import { FGenericForm } from 'futility-ui/forms/generic';
 
 const meta = [{
 	type: 'radio',

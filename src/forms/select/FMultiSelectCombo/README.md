@@ -8,8 +8,8 @@ Multiple selection from a list with search. `v-model` stores an array of values 
 ```vue
 <script setup>
 import { ref } from 'vue';
-import FMultiSelectCombo from 'futility-ui/forms/select/FMultiSelectCombo';
-import { createLocalHandlers } from 'futility-ui/forms/select/requestHandlers';
+import FMultiSelectCombo from 'futility-ui/forms/FMultiSelectCombo';
+import { createLocalHandlers } from 'futility-ui/forms/requestHandlers';
 
 const cityIds = ref([]);
 const { requestHandler, requestCurrentHandler } = createLocalHandlers({

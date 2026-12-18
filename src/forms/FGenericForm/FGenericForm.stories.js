@@ -174,7 +174,7 @@ export const Sizes = makeAppearanceStories(FGenericForm, {
 const UTILITIES_DESCRIPTION = `Three utility functions ship alongside the component.
 
 \`\`\`js
-import { getFormDefaults, getDiff, getDataForQuery } from 'futility-ui/forms/FGenericForm/utils';
+import { getFormDefaults, getDiff, getDataForQuery } from 'futility-ui/forms/generic';
 \`\`\`
 
 **\`getFormDefaults(meta, widgets?)\`** produces initial form data from the meta array.
@@ -193,7 +193,7 @@ values differ from \`originalData\`. It is designed for PATCH requests: pass the
 
 Both diff functions are form-aware: for text-like fields \`null\`, \`undefined\`, and \`''\` are
 treated as equivalent, so clearing a field that was already empty won't appear in the output.
-Pass \`DEFAULT_WIDGETS\` from \`futility-ui/forms/FGenericForm/constants\` (or your merged widget
+Pass \`DEFAULT_WIDGETS\` from \`futility-ui/forms/generic\` (or your merged widget
 map) for type-aware normalisation.`;
 
 

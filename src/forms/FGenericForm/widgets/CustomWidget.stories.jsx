@@ -13,7 +13,7 @@ import { DEFAULT_WIDGETS, LAYOUT_CHOICES, SIZE_CHOICES } from '../constants.js';
 
 const DESCRIPTION = `
 Every custom widget is built around two composables and three constants exported from
-\`futility-ui/forms/FGenericForm/useWidget\`.
+\`futility-ui/forms/generic\`.
 
 **\`WIDGET_PROPS\`** / **\`WIDGET_EMITS\`** - spread into \`defineProps\` / \`defineEmits\`.
 Provide \`meta\`, \`layout\`, \`size\`, and \`fieldErrors\` to the widget.
@@ -84,8 +84,7 @@ const { id, name, value, disabled, readonly, required, error, errorText } = useW
 
 \`\`\`js
 import { ref } from 'vue';
-import { FGenericForm } from 'futility-ui';
-import { DEFAULT_WIDGETS } from 'futility-ui/forms/FGenericForm/constants';
+import { FGenericForm, DEFAULT_WIDGETS } from 'futility-ui/forms/generic';
 import MyColorWidget from './MyColorWidget.vue';
 
 const widgets = {

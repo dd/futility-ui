@@ -8,7 +8,8 @@ A layout component for joining related controls, such as buttons, inputs, and se
 Import the component:
 
 ```js
-import { FButton, FInput, FStack } from 'futility-ui';
+import { FButton, FStack } from 'futility-ui';
+import { FInput } from 'futility-ui/forms';
 ```
 
 Use it in your template:

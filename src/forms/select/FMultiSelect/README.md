@@ -8,7 +8,7 @@ Multiple selection from a flat or grouped list. `v-model` holds an array of valu
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { FMultiSelect } from 'futility-ui';
+import { FMultiSelect } from 'futility-ui/forms';
 
 const departments = ref(['design']);
 const options = [

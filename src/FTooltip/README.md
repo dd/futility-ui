@@ -8,7 +8,7 @@
 ## Basic usage
 
 ```js
-import { FTooltip } from 'futility-ui';
+import { FTooltip } from 'futility-ui/overlays';
 // or
 import FTooltip from 'futility-ui/FTooltip';
 ```
