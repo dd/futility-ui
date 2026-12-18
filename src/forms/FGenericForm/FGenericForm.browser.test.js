@@ -353,6 +353,25 @@ test('generic form tag filter updates its two metadata fields', async t => {
 });
 
 
+// Without explicit defaults, a filter starts with an empty array and inclusion mode.
+test('generic form initializes tag filter fields without explicit defaults', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'tag_filter',
+		label: 'Order status',
+		choices: [{ value: 'draft', label: 'Draft' }],
+		fields: [{ fieldName: 'statuses', attrs: { maxVisiblePx: null } }, { fieldName: 'exclude' }],
+	}]));
+	const panel = page.getByRole('group', { name: 'Order status' });
+	const mode = panel.getByRole('switch', { name: 'Exclude selected options' });
+	await mode.waitFor();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: [], exclude: false });
+	assert.equal(await mode.isChecked(), false);
+	await panel.getByRole('checkbox', { name: 'Draft' }).press('Space');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft'], exclude: false });
+});
+
+
 // A field error marks the entire tag filter panel as invalid.
 test('generic form forwards a tag filter error to its panel', async t => {
 	const page = await fixture(t);

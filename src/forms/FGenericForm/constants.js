@@ -53,26 +53,26 @@ export const INPUT_WIDGET_TYPES = Object.freeze([
 ]);
 
 
+const normalizeEmptyValue = (value, field) => value == null || value === ''
+	? (field?.allowNull ? null : '')
+	: value;
+
 const INPUT_WIDGETS = INPUT_WIDGET_TYPES.reduce((acc, type) => {
 	acc[type] = {
 		component: FInputWidget,
-		normalize: (value, field) => field?.allowNull ? (value ?? null) : (value ?? ''),
+		normalize: normalizeEmptyValue,
 	};
 	return acc;
 }, {});
 
-const normalizeRangeValue = (value, field) => value == null || value === ''
-	? (field?.allowNull ? null : '')
-	: value;
-
 const RANGE_WIDGETS = {
 	number_range: {
 		component: FRangeWidget,
-		normalize: normalizeRangeValue,
+		normalize: normalizeEmptyValue,
 	},
 	date_range: {
 		component: FRangeWidget,
-		normalize: normalizeRangeValue,
+		normalize: normalizeEmptyValue,
 	},
 };
 
@@ -87,6 +87,7 @@ const RADIO_WIDGETS = {
 	radio: {
 		component: FRadioButtonWidget,
 		normalize: (value, field) => value ?? null,
+		isEqual: isSelectValueEqual,
 	},
 };
 
@@ -99,15 +100,27 @@ const SWITCH_WIDGETS = {
 
 const normalizeSelection = (value) => Array.isArray(value) ? value : [];
 
+const isSameValue = (current, original, field) => {
+	const isEqual = field?.attrs?.isValueEqual ?? isSelectValueEqual;
+	return isEqual(current, original);
+};
+
 const isSameSelection = (current, original, field) => {
 	const isEqual = field?.attrs?.isValueEqual ?? isSelectValueEqual;
 	return current.length === original.length && current.every((value, index) => isEqual(value, original[index]));
 };
 
+function normalizeStaticSelection(value, field, entry) {
+	if (value !== undefined) return value;
+	const emptyOptionValue = field?.attrs?.emptyOptionValue;
+	return emptyOptionValue !== undefined ? emptyOptionValue : entry?.emptyOptionValue ?? null;
+}
+
 const SELECT_WIDGETS = {
 	select: {
 		component: FSelectWidget,
-		normalize: (value) => value ?? null,
+		normalize: normalizeStaticSelection,
+		isEqual: isSameValue,
 	},
 	multiselect: {
 		component: FSelectWidget,
@@ -117,6 +130,7 @@ const SELECT_WIDGETS = {
 	select_combo: {
 		component: FSelectComboWidget,
 		normalize: (value) => value ?? null,
+		isEqual: isSameValue,
 	},
 	multiselect_combo: {
 		component: FSelectComboWidget,
@@ -135,21 +149,21 @@ const SELECT_WIDGETS = {
 	},
 	input_autocomplete: {
 		component: FInputAutocompleteWidget,
-		normalize: (value, field) => field?.allowNull ? (value ?? null) : (value ?? ''),
+		normalize: normalizeEmptyValue,
 	},
 };
 
 const TEXTAREA_WIDGETS = {
 	textarea: {
 		component: FTextareaWidget,
-		normalize: (value, field) => field?.allowNull ? (value ?? null) : (value ?? ''),
+		normalize: normalizeEmptyValue,
 	},
 };
 
 const NUMBER_PICKER_WIDGETS = {
 	number_picker: {
 		component: FNumberPickerWidget,
-		normalize: (value, field) => field?.allowNull ? (value ?? null) : (value ?? 0),
+		normalize: (value, field) => field?.allowNull ? normalizeEmptyValue(value, field) : (value ?? 0),
 	},
 };
 
@@ -177,8 +191,8 @@ export const DEFAULT_WIDGETS = {
 	...SELECT_WIDGETS,
 	tag_filter: {
 		component: FTagFilterWidget,
-		normalize: (value, field) => value ?? field?.default ?? null,
-		isEqual: (current, original, field) => Array.isArray(current) && Array.isArray(original)
+		normalize: (value, field, entry) => field === entry.fields[0] ? normalizeSelection(value) : value === true,
+		isEqual: (current, original, field, entry) => field === entry.fields[0]
 			? isSameSelection(current, original, field)
 			: current === original,
 	},

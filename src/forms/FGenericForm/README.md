@@ -56,10 +56,10 @@ At minimum, each item in `meta` should define:
 	* `disabled` - disables interaction with the field
 	* `readonly` - prevents editing on widgets that support it
 	* `required` - marks the field as required for validation and UI purposes
-	* `allowNull` - when `true`, `null` is treated as a valid submitted value rather than "empty"; affects both default resolution (when `default` is absent) and widget behaviour
+	* `allowNull` - selects a `null` default for supported scalar fields when `default` is absent. Nullable switches distinguish `null` from both `true` and `false`.
 
 **Default resolution rules** (`getFormDefaults`):
-- `default` key present → that value is used exactly as written, no normalisation
+- `default` key present → that value is used without normalization. Array defaults are copied to keep metadata independent of the form selection.
 - `default` key absent → the widget's `normalize` function is called with `undefined` to produce a type-appropriate empty value (e.g. `''` for text, `false` for checkbox, `null` for text with `allowNull: true`)
 
 This means `allowNull` affects the starting value of a field only when no explicit `default` is provided.
@@ -130,7 +130,7 @@ For `input_autocomplete`, set `placeholder` and optionally provide `getSuggestio
 
 Use `fields[0].attrs` to pass extra component props or listeners, such as `dropdownClass`, `onUpdate:option` for `FSelectCombo`, `onUpdate:options` for `FMultiSelectCombo`, or `onSelect` for `FInputAutocomplete`.
 
-With `DEFAULT_WIDGETS`, `getFormDefaults` uses `null` for scalar selections, `[]` for multiple selections, and `''` for text autocomplete unless `allowNull` is set. `getDiff` compares multiple selections by value and order.
+`getFormDefaults` uses `null` for scalar selections, `[]` for multiple selections, and `''` for text autocomplete unless `allowNull` is set. A configured `emptyOptionValue` supplies the default for a static select. `getDiff` compares multiple selections by value and order.
 
 For `tags`, use `allowCreate: false` to limit selection to the available options, or `caseSensitive: true` to require matching letter case when accepting an exact match. Pass `meta.createTagHandler` to create a tag through a separate form or an API. See [FTagInput](?path=/docs/forms-tag-widgets-ftaginput--docs#create-with-a-form) for the handler contract and example.
 
@@ -188,3 +188,30 @@ const body = JSON.stringify(changes);
 ```
 
 If the user turns off a switch, clears a nullable selection and removes all tags, the resulting body can be `{"enabled":false,"department":null,"tags":[]}`. An unchanged field is omitted. Keep those explicit empty values when preparing the request. Apply endpoint-specific conversions in the submit handler.
+
+
+### Form data helpers
+
+The helpers use `DEFAULT_WIDGETS` automatically. Pass a `widgets` argument to override the configuration for custom or existing types. A custom `normalize(value, field, entry)` or `isEqual(current, original, field, entry)` receives the field metadata and its containing entry.
+
+| Widget types | Default without an explicit `default` |
+| --- | --- |
+| Native inputs, textarea, input autocomplete, number and date range endpoints | `''` (`null` with `allowNull`) |
+| Checkbox, switch | `false` (`null` with `allowNull`) |
+| Number picker | `0` (`null` with `allowNull`) |
+| Radio, select combo | `null` |
+| Static select | Configured `emptyOptionValue`, or `null` |
+| Multiselect, multiselect combo, tags, tag panel, file, file area | `[]` |
+| Tag filter | `[]` for the selection, `false` for the exclusion mode |
+
+`getDiff` compares normalized values but preserves explicitly supplied changed values, including `0`, `false`, `''`, `null` and `[]`. If a changed field is missing or `undefined` in the current model, it uses the normalized empty value so the change survives JSON serialization. Pass the complete current form model when comparing a partial update against its original state.
+
+`getDataForQuery` compares the current model with the defaults. Unchanged empty selections are omitted, while changed values such as a zero price bound, a false switch or a nonempty multiselect are retained. Scalar select options use the control's equality rule. Multiple selections are compared in order, and files are compared by object identity.
+
+```js
+import { getDataForQuery } from 'futility-ui/forms/generic';
+
+const query = getDataForQuery(meta, formData.value);
+```
+
+Try changing or clearing values in the [Utilities story](?path=/story/forms-form-composition-fgenericform--utilities) to compare the current model, defaults, PATCH data and query data.

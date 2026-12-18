@@ -100,7 +100,7 @@ const meta = [{ type: 'color', label: 'Accent color', fields: [{ fieldName: 'col
 const formData = ref({ color: '#2563eb' });
 \`\`\`
 
-**normalize** - is a optional; coerces values for \`getDiff\` / \`getDataForQuery\`.
+**normalize** - optional comparison and default-value function. It receives the value, field metadata and containing entry. The optional \`isEqual\` callback receives the two normalized values, field metadata and entry.
 
 
 \`\`\`html

@@ -21,8 +21,8 @@ export interface FormMetadataEntry {
 
 export interface FormWidgetConfig {
 	component?: Component;
-	normalize?: (value: any, field: FormFieldMetadata) => unknown;
-	isEqual?: (current: any, original: any, field: FormFieldMetadata) => boolean;
+	normalize?: (value: any, field: FormFieldMetadata, entry: FormMetadataEntry) => unknown;
+	isEqual?: (current: any, original: any, field: FormFieldMetadata, entry: FormMetadataEntry) => boolean;
 }
 
 export type FormWidgetRegistry = Record<string, FormWidgetConfig>;

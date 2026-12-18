@@ -178,11 +178,10 @@ import { getFormDefaults, getDiff, getDataForQuery } from 'futility-ui/forms/gen
 \`\`\`
 
 **\`getFormDefaults(meta, widgets?)\`** produces initial form data from the meta array.
-If a field has an explicit \`default\` key, that value is used as-is.
+If a field has an explicit \`default\` key, that value is used without normalization. Array defaults are copied.
 If \`default\` is absent, the widget's \`normalize\` function is called with \`undefined\` to derive
 a type-appropriate empty value - e.g. \`''\` for text, \`false\` for checkbox, or \`null\` for text
-with \`allowNull: true\`. Pass \`DEFAULT_WIDGETS\` (or your merged widget map) so the correct
-per-type normaliser is used.
+with \`allowNull: true\`.
 
 **\`getDiff(meta, currentData, originalData, widgets?)\`** returns only the fields whose normalised
 values differ from \`originalData\`. It is designed for PATCH requests: pass the server response as
@@ -191,10 +190,9 @@ values differ from \`originalData\`. It is designed for PATCH requests: pass the
 **\`getDataForQuery(meta, currentData, widgets?)\`** is shorthand for diffing against
 \`getFormDefaults(meta, widgets)\`. Returns only non-default values, keeping the URL short.
 
-Both diff functions are form-aware: for text-like fields \`null\`, \`undefined\`, and \`''\` are
-treated as equivalent, so clearing a field that was already empty won't appear in the output.
-Pass \`DEFAULT_WIDGETS\` from \`futility-ui/forms/generic\` (or your merged widget
-map) for type-aware normalisation.`;
+Both diff functions use the built-in widget configuration automatically. Pass a custom widget map as needed. They compare normalized values, preserve explicit changed values and omit unchanged defaults.
+
+Try clearing Department, entering zero for Quantity, switching Enabled off and clearing or changing the Statuses selection. The PATCH output retains these changes. The query output contains values that differ from the defaults.`;
 
 
 const UTILITIES_TEMPLATE = `<div class="sbfui-fgenericform-utils" >
@@ -228,6 +226,26 @@ const UTILITIES_TEMPLATE = `<div class="sbfui-fgenericform-utils" >
 </div>`;
 
 
+const UTILITIES_META = [
+	{
+		type: 'select', label: 'Department', allowEmpty: true, emptyOptionLabel: 'No department',
+		choices: [{ value: 'sales', label: 'Sales' }, { value: 'support', label: 'Support' }],
+		fields: [{ fieldName: 'department', default: 'sales' }],
+	},
+	{ type: 'number', label: 'Quantity', fields: [{ fieldName: 'quantity', default: 1 }] },
+	{ type: 'switch', label: 'Enabled', fields: [{ fieldName: 'enabled', default: true }] },
+	{
+		type: 'tag_panel', label: 'Statuses',
+		choices: [{ value: 'draft', label: 'Draft' }, { value: 'review', label: 'Review' }, { value: 'done', label: 'Done' }],
+		fields: [{ fieldName: 'statuses' }],
+	},
+];
+
+const UTILITIES_INITIAL_DATA = {
+	department: 'sales', quantity: 3, enabled: true, statuses: ['draft', 'review'],
+};
+
+
 export const Utilities = {
 	parameters: {
 		docs: { description: { story: UTILITIES_DESCRIPTION }},
@@ -240,14 +258,14 @@ export const Utilities = {
 			components: { FGenericForm, PreviewData },
 			setup() {
 				const { args: formArgs } = story.setup();
-				const initialData = { last_name: 'Doe' };
+				const initialData = UTILITIES_INITIAL_DATA;
 
-				const defaultData = computed(() => getFormDefaults(args.meta, DEFAULT_WIDGETS));
+				const defaultData = computed(() => getFormDefaults(args.meta, args.widgets));
 				const diff = computed(() => getDiff(
-					args.meta, formArgs.value.modelValue, initialData, DEFAULT_WIDGETS
+					args.meta, formArgs.value.modelValue, initialData, args.widgets
 				));
 				const queryData = computed(() => getDataForQuery(
-					args.meta, formArgs.value.modelValue, DEFAULT_WIDGETS
+					args.meta, formArgs.value.modelValue, args.widgets
 				));
 
 				return { args: formArgs, initialData, defaultData, diff, queryData };
@@ -256,9 +274,10 @@ export const Utilities = {
 		};
 	},
 	args: {
+		meta: UTILITIES_META,
 		modelValue: {
-			first_name: 'Jane',
-			last_name: 'Doe',
+			...UTILITIES_INITIAL_DATA,
+			statuses: [...UTILITIES_INITIAL_DATA.statuses],
 		},
 	},
 };
