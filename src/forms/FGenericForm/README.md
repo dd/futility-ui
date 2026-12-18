@@ -51,6 +51,7 @@ At minimum, each item in `meta` should define:
 - `helpText` - optional helper text shown below the field
 - `fields` - an array of field definitions:
 	* `fieldName` - unique field key used in `modelValue` and `errors`
+	* `attrs.id` - optional explicit DOM identifier. By default each rendered field gets a unique ID, while the HTML `name` remains its field name.
 	* `default` - explicit initial value; used as-is by `getFormDefaults` when present
 	* `disabled` - disables interaction with the field
 	* `readonly` - prevents editing on widgets that support it

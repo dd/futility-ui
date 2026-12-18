@@ -8,7 +8,7 @@
 		:required="required"
 	>
 		<template #label>{{ meta.label }}</template>
-		<div class="fui-gf-radio_widget">
+		<div :id="id" class="fui-gf-radio_widget">
 			<FControlLabel
 				v-for="choice in meta.choices"
 				:key="choice.value"
@@ -46,7 +46,7 @@ const props = defineProps({ ...WIDGET_PROPS });
 defineEmits(WIDGET_EMITS);
 
 const { fields, error } = useWidget(model, props);
-const { name, value, attrs, readonly, disabled, required, errorText } = useWidgetField(
+const { id, name, value, attrs, readonly, disabled, required, errorText } = useWidgetField(
 	model, props, computed(() => fields.value[0])
 );
 </script>

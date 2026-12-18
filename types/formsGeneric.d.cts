@@ -51,7 +51,7 @@ export declare function useWidget(model: Ref<Record<string, unknown>>, props: Fo
 };
 
 export declare function useWidgetField(model: Ref<Record<string, unknown>>, props: FormWidgetProps, meta: ComputedRef<FormFieldMetadata | undefined>): {
-	id: ComputedRef<string | undefined>;
+	id: ComputedRef<string>;
 	name: ComputedRef<string | undefined>;
 	value: WritableComputedRef<unknown>;
 	attrs: ComputedRef<Record<string, unknown>>;

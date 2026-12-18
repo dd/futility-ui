@@ -10,6 +10,7 @@
 		<template v-if="meta.label" #label><span :id="labelId">{{ meta.label }}</span></template>
 		<FTagPanel
 			v-bind="attrs"
+			:id="id"
 			v-model="value"
 			:option-list="meta.choices"
 			:size="size"
@@ -36,7 +37,7 @@ defineEmits(WIDGET_EMITS);
 
 const labelId = useId();
 const { fields } = useWidget(model, props);
-const { value, attrs, disabled, readonly, required, error, errorText } = useWidgetField(
+const { id, value, attrs, disabled, readonly, required, error, errorText } = useWidgetField(
 	model, props, computed(() => fields.value[0])
 );
 </script>

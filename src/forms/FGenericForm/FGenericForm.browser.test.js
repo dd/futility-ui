@@ -498,3 +498,43 @@ test('range field flags and errors are independent', async t => {
 	assert.equal(await max.getAttribute('aria-invalid'), 'true');
 	assert.equal(await range.locator('..').locator('.has-error').count() > 0, true);
 });
+
+
+// Repeated forms have unique DOM identifiers while retaining independently submitted field names.
+test('repeated generic forms keep their IDs, labels and models independent', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountRepeatedForms([
+		{ type: 'text', label: 'Title', fields: [{ fieldName: 'title' }] },
+		{ type: 'number_range', label: 'Price', fields: [{ fieldName: 'price_min' }, { fieldName: 'price_max' }] },
+	]));
+	const first = page.locator('form').first();
+	const second = page.locator('form').last();
+	await second.getByRole('spinbutton', { name: 'Maximum' }).waitFor();
+	const ids = await page.locator('form input[id]').evaluateAll(inputs => inputs.map(input => input.id));
+	assert.equal(ids.length, 6);
+	assert.equal(new Set(ids).size, ids.length);
+	for (const form of [first, second]) {
+		const title = form.getByLabel('Title');
+		assert.equal(await title.getAttribute('name'), 'title');
+		assert.equal(await form.locator('label.fui-fr-label').first().getAttribute('for'), await title.getAttribute('id'));
+	}
+	await second.getByRole('spinbutton', { name: 'Minimum' }).fill('0');
+	assert.deepEqual(await page.evaluate(() => window.getRepeatedValues()), [
+		{ title: '', price_min: '', price_max: '' },
+		{ title: '', price_min: 0, price_max: '' },
+	]);
+	assert.deepEqual(await page.locator('form input[id]').evaluateAll(inputs => inputs.map(input => input.id)), ids);
+});
+
+
+// An explicitly configured ID associates the field label with its input and leaves the name intact.
+test('generic form honors explicit field IDs', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'text', label: 'Title', fields: [{ fieldName: 'title', attrs: { id: 'custom-title' } }],
+	}]));
+	const input = page.getByLabel('Title');
+	assert.equal(await input.getAttribute('id'), 'custom-title');
+	assert.equal(await input.getAttribute('name'), 'title');
+	assert.equal(await page.locator('label.fui-fr-label').getAttribute('for'), 'custom-title');
+});

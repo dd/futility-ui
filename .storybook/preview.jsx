@@ -7,7 +7,11 @@ import { installStorybookToast } from './internals/toast.js';
 import './styles.css';
 
 
+let storyAppCount = 0;
+
 setup((app) => {
+	// Docs can mount several story apps in the same document.
+	app.config.idPrefix = `sb-${++storyAppCount}`;
 	app.use(createVfm());
 	app.use(installStorybookToast);
 });

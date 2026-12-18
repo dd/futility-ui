@@ -23,6 +23,23 @@ window.mountGenericForm = async (meta, errors) => {
 	app.mount('#app');
 	await nextTick();
 };
+
+window.mountRepeatedForms = async meta => {
+	app?.unmount();
+	const values = [ref(getFormDefaults(meta, DEFAULT_WIDGETS)), ref(getFormDefaults(meta, DEFAULT_WIDGETS))];
+	window.getRepeatedValues = () => values.map(value => value.value);
+	app = createApp({
+		render: () => values.map((value, index) => h('form', { key: index }, [
+			h(FGenericForm, {
+				meta,
+				modelValue: value.value,
+				'onUpdate:modelValue': next => { value.value = next; },
+			}),
+		])),
+	});
+	app.mount('#app');
+	await nextTick();
+};
 window.mountSelectWidget = (required, emptyOptionValue) => window.mountGenericForm([{
 	type: 'select',
 	label: 'Plan',

@@ -9,6 +9,7 @@
 		<template v-if="meta.label" #label><span :id="labelId">{{ meta.label }}</span></template>
 		<FTagFilter
 			v-bind="attrs"
+			:id="id"
 			v-model="value"
 			v-model:exclude="exclude"
 			:option-list="meta.choices"
@@ -41,7 +42,7 @@ defineEmits(WIDGET_EMITS);
 
 const labelId = useId();
 const { fields, error } = useWidget(model, props);
-const { value, attrs, disabled, readonly, errorText: valueError } =
+const { id, value, attrs, disabled, readonly, errorText: valueError } =
 	useWidgetField(model, props, computed(() => fields.value[0]));
 const { value: exclude, disabled: modeDisabled, readonly: modeReadonly, errorText: modeError } =
 	useWidgetField(model, props, computed(() => fields.value[1]));

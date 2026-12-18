@@ -27,7 +27,8 @@ Provide \`meta\`, \`layout\`, \`size\`, and \`fieldErrors\` to the widget.
 **\`useWidgetField(model, props, meta)\`** - field-level state. Call once per rendered input.
 \`meta\` is a computed ref to a field meta object.
 
-- \`id\`, \`name\` - equal to \`fieldName\`; pass to FFormRow \`:id\` and the input's \`:id\`/\`:name\`
+- \`id\` - generated DOM identifier or explicit \`attrs.id\`; pass to FFormRow \`:id\` and the input's \`:id\`
+- \`name\` - equal to \`fieldName\`; pass to the input's \`:name\`
 - \`value\` - writable computed; bind with \`v-model\`
 - \`disabled\`, \`readonly\`, \`required\` - from field meta
 - \`error\` - this field has an error; pass to the input's \`:error\`
