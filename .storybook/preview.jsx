@@ -98,7 +98,7 @@ const preview = {
 							'FControlLabel',
 							'FFormRow',
 							'FGenericForm',
-							['*', 'Widgets', ['*', 'Built-in', ['*', 'FTagInputWidget', 'FTagPanelWidget', 'FTagFilterWidget']]],
+							['*', 'Widgets', ['*', 'Built-in', ['*', 'FNumberRangeWidget', 'FDateRangeWidget', 'FTagInputWidget', 'FTagPanelWidget', 'FTagFilterWidget']]],
 						],
 					],
 					'Internal',

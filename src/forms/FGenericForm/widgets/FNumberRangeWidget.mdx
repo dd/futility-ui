@@ -1,0 +1,56 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FNumberRangeWidget.stories';
+
+<Meta of={Stories} />
+
+# FNumberRangeWidget
+
+Use `number_range` for prices, quantities and other numeric bounds. The two inputs share one form row and store their values under separate field names. Each populated endpoint is a number, including zero.
+
+The number range and [date range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fdaterangewidget--docs) use the shared internal [FRangeWidget.vue](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/widgets/FRangeWidget.vue).
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FGenericForm } from 'futility-ui/forms/generic';
+
+const meta = [{
+	type: 'number_range',
+	label: 'Price range',
+	fields: [
+		{ fieldName: 'price_min', attrs: { min: 0, step: 0.01 } },
+		{ fieldName: 'price_max', attrs: { min: 0, step: 0.01 } },
+	],
+}];
+const formData = ref({ price_min: 0, price_max: '' });
+</script>
+
+<template>
+	<FGenericForm v-model="formData" :meta="meta" />
+</template>
+```
+
+<Canvas of={Stories.Basic} />
+
+
+## Open-ended ranges
+
+Either endpoint can be empty. The default for each bound is an empty string, or `null` if its field has `allowNull: true`. For a filter request, `getDataForQuery` with `DEFAULT_WIDGETS` omits endpoints that match their defaults.
+
+```js
+import { DEFAULT_WIDGETS, getDataForQuery } from 'futility-ui/forms/generic';
+
+const query = getDataForQuery(meta, formData.value, DEFAULT_WIDGETS);
+// { price_min: 0 }
+```
+
+
+## Field attributes and errors
+
+Each endpoint accepts `attrs` for its native input attributes, including numeric `step`, `min`, `max`, placeholders and accessible labels. The default accessible labels are Minimum and Maximum. Localize them using `attrs['aria-label']` on each field.
+
+The `required`, `readonly` and `disabled` flags apply independently. Pass field errors using the two field names. Range ordering and any additional domain validation are handled by the application through the form's `errors`.
+
+<Canvas of={Stories.States} />
+
+<Canvas of={Stories.Errors} />

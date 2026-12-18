@@ -106,6 +106,11 @@ const formData = ref({ color: '#2563eb' });
 <FGenericForm v-model="formData" :widgets="widgets" :meta="meta" />
 \`\`\`
 
+### Built-in examples
+
+- [Number range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberrangewidget--docs) and [date range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fdaterangewidget--docs) share [FRangeWidget.vue](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/widgets/FRangeWidget.vue).
+- [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs) uses two field bindings for the tag values and the filter mode. See [FTagFilterWidget.vue](https://github.com/dd/futility-ui/blob/master/src/forms/FGenericForm/widgets/FTagFilterWidget.vue).
+
 The live example below registers a minimal \`color\` widget - a native \`<input type="color">\`.`;
 
 
@@ -286,7 +291,7 @@ const rowErrorText = computed(() => from.errorText.value ?? to.errorText.value ?
 </script>
 \`\`\`
 
-The live example below registers a \`range\` widget with two number inputs.`;
+The live example below registers a \`range\` widget with two number inputs. For production examples, see the built-in [number range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberrangewidget--docs), [date range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fdaterangewidget--docs) and [FTagFilterWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ftagfilterwidget--docs).`;
 
 
 const MULTI_FIELD_META = [

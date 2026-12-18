@@ -2,6 +2,7 @@ import { defineAsyncComponent } from 'vue';
 import { isSelectValueEqual } from '../../select-kit/optionList.js';
 
 const FInputWidget = defineAsyncComponent(() => import('./widgets/FInputWidget.vue'));
+const FRangeWidget = defineAsyncComponent(() => import('./widgets/FRangeWidget.vue'));
 const FCheckboxWidget = defineAsyncComponent(() => import('./widgets/FCheckboxWidget.vue'));
 const FRadioButtonWidget = defineAsyncComponent(() => import('./widgets/FRadioButtonWidget.vue'));
 const FSwitchWidget = defineAsyncComponent(() => import('./widgets/FSwitchWidget.vue'));
@@ -59,6 +60,21 @@ const INPUT_WIDGETS = INPUT_WIDGET_TYPES.reduce((acc, type) => {
 	};
 	return acc;
 }, {});
+
+const normalizeRangeValue = (value, field) => value == null || value === ''
+	? (field?.allowNull ? null : '')
+	: value;
+
+const RANGE_WIDGETS = {
+	number_range: {
+		component: FRangeWidget,
+		normalize: normalizeRangeValue,
+	},
+	date_range: {
+		component: FRangeWidget,
+		normalize: normalizeRangeValue,
+	},
+};
 
 const CHECKBOX_WIDGETS = {
 	checkbox: {
@@ -154,6 +170,7 @@ const FILE_WIDGET = {
  */
 export const DEFAULT_WIDGETS = {
 	...INPUT_WIDGETS,
+	...RANGE_WIDGETS,
 	...CHECKBOX_WIDGETS,
 	...RADIO_WIDGETS,
 	...SWITCH_WIDGETS,

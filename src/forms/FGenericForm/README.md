@@ -71,6 +71,8 @@ Set `type` on each entry in `meta` to one of the codes below. `FGenericForm` loo
 | `meta.type` | Widget | Rendered control |
 | --- | --- | --- |
 | `text`, `search`, `url`, `tel`, `email`, `number`, `password`, `date`, `time`, `datetime-local`, `month`, `week` | [FInputWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-finputwidget--docs) | `FInput` with the matching HTML input type |
+| `number_range` | [FNumberRangeWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberrangewidget--docs) | Two number inputs |
+| `date_range` | [FDateRangeWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fdaterangewidget--docs) | Two date inputs |
 | `checkbox` | [FCheckboxWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fcheckboxwidget--docs) | `FCheckbox` |
 | `radio` | [FRadioButtonWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fradiobuttonwidget--docs) | A group of `FRadioButton` controls |
 | `switch` | [FSwitchWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fswitchwidget--docs) | `FSwitch` |
@@ -86,6 +88,11 @@ Set `type` on each entry in `meta` to one of the codes below. `FGenericForm` loo
 | `number_picker` | [FNumberPickerWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberpickerwidget--docs) | `FNumberPicker` |
 | `file` | [FFileSelectWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelect` |
 | `file_area` | [FFileSelectWidget](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-ffileselectwidget--docs) | `FFileSelectArea` |
+
+
+### Range widgets
+
+Use `number_range` or `date_range` with two field definitions in order. Each endpoint is stored under its own `fieldName` and can be left empty. The default empty value is `''`, or `null` when `allowNull: true` is set on the corresponding field. Use each field's `attrs` for native input constraints, placeholders and accessible labels. See the [number range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fnumberrangewidget--docs) and [date range](?path=/docs/forms-form-composition-fgenericform-widgets-built-in-fdaterangewidget--docs) examples.
 
 
 ### Localized control texts

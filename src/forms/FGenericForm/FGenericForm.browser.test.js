@@ -422,3 +422,79 @@ test('generic form tag panel forwards error and readonly states', async t => {
 	assert.deepEqual(await page.evaluate(() => window.getValue()), { statuses: ['draft'] });
 	assert.equal(await panel.getByRole('button', { name: 'Clear' }).isDisabled(), true);
 });
+
+
+// Number ranges store numeric bounds independently and allow either bound to be cleared.
+test('number range supports zero and open-ended numeric bounds', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_range',
+		label: 'Price range',
+		fields: [
+			{ fieldName: 'price_min', attrs: { min: 0, step: 0.01, 'aria-label': 'Minimum price' } },
+			{ fieldName: 'price_max', allowNull: true, attrs: { 'aria-label': 'Maximum price' } },
+		],
+	}]));
+	const range = page.getByRole('group', { name: 'Price range' });
+	const min = range.getByRole('spinbutton', { name: 'Minimum price' });
+	const max = range.getByRole('spinbutton', { name: 'Maximum price' });
+	await min.waitFor();
+	assert.equal(await min.getAttribute('step'), '0.01');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: '', price_max: null });
+	await min.fill('0');
+	await max.fill('42.5');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: 0, price_max: 42.5 });
+	await max.fill('');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: 0, price_max: null });
+	await min.fill('');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { price_min: '', price_max: null });
+});
+
+// Date ranges accept either bound and submit the ISO date under its own field name.
+test('date range stores independent ISO dates and supports clearing', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'date_range',
+		label: 'Created',
+		fields: [
+			{ fieldName: 'created_from' },
+			{ fieldName: 'created_to', default: '2026-12-31' },
+		],
+	}]));
+	const range = page.getByRole('group', { name: 'Created' });
+	const from = range.getByLabel('From', { exact: true });
+	const to = range.getByLabel('To', { exact: true });
+	await from.waitFor();
+	assert.equal(await from.getAttribute('type'), 'date');
+	assert.equal(await to.inputValue(), '2026-12-31');
+	await from.fill('2026-12-01');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { created_from: '2026-12-01', created_to: '2026-12-31' });
+	await to.fill('');
+	assert.deepEqual(await page.evaluate(() => window.getValue()), { created_from: '2026-12-01', created_to: '' });
+	assert.deepEqual(await page.evaluate(() => Object.fromEntries(new FormData(document.querySelector('form')))), {
+		created_from: '2026-12-01', created_to: '',
+	});
+});
+
+// Field flags and validation errors are applied to the corresponding endpoint.
+test('range field flags and errors are independent', async t => {
+	const page = await fixture(t);
+	await page.evaluate(() => window.mountGenericForm([{
+		type: 'number_range',
+		label: 'Price range',
+		fields: [
+			{ fieldName: 'price_min', readonly: true, default: 0 },
+			{ fieldName: 'price_max', required: true, disabled: true },
+		],
+	}], { price_max: 'Choose a maximum.' }));
+	const range = page.getByRole('group', { name: 'Price range' });
+	const min = range.getByRole('spinbutton', { name: 'Minimum' });
+	const max = range.getByRole('spinbutton', { name: 'Maximum' });
+	await min.waitFor();
+	assert.equal(await min.getAttribute('readonly'), '');
+	assert.equal(await min.getAttribute('aria-invalid'), null);
+	assert.equal(await max.isDisabled(), true);
+	assert.equal(await max.getAttribute('required'), '');
+	assert.equal(await max.getAttribute('aria-invalid'), 'true');
+	assert.equal(await range.locator('..').locator('.has-error').count() > 0, true);
+});

@@ -182,8 +182,8 @@ This plan uses 0.11 as the baseline. Tasks within each milestone are listed in p
 - [ ] Add an optional form adapter that converts Django REST framework (DRF) field metadata into `FGenericForm` widget types, field names, choices, and flags such as required and read-only.
 - [ ] Make `createRestHandlers` load labels for multiple saved values. When `FMultiSelectCombo` opens an existing record, it should display the labels for the saved IDs. [Select kit TODO](src/select-kit/TODO.md)
 - [ ] Verify that the `FGenericForm` helpers initialize and compare values correctly for every built-in widget. For a partial update, `getDiff` should keep changes such as clearing a selection, entering `0`, or switching a field to `false`. For a filter request, `getDataForQuery` should return values that differ from their defaults, including multiple selections.
-- [ ] Add a number range widget to `FGenericForm`. Render two inputs in one row and store them under separate keys such as `price_min` and `price_max`. Allow either field to be left empty.
-- [ ] Add a date range widget to `FGenericForm`. Render start and end date inputs in one row and store them under separate keys such as `created_from` and `created_to`. Allow either field to be left empty.
+- [x] Add a number range widget to `FGenericForm`. Render two inputs in one row and store them under separate keys such as `price_min` and `price_max`. Allow either field to be left empty.
+- [x] Add a date range widget to `FGenericForm`. Render start and end date inputs in one row and store them under separate keys such as `created_from` and `created_to`. Allow either field to be left empty.
 - [ ] Style native `<fieldset>` and `<legend>` elements for grouping form rows. Use the same spacing, typography, and theme tokens as `FFormRow`. Show a section with an optional description and several form rows.
 
 ### 0.13 - Form sections and translations
