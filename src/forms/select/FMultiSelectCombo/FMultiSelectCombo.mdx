@@ -98,6 +98,10 @@ Set `placeholderLabel` and `placeholderFilter` separately.
 
 With `required`, the form requires at least one selected option. In an optional field the cross clears the whole selection. `FormData.getAll(name)` returns the values in model order. The format of each entry can be set through `serializeValue(value)`.
 
+Set `:show-clear-button="false"` to hide the clear button independently of `required`. Individual selections can still be removed. The default is `true`.
+
+<Canvas of={Stories.WithoutClear} />
+
 <Description of={Stories.FormValidation} />
 
 <Canvas of={Stories.FormValidation} />

@@ -115,7 +115,7 @@
 			</template>
 		</FSelectDropdown>
 		<FSelectArrow :open="isOpen" />
-		<FSelectClear v-if="canClear" :label="clearLabel" @clear="clearValue" />
+		<FSelectClear v-if="showClearButton && canClear" :label="clearLabel" @clear="clearValue" />
 	</div>
 	<p v-if="validationMessage" :id="validationId" class="fui-multi-select-error" role="alert">{{ validationMessage }}</p>
 </template>
@@ -185,6 +185,8 @@ const props = defineProps({
 	/** ID of the HTML form the field is associated with. */
 	form: String,
 
+	/** Shows the clear button for an optional field with selected values. */
+	showClearButton: { type: Boolean, default: true },
 	/** Accessible name and tooltip of the clear button. */
 	clearLabel: { type: String, default: 'Clear selection' },
 

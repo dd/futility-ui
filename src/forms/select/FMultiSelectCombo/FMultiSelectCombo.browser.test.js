@@ -4,6 +4,24 @@ import { createSelectFixture } from '../createSelectFixture.js';
 
 const fixture = createSelectFixture('multi-combo');
 
+// Hiding the clear button still allows changing the selected options individually.
+test('multi-combo supports showClearButton', async t => {
+	const page = await fixture(t, {
+		modelValue: ['a'], showClearButton: false,
+		localOptions: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }],
+	});
+	const clear = page.getByRole('button', { name: 'Clear input' });
+	assert.equal(await clear.count(), 0);
+	await page.getByRole('combobox').click();
+	await page.getByRole('option', { name: 'Alpha' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), []);
+	await page.getByRole('option', { name: 'Beta' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), ['b']);
+	assert.equal(await clear.count(), 0);
+	await page.evaluate(() => window.setProps({ showClearButton: true }));
+	assert.equal(await clear.count(), 1);
+});
+
 // Selected values are resolved in one batch and their labels survive filtering and toggling.
 test('multi-combo retains selected labels, query and focus across choices', async t => {
 	const page = await fixture(t, { modelValue: [5, 6] });

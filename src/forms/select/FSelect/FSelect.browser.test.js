@@ -147,6 +147,29 @@ test('clear, serialization and reset stay synchronized', async (t) => {
 	assert.deepEqual(await page.evaluate(() => Array.from(new FormData(document.querySelector('form')))), []);
 });
 
+// Hiding the clear button keeps selection editable and the field optional in both rendering modes.
+for (const native of [ false, true ]) {
+	test(`showClearButton hides the clear button without requiring a value (native=${native})`, async (t) => {
+		const page = await fixture(t, { modelValue: 'a', showClearButton: false, nativeOnMobile: native }, native);
+		const clear = page.getByRole('button', { name: 'Clear selection' });
+		assert.equal(await clear.count(), 0);
+		if (native) {
+			await page.locator('select').selectOption('b');
+		} else {
+			await page.locator('.fui-select-custom-trigger').click();
+			await page.getByRole('option', { name: 'Beta' }).click();
+		}
+		assert.equal(await page.evaluate(() => window.getValue()), 'b');
+		assert.equal(await clear.count(), 0);
+		await page.evaluate(() => window.setProps({ showClearButton: true }));
+		assert.equal(await clear.count(), 1);
+		await page.evaluate(() => window.setProps({ showClearButton: false }));
+		await page.evaluate(() => window.setValue(null));
+		assert.equal(await page.locator('select').evaluate(el => el.checkValidity()), true);
+		assert.equal(await clear.count(), 0);
+	});
+}
+
 // Object values match across fresh instances, while native changes use indices, not serialized values.
 test('object equality and duplicate serialization preserve option identity', async (t) => {
 	const page = await fixture(t, {

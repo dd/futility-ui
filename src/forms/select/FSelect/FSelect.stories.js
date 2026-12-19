@@ -264,6 +264,11 @@ export const ClearValue = {
 	args: { emptyOptionValue: 'none', clearLabel: 'Clear selection' },
 };
 
+export const WithoutClear = {
+	parameters: { docs: { description: { story: 'Set showClearButton to false to hide the clear button in an optional field. You can still select another option or reset the model externally.' } } },
+	args: { showClearButton: false },
+};
+
 export const ObjectValues = {
 	parameters: { docs: { description: { story: 'The model value and the option value are different objects with the same data. By default the comparison matches the native select v-model in Vue. Pass Object.is to compare by reference.' } } },
 	args: {
