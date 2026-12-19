@@ -173,6 +173,16 @@
       "require": "./dist/FHeader/FHeaderBurger.cjs",
       "import": "./dist/FHeader/FHeaderBurger.es.js"
     },
+    "./FDataToolbar": {
+      "require": {
+        "types": "./types/FDataToolbar.d.cts",
+        "default": "./dist/FDataToolbar/index.cjs"
+      },
+      "import": {
+        "types": "./types/FDataToolbar.d.ts",
+        "default": "./dist/FDataToolbar/index.es.js"
+      }
+    },
     "./FPaginationNumbered": {
       "require": {
         "types": "./types/FPaginationNumbered.d.cts",

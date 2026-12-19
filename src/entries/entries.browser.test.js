@@ -8,7 +8,7 @@ const fixture = createBrowserFixture('/src/entries/entries.browser.fixture.js', 
 
 const components = [
 	'FBooleanFlag', 'FButton', 'FButtonText', 'FCheckbox', 'FControlLabel', 'FCopyButton',
-	'FDropdown', 'FFileSelect', 'FFileSelectArea', 'FFormRow', 'FGenericForm', 'FHeader',
+	'FDataToolbar', 'FDropdown', 'FFileSelect', 'FFileSelectArea', 'FFormRow', 'FGenericForm', 'FHeader',
 	'FHeaderBurger', 'FHeaderNav', 'FIcon', 'FInput', 'FInputAutocomplete', 'FLoader',
 	'FMultiSelect', 'FMultiSelectCombo', 'FNumberPicker', 'FPaginationMore',
 	'FPaginationMoreContainer', 'FPaginationNumbered', 'FPaginationPrevNext', 'FPaginationRow',

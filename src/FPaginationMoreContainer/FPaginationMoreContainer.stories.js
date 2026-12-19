@@ -29,7 +29,7 @@ function renderList(args) {
 }
 
 export default {
-	title: 'Data/Tables & Pagination/FPaginationMoreContainer',
+	title: 'Data/Lists & Tables/FPaginationMoreContainer',
 	id: 'layout-navigation-fpaginationmorecontainer',
 	component: FPaginationMoreContainer,
 	args: { pageCount: 8, loadedPages: [3, 6, 7] },

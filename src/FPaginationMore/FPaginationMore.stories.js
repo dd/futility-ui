@@ -2,7 +2,7 @@ import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStorie
 import FPaginationMore from '.';
 
 export default {
-	title: 'Data/Tables & Pagination/FPaginationMore',
+	title: 'Data/Lists & Tables/FPaginationMore',
 	id: 'layout-navigation-fpaginationmore',
 	component: FPaginationMore,
 	args: { hasMore: true },

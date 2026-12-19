@@ -1,0 +1,152 @@
+import { Canvas, Description, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './FDataToolbar.stories';
+
+<Meta of={Stories} />
+
+# FDataToolbar
+
+A configurable toolbar for lists and tables. Place filtering, refresh, save, bulk actions, selection information and search in one row. Controls wrap on narrow containers. The surrounding page owns filters, selection, data requests and action execution.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { FDataToolbar } from 'futility-ui/tables';
+
+const search = ref('');
+const filtersOpen = ref(false);
+const action = ref(null);
+const actions = [{ value: 'export', label: 'Export selected' }];
+</script>
+
+<template>
+	<FDataToolbar
+		v-model:search="search"
+		v-model:action="action"
+		show-filters
+		:filter-count="2"
+		:filters-open="filtersOpen"
+		show-refresh
+		show-save
+		show-search
+		:action-options="actions"
+		:selected-count="15"
+		:total-count="199"
+		@toggle-filters="filtersOpen = !filtersOpen"
+		@refresh="refreshData"
+		@save="saveData"
+		@execute="executeAction"
+	/>
+</template>
+```
+
+Supply your page's `refreshData`, `saveData` and `executeAction` handlers. Bind the page's loading state to the corresponding toolbar props.
+
+<Description of={Stories.Default} />
+
+<Canvas of={Stories.Default} />
+
+
+## Filters, search and saving
+
+Enable the built-in controls with `showFilters`, `showSearch`, `showRefresh` and `showSave`. Each defaults to false.
+
+- `filterCount` is the number of applied filters calculated by the page. Zero hides the badge. Counts above 99 appear as 99+ while the accessible name and tooltip retain the actual count. Set `filtersOpen` and optionally `filtersControls` to describe the external filter region. The button emits `toggleFilters`.
+- `v-model:search` updates the search query. Use `searchTooltip` for an optional hint about supported search syntax.
+- `refreshing` and `saving` indicate operations in progress and prevent repeated activation. The buttons emit `refresh` and `save`.
+- `saveDisabled` controls whether saving is available independently of the other actions.
+
+The page can count active metadata entries using `getDataForQuery`. For example, the minimum and maximum price fields can belong to one range filter. The toolbar simply displays the number supplied by the page.
+
+<Description of={Stories.ExternalFilters} />
+
+<Canvas of={Stories.ExternalFilters} />
+
+
+## Bulk actions
+
+Pass `actionOptions` in FSelect's option-list format. The selection is available through `v-model:action`. The action selector hides its clear button. Click Execute to emit `execute` with the selected action value. Use `actionDisabled` for page-specific restrictions and `actionBusy` while executing an action.
+
+Set `selectedCount` and `totalCount` to display selection statistics. Set `allSelected` explicitly when an action applies to all matching records, including across pages. When a known selection count is zero, execution is disabled unless all results are selected and the total is nonzero.
+
+<Description of={Stories.WithoutPrimaryControls} />
+
+<Canvas of={Stories.WithoutPrimaryControls} />
+
+
+## Slots
+
+| Slot | Purpose | Scoped values |
+| --- | --- | --- |
+| `controls` | Additional buttons beside filters, refresh and save | `size`, `disabled` |
+| `actions` | Replace the built-in action selector and Execute button | `size`, `disabled`, `selectedCount`, `totalCount`, `allSelected` |
+| `selection` | Replace the selection summary | `selectedCount`, `totalCount`, `allSelected` |
+| `menu` | Additional actions and settings in FDropdown | `close()`, `open()` |
+| `menu-trigger` | Customize the default overflow trigger | `triggerAttrs`, `open`, `size`, `disabled` |
+
+Use the provided `triggerAttrs` on a custom menu trigger. FDropdown handles activation and closing. Use `teleportTo` when dropdowns need to remain inside a themed container.
+
+<Canvas of={Stories.CustomControls} />
+
+
+## Localized texts
+
+Override individual entries of `texts`. Omitted entries use their defaults.
+
+| Key | Default |
+| --- | --- |
+| `toolbar` | Data controls (accessible group name) |
+| `filters(count)` | Filters / Filters (N active) |
+| `refresh` | Refresh |
+| `save` | Save |
+| `search` | Search |
+| `menu` | More actions |
+| `action` | Action |
+| `execute` | Execute |
+| `selected(count, total)` | Selected N / Selected N of M |
+| `allSelected(total)` | All items selected / All N selected |
+
+<Canvas of={Stories.LocalizedTexts} />
+
+
+## Narrow containers
+
+The toolbar wraps its groups using their actual content widths. When the bulk actions or search move to a later row, they expand to the available width. If only the search wraps, the action selector expands to fill the remaining space in the first row. The separator between primary controls and bulk actions is only shown when both are on the same row.
+
+<Canvas of={Stories.Narrow} />
+
+
+## States
+
+<Canvas of={Stories.States} />
+
+
+## Sizes
+
+The built-in controls are 28 px high in size `s`, 36 px in the default size `m`, and 42 px in size `xl`. The `size` slot parameter is the matching FButton size for custom toolbar buttons.
+
+<Canvas of={Stories.Sizes} />
+
+
+## Scheme
+
+<Canvas of={Stories.Scheme} />
+
+
+## Theme tokens
+
+Override the toolbar's CSS custom properties on a themed container or on an individual toolbar.
+
+| Token | Purpose |
+| --- | --- |
+| `--fui-data-toolbar-padding` | Panel padding and spacing around the divider |
+| `--fui-data-toolbar-divider-height` | Divider height |
+| `--fui-data-toolbar-action-width` | Default action selector width |
+| `--fui-data-toolbar-search-width` | Default search field width |
+| `--fui-radius-data-toolbar` | Panel corner radius |
+| `--fui-data-toolbar-icon-stroke-s`, `--fui-data-toolbar-icon-stroke-m`, `--fui-data-toolbar-icon-stroke-xl` | Icon stroke width by size |
+| `--fui-data-toolbar-badge-size`, `--fui-data-toolbar-badge-font-size` | Filter count dimensions and font size |
+| `--fui-color-data-toolbar-bg` | Panel background |
+| `--fui-color-data-toolbar-divider` | Divider color |
+| `--fui-color-data-toolbar-badge-bg`, `--fui-color-data-toolbar-badge-text` | Filter count colors |
+| `--fui-color-data-toolbar-disabled-action-border` | Disabled selector border and Execute background |
+| `--fui-color-data-toolbar-execute-focus` | Execute focus outline |

@@ -3,7 +3,8 @@ import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStorie
 import FPaginationPrevNext from '.';
 
 export default {
-	title: 'Data/Tables & Pagination/FPaginationPrevNext',
+	id: 'data-tables-pagination-fpaginationprevnext',
+	title: 'Data/Lists & Tables/FPaginationPrevNext',
 	component: FPaginationPrevNext,
 	args: { pageCount: 4, modelValue: 2 },
 	argTypes: { appearance: { control: 'select', options: ['uniform', 'accented'] } },

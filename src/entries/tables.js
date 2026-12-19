@@ -1,3 +1,4 @@
+export { default as FDataToolbar } from '../FDataToolbar';
 export { default as FPaginationNumbered } from '../FPaginationNumbered';
 export { default as FPaginationMore } from '../FPaginationMore';
 export { default as FPaginationPrevNext } from '../FPaginationPrevNext';
