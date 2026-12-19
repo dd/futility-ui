@@ -165,25 +165,25 @@ This plan uses 0.11 as the baseline. Tasks within each milestone are listed in p
 
 #### Styling and accessibility
 
-- [x] Split base styles from theme-specific styles.
-- [x] [Scale icons with button size](https://dd.github.io/futility-ui/?path=/docs/fbutton--docs#custom-sizes).
-- [x] Integrate Tailwind configuration and theming.
+- [x] Separate base and theme-specific stylesheets.
+- [x] [Icon sizing that follows button size](https://dd.github.io/futility-ui/?path=/docs/fbutton--docs#custom-sizes).
+- [x] Tailwind configuration and theme customization.
 
 #### Documentation and tooling
 
-- [x] Publish Storybook on GitHub Pages.
-- [x] Publish the package on npm.
+- [x] Storybook published on GitHub Pages.
+- [x] Package published on npm.
 
 ### 0.12 - Admin widgets and form foundations
 
-- [x] Port `FTagPanel` from the admin app. Show grouped, color-coded tags with controls to select all, clear the selection, and collapse long lists. Include a form widget for including or excluding the selected tags.
-- [x] Port the admin app's `ContentControlPanel` as a reusable toolbar above lists and tables. Include search, refresh, a filter button with an active-filter count, and slots for settings and bulk actions. The page decides where to show the filter form and handles requests and actions.
+- [x] `FTagPanel` provides grouped, color-coded tags with select-all, clear, and collapse controls. `FTagFilter` adds an include/exclude mode. Both are available as built-in `FGenericForm` widgets (`tag_panel` and `tag_filter`).
+- [x] `FDataToolbar` provides a reusable toolbar for lists and tables with search, refresh, save, a filter button with an active-filter count, bulk actions, selection counts, and slots for additional controls and settings. The page manages the external filter form, requests, and actions.
 - [ ] Support form-level errors in `FGenericForm`, such as a server validation error that applies to the whole form. Accept them separately from field errors and let the surrounding layout choose where to display them. Show a persistent message area near the submit button that reserves space before an error appears, so field rows stay in place.
 - [ ] Add an optional form adapter that converts Django REST framework (DRF) field metadata into `FGenericForm` widget types, field names, choices, and flags such as required and read-only.
 - [ ] Make `createRestHandlers` load labels for multiple saved values. When `FMultiSelectCombo` opens an existing record, it should display the labels for the saved IDs. [Select kit TODO](src/select-kit/TODO.md)
-- [x] Verify that the `FGenericForm` helpers initialize and compare values correctly for every built-in widget. For a partial update, `getDiff` should keep changes such as clearing a selection, entering `0`, or switching a field to `false`. For a filter request, `getDataForQuery` should return values that differ from their defaults, including multiple selections.
-- [x] Add a number range widget to `FGenericForm`. Render two inputs in one row and store them under separate keys such as `price_min` and `price_max`. Allow either field to be left empty.
-- [x] Add a date range widget to `FGenericForm`. Render start and end date inputs in one row and store them under separate keys such as `created_from` and `created_to`. Allow either field to be left empty.
+- [x] Tested initialization and comparison of values for every built-in `FGenericForm` widget. `getDiff` preserves changes such as clearing a selection, entering `0`, or switching a field to `false`. `getDataForQuery` returns values that differ from their defaults, including multiple selections.
+- [x] `FGenericForm` number range widget (`number_range`) with two inputs in one row, stored under separate keys such as `price_min` and `price_max`. Either value can be left empty.
+- [x] `FGenericForm` date range widget (`date_range`) with start and end date inputs in one row, stored under separate keys such as `created_from` and `created_to`. Either value can be left empty.
 - [ ] Style native `<fieldset>` and `<legend>` elements for grouping form rows. Use the same spacing, typography, and theme tokens as `FFormRow`. Show a section with an optional description and several form rows.
 
 ### 0.13 - Form sections and translations
