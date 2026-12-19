@@ -448,6 +448,7 @@
     "test:unit": "node scripts/run-tests.js unit",
     "test:browser": "node scripts/run-tests.js browser",
     "release": "pnpm build && auto shipit",
+    "changelog": "node scripts/release-notes.cjs",
     "storybook": "storybook dev -p ${APP_PORT:-6008}",
     "prebuild-storybook": "if [ -f ./dist/assets/sprite.svg ]; then :; else pnpm run build; fi",
     "build-storybook": "STORYBOOK_PUBLIC=true storybook build"
@@ -464,6 +465,7 @@
     "@vitejs/plugin-vue": "^6.0.6",
     "auto": "^11.3.6",
     "autoprefixer": "^10.5.0",
+    "git-cliff": "^2.14.2",
     "playwright": "^1.59.1",
     "remark-gfm": "^4.0.1",
     "sass": "^1.99.0",
