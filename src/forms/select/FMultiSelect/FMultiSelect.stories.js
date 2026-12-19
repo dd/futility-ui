@@ -232,6 +232,11 @@ export const Default = {
 	parameters: { docs: { description: { story: 'The list stays open while you mark rows. Clicking again removes the mark.' } } },
 };
 
+export const WithoutClear = {
+	parameters: { docs: { description: { story: 'Hide the clear button of an optional field while keeping individual selections editable.' } } },
+	args: { showClearButton: false },
+};
+
 export const Loading = {
 	parameters: { docs: { description: { story: 'While the list is empty, the field shows the placeholder. Open the panel to see the loading status.' } } },
 	args: {

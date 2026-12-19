@@ -4,6 +4,26 @@ import { createSelectFixture } from '../createSelectFixture.js';
 
 const fixture = createSelectFixture('combo');
 
+// Hiding the clear button keeps selection and deselection through the option list available.
+test('combo supports showClearButton', async t => {
+	const page = await fixture(t, {
+		modelValue: 'a', showClearButton: false,
+		localOptions: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }],
+	});
+	const clear = page.getByRole('button', { name: 'Clear input' });
+	assert.equal(await clear.count(), 0);
+	const input = page.getByRole('combobox');
+	await input.click();
+	await page.getByRole('option', { name: 'Alpha' }).click();
+	assert.equal(await page.evaluate(() => window.getValue()), null);
+	await input.click();
+	await page.getByRole('option', { name: 'Beta' }).click();
+	assert.equal(await page.evaluate(() => window.getValue()), 'b');
+	assert.equal(await clear.count(), 0);
+	await page.evaluate(() => window.setProps({ showClearButton: true }));
+	assert.equal(await clear.count(), 1);
+});
+
 // The combobox keeps DOM focus in the input and submits the selected value, including zero.
 test('combo filters locally, selects with the keyboard and submits the option value', async t => {
 	const page = await fixture(t, {

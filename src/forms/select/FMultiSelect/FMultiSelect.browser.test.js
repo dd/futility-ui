@@ -4,6 +4,21 @@ import { createSelectFixture } from '../createSelectFixture.js';
 
 const fixture = createSelectFixture(true);
 
+// The clear button can be hidden without disabling individual changes or optional submission.
+test('multiple selection supports showClearButton', async t => {
+	const page = await fixture(t, { modelValue: ['a'], showClearButton: false });
+	const clear = page.getByRole('button', { name: 'Clear selection' });
+	assert.equal(await clear.count(), 0);
+	await page.locator('.fui-multi-select-trigger').click();
+	await page.getByRole('option', { name: 'Alpha' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), []);
+	await page.getByRole('option', { name: 'Beta' }).click();
+	assert.deepEqual(await page.evaluate(() => window.getValue()), ['b']);
+	assert.equal(await clear.count(), 0);
+	await page.evaluate(() => window.setProps({ showClearButton: true }));
+	assert.equal(await clear.count(), 1);
+});
+
 // Toggling a grouped option must leave the current list and keyboard highlight in place.
 test('multiple selection pins the opening selection until the next open', async t => {
 	const page = await fixture(t, {

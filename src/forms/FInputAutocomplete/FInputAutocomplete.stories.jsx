@@ -35,7 +35,7 @@ export default {
 		getSuggestionText: { control: false, description: 'Builds the text to insert. By default the suggestion label is used.' },
 		size: { options: SIZE_CHOICES, control: 'select', description: 'Field size.' },
 		readonly: { control: 'boolean', description: 'Shows the text in read-only mode.' },
-		clearable: { control: 'boolean', description: 'Shows the clear button for a filled field.' },
+		showClearButton: { control: 'boolean', description: 'Shows the clear button for a filled field.' },
 		name: { description: 'Name of the text field when the form is submitted.' },
 		form: { description: 'ID of the HTML form the field is associated with.' },
 		'update:modelValue': { action: 'update:modelValue', control: false, table: { category: 'events' } },
@@ -50,6 +50,11 @@ export default {
 
 export const Default = {
 	parameters: storyDescription('Type any city. You can choose a suggestion or keep your own text, for example Tbilisi.'),
+};
+
+export const WithoutClear = {
+	parameters: storyDescription('Hide the clear button while keeping the text editable.'),
+	args: { modelValue: 'Berlin', showClearButton: false },
 };
 
 export const LocalizedTexts = {

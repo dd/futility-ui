@@ -122,6 +122,10 @@ Set `placeholderLabel` and `placeholderFilter` separately.
 
 Link an external label with the field through `id` and set `name` to submit the value with the form. With `required`, the form requires an option to be selected. In an optional field the cross, or choosing the current option again, resets the value to `null`. Objects are submitted as JSON by default. Pass `serializeValue(value)` for a custom format.
 
+Set `:show-clear-button="false"` to hide the clear button independently of `required`. The default is `true`.
+
+<Canvas of={Stories.WithoutClear} />
+
 
 ## API reference
 

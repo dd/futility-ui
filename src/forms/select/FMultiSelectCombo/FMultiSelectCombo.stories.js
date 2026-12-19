@@ -59,6 +59,11 @@ export const Local = {
 	parameters: storyDescription('Mark several cities. The list and the search text are kept after each selection.'),
 };
 
+export const WithoutClear = {
+	parameters: storyDescription('Hide the clear button of an optional field while keeping individual selections editable.'),
+	args: { modelValue: [0, 2], showClearButton: false },
+};
+
 export const LocalizedTexts = {
 	args: {
 		texts: {

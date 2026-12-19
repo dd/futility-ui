@@ -20,6 +20,8 @@ export const comboProps = {
 	form: String,
 	/** Requires choosing an option to submit the form and hides the clear button. */
 	required: Boolean,
+	/** Shows the clear button for an optional field with a selection. */
+	showClearButton: { type: Boolean, default: true },
 	/** Disables the field and excludes its value from form submission. */
 	disabled: Boolean,
 	/** Keeps the field focusable and prevents changes to its value. */

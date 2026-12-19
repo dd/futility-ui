@@ -115,6 +115,10 @@ The `indicator` slot replaces the row mark. It receives `option`, `selected`, `a
 
 `id` links a label with the visible field, `name` sets the name used on submit, and `form` associates the field with an external form. With `required`, at least one value must be selected. In an optional field the cross writes `[]`. Its accessible name is set by `clearLabel`.
 
+Set `:show-clear-button="false"` to hide the clear button independently of `required`. Individual selections and the `clear()` method remain available according to the field's usual rules. The default is `true`.
+
+<Canvas of={Stories.WithoutClear} />
+
 <Description of={Stories.FormValidation} />
 
 <Canvas of={Stories.FormValidation} />

@@ -44,6 +44,11 @@ export const Local = {
 	parameters: { docs: { description: { story: 'Type part of a city name and choose a row with the arrow keys and Enter.' } } },
 };
 
+export const WithoutClear = {
+	parameters: storyDescription('Hide the clear button of an optional field while keeping the choice editable.'),
+	args: { modelValue: 2, showClearButton: false },
+};
+
 export const LocalizedTexts = {
 	args: {
 		texts: {

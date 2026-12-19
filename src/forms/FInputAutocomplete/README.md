@@ -57,4 +57,4 @@ Set `placeholder` separately. Try the **French suggestion texts** story to see t
 
 The visible text field submits its value under `name`. `required` requires a non-empty string. Enter without a highlighted suggestion keeps the regular behavior of a form field. An external form can be linked through `form`. Reset restores the initial text.
 
-Sizes `s`, `m` and `xl` and the states `disabled`, `readonly` and `error` are supported. `clearable` controls the clear button. The `id` prop links an external label to the field.
+Sizes `s`, `m` and `xl` and the states `disabled`, `readonly` and `error` are supported. Set `:show-clear-button="false"` to hide the clear button while keeping the text editable. The default is `true`. Try the **Without Clear** story. The `id` prop links an external label to the field.

@@ -30,7 +30,7 @@
 		<FSelectLabel v-if="showSummary" class="fui-select-combo-label" :id="labelId"
 			:options="selectedOptions" :placeholder="placeholderLabel" :format-count="formatCount" />
 		<FSelectArrow :open="panelOpen" />
-		<FSelectClear v-if="hasSelection && !required && editable"
+		<FSelectClear v-if="showClearButton && hasSelection && !required && editable"
 			:label="texts.clearButtonAriaLabel ?? DEFAULT_TEXTS.clearButtonAriaLabel"
 			:title="texts.clearButtonTitle ?? DEFAULT_TEXTS.clearButtonTitle" @clear="clear" />
 

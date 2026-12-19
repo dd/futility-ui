@@ -52,7 +52,7 @@ const Example = {
 };
 
 export default {
-	title: 'Data/Tables & Pagination/Table',
+	title: 'Data/Lists & Tables/Table',
 	id: 'data-table',
 	args: {
 		density: '',

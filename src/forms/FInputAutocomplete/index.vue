@@ -103,7 +103,8 @@ const props = defineProps({
 	readonly: Boolean,
 	required: Boolean,
 	error: Boolean,
-	clearable: { type: Boolean, default: true },
+	/** Shows the clear button for a filled, editable field. */
+	showClearButton: { type: Boolean, default: true },
 	/** Overrides `noOptions`, `loading`, `requestError`, `retry`, `loadMore`, `clearButtonAriaLabel` and `clearButtonTitle`. */
 	texts: { type: Object, default: () => ({}) },
 	dropdownClass: [String, Array, Object],
@@ -123,7 +124,7 @@ const inputAttrs = computed(() => {
 	return rest;
 });
 const editable = computed(() => !props.disabled && !props.readonly);
-const canClear = computed(() => props.clearable && editable.value && !!model.value);
+const canClear = computed(() => props.showClearButton && editable.value && !!model.value);
 
 const { options, loadingPage, hasNext, suppressed, error: requestError, loadNext, retry } = useOptionSource({
 	query: () => model.value ?? '',

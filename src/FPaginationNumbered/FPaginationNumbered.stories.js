@@ -3,7 +3,7 @@ import { makeAppearanceStories } from '@storybook-internals/makeAppearanceStorie
 import FPaginationNumbered from '.';
 
 export default {
-	title: 'Data/Tables & Pagination/FPaginationNumbered',
+	title: 'Data/Lists & Tables/FPaginationNumbered',
 	id: 'layout-navigation-fpaginationnumbered',
 	component: FPaginationNumbered,
 	args: { pageCount: 100, modelValue: 2 },

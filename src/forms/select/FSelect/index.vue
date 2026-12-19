@@ -186,6 +186,8 @@ const props = defineProps({
 	emptyOptionValue: { default: null },
 	/** Label of the separate empty option. */
 	emptyOptionLabel: { type: String, default: '---' },
+	/** Shows the clear button for an optional field with a selected value. */
+	showClearButton: { type: Boolean, default: true },
 	/** Accessible name of the clear button. */
 	clearLabel: { type: String, default: 'Clear selection' },
 
@@ -275,7 +277,7 @@ const nativeSelectRef = ref(null);
 const generatedTriggerId = `fui-select-trigger-${useId()}`;
 const triggerId = computed(() => props.id ?? generatedTriggerId);
 const isEmptyValue = (value) => props.isValueEqual(value, props.emptyOptionValue);
-const canClear = computed(() => !props.required && !props.readonly && !props.disabled && model.value != null && !isEmptyValue(model.value));
+const canClear = computed(() => props.showClearButton && !props.required && !props.readonly && !props.disabled && model.value != null && !isEmptyValue(model.value));
 
 // `(pointer: coarse)` - the primary input is a finger (phones, tablets)
 const isCoarsePointer = useMediaQuery('(pointer: coarse)');

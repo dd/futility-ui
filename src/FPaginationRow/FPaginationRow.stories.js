@@ -4,7 +4,8 @@ import { paginationSizes } from '../FPaginationNumbered/pagination.js';
 import FPaginationRow from '.';
 
 export default {
-	title: 'Data/Tables & Pagination/FPaginationRow',
+	id: 'data-tables-pagination-fpaginationrow',
+	title: 'Data/Lists & Tables/FPaginationRow',
 	component: FPaginationRow,
 	args: { total: 96, pageSizes: [10, 25, 50], modelValue: { page: 1, pageSize: 10 } },
 	argTypes: {

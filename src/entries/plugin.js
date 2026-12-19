@@ -28,6 +28,7 @@ import {
 	FFormRow,
 } from './forms.js';
 import {
+	FDataToolbar,
 	FPaginationNumbered,
 	FPaginationMore,
 	FPaginationPrevNext,
@@ -83,6 +84,7 @@ const components = {
 	FTab,
 	FFormRow,
 	FBooleanFlag,
+	FDataToolbar,
 	FPaginationNumbered,
 	FPaginationMore,
 	FPaginationPrevNext,

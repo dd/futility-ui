@@ -4,6 +4,20 @@ import { createSelectFixture } from '../select/createSelectFixture.js';
 
 const fixture = createSelectFixture('input_autocomplete');
 
+// Hiding the clear button preserves manual text editing and can be toggled at runtime.
+test('text autocomplete supports showClearButton', async t => {
+	const page = await fixture(t, { modelValue: 'Berlin', showClearButton: false });
+	const clear = page.getByRole('button', { name: 'Clear input' });
+	assert.equal(await clear.count(), 0);
+	await page.getByRole('combobox').fill('Paris');
+	assert.equal(await page.evaluate(() => window.getValue()), 'Paris');
+	assert.equal(await clear.count(), 0);
+	await page.evaluate(() => window.setProps({ showClearButton: true }));
+	await clear.click();
+	assert.equal(await page.evaluate(() => window.getValue()), '');
+	assert.equal(await clear.count(), 0);
+});
+
 // A nonempty text value submits without selecting a suggestion and resets to the initial string.
 test('text autocomplete submits arbitrary text through the visible input', async t => {
 	const page = await fixture(t, { required: true });
