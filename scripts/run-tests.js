@@ -18,7 +18,7 @@ function findTests(directory) {
 }
 
 const cwd = fileURLToPath(new URL('../', import.meta.url));
-const tests = ['.storybook', 'src'].flatMap(directory => findTests(join(cwd, directory))).sort();
+const tests = ['.storybook', 'src', 'scripts'].flatMap(directory => findTests(join(cwd, directory))).sort();
 if (!tests.length) throw new Error(`No ${suite} tests found`);
 
 // Browser suites start Vite servers and share its dependency cache.

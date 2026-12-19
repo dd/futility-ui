@@ -1,0 +1,42 @@
+[changelog]
+body = """
+{% for group, group_commits in commits | filter(attribute="merge_commit", value=false) | group_by(attribute="group") -%}
+### {{ group | striptags | trim }}
+{% for commit in group_commits %}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{% if commit.breaking %}**Breaking:** {% endif %}{{ commit.message | split(pat="\n") | first | trim }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/dd/futility-ui/commit/{{ commit.id }}))
+{%- endfor %}
+
+{% endfor -%}
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = false
+filter_commits = false
+sort_commits = "newest"
+tag_pattern = "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+commit_preprocessors = [
+    { pattern = '^(✨|🎉)\s*(\([^\n)]+\))?:?\s*', replace = 'feat${2}: ' },
+    { pattern = '^(🐛|🩹|💚|👽️?)\s*(\([^\n)]+\))?:?\s*', replace = 'fix${2}: ' },
+    { pattern = '^💥\s*(\([^\n)]+\))?:?\s*', replace = 'feat${1}!: ' },
+    { pattern = '^(♻️?|🏗️?|🧱|🎨)\s*(\([^\n)]+\))?:?\s*', replace = 'refactor${2}: ' },
+    { pattern = '^(💄|🚸|♿️?)\s*(\([^\n)]+\))?:?\s*', replace = 'style${2}: ' },
+    { pattern = '^(📝|📚|📄)\s*(\([^\n)]+\))?:?\s*', replace = 'docs${2}: ' },
+    { pattern = '^(✅|🧪)\s*(\([^\n)]+\))?:?\s*', replace = 'test${2}: ' },
+    { pattern = '^(👷|🔧|⬆️?|🧑‍💻|🧹|🚧|⚰️?)\s*(\([^\n)]+\))?:?\s*', replace = 'chore${2}: ' },
+]
+commit_parsers = [
+    { message = '^Update CHANGELOG\.md \[skip ci\]$', skip = true },
+    { message = '^Bump version to: .*\[skip ci\]$', skip = true },
+    { message = '^🔖|^[0-9]+\.[0-9]+\.[0-9]+$', skip = true },
+    { field = 'breaking', pattern = 'true', group = '<!-- 0 --> 💥 Breaking Changes' },
+    { message = '^feat', group = '<!-- 1 --> ✨ Features' },
+    { message = '^fix', group = '<!-- 2 --> 🐛 Bug Fixes' },
+    { message = '^refactor', group = '<!-- 3 --> ♻️ Refactoring' },
+    { message = '^style', group = '<!-- 4 --> 🎨 UI and Styles' },
+    { message = '^docs', group = '<!-- 5 --> 📚 Documentation' },
+    { message = '^test', group = '<!-- 6 --> 🧪 Tests' },
+    { message = '^chore|^ci|^build', group = '<!-- 7 --> 🔧 Maintenance' },
+    { message = '.*', group = '<!-- 8 --> Other Changes' },
+]
